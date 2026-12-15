@@ -11,7 +11,7 @@ from enum import Enum, unique
 import structlog
 
 from .rule import Rule
-from .regex import RegexRule
+from .regex import RegexRule, finditer_limited
 from .logical import oxford_comma
 from .utilities.context import make_context
 from .utilities.cpr_probability import modulus11_check, CprProbabilityCalculator, cpr_bin_check
@@ -154,7 +154,7 @@ class CPRRule(RegexRule):
 
             return True if _probability(candidate) else False
 
-        numbers = [m for m in self._compiled_expression.finditer(content)]
+        numbers = [m for m in finditer_limited(self._compiled_expression, content)]
 
         cpr_numbers = [m for m in numbers if _is_cpr(m)]
 

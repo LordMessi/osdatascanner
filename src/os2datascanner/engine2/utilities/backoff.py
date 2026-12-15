@@ -4,6 +4,7 @@
 # obtain one at http://mozilla.org/MPL/2.0/.
 
 from http import HTTPStatus
+from math import isfinite
 from time import time, sleep
 from random import random, uniform
 import requests
@@ -15,6 +16,26 @@ from .datetime import parse_datetime
 
 
 logger = structlog.get_logger("engine2")
+
+# The longest a server can make us wait with a Retry-After header (T7)
+MAX_RETRY_AFTER = 15 * 60
+
+
+def retry_after_seconds(raw: str, now=None) -> float | None:
+    """Returns how many seconds a Retry-After header value asks for: either
+    a number of seconds or an HTTP date. Returns None if the value can't be
+    read, so the caller falls back to its own backoff. Never negative, and
+    never more than MAX_RETRY_AFTER, so a server can't stop a worker for long."""
+    try:
+        seconds = float(raw)
+    except ValueError:
+        try:
+            seconds = (parse_datetime(raw) - (now or time_now())).total_seconds()
+        except (ValueError, OverflowError):
+            return None
+    if not isfinite(seconds):
+        return None
+    return min(max(seconds, 0.0), MAX_RETRY_AFTER)
 
 
 class Retrier:
@@ -246,18 +267,13 @@ class WebRetrier(ExponentialBackoffRetrier):
                 # that instead of the default exponential backoff behaviour
                 # Multiply it by some random number proportional to the number
                 # of tries. This will prevent workers from being livelocked.
+                retry_after = None
                 if "retry-after" in ex.response.headers:
+                    retry_after = retry_after_seconds(
+                            ex.response.headers["retry-after"])
+                if retry_after is not None:
                     delay_multiplier = uniform(1.1, 1.3)**self._tries
-                    raw = ex.response.headers["retry-after"]
-                    try:
-                        retry_after = float(raw)
-                    except ValueError:
-                        # The Retry-After header can also specify a date until
-                        # which we should back off
-                        retry_after = (
-                                (parse_datetime(raw) - time_now()).seconds())
-                    # Consider implementing an upper limit to the delay
-                    delay = delay_multiplier * retry_after
+                    delay = min(delay_multiplier * retry_after, MAX_RETRY_AFTER)
                     logger.debug(
                         f"WebRetrier: 'retry-after'-attribute with a value of"
                         f" {retry_after} seconds found, sleeping for {delay}"

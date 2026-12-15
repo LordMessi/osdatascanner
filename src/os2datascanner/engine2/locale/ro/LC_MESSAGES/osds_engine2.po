@@ -1,0 +1,245 @@
+# Romanian translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Romanian\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : (n == 0 || (n % 100 > 0 && n % 100 < 20)) ? 1 : 2);\n"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " contains {value}"
+msgstr " conține {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " contains {value} (case-insensitively)"
+msgstr " conține {value} (fără a ține cont de majuscule)"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is equal to {value}"
+msgstr " este egal cu {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid " is false"
+msgstr " este fals"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is found (case-insensitively) in {value}"
+msgstr " se găsește (fără a ține cont de majuscule) în {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is found in {value}"
+msgstr " se găsește în {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is greater than or equal to {value}"
+msgstr " este mai mare sau egal cu {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is greater than {value}"
+msgstr " este mai mare decât {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is less than or equal to {value}"
+msgstr " este mai mic sau egal cu {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is less than {value}"
+msgstr " este mai mic decât {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is not equal to {value}"
+msgstr " nu este egal cu {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is not {value}"
+msgstr " nu este {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid " is true"
+msgstr " este adevărat"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is {value}"
+msgstr " este {value}"
+
+#: engine2/locale/../model/msgraph/files.py
+#, python-brace-format
+msgid "\"{folder_name}\" (owned by {owner})"
+msgstr "\"{folder_name}\" (proprietar: {owner})"
+
+#: engine2/locale/../model/msgraph/mail.py
+#, python-brace-format
+msgid "\"{folder}\" of {mail_account}"
+msgstr "dosarul \"{folder}\" din contul de e-mail {mail_account}"
+
+#: engine2/locale/../model/msgraph/lists.py
+#, python-brace-format
+msgid "Description in list \"{list_name}\""
+msgstr "Descriere în lista \"{list_name}\""
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid ""
+"Exploration error: authenticated successfully against {server}, but source "
+"not found"
+msgstr ""
+"Eroare de explorare: autentificarea pe {server} a reușit, dar sursa nu a fost găsită"
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid "Exploration error: could not communicate with the server at {server}"
+msgstr "Eroare de explorare: nu s-a putut comunica cu serverul {server}"
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid "Exploration error: no valid authentication for server {server}"
+msgstr ""
+"Eroare de explorare: nicio autentificare validă pentru serverul {server}"
+
+#: engine2/locale/../model/msgraph/lists.py
+#, python-brace-format
+msgid "List \"{list_name}\" (on site {site_name})"
+msgstr "Lista \"{list_name}\" (pe site-ul {site_name})"
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid "Unknown exploration error of type {type}"
+msgstr "Eroare de explorare necunoscută de tipul {type}"
+
+#: engine2/locale/../model/webdav.py
+#, python-brace-format
+msgid "WebDAV folder '{folder}'"
+msgstr "Dosar WebDAV '{folder}'"
+
+#: engine2/locale/../model/derived/mail.py
+#, python-brace-format
+msgid "attachment \"{filename}\" in {mail}"
+msgstr "atașamentul \"{filename}\" din {mail}"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "case \"{title}\""
+msgstr "dosarul \"{title}\""
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "document \"{name}\" (attached to {handle})"
+msgstr "documentul \"{name}\" (atașat la {handle})"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "draft document \"{name}\" (attached to {handle})"
+msgstr "ciorna de document \"{name}\" (atașată la {handle})"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "field \"{field}\" of {case}"
+msgstr "câmpul \"{field}\" din {case}"
+
+#: engine2/locale/../model/derived/libreoffice.py
+#, python-brace-format
+msgid "image in {file}"
+msgstr "imagine în {file}"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "image on {page} of {file}"
+msgstr "imagine pe {page} din {file}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid "is returned by the database query"
+msgstr "este returnat de interogarea bazei de date"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "page {page_nr}"
+msgstr "pagina {page_nr}"
+
+#: engine2/locale/../model/derived/spreadsheet.py
+#, python-brace-format
+msgid "sheet {title} of {file}"
+msgstr "foaia {title} din {file}"
+
+#: engine2/locale/../model/derived/libreoffice.py
+#, python-brace-format
+msgid "text of {file}"
+msgstr "textul din {file}"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "text on {page} of {file}"
+msgstr "textul de pe {page} din {file}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid "the database field '{db_field}'"
+msgstr "câmpul bazei de date '{db_field}'"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid "the number of days since the last update"
+msgstr "numărul de zile de la ultima actualizare"
+
+#: engine2/locale/../model/derived/libreoffice.py
+#, python-brace-format
+msgid "unknown object in {file}"
+msgstr "obiect necunoscut în {file}"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "unknown object on {page} of {file}"
+msgstr "obiect necunoscut pe {page} din {file}"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+msgid "untitled case"
+msgstr "dosar fără titlu"
+
+#: engine2/locale/../model/msgraph/files.py
+#, python-brace-format
+msgid "{folder} (in {parent})"
+msgstr "{folder} (în {parent})"
+
+#: engine2/locale/../model/msgraph/mail.py
+#, python-brace-format
+msgid "{mail_account}"
+msgstr "contul de e-mail {mail_account}"
+
+#: engine2/locale/../model/core/handle.py
+#, python-brace-format
+msgid "{name} (in {place})"
+msgstr "{name} (în {place})"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "{name} (on {place})"
+msgstr "{name} (pe {place})"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "{page_desc} of {file}"
+msgstr "{page_desc} din {file}"
+
+#: engine2/locale/../model/msgraph/files.py
+#, python-brace-format
+msgid "{user_account}'s files"
+msgstr "fișierele lui {user_account}"

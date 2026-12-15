@@ -7,7 +7,7 @@ from typing import Iterator, Optional
 import structlog
 from itertools import pairwise
 
-from .regex import RegexRule
+from .regex import RegexRule, finditer_limited
 from .utilities.context import make_context
 from .rule import Rule
 from ..conversions.types import OutputType
@@ -61,7 +61,7 @@ class PassportRule(RegexRule):
         if content is None:
             return
 
-        for match in self._compiled_expression.finditer(content):
+        for match in finditer_limited(self._compiled_expression, content):
             country_issued, *passport_data, cd_all = match.groups()
             passport_number = passport_data[0]
 

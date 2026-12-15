@@ -7,7 +7,11 @@ import unittest
 from unittest.mock import Mock
 import requests
 
-from os2datascanner.engine2.utilities.backoff import WebRetrier
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
+
+from os2datascanner.engine2.utilities.backoff import (
+        MAX_RETRY_AFTER, WebRetrier, retry_after_seconds)
 from parameterized import parameterized
 
 
@@ -74,3 +78,25 @@ class TestWebRetrier(unittest.TestCase):
                 WebRetrier().run(_operation),
                 True,
                 "operation was not successfully completed")
+
+
+NOW = datetime(2026, 12, 9, 12, 0, 0, tzinfo=timezone.utc)
+
+
+class TestRetryAfter(unittest.TestCase):
+    @parameterized.expand([
+        ("seconds", "120", 120.0),
+        ("an HTTP date", format_datetime(NOW + timedelta(seconds=90), usegmt=True), 90.0),
+        ("a date more than a day away is capped", format_datetime(
+                NOW + timedelta(days=2), usegmt=True), MAX_RETRY_AFTER),
+        ("a date in the past means now", format_datetime(
+                NOW - timedelta(minutes=5), usegmt=True), 0.0),
+        ("negative seconds mean now", "-5", 0.0),
+        ("too many seconds are capped", "99999999", MAX_RETRY_AFTER),
+    ])
+    def test_values(self, _name, raw, expected):
+        self.assertEqual(retry_after_seconds(raw, now=NOW), expected)
+
+    @parameterized.expand([("nonsense",), ("inf",), ("nan",), ("",)])
+    def test_unreadable_values_fall_back(self, raw):
+        self.assertIsNone(retry_after_seconds(raw, now=NOW))

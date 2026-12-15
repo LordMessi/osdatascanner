@@ -20,3 +20,4 @@ from . import credit_card  # noqa
 from . import external  # noqa
 from . import license_plate  # noqa
 from . import presentation  # noqa
+from . import checked_id  # noqa

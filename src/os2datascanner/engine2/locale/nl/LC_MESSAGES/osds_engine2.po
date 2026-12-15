@@ -1,0 +1,244 @@
+# Dutch translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " contains {value}"
+msgstr " bevat {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " contains {value} (case-insensitively)"
+msgstr " bevat {value} (niet hoofdlettergevoelig)"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is equal to {value}"
+msgstr " is gelijk aan {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid " is false"
+msgstr " is onwaar"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is found (case-insensitively) in {value}"
+msgstr " komt (niet hoofdlettergevoelig) voor in {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is found in {value}"
+msgstr " komt voor in {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is greater than or equal to {value}"
+msgstr " is groter dan of gelijk aan {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is greater than {value}"
+msgstr " is groter dan {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is less than or equal to {value}"
+msgstr " is kleiner dan of gelijk aan {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is less than {value}"
+msgstr " is kleiner dan {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is not equal to {value}"
+msgstr " is niet gelijk aan {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is not {value}"
+msgstr " is niet {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid " is true"
+msgstr " is waar"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is {value}"
+msgstr " is {value}"
+
+#: engine2/locale/../model/msgraph/files.py
+#, python-brace-format
+msgid "\"{folder_name}\" (owned by {owner})"
+msgstr "\"{folder_name}\" (eigenaar: {owner})"
+
+#: engine2/locale/../model/msgraph/mail.py
+#, python-brace-format
+msgid "\"{folder}\" of {mail_account}"
+msgstr "map \"{folder}\" van het e-mailaccount {mail_account}"
+
+#: engine2/locale/../model/msgraph/lists.py
+#, python-brace-format
+msgid "Description in list \"{list_name}\""
+msgstr "Beschrijving in lijst \"{list_name}\""
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid ""
+"Exploration error: authenticated successfully against {server}, but source "
+"not found"
+msgstr ""
+"Verkenningsfout: verificatie bij {server} is gelukt, maar de bron is niet gevonden"
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid "Exploration error: could not communicate with the server at {server}"
+msgstr "Verkenningsfout: kon niet communiceren met de server {server}"
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid "Exploration error: no valid authentication for server {server}"
+msgstr "Verkenningsfout: geen geldige verificatie voor de server {server}"
+
+#: engine2/locale/../model/msgraph/lists.py
+#, python-brace-format
+msgid "List \"{list_name}\" (on site {site_name})"
+msgstr "Lijst \"{list_name}\" (op site {site_name})"
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid "Unknown exploration error of type {type}"
+msgstr "Onbekende verkenningsfout van het type {type}"
+
+#: engine2/locale/../model/webdav.py
+#, python-brace-format
+msgid "WebDAV folder '{folder}'"
+msgstr "WebDAV-map '{folder}'"
+
+#: engine2/locale/../model/derived/mail.py
+#, python-brace-format
+msgid "attachment \"{filename}\" in {mail}"
+msgstr "bijlage \"{filename}\" in {mail}"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "case \"{title}\""
+msgstr "zaak \"{title}\""
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "document \"{name}\" (attached to {handle})"
+msgstr "document \"{name}\" (gekoppeld aan {handle})"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "draft document \"{name}\" (attached to {handle})"
+msgstr "conceptdocument \"{name}\" (gekoppeld aan {handle})"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "field \"{field}\" of {case}"
+msgstr "veld \"{field}\" van {case}"
+
+#: engine2/locale/../model/derived/libreoffice.py
+#, python-brace-format
+msgid "image in {file}"
+msgstr "afbeelding in {file}"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "image on {page} of {file}"
+msgstr "afbeelding op {page} van {file}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid "is returned by the database query"
+msgstr "wordt geretourneerd door de databasequery"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "page {page_nr}"
+msgstr "pagina {page_nr}"
+
+#: engine2/locale/../model/derived/spreadsheet.py
+#, python-brace-format
+msgid "sheet {title} of {file}"
+msgstr "werkblad {title} van {file}"
+
+#: engine2/locale/../model/derived/libreoffice.py
+#, python-brace-format
+msgid "text of {file}"
+msgstr "tekst van {file}"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "text on {page} of {file}"
+msgstr "tekst op {page} van {file}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid "the database field '{db_field}'"
+msgstr "het databaseveld '{db_field}'"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid "the number of days since the last update"
+msgstr "het aantal dagen sinds de laatste update"
+
+#: engine2/locale/../model/derived/libreoffice.py
+#, python-brace-format
+msgid "unknown object in {file}"
+msgstr "onbekend object in {file}"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "unknown object on {page} of {file}"
+msgstr "onbekend object op {page} van {file}"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+msgid "untitled case"
+msgstr "naamloze zaak"
+
+#: engine2/locale/../model/msgraph/files.py
+#, python-brace-format
+msgid "{folder} (in {parent})"
+msgstr "{folder} (in {parent})"
+
+#: engine2/locale/../model/msgraph/mail.py
+#, python-brace-format
+msgid "{mail_account}"
+msgstr "e-mailaccount {mail_account}"
+
+#: engine2/locale/../model/core/handle.py
+#, python-brace-format
+msgid "{name} (in {place})"
+msgstr "{name} (in {place})"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "{name} (on {place})"
+msgstr "{name} (op {place})"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "{page_desc} of {file}"
+msgstr "{page_desc} van {file}"
+
+#: engine2/locale/../model/msgraph/files.py
+#, python-brace-format
+msgid "{user_account}'s files"
+msgstr "bestanden van {user_account}"

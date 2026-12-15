@@ -20,6 +20,12 @@ LANGUAGES = ["da"]
 # (required for some on-premises Exchange scans)
 FORCE_LEGACY_OPENSSL_PROVIDER = true
 
+# The longest a rule's regular expression may run on one text (one file, or one part of
+# it), in seconds; 0 means no limit. A badly written pattern can otherwise backtrack for hours
+# on a single file. When the limit is reached, that file is reported as a problem and the scan
+# goes on.
+REGEX_TIMEOUT_SECONDS = 60
+
 # Should we preprocess PDF files before scanning them?
 # Uses pymupdf's ez_save with clean=True (corresponds to mutools clean -sc)
 [pdf]

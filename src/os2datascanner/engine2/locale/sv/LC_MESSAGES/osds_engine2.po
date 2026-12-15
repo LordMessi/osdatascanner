@@ -1,0 +1,244 @@
+# Swedish translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " contains {value}"
+msgstr " innehåller {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " contains {value} (case-insensitively)"
+msgstr " innehåller {value} (skiftlägesokänsligt)"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is equal to {value}"
+msgstr " är lika med {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid " is false"
+msgstr " är falskt"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is found (case-insensitively) in {value}"
+msgstr " finns (skiftlägesokänsligt) i {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is found in {value}"
+msgstr " finns i {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is greater than or equal to {value}"
+msgstr " är större än eller lika med {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is greater than {value}"
+msgstr " är större än {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is less than or equal to {value}"
+msgstr " är mindre än eller lika med {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is less than {value}"
+msgstr " är mindre än {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is not equal to {value}"
+msgstr " är inte lika med {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is not {value}"
+msgstr " är inte {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid " is true"
+msgstr " är sant"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is {value}"
+msgstr " är {value}"
+
+#: engine2/locale/../model/msgraph/files.py
+#, python-brace-format
+msgid "\"{folder_name}\" (owned by {owner})"
+msgstr "\"{folder_name}\" (ägs av {owner})"
+
+#: engine2/locale/../model/msgraph/mail.py
+#, python-brace-format
+msgid "\"{folder}\" of {mail_account}"
+msgstr "mappen \"{folder}\" i e-postkontot {mail_account}"
+
+#: engine2/locale/../model/msgraph/lists.py
+#, python-brace-format
+msgid "Description in list \"{list_name}\""
+msgstr "Beskrivning i listan \"{list_name}\""
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid ""
+"Exploration error: authenticated successfully against {server}, but source "
+"not found"
+msgstr ""
+"Fel vid utforskningen: autentiseringen mot {server} lyckades, men källan hittades inte"
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid "Exploration error: could not communicate with the server at {server}"
+msgstr "Fel vid utforskningen: kunde inte kommunicera med servern {server}"
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid "Exploration error: no valid authentication for server {server}"
+msgstr "Fel vid utforskningen: ingen giltig autentisering för servern {server}"
+
+#: engine2/locale/../model/msgraph/lists.py
+#, python-brace-format
+msgid "List \"{list_name}\" (on site {site_name})"
+msgstr "Listan \"{list_name}\" (på webbplatsen {site_name})"
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid "Unknown exploration error of type {type}"
+msgstr "Okänt fel vid utforskningen av typen {type}"
+
+#: engine2/locale/../model/webdav.py
+#, python-brace-format
+msgid "WebDAV folder '{folder}'"
+msgstr "WebDAV-mapp '{folder}'"
+
+#: engine2/locale/../model/derived/mail.py
+#, python-brace-format
+msgid "attachment \"{filename}\" in {mail}"
+msgstr "bilagan \"{filename}\" i {mail}"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "case \"{title}\""
+msgstr "ärende \"{title}\""
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "document \"{name}\" (attached to {handle})"
+msgstr "dokument \"{name}\" (bifogat till {handle})"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "draft document \"{name}\" (attached to {handle})"
+msgstr "dokumentutkast \"{name}\" (bifogat till {handle})"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "field \"{field}\" of {case}"
+msgstr "fältet \"{field}\" i {case}"
+
+#: engine2/locale/../model/derived/libreoffice.py
+#, python-brace-format
+msgid "image in {file}"
+msgstr "bild i {file}"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "image on {page} of {file}"
+msgstr "bild på {page} i {file}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid "is returned by the database query"
+msgstr "returneras av databasfrågan"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "page {page_nr}"
+msgstr "sida {page_nr}"
+
+#: engine2/locale/../model/derived/spreadsheet.py
+#, python-brace-format
+msgid "sheet {title} of {file}"
+msgstr "kalkylblad {title} i {file}"
+
+#: engine2/locale/../model/derived/libreoffice.py
+#, python-brace-format
+msgid "text of {file}"
+msgstr "text i {file}"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "text on {page} of {file}"
+msgstr "text på {page} i {file}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid "the database field '{db_field}'"
+msgstr "databasfältet '{db_field}'"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid "the number of days since the last update"
+msgstr "antalet dagar sedan den senaste uppdateringen"
+
+#: engine2/locale/../model/derived/libreoffice.py
+#, python-brace-format
+msgid "unknown object in {file}"
+msgstr "okänt objekt i {file}"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "unknown object on {page} of {file}"
+msgstr "okänt objekt på {page} i {file}"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+msgid "untitled case"
+msgstr "namnlöst ärende"
+
+#: engine2/locale/../model/msgraph/files.py
+#, python-brace-format
+msgid "{folder} (in {parent})"
+msgstr "{folder} (i {parent})"
+
+#: engine2/locale/../model/msgraph/mail.py
+#, python-brace-format
+msgid "{mail_account}"
+msgstr "e-postkontot {mail_account}"
+
+#: engine2/locale/../model/core/handle.py
+#, python-brace-format
+msgid "{name} (in {place})"
+msgstr "{name} (i {place})"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "{name} (on {place})"
+msgstr "{name} (på {place})"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "{page_desc} of {file}"
+msgstr "{page_desc} i {file}"
+
+#: engine2/locale/../model/msgraph/files.py
+#, python-brace-format
+msgid "{user_account}'s files"
+msgstr "filer som tillhör {user_account}"
