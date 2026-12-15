@@ -1,0 +1,247 @@
+{% extends "components/common/base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "test of a pack file"|capfirst %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="packages" %}
+
+    <div class="content">
+      <div class="content-header">
+        <h1 class="page-title">{% trans "test of a pack file"|capfirst %}: {{ pending.file_name|default:pending.sha256|truncatechars:60 }}</h1>
+        <a class="button button--text-button" href="{% url "packages" %}">
+          <span>{% trans "back to packages"|capfirst %}</span>
+        </a>
+      </div>
+
+      <section class="section" aria-labelledby="test-result">
+        <div class="section__header">
+          <h2 id="test-result">{% trans "result"|capfirst %}</h2>
+          {% if report.ok %}
+            <p class="alert alert--success" role="status">
+              {% blocktrans with name=report.name version=report.version %}The file passed every check: {{ name }} {{ version }}. Nothing has been installed yet.{% endblocktrans %}
+            </p>
+          {% else %}
+            <p class="alert alert--warning" role="alert">
+              {% trans "The file can't be imported:" %} {{ report.error }}
+            </p>
+            <a class="button button--text-button" href="{% url "pack_import" kind.key %}">
+              <span>{% trans "test another file"|capfirst %}</span>
+            </a>
+          {% endif %}
+          <p class="description">
+            {% if report.identifier %}{% trans "identifier"|capfirst %}: <code>{{ report.identifier }}</code> ·{% endif %}
+            {% if report.made_for %}{% trans "made for"|capfirst %}: OSdatascanner {{ report.made_for }} ·{% endif %}
+            SHA-256: <code title="{{ pending.sha256 }}">{{ pending.sha256|slice:":16" }}…</code>
+          </p>
+        </div>
+      </section>
+
+      {% if report.ok %}
+        {% if kind.key == "scan" %}
+          <section class="section" aria-labelledby="test-rules">
+            <div class="section__header">
+              <h2 id="test-rules">{% trans "rules"|capfirst %}</h2>
+              <p class="description">{% trans "Every rule found all of its example texts that it must find, and none of those it must not." %}</p>
+            </div>
+            <div class="section__body">
+              <div class="datatablex__card-container">
+                <div class="datatablex__wrapper">
+                  <table class="datatablex">
+                    <thead>
+                      <tr class="datatablex__row table-topbar">
+                        <th class="column">{% trans "name"|capfirst %}</th>
+                        <th class="column">{% trans "categories"|capfirst %}</th>
+                        <th class="column">{% trans "description"|capfirst %}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for rule in report.rules %}
+                        <tr class="datatablex__row">
+                          <td class="column">{{ rule.name }}<br><code>{{ rule.id }}</code></td>
+                          <td class="column">{{ rule.categories|join:", " }}</td>
+                          <td class="column">{{ rule.description }}</td>
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+        {% else %}
+          <section class="section" aria-labelledby="test-catalogs">
+            <div class="section__header">
+              <h2 id="test-catalogs">{% trans "translations"|capfirst %}</h2>
+              <p class="description">
+                {% blocktrans with language=report.language %}Language: {{ language }}. Every catalogue compiled, and no translation adds HTML or placeholders.{% endblocktrans %}
+              </p>
+            </div>
+            <div class="section__body">
+              <div class="datatablex__card-container">
+                <div class="datatablex__wrapper">
+                  <table class="datatablex">
+                    <thead>
+                      <tr class="datatablex__row table-topbar">
+                        <th class="column">{% trans "catalogue"|capfirst %}</th>
+                        <th class="column">{% trans "texts"|capfirst %}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for name, count in report.catalogs.items %}
+                        <tr class="datatablex__row">
+                          <td class="column"><code>{{ name }}</code></td>
+                          <td class="column">{{ count }}</td>
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+        {% endif %}
+
+        <section class="section" aria-labelledby="test-upgrade">
+          <div class="section__header">
+            <h2 id="test-upgrade">{% trans "what the import changes"|capfirst %}</h2>
+            {% if report.upgrade %}
+              <p class="description">
+                {% blocktrans with name=report.upgrade.name version=report.upgrade.installed_version %}It replaces the installed {{ name }} {{ version }}.{% endblocktrans %}
+              </p>
+              {% if kind.key == "scan" %}
+                <ul class="description">
+                  <li>{% trans "rules added"|capfirst %}: {{ report.upgrade.added|join:", "|default:"—" }}</li>
+                  <li>{% trans "rules changed"|capfirst %}: {{ report.upgrade.changed|join:", "|default:"—" }}</li>
+                  <li>{% trans "rules removed"|capfirst %}: {{ report.upgrade.removed|join:", "|default:"—" }}</li>
+                  <li>{% trans "scanner jobs that use a changed rule"|capfirst %}: {{ report.upgrade.jobs_using_changed|join:", "|default:"—" }}</li>
+                </ul>
+              {% else %}
+                <ul class="description">
+                  <li>{% trans "texts added"|capfirst %}: {{ report.upgrade.added }}</li>
+                  <li>{% trans "translations changed"|capfirst %}: {{ report.upgrade.changed }}</li>
+                  <li>{% trans "texts no longer translated"|capfirst %}: {{ report.upgrade.removed }}</li>
+                </ul>
+              {% endif %}
+            {% else %}
+              <p class="description">{% trans "It is a new pack: nothing installed is changed." %}</p>
+            {% endif %}
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="test-overlaps">
+          <div class="section__header">
+            <h2 id="test-overlaps">{% trans "overlaps"|capfirst %}</h2>
+            {% if report.overlaps %}
+              <p class="alert alert--warning" role="status">
+                {% if kind.key == "scan" %}
+                  {% trans "Some of the pack's rules find the same things as other rules. Scanner jobs that use both report such findings twice." %}
+                {% else %}
+                  {% trans "The pack translates texts that the installed pack for this language translates differently. The new translations replace the old ones." %}
+                {% endif %}
+              </p>
+            {% else %}
+              <p class="description">{% trans "No overlaps were found." %}</p>
+            {% endif %}
+          </div>
+          {% if report.overlaps %}
+            <div class="section__body">
+              <div class="datatablex__card-container">
+                <div class="datatablex__wrapper">
+                  <table class="datatablex">
+                    <thead>
+                      <tr class="datatablex__row table-topbar">
+                        {% if kind.key == "scan" %}
+                          <th class="column">{% trans "rule"|capfirst %}</th>
+                          <th class="column">{% trans "overlaps with"|capfirst %}</th>
+                          <th class="column">{% trans "why"|capfirst %}</th>
+                        {% else %}
+                          <th class="column">{% trans "text"|capfirst %}</th>
+                          <th class="column">{% trans "installed translation"|capfirst %}</th>
+                          <th class="column">{% trans "new translation"|capfirst %}</th>
+                        {% endif %}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for overlap in report.overlaps %}
+                        <tr class="datatablex__row">
+                          {% if kind.key == "scan" %}
+                            <td class="column">{{ overlap.rule_name }}</td>
+                            <td class="column">
+                              {{ overlap.other }}
+                              <br>
+                              <small class="description">
+                                {% if overlap.where == "same pack" %}{% trans "in this pack" %}{% else %}{{ overlap.pack }}{% endif %}
+                              </small>
+                            </td>
+                            <td class="column">
+                              <ul>
+                                {% for reason in overlap.reasons %}
+                                  <li>
+                                    {% if reason.reason == "identical" %}
+                                      {% trans "The rules are identical." %}
+                                    {% elif reason.reason == "same_check" %}
+                                      {% blocktrans with check=reason.check %}Both check the same kind of number ({{ check }}).{% endblocktrans %}
+                                    {% else %}
+                                      {% trans "It also finds this example text:" %} <code>{{ reason.sample }}</code>
+                                    {% endif %}
+                                  </li>
+                                {% endfor %}
+                              </ul>
+                            </td>
+                          {% else %}
+                            <td class="column"><code>{{ overlap.msgid }}</code></td>
+                            <td class="column">{{ overlap.installed }}</td>
+                            <td class="column">{{ overlap.new }}</td>
+                          {% endif %}
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        </section>
+
+        <section class="section" aria-labelledby="test-import">
+          <div class="section__header">
+            <h2 id="test-import">{% trans "import"|capfirst %}</h2>
+            <p class="description">
+              <a href="{% url "pack_preview" kind.key %}?pending={{ pending.pk }}">
+                {% if kind.key == "scan" %}{% trans "Try a text against this pack first" %}{% else %}{% trans "Look up texts in this pack first" %}{% endif %}
+              </a>
+            </p>
+          </div>
+          <div class="section__body">
+            {% if import_error %}
+              <p class="alert alert--warning" role="alert">{% trans "The pack was not imported:" %} {{ import_error }}</p>
+            {% endif %}
+            <form method="post">
+              {% csrf_token %}
+              <div class="form__group">
+                <label class="required-form" for="pack-name">{% trans "name"|capfirst %}</label>
+                <input type="text" class="form-control" id="pack-name" name="name" value="{{ name }}" maxlength="100" required>
+                <span class="form__help-text">{% trans "The name the pack is shown under. No two packs of the same kind may have the same name." %}</span>
+              </div>
+              {% if report.overlaps %}
+                <div class="form__group">
+                  <div class="ds-checkbox">
+                    <input type="checkbox" id="accept-overlap" name="accept_overlap" {% if accept_overlap %}checked{% endif %}>
+                    <label for="accept-overlap">{% trans "I accept the overlaps listed above" %}</label>
+                  </div>
+                </div>
+              {% endif %}
+              {% trans "Import the pack" as import_label %}
+              {% include "components/form_fields/save.html" with label=import_label name="import" %}
+            </form>
+          </div>
+        </section>
+      {% endif %}
+    </div>
+  </main>
+{% endblock body %}

@@ -25,6 +25,10 @@ class ScanPack(models.Model):
     sources = models.JSONField(default=list, blank=True, verbose_name=_("sources"))
     # Built-in packs come with OSdatascanner and are installed by migrate (T41)
     built_in = models.BooleanField(default=False, verbose_name=_("built in"))
+    # The signed file the pack was installed from, byte for byte, so it can be exported to
+    # another installation (T42). Empty for built-in packs and packs installed before T42.
+    file = models.BinaryField(null=True, blank=True, editable=False,
+                              verbose_name=_("pack file"))
 
     class Meta:
         verbose_name = _("scanning pack")
@@ -52,3 +56,30 @@ class ScanPackActivation(models.Model):
 
     def __str__(self):
         return f"{self.pack_id} for {self.organization_id}"
+
+
+class PendingPack(models.Model):
+    """A pack file uploaded on the Packages page and tested, but not imported yet (T42). The
+    report is what the test found; only a passed test of these exact bytes can be imported.
+    Pending packs are deleted when imported, and after a day."""
+
+    KINDS = (("scan", "scan"), ("language", "language"))
+
+    kind = models.CharField(max_length=10, choices=KINDS)
+    file_name = models.CharField(max_length=200, blank=True)
+    data = models.BinaryField()
+    sha256 = models.CharField(max_length=64)
+    report = models.JSONField(default=dict)
+    uploaded_by = models.ForeignKey("auth.User", null=True, on_delete=models.SET_NULL,
+                                    related_name="+")
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("-uploaded_at",)
+
+    @property
+    def passed(self) -> bool:
+        return bool(self.report.get("ok"))
+
+    def __str__(self):
+        return f"{self.kind} pack {self.file_name} ({self.sha256[:12]})"

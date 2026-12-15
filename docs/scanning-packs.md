@@ -90,9 +90,13 @@ default). They're marked "built in" on the pages.
        django-admin scan_pack build .../scan_pack_sources/sweden \
            --private-key scan-pack-signing.pem --output sweden-1.0.0.zip
 
-3. Install them in the admin module:
+3. Install them: on the *Packages* page (superusers), *Import a pack* tests the file first and
+   then imports it under a name you choose, or in the admin module:
 
-       django-admin scan_pack install sweden-1.0.0.zip
+       django-admin scan_pack install sweden-1.0.0.zip [--name "Sverige"]
+
+   [Pack files](pack-files.md) describes the file format, the test before import, overlap
+   warnings, *Try a text*, export, and how Django links rules to packs.
 
 4. Switch them on for the organisations that want them. The organisation's administrators can
    do this themselves under *Rules → Scanning packs* (the button appears once a pack is

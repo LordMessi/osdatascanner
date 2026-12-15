@@ -19,8 +19,11 @@
       <section class="section">
         <div class="section__header">
           <p class="description">
-            {% blocktrans %}Packages add to OSdatascanner without a new image. They are installed with a command in the admin module, and the admin and report modules must be restarted to use them.{% endblocktrans %}
+            {% blocktrans %}Packages add to OSdatascanner without a new image. Import them here, or with a command in the admin module. A pack file is always tested before it is imported. The admin and report modules must be restarted to use a new language pack.{% endblocktrans %}
           </p>
+          {% if request.GET.imported %}
+            <p class="alert alert--success" role="status">{% trans "The pack was imported." %}</p>
+          {% endif %}
         </div>
       </section>
 
@@ -45,8 +48,16 @@
               <p class="description">
                 {% blocktrans with count=status.keys %}Signing keys configured: {{ count }}{% endblocktrans %}
                 ·
-                {% trans "Install with:" %} <code>{{ status.kind.install_command }}</code>
+                {% trans "Or install with:" %} <code>{{ status.kind.install_command }}</code>
               </p>
+              <a class="button button--cta-button" href="{% url "pack_import" status.kind.key %}">
+                <span>{% trans "import a pack"|capfirst %}</span>
+              </a>
+            {% endif %}
+            {% if status.directory_exists and status.packs %}
+              <a class="button button--text-button" href="{% url "pack_preview" status.kind.key %}">
+                <span>{% if status.kind.key == "scan" %}{% trans "try a text"|capfirst %}{% else %}{% trans "look up a text"|capfirst %}{% endif %}</span>
+              </a>
             {% endif %}
           </div>
 
@@ -63,6 +74,7 @@
                         <th class="column">{% trans "made for"|capfirst %}</th>
                         <th class="column">{% trans "installed"|capfirst %}</th>
                         <th class="column">SHA-256</th>
+                        <th class="column"><span class="screen-reader-only">{% trans "export" %}</span></th>
                       </tr>
                     </thead>
                     <tbody>
@@ -98,10 +110,17 @@
                           <td class="column">
                             <code title="{{ pack.sha256 }}">{{ pack.sha256|slice:":16" }}…</code>
                           </td>
+                          <td class="column">
+                            {% if pack.exportable %}
+                              <a href="{% url "pack_export" status.kind.key pack.code %}" download>{% trans "export"|capfirst %}</a>
+                            {% else %}
+                              <small class="description" title="{% trans "Packs that come with OSdatascanner, and packs installed before pack files were kept, can't be exported." %}">—</small>
+                            {% endif %}
+                          </td>
                         </tr>
                       {% empty %}
                         <tr class="datatablex__row">
-                          <td class="column" colspan="6">{% trans "No packages are installed." %}</td>
+                          <td class="column" colspan="7">{% trans "No packages are installed." %}</td>
                         </tr>
                       {% endfor %}
                     </tbody>

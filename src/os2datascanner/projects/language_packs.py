@@ -215,15 +215,47 @@ def _catalog_dir(directory, catalog, language) -> Path:
     return Path(directory) / "catalogs" / catalog / language.replace("-", "_")
 
 
-def install(pack: Pack, compiled: dict[str, bytes], directory, replace=False) -> bool:
-    """Installs a checked pack. Returns whether it replaced an installed one."""
+def _file_path(directory, language) -> Path:
+    # The signed file a pack was installed from, kept so it can be exported (T42)
+    return Path(directory) / "files" / f"{language}.zip"
+
+
+def original_file(directory, language) -> Path | None:
+    """The signed file an installed pack came from, if it was kept (packs installed since T42)."""
+    path = _file_path(directory, language) if directory else None
+    return path if path and path.is_file() else None
+
+
+def name_taken(directory, name, language=None) -> bool:
+    """Whether a pack for another language has this name (upper and lower case alike)."""
+    wanted = name.strip().casefold()
+    return any(p.get("name", "").strip().casefold() == wanted and p["language"] != language
+               for p in installed(directory))
+
+
+def install(pack: Pack, compiled: dict[str, bytes], directory, replace=False, name=None,
+            file: bytes | None = None) -> bool:
+    """Installs a checked pack. Returns whether it replaced an installed one. name is the name
+    chosen at import (unique; default: the name it has, or the pack's own); file is the signed
+    file, kept so the pack can be exported."""
     if not directory:
         raise PackError("LANGUAGE_PACK_DIR is not set")
     packs = installed(directory)
     existing = [p for p in packs if p["language"] == pack.language]
     if existing and not replace:
         raise PackError(f"a pack for {pack.language} is installed; replace it explicitly")
+    chosen = (name or (existing[0].get("name") if existing else "") or pack.name).strip()
+    if not chosen or len(chosen) > 100 or any(c in chosen for c in "<>&"):
+        raise PackError("the name must be 1 to 100 characters, without < > &")
+    if name_taken(directory, chosen, pack.language):
+        raise PackError(f"another language pack is called {chosen!r}")
     remove_files(directory, pack.language)
+    if file is not None:
+        target = _file_path(directory, pack.language)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        tmp = target.with_suffix(".tmp")
+        tmp.write_bytes(file)
+        os.replace(tmp, target)
     for name, mo in compiled.items():
         catalog, _, filename = name.partition("/")
         target = _catalog_dir(directory, catalog, pack.language) / "LC_MESSAGES"
@@ -232,7 +264,7 @@ def install(pack: Pack, compiled: dict[str, bytes], directory, replace=False) ->
         tmp.write_bytes(mo)
         os.replace(tmp, target / filename)
     packs = [p for p in packs if p["language"] != pack.language] + [{
-        "language": pack.language, "name": pack.name, "version": pack.version,
+        "language": pack.language, "name": chosen, "version": pack.version,
         "made_for": pack.made_for, "sha256": pack.sha256,
         "installed_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}]
     _write_installed(directory, packs)
@@ -242,6 +274,7 @@ def install(pack: Pack, compiled: dict[str, bytes], directory, replace=False) ->
 def remove_files(directory, language):
     for catalog in CATALOGS:
         shutil.rmtree(_catalog_dir(directory, catalog, language), ignore_errors=True)
+    _file_path(directory, language).unlink(missing_ok=True)
 
 
 def remove(directory, language) -> dict | None:
@@ -266,6 +299,8 @@ def snapshot(directory, language) -> Path:
         source = _catalog_dir(directory, catalog, language)
         if source.exists():
             shutil.copytree(source, saved / "catalogs" / catalog)
+    if _file_path(directory, language).is_file():
+        shutil.copy2(_file_path(directory, language), saved / "pack.zip")
     return saved
 
 
@@ -281,6 +316,10 @@ def restore(directory, language, saved: Path):
             shutil.rmtree(target, ignore_errors=True)
             if (saved / "catalogs" / catalog).exists():
                 shutil.copytree(saved / "catalogs" / catalog, target)
+        _file_path(directory, language).unlink(missing_ok=True)
+        if (saved / "pack.zip").exists():
+            _file_path(directory, language).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(saved / "pack.zip", _file_path(directory, language))
     finally:
         shutil.rmtree(saved, ignore_errors=True)
 

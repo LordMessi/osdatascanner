@@ -124,6 +124,10 @@ def check_listed_files(files: dict[str, bytes], listed: dict[str, str]):
             raise PackError(f"{name}: doesn't match the manifest")
 
 
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
 def file_sha256(path) -> str:
     with open(path, "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()

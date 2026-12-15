@@ -72,6 +72,9 @@ class Command(BaseCommand):
         install.add_argument("file")
         install.add_argument("--replace", action="store_true",
                              help="replace an installed pack for the same language")
+        install.add_argument("--name", default=None,
+                             help="the name to install the pack under (unique); default: the "
+                                  "name it has, or the pack's own")
         remove = sub.add_parser("remove", help="remove an installed language pack")
         remove.add_argument("language")
         keygen = sub.add_parser("keygen", help="make a key pair for signing packs")
@@ -105,7 +108,7 @@ class Command(BaseCommand):
             self.stdout.write(f"{p['language']}\t{p['name']}\t{p['version']}\t"
                               f"made for {p['made_for']}\t{p['sha256'][:16]}")
 
-    def _install(self, file, replace, **options):
+    def _install(self, file, replace, name=None, **options):
         directory = self._directory()
         try:
             pack, compiled = lp.check_pack(
@@ -115,14 +118,17 @@ class Command(BaseCommand):
             raise CommandError(f"The language pack was not installed: {e}") from e
         saved = lp.snapshot(directory, pack.language)
         try:
-            replaced = lp.install(pack, compiled, directory, replace=replace)
+            replaced = lp.install(pack, compiled, directory, replace=replace, name=name,
+                                  file=Path(file).read_bytes())
         except Exception as e:
             # install() may have written some files before it failed: put them back
             lp.restore(directory, pack.language, saved)
             if isinstance(e, lp.PackError):
                 raise CommandError(f"The language pack was not installed: {e}") from e
             raise
-        record = {"language": pack.language, "name": pack.name, "version": pack.version,
+        chosen = next((p["name"] for p in lp.installed(directory)
+                       if p["language"] == pack.language), pack.name)
+        record = {"language": pack.language, "name": chosen, "version": pack.version,
                   "made_for": pack.made_for, "sha256": pack.sha256}
         self._audited(directory, pack.language, saved, "installed", lambda: _record(
                 "language_pack.replaced" if replaced else "language_pack.installed", record))

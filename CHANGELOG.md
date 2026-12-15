@@ -4,6 +4,30 @@
 
 ### New in this release
 
+- Scanning packs and language packs can be imported, tested and exported on the **Packages**
+  page (superusers only):
+  - **Test before import:** an uploaded pack goes through every check (signature, file list,
+    rule samples, catalogues), and nothing is installed. The test shows what an import would
+    add, change and remove, which scanner jobs use a changed rule, and where the pack overlaps
+    with installed rules (identical rules, the same kind of number, or each other's example
+    texts) or, for a language pack, with the installed translations. Only a file that passed
+    its test can be imported, and it is checked again at import.
+  - **Name:** a pack is imported under a name you choose; no two packs of the same kind may
+    have the same name, whatever the case. `scan_pack install` and `language_pack install`
+    take `--name`.
+  - **Overlaps** must be accepted with a tick before a pack that overlaps can be imported.
+  - **Try a text** shows which scanning pack rules would report a text and why: what each part
+    of the rule found, whether it passes the number's check, and which words were close by.
+    **Look up a text** shows which language pack translates a text. The text is never saved.
+  - **Export** downloads the signed file a pack was installed from, byte for byte.
+  - Every test, import and export is in the audit log. The new page
+    [docs/pack-files.md](docs/pack-files.md) describes both file formats and where Django keeps
+    packs (`Rule.scan_pack` and `Rule.scan_pack_rule` link a rule to its pack).
+  - **Note that**: migration `0199_pack_files` adds a `file` field to scanning packs and a table
+    for tested files; packs installed before it can't be exported until they are installed
+    again. Language packs are kept in `LANGUAGE_PACK_DIR/files/`, so to import language packs
+    in the browser the admin module must be able to write to `LANGUAGE_PACK_DIR`.
+
 - Two new rule categories, **health** and **absence**, and two new rules in each of the 18
   country scanning packs (version 1.1.0): health words (illnesses, diagnoses, treatment,
   pregnancy, disability, addiction) and absence words (sick leave, sick notes, parental and
@@ -277,6 +301,9 @@
   compact.
 
 ### Bugfixes
+
+- Installing or removing a language pack is undone if it can't be recorded in the audit log, so
+  an unaudited change no longer takes effect at the next restart.
 
 - The lists of select fields had select2's white background in the dark theme (rule
   categories, and the remediator, contact and SMB grant lists on scanner job forms); they now

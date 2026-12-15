@@ -80,6 +80,9 @@ class Command(BaseCommand):
         install.add_argument("file")
         install.add_argument("--replace", action="store_true",
                              help="replace an installed version of the same pack")
+        install.add_argument("--name", default=None,
+                             help="the name to install the pack under (unique); default: the "
+                                  "name it has, or the pack's own")
         check = sub.add_parser("check", help="check a pack file without installing it")
         check.add_argument("file")
         remove = sub.add_parser("remove", help="remove a scanning pack and its rules")
@@ -117,9 +120,10 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS(
                 f"{pack.name} {pack.version}: {len(pack.rules)} rules, all samples pass."))
 
-    def _install(self, file, replace, **options):
+    def _install(self, file, replace, name=None, **options):
         pack = scan_packs.check_pack(file, self._keys())
-        replaced = scan_packs.install(pack, _actor(), replace=replace)
+        replaced = scan_packs.install(pack, _actor(), replace=replace, name=name,
+                                      file=Path(file).read_bytes())
         self.stdout.write(self.style.SUCCESS(
                 f"{'Replaced' if replaced else 'Installed'} {pack.name} {pack.version} with "
                 f"{len(pack.rules)} rules. Switch it on per organisation with "

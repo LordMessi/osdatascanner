@@ -44,6 +44,7 @@ nav:
     - Docker: docker.md
     - Configuration: configuration.md
     - Language packs: language-packs.md
+    - Pack files (import, export, format): pack-files.md
     - Single SignOn: single-sign-on.md
     - Requirements: requirements.md
     - Release procedure: release-procedure.md

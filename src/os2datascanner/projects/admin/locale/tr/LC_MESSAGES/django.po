@@ -7756,3 +7756,252 @@ msgstr "paketlere geri dön"
 #, python-format
 msgid "Numbers that match the pattern below and have the form of a %(check)s. These numbers have no check digit, so the words close by matter."
 msgstr "Aşağıdaki desene uyan ve %(check)s biçiminde olan numaralar. Bu numaraların kontrol basamağı yoktur, bu yüzden yakındaki sözcükler belirleyicidir."
+
+msgid "import"
+msgstr "içe aktar"
+
+msgid "Choose a pack file. It is tested first and nothing is installed yet: you see what the test found, what it would change and where it overlaps with what is installed, and then decide whether to import it."
+msgstr "Bir paket dosyası seçin. Önce test edilir ve henüz hiçbir şey kurulmaz: testin ne bulduğunu, neyi değiştireceğini ve kurulu olanlarla nerede çakıştığını görür, ardından içe aktarıp aktarmayacağınıza karar verirsiniz."
+
+msgid "Choose a file."
+msgstr "Bir dosya seçin."
+
+msgid "The file is larger than %(max_mb)s MB."
+msgstr "Dosya %(max_mb)s MB'tan büyük."
+
+msgid "pack file"
+msgstr "paket dosyası"
+
+msgid "A signed .zip file, at most %(max_mb)s MB."
+msgstr "En fazla %(max_mb)s MB boyutunda imzalı bir .zip dosyası."
+
+msgid "Test the file"
+msgstr "Dosyayı test et"
+
+msgid "test of a pack file"
+msgstr "paket dosyası testi"
+
+msgid "The file passed every check: %(name)s %(version)s. Nothing has been installed yet."
+msgstr "Dosya tüm denetimlerden geçti: %(name)s %(version)s. Henüz hiçbir şey kurulmadı."
+
+msgid "The file can't be imported:"
+msgstr "Dosya içe aktarılamaz:"
+
+msgid "test another file"
+msgstr "başka bir dosyayı test et"
+
+msgid "Every rule found all of its example texts that it must find, and none of those it must not."
+msgstr "Her kural bulması gereken tüm örnek metinleri buldu, bulmaması gerekenlerin hiçbirini bulmadı."
+
+msgid "translations"
+msgstr "çeviriler"
+
+msgid "Language: %(language)s. Every catalogue compiled, and no translation adds HTML or placeholders."
+msgstr "Dil: %(language)s. Tüm kataloglar derlendi ve hiçbir çeviri HTML veya yer tutucu eklemiyor."
+
+msgid "catalogue"
+msgstr "katalog"
+
+msgid "texts"
+msgstr "metinler"
+
+msgid "what the import changes"
+msgstr "içe aktarmanın neleri değiştireceği"
+
+msgid "It replaces the installed %(name)s %(version)s."
+msgstr "Kurulu %(name)s %(version)s sürümünün yerini alır."
+
+msgid "rules added"
+msgstr "eklenen kurallar"
+
+msgid "rules changed"
+msgstr "değişen kurallar"
+
+msgid "rules removed"
+msgstr "kaldırılan kurallar"
+
+msgid "scanner jobs that use a changed rule"
+msgstr "değişen bir kuralı kullanan tarama işleri"
+
+msgid "texts added"
+msgstr "eklenen metinler"
+
+msgid "translations changed"
+msgstr "değişen çeviriler"
+
+msgid "texts no longer translated"
+msgstr "artık çevrilmeyen metinler"
+
+msgid "It is a new pack: nothing installed is changed."
+msgstr "Bu yeni bir paket: kurulu hiçbir şey değişmez."
+
+msgid "overlaps"
+msgstr "çakışmalar"
+
+msgid "Some of the pack's rules find the same things as other rules. Scanner jobs that use both report such findings twice."
+msgstr "Paketin bazı kuralları başka kurallarla aynı şeyleri buluyor. Her ikisini de kullanan tarama işleri bu bulguları iki kez bildirir."
+
+msgid "The pack translates texts that the installed pack for this language translates differently. The new translations replace the old ones."
+msgstr "Paket, bu dil için kurulu paketin farklı çevirdiği metinleri çeviriyor. Yeni çeviriler eskilerinin yerini alır."
+
+msgid "No overlaps were found."
+msgstr "Çakışma bulunmadı."
+
+msgid "overlaps with"
+msgstr "çakıştığı"
+
+msgid "why"
+msgstr "neden"
+
+msgid "text"
+msgstr "metin"
+
+msgid "installed translation"
+msgstr "kurulu çeviri"
+
+msgid "new translation"
+msgstr "yeni çeviri"
+
+msgid "in this pack"
+msgstr "bu pakette"
+
+msgid "The rules are identical."
+msgstr "Kurallar aynı."
+
+msgid "Both check the same kind of number (%(check)s)."
+msgstr "İkisi de aynı tür numarayı denetliyor (%(check)s)."
+
+msgid "It also finds this example text:"
+msgstr "Bu örnek metni de buluyor:"
+
+msgid "Try a text against this pack first"
+msgstr "Önce bu pakete karşı bir metin deneyin"
+
+msgid "Look up texts in this pack first"
+msgstr "Önce bu pakette metin arayın"
+
+msgid "The pack was not imported:"
+msgstr "Paket içe aktarılmadı:"
+
+msgid "The name the pack is shown under. No two packs of the same kind may have the same name."
+msgstr "Paketin gösterileceği ad. Aynı türden iki paket aynı adı taşıyamaz."
+
+msgid "I accept the overlaps listed above"
+msgstr "Yukarıda listelenen çakışmaları kabul ediyorum"
+
+msgid "Import the pack"
+msgstr "Paketi içe aktar"
+
+msgid "try a text"
+msgstr "metin dene"
+
+msgid "look up a text"
+msgstr "metin ara"
+
+msgid "back to the test"
+msgstr "teste geri dön"
+
+msgid "Paste a text to see which scanning pack rules would report it, and why. Every installed pack is tried, also packs that no organisation has switched on."
+msgstr "Hangi tarama paketi kurallarının bir metni bildireceğini ve nedenini görmek için metni yapıştırın. Hiçbir kuruluşun açmadığı paketler de dahil, kurulu tüm paketler denenir."
+
+msgid "Type an English text, or part of a translation, to see which language pack translates it, and into what."
+msgstr "Hangi dil paketinin bir metni neye çevirdiğini görmek için İngilizce bir metin veya bir çevirinin parçasını yazın."
+
+msgid "The tested pack %(name)s is tried too, although it isn't imported."
+msgstr "Test edilen %(name)s paketi içe aktarılmamış olsa da o da denenir."
+
+msgid "The text is not saved."
+msgstr "Metin kaydedilmez."
+
+msgid "Try the text"
+msgstr "Metni dene"
+
+msgid "Look it up"
+msgstr "Ara"
+
+msgid "Rules that would report this text: %(count)s"
+msgstr "Bu metni bildirecek kurallar: %(count)s"
+
+msgid "No rule would report this text."
+msgstr "Hiçbir kural bu metni bildirmez."
+
+msgid "pack"
+msgstr "paket"
+
+msgid "reports it"
+msgstr "bildirir mi"
+
+msgid "tested, not imported"
+msgstr "test edildi, içe aktarılmadı"
+
+msgid "yes"
+msgstr "evet"
+
+msgid "no"
+msgstr "hayır"
+
+msgid "The rule took too long on this text."
+msgstr "Kural bu metinde çok uzun sürdü."
+
+msgid "The rule can't be read."
+msgstr "Kural okunamıyor."
+
+msgid "passes the check for %(check)s"
+msgstr "%(check)s denetiminden geçiyor"
+
+msgid "matches the pattern but fails the check for %(check)s"
+msgstr "kalıpla eşleşiyor ancak %(check)s denetiminden geçemiyor"
+
+msgid "matches the pattern"
+msgstr "kalıpla eşleşiyor"
+
+msgid "words nearby:"
+msgstr "yakındaki sözcükler:"
+
+msgid "none of the rule's words is nearby"
+msgstr "kuralın sözcüklerinden hiçbiri yakında değil"
+
+msgid "No language pack has this text."
+msgstr "Hiçbir dil paketinde bu metin yok."
+
+msgid "translation"
+msgstr "çeviri"
+
+msgid "tested, not imported: would replace the installed pack for this language"
+msgstr "test edildi, içe aktarılmadı: bu dil için kurulu paketin yerini alır"
+
+msgid "Packages add to OSdatascanner without a new image. Import them here, or with a command in the admin module. A pack file is always tested before it is imported. The admin and report modules must be restarted to use a new language pack."
+msgstr "Paketler OSdatascanner'ı yeni bir imaj olmadan genişletir. Bunları burada veya yönetim modülündeki bir komutla içe aktarın. Bir paket dosyası içe aktarılmadan önce her zaman test edilir. Yeni bir dil paketini kullanmak için yönetim ve rapor modülleri yeniden başlatılmalıdır."
+
+msgid "The pack was imported."
+msgstr "Paket içe aktarıldı."
+
+msgid "Or install with:"
+msgstr "Veya şununla kurun:"
+
+msgid "import a pack"
+msgstr "paket içe aktar"
+
+msgid "export"
+msgstr "dışa aktar"
+
+msgid "Packs that come with OSdatascanner, and packs installed before pack files were kept, can't be exported."
+msgstr "OSdatascanner ile gelen paketler ve paket dosyaları saklanmaya başlamadan önce kurulan paketler dışa aktarılamaz."
+
+msgid "Language pack file tested"
+msgstr "Dil paketi dosyası test edildi"
+
+msgid "Language pack exported"
+msgstr "Dil paketi dışa aktarıldı"
+
+msgid "Language pack texts looked up"
+msgstr "Dil paketlerinde metin arandı"
+
+msgid "Scanning pack file tested"
+msgstr "Tarama paketi dosyası test edildi"
+
+msgid "Scanning pack exported"
+msgstr "Tarama paketi dışa aktarıldı"
+
+msgid "Text tried against scanning packs"
+msgstr "Metin tarama paketlerine karşı denendi"

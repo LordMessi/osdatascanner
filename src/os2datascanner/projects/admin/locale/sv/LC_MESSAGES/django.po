@@ -7759,3 +7759,252 @@ msgstr "tillbaka till paket"
 #, python-format
 msgid "Numbers that match the pattern below and have the form of a %(check)s. These numbers have no check digit, so the words close by matter."
 msgstr "Nummer som matchar mönstret nedan och har formen av ett %(check)s. Dessa nummer har ingen kontrollsiffra, så orden i närheten avgör."
+
+msgid "import"
+msgstr "importera"
+
+msgid "Choose a pack file. It is tested first and nothing is installed yet: you see what the test found, what it would change and where it overlaps with what is installed, and then decide whether to import it."
+msgstr "Välj en paketfil. Den testas först och inget installeras ännu: du ser vad testet hittade, vad den skulle ändra och var den överlappar det installerade, och bestämmer sedan om den ska importeras."
+
+msgid "Choose a file."
+msgstr "Välj en fil."
+
+msgid "The file is larger than %(max_mb)s MB."
+msgstr "Filen är större än %(max_mb)s MB."
+
+msgid "pack file"
+msgstr "paketfil"
+
+msgid "A signed .zip file, at most %(max_mb)s MB."
+msgstr "En signerad .zip-fil på högst %(max_mb)s MB."
+
+msgid "Test the file"
+msgstr "Testa filen"
+
+msgid "test of a pack file"
+msgstr "test av en paketfil"
+
+msgid "The file passed every check: %(name)s %(version)s. Nothing has been installed yet."
+msgstr "Filen klarade alla kontroller: %(name)s %(version)s. Inget har installerats ännu."
+
+msgid "The file can't be imported:"
+msgstr "Filen kan inte importeras:"
+
+msgid "test another file"
+msgstr "testa en annan fil"
+
+msgid "Every rule found all of its example texts that it must find, and none of those it must not."
+msgstr "Varje regel hittade alla sina exempeltexter som den ska hitta, och ingen av dem den inte får hitta."
+
+msgid "translations"
+msgstr "översättningar"
+
+msgid "Language: %(language)s. Every catalogue compiled, and no translation adds HTML or placeholders."
+msgstr "Språk: %(language)s. Alla kataloger kompilerades, och ingen översättning lägger till HTML eller platshållare."
+
+msgid "catalogue"
+msgstr "katalog"
+
+msgid "texts"
+msgstr "texter"
+
+msgid "what the import changes"
+msgstr "vad importen ändrar"
+
+msgid "It replaces the installed %(name)s %(version)s."
+msgstr "Den ersätter installerade %(name)s %(version)s."
+
+msgid "rules added"
+msgstr "regler som läggs till"
+
+msgid "rules changed"
+msgstr "regler som ändras"
+
+msgid "rules removed"
+msgstr "regler som tas bort"
+
+msgid "scanner jobs that use a changed rule"
+msgstr "skanningsjobb som använder en ändrad regel"
+
+msgid "texts added"
+msgstr "texter som läggs till"
+
+msgid "translations changed"
+msgstr "översättningar som ändras"
+
+msgid "texts no longer translated"
+msgstr "texter som inte längre översätts"
+
+msgid "It is a new pack: nothing installed is changed."
+msgstr "Det är ett nytt paket: inget installerat ändras."
+
+msgid "overlaps"
+msgstr "överlappningar"
+
+msgid "Some of the pack's rules find the same things as other rules. Scanner jobs that use both report such findings twice."
+msgstr "Några av paketets regler hittar samma sak som andra regler. Skanningsjobb som använder båda rapporterar sådana fynd två gånger."
+
+msgid "The pack translates texts that the installed pack for this language translates differently. The new translations replace the old ones."
+msgstr "Paketet översätter texter som det installerade paketet för detta språk översätter annorlunda. De nya översättningarna ersätter de gamla."
+
+msgid "No overlaps were found."
+msgstr "Inga överlappningar hittades."
+
+msgid "overlaps with"
+msgstr "överlappar med"
+
+msgid "why"
+msgstr "varför"
+
+msgid "text"
+msgstr "text"
+
+msgid "installed translation"
+msgstr "installerad översättning"
+
+msgid "new translation"
+msgstr "ny översättning"
+
+msgid "in this pack"
+msgstr "i detta paket"
+
+msgid "The rules are identical."
+msgstr "Reglerna är identiska."
+
+msgid "Both check the same kind of number (%(check)s)."
+msgstr "Båda kontrollerar samma slags nummer (%(check)s)."
+
+msgid "It also finds this example text:"
+msgstr "Den hittar också denna exempeltext:"
+
+msgid "Try a text against this pack first"
+msgstr "Prova först en text mot detta paket"
+
+msgid "Look up texts in this pack first"
+msgstr "Slå först upp texter i detta paket"
+
+msgid "The pack was not imported:"
+msgstr "Paketet importerades inte:"
+
+msgid "The name the pack is shown under. No two packs of the same kind may have the same name."
+msgstr "Namnet som paketet visas under. Två paket av samma slag får inte ha samma namn."
+
+msgid "I accept the overlaps listed above"
+msgstr "Jag godkänner överlappningarna ovan"
+
+msgid "Import the pack"
+msgstr "Importera paketet"
+
+msgid "try a text"
+msgstr "prova en text"
+
+msgid "look up a text"
+msgstr "slå upp en text"
+
+msgid "back to the test"
+msgstr "tillbaka till testet"
+
+msgid "Paste a text to see which scanning pack rules would report it, and why. Every installed pack is tried, also packs that no organisation has switched on."
+msgstr "Klistra in en text för att se vilka regler i skanningspaket som skulle rapportera den, och varför. Alla installerade paket provas, även paket som ingen organisation har slagit på."
+
+msgid "Type an English text, or part of a translation, to see which language pack translates it, and into what."
+msgstr "Skriv en engelsk text eller en del av en översättning för att se vilket språkpaket som översätter den, och till vad."
+
+msgid "The tested pack %(name)s is tried too, although it isn't imported."
+msgstr "Det testade paketet %(name)s provas också, fast det inte är importerat."
+
+msgid "The text is not saved."
+msgstr "Texten sparas inte."
+
+msgid "Try the text"
+msgstr "Prova texten"
+
+msgid "Look it up"
+msgstr "Slå upp"
+
+msgid "Rules that would report this text: %(count)s"
+msgstr "Regler som skulle rapportera denna text: %(count)s"
+
+msgid "No rule would report this text."
+msgstr "Ingen regel skulle rapportera denna text."
+
+msgid "pack"
+msgstr "paket"
+
+msgid "reports it"
+msgstr "rapporterar den"
+
+msgid "tested, not imported"
+msgstr "testat, inte importerat"
+
+msgid "yes"
+msgstr "ja"
+
+msgid "no"
+msgstr "nej"
+
+msgid "The rule took too long on this text."
+msgstr "Regeln tog för lång tid på denna text."
+
+msgid "The rule can't be read."
+msgstr "Regeln kan inte läsas."
+
+msgid "passes the check for %(check)s"
+msgstr "klarar kontrollen för %(check)s"
+
+msgid "matches the pattern but fails the check for %(check)s"
+msgstr "matchar mönstret men klarar inte kontrollen för %(check)s"
+
+msgid "matches the pattern"
+msgstr "matchar mönstret"
+
+msgid "words nearby:"
+msgstr "ord i närheten:"
+
+msgid "none of the rule's words is nearby"
+msgstr "inget av regelns ord finns i närheten"
+
+msgid "No language pack has this text."
+msgstr "Inget språkpaket har denna text."
+
+msgid "translation"
+msgstr "översättning"
+
+msgid "tested, not imported: would replace the installed pack for this language"
+msgstr "testat, inte importerat: skulle ersätta det installerade paketet för detta språk"
+
+msgid "Packages add to OSdatascanner without a new image. Import them here, or with a command in the admin module. A pack file is always tested before it is imported. The admin and report modules must be restarted to use a new language pack."
+msgstr "Paket bygger ut OSdatascanner utan en ny avbildning. Importera dem här eller med ett kommando i administrationsmodulen. En paketfil testas alltid innan den importeras. Administrations- och rapportmodulen måste startas om för att använda ett nytt språkpaket."
+
+msgid "The pack was imported."
+msgstr "Paketet importerades."
+
+msgid "Or install with:"
+msgstr "Eller installera med:"
+
+msgid "import a pack"
+msgstr "importera ett paket"
+
+msgid "export"
+msgstr "exportera"
+
+msgid "Packs that come with OSdatascanner, and packs installed before pack files were kept, can't be exported."
+msgstr "Paket som följer med OSdatascanner och paket som installerades innan paketfiler sparades kan inte exporteras."
+
+msgid "Language pack file tested"
+msgstr "Språkpaketfil testad"
+
+msgid "Language pack exported"
+msgstr "Språkpaket exporterat"
+
+msgid "Language pack texts looked up"
+msgstr "Texter uppslagna i språkpaket"
+
+msgid "Scanning pack file tested"
+msgstr "Skanningspaketfil testad"
+
+msgid "Scanning pack exported"
+msgstr "Skanningspaket exporterat"
+
+msgid "Text tried against scanning packs"
+msgstr "Text provad mot skanningspaket"

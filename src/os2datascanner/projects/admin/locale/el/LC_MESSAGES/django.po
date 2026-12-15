@@ -7802,3 +7802,252 @@ msgstr "επιστροφή στα πακέτα"
 #, python-format
 msgid "Numbers that match the pattern below and have the form of a %(check)s. These numbers have no check digit, so the words close by matter."
 msgstr "Αριθμοί που ταιριάζουν με το παρακάτω μοτίβο και έχουν τη μορφή %(check)s. Αυτοί οι αριθμοί δεν έχουν ψηφίο ελέγχου, οπότε οι κοντινές λέξεις είναι καθοριστικές."
+
+msgid "import"
+msgstr "εισαγωγή"
+
+msgid "Choose a pack file. It is tested first and nothing is installed yet: you see what the test found, what it would change and where it overlaps with what is installed, and then decide whether to import it."
+msgstr "Επιλέξτε ένα αρχείο πακέτου. Ελέγχεται πρώτα και δεν εγκαθίσταται τίποτα ακόμη: βλέπετε τι βρήκε ο έλεγχος, τι θα άλλαζε και πού επικαλύπτεται με όσα είναι εγκατεστημένα, και μετά αποφασίζετε αν θα το εισαγάγετε."
+
+msgid "Choose a file."
+msgstr "Επιλέξτε ένα αρχείο."
+
+msgid "The file is larger than %(max_mb)s MB."
+msgstr "Το αρχείο είναι μεγαλύτερο από %(max_mb)s MB."
+
+msgid "pack file"
+msgstr "αρχείο πακέτου"
+
+msgid "A signed .zip file, at most %(max_mb)s MB."
+msgstr "Ένα υπογεγραμμένο αρχείο .zip, έως %(max_mb)s MB."
+
+msgid "Test the file"
+msgstr "Έλεγχος αρχείου"
+
+msgid "test of a pack file"
+msgstr "έλεγχος αρχείου πακέτου"
+
+msgid "The file passed every check: %(name)s %(version)s. Nothing has been installed yet."
+msgstr "Το αρχείο πέρασε όλους τους ελέγχους: %(name)s %(version)s. Δεν έχει εγκατασταθεί τίποτα ακόμη."
+
+msgid "The file can't be imported:"
+msgstr "Το αρχείο δεν μπορεί να εισαχθεί:"
+
+msgid "test another file"
+msgstr "έλεγχος άλλου αρχείου"
+
+msgid "Every rule found all of its example texts that it must find, and none of those it must not."
+msgstr "Κάθε κανόνας βρήκε όλα τα παραδείγματα κειμένου που πρέπει να βρει και κανένα από όσα δεν πρέπει."
+
+msgid "translations"
+msgstr "μεταφράσεις"
+
+msgid "Language: %(language)s. Every catalogue compiled, and no translation adds HTML or placeholders."
+msgstr "Γλώσσα: %(language)s. Όλοι οι κατάλογοι μεταγλωττίστηκαν και καμία μετάφραση δεν προσθέτει HTML ή δεσμευτικά θέσης."
+
+msgid "catalogue"
+msgstr "κατάλογος"
+
+msgid "texts"
+msgstr "κείμενα"
+
+msgid "what the import changes"
+msgstr "τι αλλάζει η εισαγωγή"
+
+msgid "It replaces the installed %(name)s %(version)s."
+msgstr "Αντικαθιστά το εγκατεστημένο %(name)s %(version)s."
+
+msgid "rules added"
+msgstr "κανόνες που προστίθενται"
+
+msgid "rules changed"
+msgstr "κανόνες που αλλάζουν"
+
+msgid "rules removed"
+msgstr "κανόνες που αφαιρούνται"
+
+msgid "scanner jobs that use a changed rule"
+msgstr "εργασίες σάρωσης που χρησιμοποιούν κανόνα που αλλάζει"
+
+msgid "texts added"
+msgstr "κείμενα που προστίθενται"
+
+msgid "translations changed"
+msgstr "μεταφράσεις που αλλάζουν"
+
+msgid "texts no longer translated"
+msgstr "κείμενα που δεν μεταφράζονται πλέον"
+
+msgid "It is a new pack: nothing installed is changed."
+msgstr "Είναι νέο πακέτο: τίποτα από τα εγκατεστημένα δεν αλλάζει."
+
+msgid "overlaps"
+msgstr "επικαλύψεις"
+
+msgid "Some of the pack's rules find the same things as other rules. Scanner jobs that use both report such findings twice."
+msgstr "Ορισμένοι κανόνες του πακέτου βρίσκουν τα ίδια με άλλους κανόνες. Οι εργασίες σάρωσης που χρησιμοποιούν και τους δύο αναφέρουν τέτοια ευρήματα δύο φορές."
+
+msgid "The pack translates texts that the installed pack for this language translates differently. The new translations replace the old ones."
+msgstr "Το πακέτο μεταφράζει κείμενα που το εγκατεστημένο πακέτο αυτής της γλώσσας μεταφράζει διαφορετικά. Οι νέες μεταφράσεις αντικαθιστούν τις παλιές."
+
+msgid "No overlaps were found."
+msgstr "Δεν βρέθηκαν επικαλύψεις."
+
+msgid "overlaps with"
+msgstr "επικαλύπτεται με"
+
+msgid "why"
+msgstr "γιατί"
+
+msgid "text"
+msgstr "κείμενο"
+
+msgid "installed translation"
+msgstr "εγκατεστημένη μετάφραση"
+
+msgid "new translation"
+msgstr "νέα μετάφραση"
+
+msgid "in this pack"
+msgstr "σε αυτό το πακέτο"
+
+msgid "The rules are identical."
+msgstr "Οι κανόνες είναι ίδιοι."
+
+msgid "Both check the same kind of number (%(check)s)."
+msgstr "Και οι δύο ελέγχουν το ίδιο είδος αριθμού (%(check)s)."
+
+msgid "It also finds this example text:"
+msgstr "Βρίσκει επίσης αυτό το παράδειγμα κειμένου:"
+
+msgid "Try a text against this pack first"
+msgstr "Δοκιμάστε πρώτα ένα κείμενο με αυτό το πακέτο"
+
+msgid "Look up texts in this pack first"
+msgstr "Αναζητήστε πρώτα κείμενα σε αυτό το πακέτο"
+
+msgid "The pack was not imported:"
+msgstr "Το πακέτο δεν εισήχθη:"
+
+msgid "The name the pack is shown under. No two packs of the same kind may have the same name."
+msgstr "Το όνομα με το οποίο εμφανίζεται το πακέτο. Δύο πακέτα του ίδιου είδους δεν μπορούν να έχουν το ίδιο όνομα."
+
+msgid "I accept the overlaps listed above"
+msgstr "Αποδέχομαι τις επικαλύψεις που αναφέρονται παραπάνω"
+
+msgid "Import the pack"
+msgstr "Εισαγωγή του πακέτου"
+
+msgid "try a text"
+msgstr "δοκιμή κειμένου"
+
+msgid "look up a text"
+msgstr "αναζήτηση κειμένου"
+
+msgid "back to the test"
+msgstr "πίσω στον έλεγχο"
+
+msgid "Paste a text to see which scanning pack rules would report it, and why. Every installed pack is tried, also packs that no organisation has switched on."
+msgstr "Επικολλήστε ένα κείμενο για να δείτε ποιοι κανόνες πακέτων σάρωσης θα το ανέφεραν και γιατί. Δοκιμάζονται όλα τα εγκατεστημένα πακέτα, και αυτά που δεν έχει ενεργοποιήσει κανένας οργανισμός."
+
+msgid "Type an English text, or part of a translation, to see which language pack translates it, and into what."
+msgstr "Πληκτρολογήστε ένα αγγλικό κείμενο ή μέρος μιας μετάφρασης για να δείτε ποιο πακέτο γλώσσας το μεταφράζει και πώς."
+
+msgid "The tested pack %(name)s is tried too, although it isn't imported."
+msgstr "Δοκιμάζεται και το ελεγμένο πακέτο %(name)s, αν και δεν έχει εισαχθεί."
+
+msgid "The text is not saved."
+msgstr "Το κείμενο δεν αποθηκεύεται."
+
+msgid "Try the text"
+msgstr "Δοκιμή του κειμένου"
+
+msgid "Look it up"
+msgstr "Αναζήτηση"
+
+msgid "Rules that would report this text: %(count)s"
+msgstr "Κανόνες που θα ανέφεραν αυτό το κείμενο: %(count)s"
+
+msgid "No rule would report this text."
+msgstr "Κανένας κανόνας δεν θα ανέφερε αυτό το κείμενο."
+
+msgid "pack"
+msgstr "πακέτο"
+
+msgid "reports it"
+msgstr "το αναφέρει"
+
+msgid "tested, not imported"
+msgstr "ελεγμένο, όχι εισηγμένο"
+
+msgid "yes"
+msgstr "ναι"
+
+msgid "no"
+msgstr "όχι"
+
+msgid "The rule took too long on this text."
+msgstr "Ο κανόνας χρειάστηκε πολύ χρόνο σε αυτό το κείμενο."
+
+msgid "The rule can't be read."
+msgstr "Ο κανόνας δεν μπορεί να διαβαστεί."
+
+msgid "passes the check for %(check)s"
+msgstr "περνά τον έλεγχο για %(check)s"
+
+msgid "matches the pattern but fails the check for %(check)s"
+msgstr "ταιριάζει με το μοτίβο αλλά αποτυγχάνει στον έλεγχο για %(check)s"
+
+msgid "matches the pattern"
+msgstr "ταιριάζει με το μοτίβο"
+
+msgid "words nearby:"
+msgstr "λέξεις κοντά:"
+
+msgid "none of the rule's words is nearby"
+msgstr "καμία από τις λέξεις του κανόνα δεν είναι κοντά"
+
+msgid "No language pack has this text."
+msgstr "Κανένα πακέτο γλώσσας δεν έχει αυτό το κείμενο."
+
+msgid "translation"
+msgstr "μετάφραση"
+
+msgid "tested, not imported: would replace the installed pack for this language"
+msgstr "ελεγμένο, όχι εισηγμένο: θα αντικαθιστούσε το εγκατεστημένο πακέτο αυτής της γλώσσας"
+
+msgid "Packages add to OSdatascanner without a new image. Import them here, or with a command in the admin module. A pack file is always tested before it is imported. The admin and report modules must be restarted to use a new language pack."
+msgstr "Τα πακέτα επεκτείνουν το OSdatascanner χωρίς νέα εικόνα. Εισαγάγετέ τα εδώ ή με μια εντολή στη μονάδα διαχείρισης. Ένα αρχείο πακέτου ελέγχεται πάντα πριν εισαχθεί. Οι μονάδες διαχείρισης και αναφορών πρέπει να επανεκκινηθούν για να χρησιμοποιηθεί ένα νέο πακέτο γλώσσας."
+
+msgid "The pack was imported."
+msgstr "Το πακέτο εισήχθη."
+
+msgid "Or install with:"
+msgstr "Ή εγκατάσταση με:"
+
+msgid "import a pack"
+msgstr "εισαγωγή πακέτου"
+
+msgid "export"
+msgstr "εξαγωγή"
+
+msgid "Packs that come with OSdatascanner, and packs installed before pack files were kept, can't be exported."
+msgstr "Τα πακέτα που συνοδεύουν το OSdatascanner και όσα εγκαταστάθηκαν πριν διατηρούνται τα αρχεία πακέτων δεν μπορούν να εξαχθούν."
+
+msgid "Language pack file tested"
+msgstr "Ελέγχθηκε αρχείο πακέτου γλώσσας"
+
+msgid "Language pack exported"
+msgstr "Εξήχθη πακέτο γλώσσας"
+
+msgid "Language pack texts looked up"
+msgstr "Αναζήτηση κειμένων σε πακέτα γλώσσας"
+
+msgid "Scanning pack file tested"
+msgstr "Ελέγχθηκε αρχείο πακέτου σάρωσης"
+
+msgid "Scanning pack exported"
+msgstr "Εξήχθη πακέτο σάρωσης"
+
+msgid "Text tried against scanning packs"
+msgstr "Δοκιμή κειμένου με πακέτα σάρωσης"

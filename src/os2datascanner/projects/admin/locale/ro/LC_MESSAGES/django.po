@@ -7799,3 +7799,252 @@ msgstr "înapoi la pachete"
 #, python-format
 msgid "Numbers that match the pattern below and have the form of a %(check)s. These numbers have no check digit, so the words close by matter."
 msgstr "Numere care se potrivesc cu modelul de mai jos și au forma unui %(check)s. Aceste numere nu au cifră de control, așa că cuvintele din apropiere sunt decisive."
+
+msgid "import"
+msgstr "importă"
+
+msgid "Choose a pack file. It is tested first and nothing is installed yet: you see what the test found, what it would change and where it overlaps with what is installed, and then decide whether to import it."
+msgstr "Alegeți un fișier de pachet. Este testat mai întâi și nu se instalează încă nimic: vedeți ce a găsit testul, ce ar schimba și unde se suprapune cu ce este instalat, apoi decideți dacă îl importați."
+
+msgid "Choose a file."
+msgstr "Alegeți un fișier."
+
+msgid "The file is larger than %(max_mb)s MB."
+msgstr "Fișierul depășește %(max_mb)s MB."
+
+msgid "pack file"
+msgstr "fișier de pachet"
+
+msgid "A signed .zip file, at most %(max_mb)s MB."
+msgstr "Un fișier .zip semnat, de cel mult %(max_mb)s MB."
+
+msgid "Test the file"
+msgstr "Testați fișierul"
+
+msgid "test of a pack file"
+msgstr "testul unui fișier de pachet"
+
+msgid "The file passed every check: %(name)s %(version)s. Nothing has been installed yet."
+msgstr "Fișierul a trecut toate verificările: %(name)s %(version)s. Nu s-a instalat încă nimic."
+
+msgid "The file can't be imported:"
+msgstr "Fișierul nu poate fi importat:"
+
+msgid "test another file"
+msgstr "testați alt fișier"
+
+msgid "Every rule found all of its example texts that it must find, and none of those it must not."
+msgstr "Fiecare regulă a găsit toate textele de exemplu pe care trebuie să le găsească și niciunul dintre cele pe care nu trebuie."
+
+msgid "translations"
+msgstr "traduceri"
+
+msgid "Language: %(language)s. Every catalogue compiled, and no translation adds HTML or placeholders."
+msgstr "Limba: %(language)s. Toate cataloagele s-au compilat și nicio traducere nu adaugă HTML sau substituenți."
+
+msgid "catalogue"
+msgstr "catalog"
+
+msgid "texts"
+msgstr "texte"
+
+msgid "what the import changes"
+msgstr "ce schimbă importul"
+
+msgid "It replaces the installed %(name)s %(version)s."
+msgstr "Înlocuiește %(name)s %(version)s instalat."
+
+msgid "rules added"
+msgstr "reguli adăugate"
+
+msgid "rules changed"
+msgstr "reguli modificate"
+
+msgid "rules removed"
+msgstr "reguli eliminate"
+
+msgid "scanner jobs that use a changed rule"
+msgstr "joburi de scanare care folosesc o regulă modificată"
+
+msgid "texts added"
+msgstr "texte adăugate"
+
+msgid "translations changed"
+msgstr "traduceri modificate"
+
+msgid "texts no longer translated"
+msgstr "texte care nu mai sunt traduse"
+
+msgid "It is a new pack: nothing installed is changed."
+msgstr "Este un pachet nou: nimic din ce este instalat nu se schimbă."
+
+msgid "overlaps"
+msgstr "suprapuneri"
+
+msgid "Some of the pack's rules find the same things as other rules. Scanner jobs that use both report such findings twice."
+msgstr "Unele reguli ale pachetului găsesc aceleași lucruri ca alte reguli. Joburile de scanare care le folosesc pe amândouă raportează astfel de rezultate de două ori."
+
+msgid "The pack translates texts that the installed pack for this language translates differently. The new translations replace the old ones."
+msgstr "Pachetul traduce texte pe care pachetul instalat pentru această limbă le traduce altfel. Noile traduceri le înlocuiesc pe cele vechi."
+
+msgid "No overlaps were found."
+msgstr "Nu s-au găsit suprapuneri."
+
+msgid "overlaps with"
+msgstr "se suprapune cu"
+
+msgid "why"
+msgstr "de ce"
+
+msgid "text"
+msgstr "text"
+
+msgid "installed translation"
+msgstr "traducerea instalată"
+
+msgid "new translation"
+msgstr "traducerea nouă"
+
+msgid "in this pack"
+msgstr "în acest pachet"
+
+msgid "The rules are identical."
+msgstr "Regulile sunt identice."
+
+msgid "Both check the same kind of number (%(check)s)."
+msgstr "Ambele verifică același tip de număr (%(check)s)."
+
+msgid "It also finds this example text:"
+msgstr "Găsește și acest text de exemplu:"
+
+msgid "Try a text against this pack first"
+msgstr "Încercați mai întâi un text cu acest pachet"
+
+msgid "Look up texts in this pack first"
+msgstr "Căutați mai întâi texte în acest pachet"
+
+msgid "The pack was not imported:"
+msgstr "Pachetul nu a fost importat:"
+
+msgid "The name the pack is shown under. No two packs of the same kind may have the same name."
+msgstr "Numele sub care este afișat pachetul. Două pachete de același tip nu pot avea același nume."
+
+msgid "I accept the overlaps listed above"
+msgstr "Accept suprapunerile de mai sus"
+
+msgid "Import the pack"
+msgstr "Importați pachetul"
+
+msgid "try a text"
+msgstr "încercați un text"
+
+msgid "look up a text"
+msgstr "căutați un text"
+
+msgid "back to the test"
+msgstr "înapoi la test"
+
+msgid "Paste a text to see which scanning pack rules would report it, and why. Every installed pack is tried, also packs that no organisation has switched on."
+msgstr "Lipiți un text pentru a vedea ce reguli din pachetele de scanare l-ar raporta și de ce. Se încearcă toate pachetele instalate, inclusiv cele pe care nicio organizație nu le-a activat."
+
+msgid "Type an English text, or part of a translation, to see which language pack translates it, and into what."
+msgstr "Introduceți un text în engleză sau o parte dintr-o traducere pentru a vedea ce pachet de limbă îl traduce și cum."
+
+msgid "The tested pack %(name)s is tried too, although it isn't imported."
+msgstr "Pachetul testat %(name)s este încercat și el, deși nu este importat."
+
+msgid "The text is not saved."
+msgstr "Textul nu este salvat."
+
+msgid "Try the text"
+msgstr "Încercați textul"
+
+msgid "Look it up"
+msgstr "Căutați"
+
+msgid "Rules that would report this text: %(count)s"
+msgstr "Reguli care ar raporta acest text: %(count)s"
+
+msgid "No rule would report this text."
+msgstr "Nicio regulă nu ar raporta acest text."
+
+msgid "pack"
+msgstr "pachet"
+
+msgid "reports it"
+msgstr "îl raportează"
+
+msgid "tested, not imported"
+msgstr "testat, neimportat"
+
+msgid "yes"
+msgstr "da"
+
+msgid "no"
+msgstr "nu"
+
+msgid "The rule took too long on this text."
+msgstr "Regula a durat prea mult pe acest text."
+
+msgid "The rule can't be read."
+msgstr "Regula nu poate fi citită."
+
+msgid "passes the check for %(check)s"
+msgstr "trece verificarea pentru %(check)s"
+
+msgid "matches the pattern but fails the check for %(check)s"
+msgstr "se potrivește cu modelul, dar nu trece verificarea pentru %(check)s"
+
+msgid "matches the pattern"
+msgstr "se potrivește cu modelul"
+
+msgid "words nearby:"
+msgstr "cuvinte în apropiere:"
+
+msgid "none of the rule's words is nearby"
+msgstr "niciunul dintre cuvintele regulii nu este în apropiere"
+
+msgid "No language pack has this text."
+msgstr "Niciun pachet de limbă nu conține acest text."
+
+msgid "translation"
+msgstr "traducere"
+
+msgid "tested, not imported: would replace the installed pack for this language"
+msgstr "testat, neimportat: ar înlocui pachetul instalat pentru această limbă"
+
+msgid "Packages add to OSdatascanner without a new image. Import them here, or with a command in the admin module. A pack file is always tested before it is imported. The admin and report modules must be restarted to use a new language pack."
+msgstr "Pachetele extind OSdatascanner fără o imagine nouă. Importați-le aici sau cu o comandă în modulul de administrare. Un fișier de pachet este întotdeauna testat înainte de import. Modulele de administrare și de rapoarte trebuie repornite pentru a folosi un pachet de limbă nou."
+
+msgid "The pack was imported."
+msgstr "Pachetul a fost importat."
+
+msgid "Or install with:"
+msgstr "Sau instalați cu:"
+
+msgid "import a pack"
+msgstr "importați un pachet"
+
+msgid "export"
+msgstr "exportă"
+
+msgid "Packs that come with OSdatascanner, and packs installed before pack files were kept, can't be exported."
+msgstr "Pachetele livrate cu OSdatascanner și cele instalate înainte ca fișierele de pachet să fie păstrate nu pot fi exportate."
+
+msgid "Language pack file tested"
+msgstr "Fișier de pachet de limbă testat"
+
+msgid "Language pack exported"
+msgstr "Pachet de limbă exportat"
+
+msgid "Language pack texts looked up"
+msgstr "Texte căutate în pachetele de limbă"
+
+msgid "Scanning pack file tested"
+msgstr "Fișier de pachet de scanare testat"
+
+msgid "Scanning pack exported"
+msgstr "Pachet de scanare exportat"
+
+msgid "Text tried against scanning packs"
+msgstr "Text încercat cu pachetele de scanare"

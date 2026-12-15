@@ -1,0 +1,53 @@
+{% extends "components/common/base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "import"|capfirst %}: {{ kind.label }}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="packages" %}
+
+    <div class="content">
+      <div class="content-header">
+        <h1 class="page-title">{% trans "import"|capfirst %}: {{ kind.label }}</h1>
+        <a class="button button--text-button" href="{% url "packages" %}">
+          <span>{% trans "back to packages"|capfirst %}</span>
+        </a>
+      </div>
+
+      <section class="section">
+        <div class="section__header">
+          <p class="description">
+            {% blocktrans %}Choose a pack file. It is tested first and nothing is installed yet: you see what the test found, what it would change and where it overlaps with what is installed, and then decide whether to import it.{% endblocktrans %}
+          </p>
+        </div>
+        <div class="section__body">
+          {% if error == "no_file" %}
+            <p class="alert alert--warning" role="alert">{% trans "Choose a file." %}</p>
+          {% elif error == "too_large" %}
+            <p class="alert alert--warning" role="alert">
+              {% blocktrans %}The file is larger than {{ max_mb }} MB.{% endblocktrans %}
+            </p>
+          {% elif error_text %}
+            <p class="alert alert--warning" role="alert">{{ error_text }}</p>
+          {% endif %}
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form__group">
+              <label class="required-form" for="pack-file">{% trans "pack file"|capfirst %}</label>
+              <input type="file" class="form-control" id="pack-file" name="file" accept=".zip,application/zip" required>
+              <span class="form__help-text">
+                {% blocktrans %}A signed .zip file, at most {{ max_mb }} MB.{% endblocktrans %}
+              </span>
+            </div>
+            {% trans "Test the file" as test_label %}
+            {% include "components/form_fields/save.html" with label=test_label name="test" %}
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+{% endblock body %}

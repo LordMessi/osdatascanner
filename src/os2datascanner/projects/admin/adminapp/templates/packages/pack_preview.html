@@ -1,0 +1,181 @@
+{% extends "components/common/base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% if kind.key == "scan" %}{% trans "try a text"|capfirst %}{% else %}{% trans "look up a text"|capfirst %}{% endif %}: {{ kind.label }}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="packages" %}
+
+    <div class="content">
+      <div class="content-header">
+        <h1 class="page-title">
+          {% if kind.key == "scan" %}{% trans "try a text"|capfirst %}{% else %}{% trans "look up a text"|capfirst %}{% endif %}: {{ kind.label }}
+        </h1>
+        {% if pending %}
+          <a class="button button--text-button" href="{% url "pack_test" pending.pk %}">
+            <span>{% trans "back to the test"|capfirst %}</span>
+          </a>
+        {% else %}
+          <a class="button button--text-button" href="{% url "packages" %}">
+            <span>{% trans "back to packages"|capfirst %}</span>
+          </a>
+        {% endif %}
+      </div>
+
+      <section class="section">
+        <div class="section__header">
+          <p class="description">
+            {% if kind.key == "scan" %}
+              {% trans "Paste a text to see which scanning pack rules would report it, and why. Every installed pack is tried, also packs that no organisation has switched on." %}
+            {% else %}
+              {% trans "Type an English text, or part of a translation, to see which language pack translates it, and into what." %}
+            {% endif %}
+            {% if pending %}
+              {% blocktrans with name=pending.report.name %}The tested pack {{ name }} is tried too, although it isn't imported.{% endblocktrans %}
+            {% endif %}
+            {% trans "The text is not saved." %}
+          </p>
+        </div>
+        <div class="section__body">
+          <form method="post">
+            {% csrf_token %}
+            {% if pending %}<input type="hidden" name="pending" value="{{ pending.pk }}">{% endif %}
+            <div class="form__group">
+              <label class="required-form" for="preview-text">{% trans "text"|capfirst %}</label>
+              <textarea class="form-control" id="preview-text" name="text" rows="{% if kind.key == "scan" %}6{% else %}2{% endif %}" required>{{ text }}</textarea>
+            </div>
+            {% if kind.key == "scan" %}{% trans "Try the text" as submit_label %}{% else %}{% trans "Look it up" as submit_label %}{% endif %}
+            {% include "components/form_fields/save.html" with label=submit_label name="try" %}
+          </form>
+        </div>
+      </section>
+
+      {% if results is not None %}
+        <section class="section" aria-labelledby="preview-results">
+          <div class="section__header">
+            <h2 id="preview-results">{% trans "result"|capfirst %}</h2>
+            {% if found %}
+              <p class="alert alert--warning" role="status">
+                {% blocktrans with count=found|length %}Rules that would report this text: {{ count }}{% endblocktrans %}
+              </p>
+            {% else %}
+              <p class="alert alert--success" role="status">{% trans "No rule would report this text." %}</p>
+            {% endif %}
+          </div>
+          <div class="section__body">
+            <div class="datatablex__card-container">
+              <div class="datatablex__wrapper">
+                <table class="datatablex">
+                  <thead>
+                    <tr class="datatablex__row table-topbar">
+                      <th class="column">{% trans "pack"|capfirst %}</th>
+                      <th class="column">{% trans "rule"|capfirst %}</th>
+                      <th class="column">{% trans "reports it"|capfirst %}</th>
+                      <th class="column">{% trans "why"|capfirst %}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for result in results %}
+                      {% if result.found or result.candidates or result.error %}
+                        <tr class="datatablex__row">
+                          <td class="column">
+                            {{ result.pack }}
+                            {% if result.pending %}<br><small class="description">{% trans "tested, not imported" %}</small>{% endif %}
+                          </td>
+                          <td class="column">{{ result.rule }}</td>
+                          <td class="column">
+                            <span class="status-dot{% if not result.found %} status-dot--on{% endif %}">
+                              {% if result.found %}{% trans "yes" %}{% else %}{% trans "no" %}{% endif %}
+                            </span>
+                          </td>
+                          <td class="column">
+                            {% if result.error == "timeout" %}
+                              {% trans "The rule took too long on this text." %}
+                            {% elif result.error %}
+                              {% trans "The rule can't be read." %}
+                            {% endif %}
+                            <ul>
+                              {% for candidate in result.candidates %}
+                                <li>
+                                  <code>{{ candidate.text }}</code>
+                                  {% if candidate.check %}
+                                    —
+                                    {% if candidate.check_passed %}
+                                      {% blocktrans with check=candidate.check %}passes the check for {{ check }}{% endblocktrans %}
+                                    {% else %}
+                                      {% blocktrans with check=candidate.check %}matches the pattern but fails the check for {{ check }}{% endblocktrans %}
+                                    {% endif %}
+                                  {% else %}
+                                    — {% trans "matches the pattern" %}
+                                  {% endif %}
+                                  {% if candidate.context_needed %}
+                                    —
+                                    {% if candidate.context_words %}
+                                      {% trans "words nearby:" %} {{ candidate.context_words|join:", " }}
+                                    {% else %}
+                                      {% trans "none of the rule's words is nearby" %}
+                                    {% endif %}
+                                  {% endif %}
+                                </li>
+                              {% endfor %}
+                            </ul>
+                          </td>
+                        </tr>
+                      {% endif %}
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      {% endif %}
+
+      {% if translations is not None %}
+        <section class="section" aria-labelledby="preview-translations">
+          <div class="section__header">
+            <h2 id="preview-translations">{% trans "result"|capfirst %}</h2>
+            {% if not translations %}
+              <p class="description">{% trans "No language pack has this text." %}</p>
+            {% endif %}
+          </div>
+          {% if translations %}
+            <div class="section__body">
+              <div class="datatablex__card-container">
+                <div class="datatablex__wrapper">
+                  <table class="datatablex">
+                    <thead>
+                      <tr class="datatablex__row table-topbar">
+                        <th class="column">{% trans "pack"|capfirst %}</th>
+                        <th class="column">{% trans "catalogue"|capfirst %}</th>
+                        <th class="column">{% trans "text"|capfirst %}</th>
+                        <th class="column">{% trans "translation"|capfirst %}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for t in translations %}
+                        <tr class="datatablex__row">
+                          <td class="column">
+                            {{ t.pack }} ({{ t.language }})
+                            {% if t.pending %}<br><small class="description">{% trans "tested, not imported: would replace the installed pack for this language" %}</small>{% endif %}
+                          </td>
+                          <td class="column"><code>{{ t.catalog }}</code></td>
+                          <td class="column">{{ t.msgid }}</td>
+                          <td class="column">{{ t.msgstr }}</td>
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        </section>
+      {% endif %}
+    </div>
+  </main>
+{% endblock body %}

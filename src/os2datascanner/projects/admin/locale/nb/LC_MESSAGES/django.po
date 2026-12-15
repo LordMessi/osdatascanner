@@ -7754,3 +7754,252 @@ msgstr "tilbake til pakker"
 #, python-format
 msgid "Numbers that match the pattern below and have the form of a %(check)s. These numbers have no check digit, so the words close by matter."
 msgstr "Tall som passer med mønsteret nedenfor og har formen til et %(check)s. Disse numrene har ikke kontrollsiffer, så ordene i nærheten er avgjørende."
+
+msgid "import"
+msgstr "importer"
+
+msgid "Choose a pack file. It is tested first and nothing is installed yet: you see what the test found, what it would change and where it overlaps with what is installed, and then decide whether to import it."
+msgstr "Velg en pakkefil. Den testes først, og ingenting installeres ennå: Du ser hva testen fant, hva den ville endre og hvor den overlapper med det installerte, og bestemmer deretter om den skal importeres."
+
+msgid "Choose a file."
+msgstr "Velg en fil."
+
+msgid "The file is larger than %(max_mb)s MB."
+msgstr "Filen er større enn %(max_mb)s MB."
+
+msgid "pack file"
+msgstr "pakkefil"
+
+msgid "A signed .zip file, at most %(max_mb)s MB."
+msgstr "En signert .zip-fil på høyst %(max_mb)s MB."
+
+msgid "Test the file"
+msgstr "Test filen"
+
+msgid "test of a pack file"
+msgstr "test av en pakkefil"
+
+msgid "The file passed every check: %(name)s %(version)s. Nothing has been installed yet."
+msgstr "Filen besto alle kontroller: %(name)s %(version)s. Ingenting er installert ennå."
+
+msgid "The file can't be imported:"
+msgstr "Filen kan ikke importeres:"
+
+msgid "test another file"
+msgstr "test en annen fil"
+
+msgid "Every rule found all of its example texts that it must find, and none of those it must not."
+msgstr "Hver regel fant alle eksempeltekstene den skal finne, og ingen av dem den ikke skal finne."
+
+msgid "translations"
+msgstr "oversettelser"
+
+msgid "Language: %(language)s. Every catalogue compiled, and no translation adds HTML or placeholders."
+msgstr "Språk: %(language)s. Alle kataloger ble kompilert, og ingen oversettelse legger til HTML eller plassholdere."
+
+msgid "catalogue"
+msgstr "katalog"
+
+msgid "texts"
+msgstr "tekster"
+
+msgid "what the import changes"
+msgstr "hva importen endrer"
+
+msgid "It replaces the installed %(name)s %(version)s."
+msgstr "Den erstatter installerte %(name)s %(version)s."
+
+msgid "rules added"
+msgstr "regler lagt til"
+
+msgid "rules changed"
+msgstr "regler endret"
+
+msgid "rules removed"
+msgstr "regler fjernet"
+
+msgid "scanner jobs that use a changed rule"
+msgstr "skannerjobber som bruker en endret regel"
+
+msgid "texts added"
+msgstr "tekster lagt til"
+
+msgid "translations changed"
+msgstr "oversettelser endret"
+
+msgid "texts no longer translated"
+msgstr "tekster som ikke lenger oversettes"
+
+msgid "It is a new pack: nothing installed is changed."
+msgstr "Det er en ny pakke: Ingenting installert endres."
+
+msgid "overlaps"
+msgstr "overlapp"
+
+msgid "Some of the pack's rules find the same things as other rules. Scanner jobs that use both report such findings twice."
+msgstr "Noen av pakkens regler finner det samme som andre regler. Skannerjobber som bruker begge, rapporterer slike funn to ganger."
+
+msgid "The pack translates texts that the installed pack for this language translates differently. The new translations replace the old ones."
+msgstr "Pakken oversetter tekster som den installerte pakken for dette språket oversetter annerledes. De nye oversettelsene erstatter de gamle."
+
+msgid "No overlaps were found."
+msgstr "Det ble ikke funnet noen overlapp."
+
+msgid "overlaps with"
+msgstr "overlapper med"
+
+msgid "why"
+msgstr "hvorfor"
+
+msgid "text"
+msgstr "tekst"
+
+msgid "installed translation"
+msgstr "installert oversettelse"
+
+msgid "new translation"
+msgstr "ny oversettelse"
+
+msgid "in this pack"
+msgstr "i denne pakken"
+
+msgid "The rules are identical."
+msgstr "Reglene er like."
+
+msgid "Both check the same kind of number (%(check)s)."
+msgstr "Begge kontrollerer samme slags nummer (%(check)s)."
+
+msgid "It also finds this example text:"
+msgstr "Den finner også denne eksempelteksten:"
+
+msgid "Try a text against this pack first"
+msgstr "Prøv først en tekst mot denne pakken"
+
+msgid "Look up texts in this pack first"
+msgstr "Slå først opp tekster i denne pakken"
+
+msgid "The pack was not imported:"
+msgstr "Pakken ble ikke importert:"
+
+msgid "The name the pack is shown under. No two packs of the same kind may have the same name."
+msgstr "Navnet pakken vises under. To pakker av samme slag kan ikke ha samme navn."
+
+msgid "I accept the overlaps listed above"
+msgstr "Jeg godtar overlappene som er vist ovenfor"
+
+msgid "Import the pack"
+msgstr "Importer pakken"
+
+msgid "try a text"
+msgstr "prøv en tekst"
+
+msgid "look up a text"
+msgstr "slå opp en tekst"
+
+msgid "back to the test"
+msgstr "tilbake til testen"
+
+msgid "Paste a text to see which scanning pack rules would report it, and why. Every installed pack is tried, also packs that no organisation has switched on."
+msgstr "Lim inn en tekst for å se hvilke regler fra skannepakker som ville rapportert den, og hvorfor. Alle installerte pakker prøves, også pakker som ingen organisasjon har slått på."
+
+msgid "Type an English text, or part of a translation, to see which language pack translates it, and into what."
+msgstr "Skriv en engelsk tekst eller en del av en oversettelse for å se hvilken språkpakke som oversetter den, og til hva."
+
+msgid "The tested pack %(name)s is tried too, although it isn't imported."
+msgstr "Den testede pakken %(name)s prøves også, selv om den ikke er importert."
+
+msgid "The text is not saved."
+msgstr "Teksten lagres ikke."
+
+msgid "Try the text"
+msgstr "Prøv teksten"
+
+msgid "Look it up"
+msgstr "Slå opp"
+
+msgid "Rules that would report this text: %(count)s"
+msgstr "Regler som ville rapportert denne teksten: %(count)s"
+
+msgid "No rule would report this text."
+msgstr "Ingen regel ville rapportert denne teksten."
+
+msgid "pack"
+msgstr "pakke"
+
+msgid "reports it"
+msgstr "rapporterer den"
+
+msgid "tested, not imported"
+msgstr "testet, ikke importert"
+
+msgid "yes"
+msgstr "ja"
+
+msgid "no"
+msgstr "nei"
+
+msgid "The rule took too long on this text."
+msgstr "Regelen brukte for lang tid på denne teksten."
+
+msgid "The rule can't be read."
+msgstr "Regelen kan ikke leses."
+
+msgid "passes the check for %(check)s"
+msgstr "består kontrollen for %(check)s"
+
+msgid "matches the pattern but fails the check for %(check)s"
+msgstr "passer med mønsteret, men består ikke kontrollen for %(check)s"
+
+msgid "matches the pattern"
+msgstr "passer med mønsteret"
+
+msgid "words nearby:"
+msgstr "ord i nærheten:"
+
+msgid "none of the rule's words is nearby"
+msgstr "ingen av regelens ord er i nærheten"
+
+msgid "No language pack has this text."
+msgstr "Ingen språkpakke har denne teksten."
+
+msgid "translation"
+msgstr "oversettelse"
+
+msgid "tested, not imported: would replace the installed pack for this language"
+msgstr "testet, ikke importert: ville erstattet den installerte pakken for dette språket"
+
+msgid "Packages add to OSdatascanner without a new image. Import them here, or with a command in the admin module. A pack file is always tested before it is imported. The admin and report modules must be restarted to use a new language pack."
+msgstr "Pakker utvider OSdatascanner uten et nytt image. Importer dem her eller med en kommando i administrasjonsmodulen. En pakkefil testes alltid før den importeres. Administrasjons- og rapportmodulen må startes på nytt for å bruke en ny språkpakke."
+
+msgid "The pack was imported."
+msgstr "Pakken ble importert."
+
+msgid "Or install with:"
+msgstr "Eller installer med:"
+
+msgid "import a pack"
+msgstr "importer en pakke"
+
+msgid "export"
+msgstr "eksporter"
+
+msgid "Packs that come with OSdatascanner, and packs installed before pack files were kept, can't be exported."
+msgstr "Pakker som følger med OSdatascanner, og pakker installert før pakkefiler ble lagret, kan ikke eksporteres."
+
+msgid "Language pack file tested"
+msgstr "Språkpakkefil testet"
+
+msgid "Language pack exported"
+msgstr "Språkpakke eksportert"
+
+msgid "Language pack texts looked up"
+msgstr "Tekster slått opp i språkpakker"
+
+msgid "Scanning pack file tested"
+msgstr "Skannepakkefil testet"
+
+msgid "Scanning pack exported"
+msgstr "Skannepakke eksportert"
+
+msgid "Text tried against scanning packs"
+msgstr "Tekst prøvd mot skannepakker"

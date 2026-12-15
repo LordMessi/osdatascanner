@@ -94,8 +94,11 @@ class TestChoosing:
         assert scan_pack_choice.make_field(test_org).choices == []
         scan_packs.enable("germany", test_org, Actor.system("test"))
         values = [value for value, _ in scan_pack_choice.make_field(test_org).choices]
-        assert values == ["pack:germany", f"rule:{rule(PENSION).pk}",
-                          f"rule:{rule(TAX_ID).pk}"]
+        # The pack first, then every rule in it (the country packs gain rules over time)
+        assert values[0] == "pack:germany"
+        in_pack = germany.rules.values_list("pk", flat=True)
+        assert set(values[1:]) == {f"rule:{pk}" for pk in in_pack}
+        assert {f"rule:{rule(PENSION).pk}", f"rule:{rule(TAX_ID).pk}"} <= set(values)
 
     def test_choices_of_packs_not_switched_on_are_dropped(self, germany, basic_scanner):
         choose(basic_scanner, ["pack:germany", f"rule:{rule(PENSION).pk}"])

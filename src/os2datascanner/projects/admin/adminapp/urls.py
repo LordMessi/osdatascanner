@@ -41,7 +41,8 @@ from .views.rule_views import (RuleList, CustomRuleCreate,
 from .views.scanner_views import (AllScannersView, RemovedScannersView, RecreateScannerView,
                                   DeleteRemovedScannerView)
 from .views.user_error_log_views import UserErrorLogView, UserErrorLogCSVView
-from .views.package_views import PackageListView
+from .views.package_views import (PackageListView, PackExportView, PackImportView,
+                                  PackPreviewView, PackTestView)
 from .views.scan_pack_views import ScanPackDetailView, ScanPackListView
 from .views.status_views import (StatusOverview, StatusCompletedView, StatusCompletedCSVView,
                                  StatusDelete, StatusCancel, StatusTimeline)
@@ -92,6 +93,11 @@ urlpatterns = [
             StatusTimeline.as_view(), name='status-timeline'),
     re_path(r'^error-log/$', UserErrorLogView.as_view(), name='error-log'),
     path('packages/', PackageListView.as_view(), name='packages'),
+    path('packages/<str:kind>/import/', PackImportView.as_view(), name='pack_import'),
+    path('packages/tested/<int:pk>/', PackTestView.as_view(), name='pack_test'),
+    path('packages/<str:kind>/<str:identifier>/export/', PackExportView.as_view(),
+         name='pack_export'),
+    path('packages/<str:kind>/try/', PackPreviewView.as_view(), name='pack_preview'),
     re_path(r'^error-log/csv/$', UserErrorLogCSVView.as_view(), name='export-error-log'),
     re_path(r'^status/(?P<pk>\d+)/delete/$', StatusDelete.as_view(), name='status-delete'),
     path("status/<int:pk>/cancel/", StatusCancel.as_view(), name="status-cancel"),

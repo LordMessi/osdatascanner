@@ -7784,3 +7784,252 @@ msgstr "terug naar pakketten"
 #, python-format
 msgid "Numbers that match the pattern below and have the form of a %(check)s. These numbers have no check digit, so the words close by matter."
 msgstr "Nummers die overeenkomen met het patroon hieronder en de vorm hebben van een %(check)s. Deze nummers hebben geen controlecijfer, dus de woorden in de buurt zijn bepalend."
+
+msgid "import"
+msgstr "importeren"
+
+msgid "Choose a pack file. It is tested first and nothing is installed yet: you see what the test found, what it would change and where it overlaps with what is installed, and then decide whether to import it."
+msgstr "Kies een pakketbestand. Het wordt eerst getest en er wordt nog niets geïnstalleerd: u ziet wat de test vond, wat het zou veranderen en waar het overlapt met wat geïnstalleerd is, en beslist dan of u het importeert."
+
+msgid "Choose a file."
+msgstr "Kies een bestand."
+
+msgid "The file is larger than %(max_mb)s MB."
+msgstr "Het bestand is groter dan %(max_mb)s MB."
+
+msgid "pack file"
+msgstr "pakketbestand"
+
+msgid "A signed .zip file, at most %(max_mb)s MB."
+msgstr "Een ondertekend .zip-bestand van hoogstens %(max_mb)s MB."
+
+msgid "Test the file"
+msgstr "Bestand testen"
+
+msgid "test of a pack file"
+msgstr "test van een pakketbestand"
+
+msgid "The file passed every check: %(name)s %(version)s. Nothing has been installed yet."
+msgstr "Het bestand doorstond alle controles: %(name)s %(version)s. Er is nog niets geïnstalleerd."
+
+msgid "The file can't be imported:"
+msgstr "Het bestand kan niet worden geïmporteerd:"
+
+msgid "test another file"
+msgstr "ander bestand testen"
+
+msgid "Every rule found all of its example texts that it must find, and none of those it must not."
+msgstr "Elke regel vond alle voorbeeldteksten die hij moet vinden, en geen van de teksten die hij niet mag vinden."
+
+msgid "translations"
+msgstr "vertalingen"
+
+msgid "Language: %(language)s. Every catalogue compiled, and no translation adds HTML or placeholders."
+msgstr "Taal: %(language)s. Alle catalogi zijn gecompileerd en geen vertaling voegt HTML of plaatshouders toe."
+
+msgid "catalogue"
+msgstr "catalogus"
+
+msgid "texts"
+msgstr "teksten"
+
+msgid "what the import changes"
+msgstr "wat de import verandert"
+
+msgid "It replaces the installed %(name)s %(version)s."
+msgstr "Het vervangt het geïnstalleerde %(name)s %(version)s."
+
+msgid "rules added"
+msgstr "toegevoegde regels"
+
+msgid "rules changed"
+msgstr "gewijzigde regels"
+
+msgid "rules removed"
+msgstr "verwijderde regels"
+
+msgid "scanner jobs that use a changed rule"
+msgstr "scantaken die een gewijzigde regel gebruiken"
+
+msgid "texts added"
+msgstr "toegevoegde teksten"
+
+msgid "translations changed"
+msgstr "gewijzigde vertalingen"
+
+msgid "texts no longer translated"
+msgstr "teksten die niet meer vertaald worden"
+
+msgid "It is a new pack: nothing installed is changed."
+msgstr "Het is een nieuw pakket: er verandert niets aan wat geïnstalleerd is."
+
+msgid "overlaps"
+msgstr "overlappingen"
+
+msgid "Some of the pack's rules find the same things as other rules. Scanner jobs that use both report such findings twice."
+msgstr "Sommige regels van het pakket vinden hetzelfde als andere regels. Scantaken die beide gebruiken, melden zulke vondsten twee keer."
+
+msgid "The pack translates texts that the installed pack for this language translates differently. The new translations replace the old ones."
+msgstr "Het pakket vertaalt teksten die het geïnstalleerde pakket voor deze taal anders vertaalt. De nieuwe vertalingen vervangen de oude."
+
+msgid "No overlaps were found."
+msgstr "Er zijn geen overlappingen gevonden."
+
+msgid "overlaps with"
+msgstr "overlapt met"
+
+msgid "why"
+msgstr "waarom"
+
+msgid "text"
+msgstr "tekst"
+
+msgid "installed translation"
+msgstr "geïnstalleerde vertaling"
+
+msgid "new translation"
+msgstr "nieuwe vertaling"
+
+msgid "in this pack"
+msgstr "in dit pakket"
+
+msgid "The rules are identical."
+msgstr "De regels zijn identiek."
+
+msgid "Both check the same kind of number (%(check)s)."
+msgstr "Beide controleren hetzelfde soort nummer (%(check)s)."
+
+msgid "It also finds this example text:"
+msgstr "Hij vindt ook deze voorbeeldtekst:"
+
+msgid "Try a text against this pack first"
+msgstr "Probeer eerst een tekst met dit pakket"
+
+msgid "Look up texts in this pack first"
+msgstr "Zoek eerst teksten op in dit pakket"
+
+msgid "The pack was not imported:"
+msgstr "Het pakket is niet geïmporteerd:"
+
+msgid "The name the pack is shown under. No two packs of the same kind may have the same name."
+msgstr "De naam waaronder het pakket wordt getoond. Twee pakketten van dezelfde soort mogen niet dezelfde naam hebben."
+
+msgid "I accept the overlaps listed above"
+msgstr "Ik accepteer de hierboven genoemde overlappingen"
+
+msgid "Import the pack"
+msgstr "Pakket importeren"
+
+msgid "try a text"
+msgstr "tekst proberen"
+
+msgid "look up a text"
+msgstr "tekst opzoeken"
+
+msgid "back to the test"
+msgstr "terug naar de test"
+
+msgid "Paste a text to see which scanning pack rules would report it, and why. Every installed pack is tried, also packs that no organisation has switched on."
+msgstr "Plak een tekst om te zien welke regels uit scanpakketten hem zouden melden, en waarom. Alle geïnstalleerde pakketten worden geprobeerd, ook pakketten die geen organisatie heeft ingeschakeld."
+
+msgid "Type an English text, or part of a translation, to see which language pack translates it, and into what."
+msgstr "Typ een Engelse tekst of een deel van een vertaling om te zien welk taalpakket hem vertaalt, en hoe."
+
+msgid "The tested pack %(name)s is tried too, although it isn't imported."
+msgstr "Het geteste pakket %(name)s wordt ook geprobeerd, hoewel het niet is geïmporteerd."
+
+msgid "The text is not saved."
+msgstr "De tekst wordt niet opgeslagen."
+
+msgid "Try the text"
+msgstr "Tekst proberen"
+
+msgid "Look it up"
+msgstr "Opzoeken"
+
+msgid "Rules that would report this text: %(count)s"
+msgstr "Regels die deze tekst zouden melden: %(count)s"
+
+msgid "No rule would report this text."
+msgstr "Geen enkele regel zou deze tekst melden."
+
+msgid "pack"
+msgstr "pakket"
+
+msgid "reports it"
+msgstr "meldt hem"
+
+msgid "tested, not imported"
+msgstr "getest, niet geïmporteerd"
+
+msgid "yes"
+msgstr "ja"
+
+msgid "no"
+msgstr "nee"
+
+msgid "The rule took too long on this text."
+msgstr "De regel deed te lang over deze tekst."
+
+msgid "The rule can't be read."
+msgstr "De regel kan niet worden gelezen."
+
+msgid "passes the check for %(check)s"
+msgstr "doorstaat de controle voor %(check)s"
+
+msgid "matches the pattern but fails the check for %(check)s"
+msgstr "past bij het patroon maar doorstaat de controle voor %(check)s niet"
+
+msgid "matches the pattern"
+msgstr "past bij het patroon"
+
+msgid "words nearby:"
+msgstr "woorden in de buurt:"
+
+msgid "none of the rule's words is nearby"
+msgstr "geen van de woorden van de regel staat in de buurt"
+
+msgid "No language pack has this text."
+msgstr "Geen enkel taalpakket heeft deze tekst."
+
+msgid "translation"
+msgstr "vertaling"
+
+msgid "tested, not imported: would replace the installed pack for this language"
+msgstr "getest, niet geïmporteerd: zou het geïnstalleerde pakket voor deze taal vervangen"
+
+msgid "Packages add to OSdatascanner without a new image. Import them here, or with a command in the admin module. A pack file is always tested before it is imported. The admin and report modules must be restarted to use a new language pack."
+msgstr "Pakketten breiden OSdatascanner uit zonder nieuw image. Importeer ze hier of met een opdracht in de beheermodule. Een pakketbestand wordt altijd getest voordat het wordt geïmporteerd. De beheer- en rapportmodule moeten opnieuw worden gestart om een nieuw taalpakket te gebruiken."
+
+msgid "The pack was imported."
+msgstr "Het pakket is geïmporteerd."
+
+msgid "Or install with:"
+msgstr "Of installeren met:"
+
+msgid "import a pack"
+msgstr "een pakket importeren"
+
+msgid "export"
+msgstr "exporteren"
+
+msgid "Packs that come with OSdatascanner, and packs installed before pack files were kept, can't be exported."
+msgstr "Pakketten die met OSdatascanner worden meegeleverd en pakketten die zijn geïnstalleerd voordat pakketbestanden werden bewaard, kunnen niet worden geëxporteerd."
+
+msgid "Language pack file tested"
+msgstr "Taalpakketbestand getest"
+
+msgid "Language pack exported"
+msgstr "Taalpakket geëxporteerd"
+
+msgid "Language pack texts looked up"
+msgstr "Teksten opgezocht in taalpakketten"
+
+msgid "Scanning pack file tested"
+msgstr "Scanpakketbestand getest"
+
+msgid "Scanning pack exported"
+msgstr "Scanpakket geëxporteerd"
+
+msgid "Text tried against scanning packs"
+msgstr "Tekst geprobeerd met scanpakketten"

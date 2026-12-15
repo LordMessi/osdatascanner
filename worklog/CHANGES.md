@@ -1888,3 +1888,27 @@ automatic baseline.
 - Tests: 3 new (new pack taken away, replaced pack put back, removed pack put back); the
   language pack tests pass (18), lint clean. CHANGELOG entry goes in with T42 (the T31 session
   owns CHANGELOG.md tonight).
+
+## 2026-12-15 – T42: import, test, export and try packs on the Packages page
+
+- New `adminapp/pack_import.py`: `test(kind, data, …)` checks an uploaded scanning or language
+  pack without installing it and stores the file and its report as a `PendingPack` (kept a day);
+  `import_pending` re-tests the same bytes, checks the chosen name (unique per kind, any case)
+  and the overlap acceptance, then installs; `export` returns the original signed file. All
+  audited (`scan_pack.tested/exported/previewed`, `language_pack.tested/exported/previewed`).
+- New `adminapp/pack_preview.py`: tries a text against every pack rule (and a tested pack),
+  explaining each candidate: pattern match, check passed/failed, context words found. Looks up
+  which language pack translates a text.
+- `ScanPack.file` (signed file) and `PendingPack`: migration `0199_pack_files`. Language packs
+  keep the signed file in `LANGUAGE_PACK_DIR/files/<lang>.zip`.
+- `scan_packs.install` and `language_packs.install` take `name` and `file`; names are unique
+  per kind. A built-in pack whose name clashes gets " (OSdatascanner)" appended; a built-in
+  pack update keeps its existing name. Commands take `--name`.
+- Views and templates: Import (upload → test page → import), Try a text / Look up a text,
+  Export links per pack row. Superusers only.
+- Docs: new `docs/pack-files.md` (both formats, the test, overlaps, export, tables and how a
+  rule links to its pack), linked from the scanning and language pack docs and mkdocs.
+- Translations for all new texts in the 10 languages. CHANGELOG entries for T42 and for the
+  language-pack audit rollback fix (754bc91e).
+- Tests: new `test_pack_import.py` (24 tests); all pack tests pass (125).
+

@@ -287,27 +287,52 @@ def scanners_using(rules, pack=None, organization=None) -> list[str]:
     return sorted(set(scanners.values_list("name", flat=True)))
 
 
-def install(pack: ScanPackFile, actor, replace=False, built_in=False) -> bool:
+def name_taken(name, identifier=None) -> bool:
+    """Whether another installed scanning pack has this name (upper and lower case alike)."""
+    from .models.scan_packs import ScanPack
+    return ScanPack.objects.filter(name__iexact=name.strip()).exclude(pk=identifier).exists()
+
+
+def _chosen_name(pack: ScanPackFile, existing, name, built_in) -> str:
+    """The name the pack is installed under: the one chosen at import, else the name it has
+    (a new version keeps it), else the pack's own. Names are unique; a built-in pack whose
+    name an imported pack took gets a longer one instead of failing migrate."""
+    chosen = (name or (existing.name if existing else "") or pack.name).strip()
+    if not chosen or len(chosen) > 100 or any(c in chosen for c in "<>&"):
+        raise PackError("the name must be 1 to 100 characters, without < > &")
+    if name_taken(chosen, pack.identifier):
+        if not built_in:
+            raise PackError(f"another scanning pack is called {chosen!r}")
+        chosen = f"{chosen} (OSdatascanner)"
+    return chosen
+
+
+def install(pack: ScanPackFile, actor, replace=False, built_in=False, name=None,
+            file: bytes | None = None) -> bool:
     """Installs a checked pack, or replaces an installed one (its rules are updated in place,
     so scanner jobs keep them). Returns whether it replaced one. Built-in packs are installed
-    by sync_built_in_packs only."""
+    by sync_built_in_packs only. name is the name chosen at import (unique); file is the
+    signed file, kept so the pack can be exported."""
     from .models.rules import Rule
     from .models.scan_packs import ScanPack
     if not built_in and (BUILT_IN_DIR / pack.identifier / "pack.json").exists():
         raise PackError(f"{pack.identifier} is the name of a pack that comes with "
                         "OSdatascanner")
     with transaction.atomic():
-        existing = ScanPack.objects.select_for_update().filter(pk=pack.identifier).first()
+        # One installation at a time, so two can't take the same name
+        list(ScanPack.objects.select_for_update().values_list("pk", flat=True))
+        existing = ScanPack.objects.filter(pk=pack.identifier).first()
         if existing and not replace:
             raise PackError(f"the pack {pack.identifier} is installed; replace it explicitly")
         if existing and existing.built_in != built_in:
             raise PackError(f"the pack {pack.identifier} is installed in another way")
+        chosen = _chosen_name(pack, existing, name, built_in)
         record, _ = ScanPack.objects.update_or_create(
                 identifier=pack.identifier,
-                defaults={"name": pack.name, "version": pack.version,
+                defaults={"name": chosen, "version": pack.version,
                           "made_for": pack.made_for, "country": pack.country,
                           "sha256": pack.sha256, "sources": pack.sources,
-                          "built_in": built_in})
+                          "built_in": built_in, "file": file})
         wanted = {r.identifier for r in pack.rules}
         dropped = Rule.objects.filter(scan_pack=record).exclude(scan_pack_rule__in=wanted)
         if users := scanners_using(dropped):
@@ -319,10 +344,12 @@ def install(pack: ScanPackFile, actor, replace=False, built_in=False) -> bool:
         dropped.delete()
         for item in pack.rules:
             _install_rule(record, item, actor, built_in)
+        changes = {"version": pack.version, "made_for": pack.made_for, "sha256": pack.sha256,
+                   "rules": len(pack.rules)}
+        if existing and existing.name != chosen:
+            changes["name"] = [existing.name, chosen]
         _record("scan_pack.replaced" if existing else "scan_pack.installed", actor,
-                ("scan_pack", pack.identifier, pack.name),
-                {"version": pack.version, "made_for": pack.made_for, "sha256": pack.sha256,
-                 "rules": len(pack.rules)})
+                ("scan_pack", pack.identifier, chosen), changes)
     return bool(existing)
 
 

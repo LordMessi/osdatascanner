@@ -230,3 +230,15 @@ Each entry links to its task ID in `TASKS.md`.
 - The Denmark scanning pack finds Danish bank account numbers (reg.nr. and account number) when
   a word such as "konto" or "reg.nr." is close by. Organisations with Denmark switched on get it
   at the upgrade.
+
+## Import, test, export and try packs (T42)
+
+- Superusers import scanning packs and language packs on the Packages page. Each file is tested
+  first: signature, contents, rule samples, what an import would change, which scanner jobs are
+  affected, and where it overlaps with installed rules or translations.
+- A pack is imported under a chosen, unique name; overlaps must be accepted with a tick.
+- *Try a text* shows which scanning pack rules would report a text and why; *Look up a text*
+  shows which language pack translates a text.
+- *Export* downloads the signed file a pack came from, to import it elsewhere.
+- docs/pack-files.md describes both file formats and how rules link to packs in Django.
+

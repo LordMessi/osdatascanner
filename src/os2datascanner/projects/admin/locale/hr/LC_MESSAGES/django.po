@@ -7768,3 +7768,252 @@ msgstr "natrag na pakete"
 #, python-format
 msgid "Numbers that match the pattern below and have the form of a %(check)s. These numbers have no check digit, so the words close by matter."
 msgstr "Brojevi koji odgovaraju donjem uzorku i imaju oblik %(check)s. Ti brojevi nemaju kontrolnu znamenku, pa su odlučujuće riječi u blizini."
+
+msgid "import"
+msgstr "uvoz"
+
+msgid "Choose a pack file. It is tested first and nothing is installed yet: you see what the test found, what it would change and where it overlaps with what is installed, and then decide whether to import it."
+msgstr "Odaberite datoteku paketa. Najprije se testira i još se ništa ne instalira: vidite što je test pronašao, što bi promijenio i gdje se preklapa s instaliranim, a zatim odlučujete hoćete li je uvesti."
+
+msgid "Choose a file."
+msgstr "Odaberite datoteku."
+
+msgid "The file is larger than %(max_mb)s MB."
+msgstr "Datoteka je veća od %(max_mb)s MB."
+
+msgid "pack file"
+msgstr "datoteka paketa"
+
+msgid "A signed .zip file, at most %(max_mb)s MB."
+msgstr "Potpisana .zip datoteka, najviše %(max_mb)s MB."
+
+msgid "Test the file"
+msgstr "Testiraj datoteku"
+
+msgid "test of a pack file"
+msgstr "test datoteke paketa"
+
+msgid "The file passed every check: %(name)s %(version)s. Nothing has been installed yet."
+msgstr "Datoteka je prošla sve provjere: %(name)s %(version)s. Još ništa nije instalirano."
+
+msgid "The file can't be imported:"
+msgstr "Datoteka se ne može uvesti:"
+
+msgid "test another file"
+msgstr "testiraj drugu datoteku"
+
+msgid "Every rule found all of its example texts that it must find, and none of those it must not."
+msgstr "Svako je pravilo pronašlo sve primjere teksta koje mora pronaći, a nijedan od onih koje ne smije."
+
+msgid "translations"
+msgstr "prijevodi"
+
+msgid "Language: %(language)s. Every catalogue compiled, and no translation adds HTML or placeholders."
+msgstr "Jezik: %(language)s. Svi su katalozi prevedeni, a nijedan prijevod ne dodaje HTML ili rezervirana mjesta."
+
+msgid "catalogue"
+msgstr "katalog"
+
+msgid "texts"
+msgstr "tekstovi"
+
+msgid "what the import changes"
+msgstr "što uvoz mijenja"
+
+msgid "It replaces the installed %(name)s %(version)s."
+msgstr "Zamjenjuje instalirani %(name)s %(version)s."
+
+msgid "rules added"
+msgstr "dodana pravila"
+
+msgid "rules changed"
+msgstr "promijenjena pravila"
+
+msgid "rules removed"
+msgstr "uklonjena pravila"
+
+msgid "scanner jobs that use a changed rule"
+msgstr "poslovi skeniranja koji koriste promijenjeno pravilo"
+
+msgid "texts added"
+msgstr "dodani tekstovi"
+
+msgid "translations changed"
+msgstr "promijenjeni prijevodi"
+
+msgid "texts no longer translated"
+msgstr "tekstovi koji se više ne prevode"
+
+msgid "It is a new pack: nothing installed is changed."
+msgstr "To je novi paket: ništa instalirano se ne mijenja."
+
+msgid "overlaps"
+msgstr "preklapanja"
+
+msgid "Some of the pack's rules find the same things as other rules. Scanner jobs that use both report such findings twice."
+msgstr "Neka pravila paketa pronalaze isto što i druga pravila. Poslovi skeniranja koji koriste oba takve nalaze prijavljuju dvaput."
+
+msgid "The pack translates texts that the installed pack for this language translates differently. The new translations replace the old ones."
+msgstr "Paket prevodi tekstove koje instalirani paket za ovaj jezik prevodi drukčije. Novi prijevodi zamjenjuju stare."
+
+msgid "No overlaps were found."
+msgstr "Nisu pronađena preklapanja."
+
+msgid "overlaps with"
+msgstr "preklapa se s"
+
+msgid "why"
+msgstr "zašto"
+
+msgid "text"
+msgstr "tekst"
+
+msgid "installed translation"
+msgstr "instalirani prijevod"
+
+msgid "new translation"
+msgstr "novi prijevod"
+
+msgid "in this pack"
+msgstr "u ovom paketu"
+
+msgid "The rules are identical."
+msgstr "Pravila su jednaka."
+
+msgid "Both check the same kind of number (%(check)s)."
+msgstr "Oba provjeravaju istu vrstu broja (%(check)s)."
+
+msgid "It also finds this example text:"
+msgstr "Pronalazi i ovaj primjer teksta:"
+
+msgid "Try a text against this pack first"
+msgstr "Najprije isprobajte tekst s ovim paketom"
+
+msgid "Look up texts in this pack first"
+msgstr "Najprije potražite tekstove u ovom paketu"
+
+msgid "The pack was not imported:"
+msgstr "Paket nije uvezen:"
+
+msgid "The name the pack is shown under. No two packs of the same kind may have the same name."
+msgstr "Naziv pod kojim se paket prikazuje. Dva paketa iste vrste ne smiju imati isti naziv."
+
+msgid "I accept the overlaps listed above"
+msgstr "Prihvaćam gore navedena preklapanja"
+
+msgid "Import the pack"
+msgstr "Uvezi paket"
+
+msgid "try a text"
+msgstr "isprobaj tekst"
+
+msgid "look up a text"
+msgstr "potraži tekst"
+
+msgid "back to the test"
+msgstr "natrag na test"
+
+msgid "Paste a text to see which scanning pack rules would report it, and why. Every installed pack is tried, also packs that no organisation has switched on."
+msgstr "Zalijepite tekst da biste vidjeli koja bi ga pravila iz paketa za skeniranje prijavila i zašto. Isprobavaju se svi instalirani paketi, i oni koje nijedna organizacija nije uključila."
+
+msgid "Type an English text, or part of a translation, to see which language pack translates it, and into what."
+msgstr "Upišite engleski tekst ili dio prijevoda da biste vidjeli koji ga jezični paket prevodi i kako."
+
+msgid "The tested pack %(name)s is tried too, although it isn't imported."
+msgstr "Isprobava se i testirani paket %(name)s, iako nije uvezen."
+
+msgid "The text is not saved."
+msgstr "Tekst se ne sprema."
+
+msgid "Try the text"
+msgstr "Isprobaj tekst"
+
+msgid "Look it up"
+msgstr "Potraži"
+
+msgid "Rules that would report this text: %(count)s"
+msgstr "Pravila koja bi prijavila ovaj tekst: %(count)s"
+
+msgid "No rule would report this text."
+msgstr "Nijedno pravilo ne bi prijavilo ovaj tekst."
+
+msgid "pack"
+msgstr "paket"
+
+msgid "reports it"
+msgstr "prijavljuje ga"
+
+msgid "tested, not imported"
+msgstr "testirano, nije uvezeno"
+
+msgid "yes"
+msgstr "da"
+
+msgid "no"
+msgstr "ne"
+
+msgid "The rule took too long on this text."
+msgstr "Pravilu je za ovaj tekst trebalo predugo."
+
+msgid "The rule can't be read."
+msgstr "Pravilo se ne može pročitati."
+
+msgid "passes the check for %(check)s"
+msgstr "prolazi provjeru za %(check)s"
+
+msgid "matches the pattern but fails the check for %(check)s"
+msgstr "odgovara uzorku, ali ne prolazi provjeru za %(check)s"
+
+msgid "matches the pattern"
+msgstr "odgovara uzorku"
+
+msgid "words nearby:"
+msgstr "riječi u blizini:"
+
+msgid "none of the rule's words is nearby"
+msgstr "nijedna riječ pravila nije u blizini"
+
+msgid "No language pack has this text."
+msgstr "Nijedan jezični paket nema ovaj tekst."
+
+msgid "translation"
+msgstr "prijevod"
+
+msgid "tested, not imported: would replace the installed pack for this language"
+msgstr "testirano, nije uvezeno: zamijenilo bi instalirani paket za ovaj jezik"
+
+msgid "Packages add to OSdatascanner without a new image. Import them here, or with a command in the admin module. A pack file is always tested before it is imported. The admin and report modules must be restarted to use a new language pack."
+msgstr "Paketi proširuju OSdatascanner bez nove slike. Uvezite ih ovdje ili naredbom u administracijskom modulu. Datoteka paketa uvijek se testira prije uvoza. Administracijski i izvještajni modul moraju se ponovno pokrenuti da bi se koristio novi jezični paket."
+
+msgid "The pack was imported."
+msgstr "Paket je uvezen."
+
+msgid "Or install with:"
+msgstr "Ili instalirajte s:"
+
+msgid "import a pack"
+msgstr "uvezi paket"
+
+msgid "export"
+msgstr "izvoz"
+
+msgid "Packs that come with OSdatascanner, and packs installed before pack files were kept, can't be exported."
+msgstr "Paketi koji dolaze s OSdatascannerom i paketi instalirani prije nego što su se datoteke paketa čuvale ne mogu se izvesti."
+
+msgid "Language pack file tested"
+msgstr "Testirana datoteka jezičnog paketa"
+
+msgid "Language pack exported"
+msgstr "Jezični paket izvezen"
+
+msgid "Language pack texts looked up"
+msgstr "Pretraženi tekstovi u jezičnim paketima"
+
+msgid "Scanning pack file tested"
+msgstr "Testirana datoteka paketa za skeniranje"
+
+msgid "Scanning pack exported"
+msgstr "Paket za skeniranje izvezen"
+
+msgid "Text tried against scanning packs"
+msgstr "Tekst isproban s paketima za skeniranje"

@@ -18,6 +18,10 @@ between restarts (a shared volume). Empty `LANGUAGE_PACK_DIR` turns language pac
 
 ## Installing and removing
 
+Superusers can also import a pack on the *Packages* page: the file is tested first, and is then
+imported under a name you choose. *Look up a text* shows which pack translates a text. See
+[Pack files](pack-files.md).
+
 In the admin module:
 
 ```

@@ -28,6 +28,8 @@ class InstalledPack:
     made_for: str
     sha256: str
     installed_at: str = ""
+    # Whether the signed file it came from is kept, so it can be exported (T42)
+    exportable: bool = False
 
     @property
     def installed(self) -> datetime | None:
@@ -69,19 +71,22 @@ class KindStatus:
 
 
 def _language_packs(directory) -> list[InstalledPack]:
-    from .language_packs import installed
+    from .language_packs import installed, original_file
     return [InstalledPack(code=p["language"], name=p["name"], version=p["version"],
                           made_for=p["made_for"], sha256=p["sha256"],
-                          installed_at=p.get("installed_at", ""))
+                          installed_at=p.get("installed_at", ""),
+                          exportable=original_file(directory, p["language"]) is not None)
             for p in installed(directory)]
 
 
 def _scan_packs(_directory) -> list[InstalledPack]:
     from .admin.adminapp.models.scan_packs import ScanPack
+    with_file = set(ScanPack.objects.filter(file__isnull=False).values_list("pk", flat=True))
     return [InstalledPack(code=p.identifier, name=p.name, version=p.version,
                           made_for=p.made_for, sha256=p.sha256,
-                          installed_at=p.installed_at.isoformat())
-            for p in ScanPack.objects.all()]
+                          installed_at=p.installed_at.isoformat(),
+                          exportable=p.identifier in with_file)
+            for p in ScanPack.objects.defer("file")]
 
 
 KINDS: tuple[PackKind, ...] = (
@@ -93,7 +98,7 @@ KINDS: tuple[PackKind, ...] = (
         directory_setting="LANGUAGE_PACK_DIR",
         keys_setting="LANGUAGE_PACK_PUBLIC_KEYS",
         list_installed=_language_packs,
-        install_command="django-admin language_pack install FILE",
+        install_command="django-admin language_pack install FILE [--name NAME]",
         other_version_note=_("Texts added to OSdatascanner since are shown in English."),
     ),
     PackKind(
@@ -106,7 +111,7 @@ KINDS: tuple[PackKind, ...] = (
         directory_setting="",
         keys_setting="SCAN_PACK_PUBLIC_KEYS",
         list_installed=_scan_packs,
-        install_command="django-admin scan_pack install FILE",
+        install_command="django-admin scan_pack install FILE [--name NAME]",
     ),
 )
 
