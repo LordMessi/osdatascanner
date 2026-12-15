@@ -1,0 +1,40 @@
+{
+  "id": "fi-health",
+  "name": "Finland: health words",
+  "description": "Words that often appear in information about a person's health (illnesses, diagnoses, treatment, pregnancy, disability, addiction), in Finnish and Swedish. A word alone doesn't show whose health it is, so findings need to be checked by hand.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:diabe\\w*|sokeritau\\w*|epilep\\w*|masennu\\w*|masentu\\w*|skitsofren\\w*|dementi\\w*|muistisairau\\w*|alzheimer\\w*|parkinson\\w*|ms-tau\\w*|astm\\w*|autis\\w*|adhd\\b|hiv\\b|hepatiit\\w*|tuberkuloo\\w*|syöp\\w*|syövän\\w*|rintasyö\\w*|keuhkosyö\\w*|eturauhassyö\\w*|leukemi\\w*|kasvain\\w*|kasvaim\\w*|solunsalpaa\\w*|onkolog\\w*|sydäninfarkt\\w*|sydänkohtau\\w*|aivoinfarkt\\w*|aivohalvau\\w*|psykiatri\\w*|psykoterapi\\w*|työuupum\\w*|päihderiippuvu\\w*|päihdeongelm\\w*|alkoholism\\w*|raskaus\\w*|raskaud\\w*|raskaana)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:vammai\\w*|kehitysvamm\\w*|allergi\\w*|migreeni\\w*|välilevy\\w*|diagnosoi\\w*|potilaskertomu\\w*|sairauskertomu\\w*|epikriisi\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:diabet\\w*|epilep\\w*|depression\\w*|deprimerad\\w*|schizofren\\w*|demens\\w*|alzheimer\\w*|parkinson\\w*|multipel\\s+skleros|astma\\w*|autis\\w*|adhd\\b|hiv\\b|hepatit\\w*|tuberkulos|cancer\\w*|bröstcancer\\w*|lungcancer\\w*|prostatacancer\\w*|leukemi\\w*|tumör\\w*|cytostatika|cellgift\\w*|onkolog\\w*|hjärtinfarkt\\w*|stroke|psykiatri\\w*|psykoterapi\\w*|utbränd\\w*|utmattningssyndrom\\w*|alkoholmissbruk\\w*|drogmissbruk\\w*|alkoholism\\w*|gravid\\w*|funktionsnedsättning\\w*|funktionshinder\\w*|allergi\\w*|migrän\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:diskbråck\\w*|diagnostiserad\\w*|testade?\\s+positiv|patientjournal\\w*|journalanteckning\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Hänellä todettiin syöpä viime vuonna.",
+      "Hon fick diagnosen bröstcancer i fjol."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "He syövät lounasta kello yksitoista.",
+      "Vi gratulerar till examen."
+    ]
+  }
+}

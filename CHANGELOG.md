@@ -4,6 +4,16 @@
 
 ### New in this release
 
+- Two new rule categories, **health** and **absence**, and two new rules in each of the 18
+  country scanning packs (version 1.1.0): health words (illnesses, diagnoses, treatment,
+  pregnancy, disability, addiction) and absence words (sick leave, sick notes, parental and
+  unpaid leave, work accidents) in the country's languages, 16 languages in all. Words that
+  also have an everyday meaning are left out or only matched in a longer phrase; findings still
+  need checking by hand.
+  - **Note that**: no migration is needed; the categories are created when a pack that uses
+    them is installed. Installed country packs get the new rules with `scan_pack install
+    <file> --replace`, and scanner jobs that chose a whole pack get them automatically.
+
 - The Denmark scanning pack (version 1.1.0) adds a rule for Danish bank account numbers: a
   four-digit reg.nr. and a 6–10-digit account number, reported only when a word such as "konto"
   or "reg.nr." is close by, since these numbers have no check digit.

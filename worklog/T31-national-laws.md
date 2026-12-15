@@ -105,6 +105,50 @@ official text before a rule relies on it.
 | German health words | ICD-10-GM (BfArM) | Official work (UrhG § 5(2)); may be copied and distributed **unchanged** (§ 62) with BfArM's source text (§ 63); no advertising | **Possibly:** ship the unchanged file with the source text and build the word list from it when loading; needs a legal check |
 | Finnish health words | FinMeSH (Duodecim) | Not found | Unknown |
 
+## Health and absence word lists in the country packs (2026-12-15)
+
+The user asked for health and absence word lists in every country scanning pack, with a new
+rule category for each ("Go on with the Health word lists. Absense word lists, and add them one
+by one to each language pack. Create a new type for Health and another for Absense.").
+
+- **Categories:** `health` and `absence` (next to the existing `sick_leave`), in
+  `RuleCategory.name_desc_map` and in the categories a pack may use. No migration: the rows are
+  made when a pack that uses them is installed. Names translated into all ten shipped UI
+  languages.
+- **Rules:** `<cc>-health` and `<cc>-absence` in all 18 country packs (version 1.1.0); each is an
+  `or` of regular expressions (at most 500 characters each), case-insensitive, matched at the
+  start of a word with any ending. 16 languages: de, nl, fr, sv, nb, fi, pl, cs, sk, hu, it, es,
+  lt, hr, sl, bg. Belgium uses Dutch, French and German; Luxembourg French and German; Finland
+  Finnish and Swedish.
+- **Source and licence:** the words were written by hand from general vocabulary, so no
+  licensed list (MeSH, ICD-10 translations) is copied and nothing needs attribution. The
+  licensed lists in the table above remain an option for longer lists later.
+- **Pitfalls found while writing them** (each is a `no_match` sample in its rule, or the word
+  is only matched in a longer phrase):
+
+| Language | Left out or only in a phrase | Why |
+|---|---|---|
+| German | Sucht, Krebs alone, Diagnose, Abwesenheit | "er sucht" (searches); Krebs is a common surname; Diagnose is also technical; out-of-office replies |
+| Dutch | diagnose, handicap alone | technical; golf |
+| French | enceinte, diagnostic | also an enclosure or a loudspeaker; technical |
+| Swedish | frånvaro alone, beroende alone | out-of-office replies; also "depending on" |
+| Norwegian | slag alone, avhengig alone | also "kind, blow"; "depending on" |
+| Finnish | syö- alone, raskas, raskauttava | syövät = "they eat"; heavy; aggravating |
+| Polish | rak alone, guz, udarowy | rakieta (rocket); guzik (button); hammer drill |
+| Czech, Slovak | závislost(ь) alone | also "dependency" in IT texts |
+| Hungarian | rák alone, terhes alone, függőség alone | rákerül ("gets onto"); "burdensome"; "dependency" |
+| Italian | disabilit- alone, malattia alone, aspettativa alone | disabilitare ("switch off"); too general; "expectation" |
+| Spanish | embaraz- alone, minusvalía | embarazoso ("embarrassing"); capital loss |
+| Lithuanian | vėžlys, negali, cukrinis alone | turtle; "cannot"; sugar beet |
+| Croatian | rak alone, ovisnost alone, trud-, doznaka | "dependency"; trud = effort; a money transfer |
+| Slovenian | rak alone, odvisnost alone, invalid alone | "dependency"; English "invalid" in system messages |
+| Bulgarian | рак alone, увреждане alone | only "рак на …"; also damage to property |
+
+- **Limits:** a word alone doesn't show whose health or absence it is, so findings need checking
+  by hand; combining a word rule with an ID number or name rule in one scanner job finds the
+  documents that matter most. Not checked by a native speaker yet: a review per language would
+  catch missing common words and more double meanings.
+
 ## What a rule needs per country
 
 1. **National ID number** — format and check digit (that is what the CPR rule does for Denmark),
@@ -232,8 +276,11 @@ No challenge was bypassed and no unofficial copy was used instead.
    ~~Poland~~ (PESEL lists, CC0) and ~~Germany~~ (city lists of newborns' first names only,
    CC0/DL-Zero/CC BY; no surnames) checked 2026-12-15. **Netherlands: no open list** —
    Meertens name banks need permission; ask them if Dutch names matter.
-4. Health and other sensitive words per language with a licence that allows reuse (MeSH
-   translations per language; check NLM's terms for Swedish MeSH first).
+4. ~~Health and absence words per language~~ — done 2026-12-15: hand-written lists in all 18
+   country packs (see "Health and absence word lists" above). Still open: longer lists from a
+   licensed source (MeSH translations; check NLM's terms for Swedish MeSH first), other
+   sensitive categories (religion, trade union, sexual orientation, criminal records) and a
+   native-speaker review per language.
 5. Address registers with open licences (Netherlands BAG, Finland DVV buildings, Norway
    Kartverket Matrikkel/adresser, Sweden Lantmäteriet — licences to check).
 6. Context words per ID number, per language — first list below, to be extended.

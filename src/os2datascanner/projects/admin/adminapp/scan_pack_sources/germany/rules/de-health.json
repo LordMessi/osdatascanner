@@ -1,0 +1,30 @@
+{
+  "id": "de-health",
+  "name": "Germany: health words",
+  "description": "Words that often appear in information about a person's health (illnesses, diagnoses, treatment, pregnancy, disability, addiction), in German. A word alone doesn't show whose health it is, so findings need to be checked by hand.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:erkrank\\w*|diabet\\w*|epilep\\w*|depressi\\w*|schizophren\\w*|demenz\\w*|alzheimer\\w*|parkinson\\w*|multiple\\s+sklerose|asthma\\w*|autis\\w*|adhs\\b|hiv\\b|hepatitis|tuberkulose|krebserkrank\\w*|krebsdiagnose\\w*|brustkrebs\\w*|lungenkrebs\\w*|darmkrebs\\w*|prostatakrebs\\w*|hautkrebs\\w*|leukämie\\w*|tumor\\w*|karzinom\\w*|chemotherapie\\w*|onkolog\\w*|herzinfarkt\\w*|schlaganfall\\w*|psychiatr\\w*|psychotherap\\w*|burn-?out|suchterkrank\\w*|alkoholabhängig\\w*|drogenabhängig\\w*|alkoholismus|schwanger\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:behinderung\\w*|schwerbehindert\\w*|allergi\\w*|migräne\\w*|bandscheibenvorfall\\w*|diagnostiziert\\w*|positiv\\s+getestet|arztbrief\\w*|krankenhausaufenthalt\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Bei ihr wurde Diabetes festgestellt."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Er sucht die Datei im Archiv."
+    ]
+  }
+}

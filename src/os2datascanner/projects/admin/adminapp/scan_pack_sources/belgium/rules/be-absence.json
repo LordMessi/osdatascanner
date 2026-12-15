@@ -1,0 +1,42 @@
+{
+  "id": "be-absence",
+  "name": "Belgium: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in Dutch, French and German. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:ziekmelding\\w*|ziekgemeld\\w*|ziek\\s+gemeld|ziekteverzuim\\w*|verzuim\\w*|arbeidsongeschikt\\w*|ziekteverlof\\w*|ziektewet\\w*|bedrijfsarts\\w*|arbodienst\\w*|re-?integratie\\w*|poortwachter\\w*|zwangerschapsverlof\\w*|bevallingsverlof\\w*|ouderschapsverlof\\w*|geboorteverlof\\w*|onbetaald\\s+verlof|calamiteitenverlof\\w*|zorgverlof\\w*|langdurig\\s+ziek\\w*|doktersverklaring\\w*|medische\\s+verklaring\\w*|arbeidsongeval\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:arr[êe]ts?\\s+(?:de\\s+)?travail|arr[êe]ts?\\s+maladie|cong[ée]s?\\s+maladie|cong[ée]s?\\s+(?:de\\s+)?maternit[ée]|cong[ée]s?\\s+(?:de\\s+)?paternit[ée]|cong[ée]s?\\s+parental\\w*|cong[ée]s?\\s+sans\\s+solde|absences?\\s+pour\\s+maladie|absente?s?\\s+pour\\s+maladie|certificats?\\s+m[ée]dica\\w*|indemnit[ée]s\\s+journali[èe]res|m[ée]decine?\\s+du\\s+travail|visite\\s+de\\s+reprise|mi-?temps\\s+th[ée]rapeutique|accidents?\\s+du\\s+travail|absent[ée]isme|longue\\s+maladie|incapacit[ée]\\s+de\\s+travail|invalidit[ée])"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:krankmeldung\\w*|krankgemeldet\\w*|krank\\s+gemeldet|krankschreibung\\w*|krankgeschrieben\\w*|krank\\s+geschrieben|arbeitsunfähig\\w*|au-bescheinigung\\w*|krankheitsbedingt\\w*|wegen\\s+krankheit|fehlzeit\\w*|krankenstand\\w*|attest(?:e|s)?\\b|krankengeld\\w*|wiedereingliederung\\w*|eingliederungsmanagement\\w*|bem-gespräch\\w*|mutterschutz\\w*|mutterschaftsurlaub\\w*|elternzeit\\w*|sonderurlaub\\w*|unbezahlte[nmr]?\\s+urlaub\\w*|kuraufenthalt\\w*|reha-?maßnahme\\w*|reha-?klinik\\w*|arbeitsunfall\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:langzeitkrank\\w*|betriebsarzt\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Jan heeft zich vandaag ziek gemeld.",
+      "Elle est en arrêt maladie jusqu'au 12 mai.",
+      "Herr Weber ist seit Montag krankgeschrieben."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Het verslag van de vergadering staat online.",
+      "Les congés annuels commencent en juillet.",
+      "Abwesenheitsnotiz: Ich bin ab Montag wieder im Büro."
+    ]
+  }
+}

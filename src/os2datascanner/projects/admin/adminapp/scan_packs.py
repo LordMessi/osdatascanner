@@ -61,7 +61,7 @@ NESTED_QUANTIFIER = re.compile(r"\((?:[^()\\]|\\.)*[+*](?:[^()\\]|\\.)*\)[+*{]")
 WORST_CASE_TEXTS = ("a" * 3000 + "!", "1" * 3000 + "x", "1 " * 1500 + "x",
                     "1-" * 1500 + "x", " " * 3000 + "x", "A1" * 1500 + "!")
 CHECK_TIMEOUT_SECONDS = 1.0
-CATEGORIES = ("number_id", "names", "addresses", "sick_leave")
+CATEGORIES = ("number_id", "names", "addresses", "sick_leave", "health", "absence")
 
 # Packs that come with OSdatascanner (T41): installed and updated by migrate, trusted like the
 # rest of the release, so they need no signature and may use any rule type.

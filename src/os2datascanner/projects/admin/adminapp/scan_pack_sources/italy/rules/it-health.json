@@ -1,0 +1,30 @@
+{
+  "id": "it-health",
+  "name": "Italy: health words",
+  "description": "Words that often appear in information about a person's health (illnesses, diagnoses, treatment, pregnancy, disability, addiction), in Italian. A word alone doesn't show whose health it is, so findings need to be checked by hand.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:diabet\\w*|epiless\\w*|epilett\\w*|depress\\w*|schizofren\\w*|demenz\\w*|alzheimer\\w*|parkinson\\w*|sclerosi\\s+multipla|asma\\b|asmatic\\w*|autism\\w*|autistic\\w*|adhd\\b|hiv\\b|sieropositiv\\w*|epatite|tubercolosi|tumor\\w*|cancro\\w*|carcinom\\w*|leucemi\\w*|chemioterapi\\w*|oncolog\\w*|infarto|ictus|psichiatr\\w*|psicoterap\\w*|burn-?out|tossicodipend\\w*|alcolism\\w*|dipendenz\\w*\\s+da\\s+(?:alcol|droghe|sostanze)|gravidanz\\w*|incinta|disabilità|invalidit\\w*|handicap\\w*|allergi\\w*|emicrania)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:ernia\\s+del\\s+disco|diagnosticat\\w*|cartella\\s+clinica|referto\\w*|positiv\\w*\\s+al\\s+(?:test|tampone|covid))"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Al paziente è stato diagnosticato il diabete."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "È possibile disabilitare la funzione."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "it-absence",
+  "name": "Italy: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in Italian. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "regex",
+    "expression": "(?i)\\b(?:certificato\\s+(?:medico|di\\s+malattia)|assenz\\w*\\s+per\\s+malattia|in\\s+malattia|congedo\\s+(?:per\\s+)?malattia|congedo\\s+(?:di\\s+)?maternità|congedo\\s+(?:di\\s+)?paternità|congedo\\s+parentale|aspettativa\\s+(?:non\\s+retribuita|per\\s+motivi)\\w*|permess\\w*\\s+(?:legge\\s+)?104|indennità\\s+di\\s+malattia|visita\\s+fiscale|medico\\s+competente|infortuni\\w*\\s+sul\\s+lavoro|assenteism\\w*|periodo\\s+di\\s+comporto|inidoneit\\w*)"
+  },
+  "samples": {
+    "match": [
+      "La collega è in congedo di maternità."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "La riunione è spostata a venerdì."
+    ]
+  }
+}

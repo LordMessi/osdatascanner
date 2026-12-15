@@ -1,0 +1,30 @@
+{
+  "id": "bg-health",
+  "name": "Bulgaria: health words",
+  "description": "Words that often appear in information about a person's health (illnesses, diagnoses, treatment, pregnancy, disability, addiction), in Bulgarian. A word alone doesn't show whose health it is, so findings need to be checked by hand.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:диабет\\w*|епилепси\\w*|депреси\\w*|шизофрени\\w*|деменци\\w*|алцхаймер\\w*|паркинсон\\w*|множествена\\s+склероза|астм\\w*|аутиз\\w*|аутист\\w*|хив\\b|хепатит\\w*|туберкулоз\\w*|рак\\s+на\\s+\\w+|онкологичн\\w*|тумор\\w*|карцином\\w*|левкеми\\w*|химиотерапи\\w*|онколог\\w*|инфаркт\\w*|инсулт\\w*|психиатр\\w*|психотерапи\\w*|професионално\\s+прегаряне|зависимост\\w*\\s+от\\s+(?:алкохол|наркотиц)\\w*|алкохолизъм|алкохолик\\w*|бременн\\w*|хора\\s+с\\s+увреждания|инвалидност\\w*|алерги\\w*|мигрена\\w*|дискова\\s+херния)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:диагностициран\\w*|медицинск\\w*\\s+документаци\\w*|епикриза\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Пациентът е с диагноза захарен диабет."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Срещата е в петък."
+    ]
+  }
+}

@@ -350,6 +350,22 @@ msgid "Rules for finding messages about sick leave."
 msgstr "Regels voor het vinden van berichten over ziekmeldingen."
 
 #: adminapp/models/rules.py
+msgid "health"
+msgstr "gezondheid"
+
+#: adminapp/models/rules.py
+msgid "Rules for finding information about a person's health."
+msgstr "Regels voor het vinden van informatie over iemands gezondheid."
+
+#: adminapp/models/rules.py
+msgid "absence"
+msgstr "afwezigheid"
+
+#: adminapp/models/rules.py
+msgid "Rules for finding messages about absence from work."
+msgstr "Regels voor het vinden van berichten over afwezigheid op het werk."
+
+#: adminapp/models/rules.py
 msgid "SBSYS"
 msgstr "SBSYS"
 

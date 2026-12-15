@@ -1,0 +1,21 @@
+{
+  "id": "pl-absence",
+  "name": "Poland: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in Polish. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "regex",
+    "expression": "(?i)\\b(?:zwolnieni\\w*\\s+lekarsk\\w*|e-?zwolnieni\\w*|zwolnieni\\w*\\s+chorobow\\w*|zasił\\w*\\s+chorobow\\w*|niezdolnoś\\w*\\s+do\\s+pracy|urlop\\w*\\s+macierzyńsk\\w*|urlop\\w*\\s+ojcowsk\\w*|urlop\\w*\\s+rodzicielsk\\w*|urlop\\w*\\s+wychowawcz\\w*|urlop\\w*\\s+bezpłatn\\w*|nieobecnoś\\w*|absencj\\w*|świadczeni\\w*\\s+rehabilitacyjn\\w*|medycyn\\w*\\s+pracy|wypad\\w*\\s+przy\\s+pracy|opiek\\w*\\s+nad\\s+chor\\w*)"
+  },
+  "samples": {
+    "match": [
+      "Pracownik przyniósł zwolnienie lekarskie."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Spotkanie przeniesiono na piątek."
+    ]
+  }
+}

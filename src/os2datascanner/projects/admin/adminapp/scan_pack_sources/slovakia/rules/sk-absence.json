@@ -1,0 +1,21 @@
+{
+  "id": "sk-absence",
+  "name": "Slovakia: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in Slovak. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "regex",
+    "expression": "(?i)\\b(?:práceneschopn\\w*|pracovn\\w*\\s+neschopnos\\w*|nemocensk\\w*|matersk\\w*\\s+dovolenk\\w*|rodičovsk\\w*\\s+dovolenk\\w*|otcovsk\\w*\\s+dovolenk\\w*|neplaten\\w*\\s+voľn\\w*|ošetrovn\\w*|absenci\\w*|neprítomnos\\w*|pracovn\\w*\\s+úraz\\w*|pracovn\\w*\\s+zdravotn\\w*\\s+služb\\w*|lekársk\\w*\\s+potvrden\\w*|dlhodob\\w*\\s+chor\\w*)"
+  },
+  "samples": {
+    "match": [
+      "Kolegyňa je na materskej dovolenke."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Projekt sa končí v júni."
+    ]
+  }
+}

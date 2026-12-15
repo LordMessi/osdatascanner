@@ -1,0 +1,40 @@
+{
+  "id": "lu-health",
+  "name": "Luxembourg: health words",
+  "description": "Words that often appear in information about a person's health (illnesses, diagnoses, treatment, pregnancy, disability, addiction), in French and German. A word alone doesn't show whose health it is, so findings need to be checked by hand.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:diab[eè]t\\w*|[ée]pilep\\w*|d[ée]press\\w*|schizophr\\w*|d[ée]mence\\w*|alzheimer\\w*|parkinson\\w*|scl[ée]rose\\s+en\\s+plaques|asthm\\w*|autis\\w*|tdah\\b|vih\\b|s[ée]ropositi\\w*|h[ée]patite\\w*|tuberculose|cancer\\w*|leuc[ée]mie\\w*|tumeur\\w*|carcinome\\w*|chimioth[ée]rapie\\w*|oncolog\\w*|infarctus|avc\\b|accident\\s+vasculaire|psychiatr\\w*|psychoth[ée]rap\\w*|burn-?out|addiction\\w*|alcoolisme|toxicomanie\\w*|grossesse\\w*|handicap\\w*|allergi\\w*|migraine\\w*|hernie\\s+discale|diagnostiqu[ée]\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:test[ée]e?s?\\s+positi\\w*|dossier\\s+m[ée]dical|traitement\\s+m[ée]dical)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:erkrank\\w*|diabet\\w*|epilep\\w*|depressi\\w*|schizophren\\w*|demenz\\w*|alzheimer\\w*|parkinson\\w*|multiple\\s+sklerose|asthma\\w*|autis\\w*|adhs\\b|hiv\\b|hepatitis|tuberkulose|krebserkrank\\w*|krebsdiagnose\\w*|brustkrebs\\w*|lungenkrebs\\w*|darmkrebs\\w*|prostatakrebs\\w*|hautkrebs\\w*|leukämie\\w*|tumor\\w*|karzinom\\w*|chemotherapie\\w*|onkolog\\w*|herzinfarkt\\w*|schlaganfall\\w*|psychiatr\\w*|psychotherap\\w*|burn-?out|suchterkrank\\w*|alkoholabhängig\\w*|drogenabhängig\\w*|alkoholismus|schwanger\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:behinderung\\w*|schwerbehindert\\w*|allergi\\w*|migräne\\w*|bandscheibenvorfall\\w*|diagnostiziert\\w*|positiv\\s+getestet|arztbrief\\w*|krankenhausaufenthalt\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Il suit une chimiothérapie depuis mars.",
+      "Bei ihr wurde Diabetes festgestellt."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "L'enceinte du château est fermée.",
+      "Er sucht die Datei im Archiv."
+    ]
+  }
+}

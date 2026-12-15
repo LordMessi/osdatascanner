@@ -1,0 +1,30 @@
+{
+  "id": "hu-health",
+  "name": "Hungary: health words",
+  "description": "Words that often appear in information about a person's health (illnesses, diagnoses, treatment, pregnancy, disability, addiction), in Hungarian. A word alone doesn't show whose health it is, so findings need to be checked by hand.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:cukorbeteg\\w*|diabét\\w*|epilepszi\\w*|depresszi\\w*|skizofrén\\w*|demenci\\w*|alzheimer\\w*|parkinson\\w*|sclerosis\\s+multiplex|asztm\\w*|autizmus\\w*|autist\\w*|adhd\\b|hiv\\b|hepatitis\\w*|májgyulladás\\w*|tuberkulózis\\w*|tbc\\b|rákos\\w*|rákbeteg\\w*|daganat\\w*|(?:mell|tüdő|vastagbél|prosztata|bőr)rák\\w*|leukémi\\w*|kemoterápi\\w*|onkológi\\w*|infarktus\\w*|szívroham\\w*|stroke\\w*|agyvérzés\\w*|pszichiátri\\w*|pszichoterápi\\w*|kiégés\\w*|alkoholizmus\\w*|szenvedélybeteg\\w*|terhesség\\w*|várandós\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:fogyatékos\\w*|megváltozott\\s+munkaképesség\\w*|allergi\\w*|migrén\\w*|porckorongsérv\\w*|diagnosztizál\\w*|kórlap\\w*|zárójelentés\\w*|orvosi\\s+(?:lelet|dokumentáció)\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Tavaly cukorbetegséget állapítottak meg nála."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "A könyv rákerül a polcra."
+    ]
+  }
+}

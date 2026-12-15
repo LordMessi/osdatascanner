@@ -1,0 +1,21 @@
+{
+  "id": "bg-absence",
+  "name": "Bulgaria: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in Bulgarian. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "regex",
+    "expression": "(?i)\\b(?:болнич\\w*|неработоспособност\\w*|майчинств\\w*|отпуск\\w*\\s+за\\s+бременност\\w*|отпуск\\w*\\s+за\\s+отглеждане|неплатен\\w*\\s+отпуск\\w*|отпуск\\w*\\s+поради\\s+болест|трудов\\w*\\s+злополук\\w*|телк\\b|лкк\\b|трудова\\s+медицина|отсъстви\\w*|медицинск\\w*\\s+удостоверени\\w*)"
+  },
+  "samples": {
+    "match": [
+      "Колегата е в болничен до петък."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Проектът приключва през юни."
+    ]
+  }
+}

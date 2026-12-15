@@ -83,13 +83,23 @@ class TestTheNationalPacks:
     def test_there_is_a_pack_per_researched_country(self):
         assert len(ALL_PACKS) == 18
 
+    @pytest.mark.parametrize("pack", ALL_PACKS)
+    def test_every_national_pack_has_health_and_absence_words(self, pack):
+        categories = {}
+        for path in (SOURCES / pack / "rules").glob("*.json"):
+            rule = json.loads(path.read_text(encoding="utf-8"))
+            for category in rule["categories"]:
+                categories.setdefault(category, []).append(rule["id"])
+        assert len(categories.get("health", [])) == 1
+        assert len(categories.get("absence", [])) == 1
+
 
 @pytest.mark.django_db
 class TestInstalling:
 
     def test_install_creates_system_rules_owned_by_the_pack_and_audits(self, tmp_path, key):
         run("install", build(tmp_path, key))
-        rule = Rule.objects.get(scan_pack_id="sweden")
+        rule = Rule.objects.get(scan_pack_id="sweden", scan_pack_rule="se-personnummer")
         assert rule.organization is None
         assert rule.name == "Sweden: personnummer"
         assert rule.make_engine2_rule().type_label == "checked-id"
@@ -98,13 +108,13 @@ class TestInstalling:
 
     def test_reinstalling_needs_replace_and_keeps_the_same_rule_rows(self, tmp_path, key):
         run("install", build(tmp_path, key))
-        pk = Rule.objects.get(scan_pack_id="sweden").pk
+        pk = Rule.objects.get(scan_pack_id="sweden", scan_pack_rule="se-personnummer").pk
         newer = build(tmp_path, key, change=edit_rule(
                 "se-personnummer", lambda o: o.update(description="Changed.")))
         with pytest.raises(CommandError, match="replace it explicitly"):
             run("install", newer)
         run("install", newer, "--replace")
-        rule = Rule.objects.get(scan_pack_id="sweden")
+        rule = Rule.objects.get(scan_pack_id="sweden", scan_pack_rule="se-personnummer")
         assert (rule.pk, rule.description) == (pk, "Changed.")
         assert AuditEvent.objects.filter(action="scan_pack.replaced").exists()
 
@@ -168,7 +178,7 @@ class TestSwitchingOn:
             self, tmp_path, key, test_org):
         run("install", build(tmp_path, key))
         run("enable", "sweden", "--organization", test_org.uuid)
-        rule = Rule.objects.get(scan_pack_id="sweden")
+        rule = Rule.objects.get(scan_pack_id="sweden", scan_pack_rule="se-personnummer")
         rule.organizations.add(test_org)
         Scanner.objects.create(name="Swedish files", organization=test_org, rule=rule)
         with pytest.raises(CommandError, match="Swedish files"):
@@ -180,7 +190,7 @@ class TestSwitchingOn:
     def test_switching_off_disconnects_the_rules(self, tmp_path, key, test_org):
         run("install", build(tmp_path, key))
         run("enable", "sweden", "--organization", test_org.uuid)
-        rule = Rule.objects.get(scan_pack_id="sweden")
+        rule = Rule.objects.get(scan_pack_id="sweden", scan_pack_rule="se-personnummer")
         rule.organizations.add(test_org)
         run("disable", "sweden", "--organization", test_org.uuid)
         assert not rule.organizations.filter(pk=test_org.pk).exists()
@@ -245,7 +255,7 @@ class TestTheScanningPacksScreen:
             self, client, user_admin, test_org, installed):
         client.force_login(user_admin)
         self.post(client, test_org, "enable")
-        rule = Rule.objects.get(scan_pack=installed)
+        rule = Rule.objects.get(scan_pack=installed, scan_pack_rule="se-personnummer")
         rule.organizations.add(test_org)
         Scanner.objects.create(name="Swedish files", organization=test_org, rule=rule)
         response = self.post(client, test_org, "disable")
@@ -323,3 +333,15 @@ def test_rule_category_names_follow_the_language_of_the_request():
         assert str(category) == "number ID"
     with translation.override("da"):
         assert str(category) == "identifikationsnummer"
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("identifier,danish", [("health", "helbred"), ("absence", "fravær")])
+def test_health_and_absence_are_categories_packs_may_use(identifier, danish):
+    from django.utils import translation
+    from ..models.rules import RuleCategory
+    assert identifier in scan_packs.CATEGORIES
+    category = RuleCategory(identifier=identifier)
+    with translation.override("da"):
+        assert str(category) == danish
+        assert category.description != RuleCategory(identifier="unknown").description

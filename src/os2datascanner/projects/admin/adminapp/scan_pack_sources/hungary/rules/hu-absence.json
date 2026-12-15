@@ -1,0 +1,21 @@
+{
+  "id": "hu-absence",
+  "name": "Hungary: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in Hungarian. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "regex",
+    "expression": "(?i)\\b(?:betegszabadság\\w*|táppénz\\w*|keresőképtelen\\w*|orvosi\\s+igazolás\\w*|szülési\\s+szabadság\\w*|gyed\\b|gyes\\b|csed\\b|fizetés\\s+nélküli\\s+szabadság\\w*|apasági\\s+szabadság\\w*|távollét\\w*|hiányzás\\w*|üzemorvos\\w*|foglalkozás-?egészségügy\\w*|munkabaleset\\w*|beteg\\s+gyermek\\w*\\s+ápolás\\w*|tartós\\s+betegség\\w*)"
+  },
+  "samples": {
+    "match": [
+      "Holnapig betegszabadságon vagyok."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Az értekezlet pénteken lesz."
+    ]
+  }
+}

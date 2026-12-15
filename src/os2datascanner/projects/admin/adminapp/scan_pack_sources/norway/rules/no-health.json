@@ -1,0 +1,30 @@
+{
+  "id": "no-health",
+  "name": "Norway: health words",
+  "description": "Words that often appear in information about a person's health (illnesses, diagnoses, treatment, pregnancy, disability, addiction), in Norwegian. A word alone doesn't show whose health it is, so findings need to be checked by hand.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:diabet\\w*|epilep\\w*|depresjon\\w*|deprimert\\w*|schizofren\\w*|demens\\w*|alzheimer\\w*|parkinson\\w*|multippel\\s+sklerose|astma\\w*|autis\\w*|adhd\\b|hiv\\b|hepatitt\\w*|tuberkulose|kreft\\w*|brystkreft\\w*|lungekreft\\w*|prostatakreft\\w*|tarmkreft\\w*|leukemi\\w*|svulst\\w*|tumor\\w*|cellegift\\w*|kjemoterapi\\w*|onkolog\\w*|hjerteinfarkt\\w*|hjerneslag\\w*|psykiatri\\w*|psykoterapi\\w*|utbrent\\w*|rusmisbruk\\w*|alkoholmisbruk\\w*|alkoholisme|rusavhengig\\w*|gravid\\w*|funksjonsnedsettelse\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:nedsatt\\s+funksjonsevne|allergi\\w*|migrene\\w*|prolaps\\w*|testet\\s+positiv|diagnostisert\\w*|pasientjournal\\w*|epikrise\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Han har hatt epilepsi siden barndommen."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Vi feirer jul på kontoret."
+    ]
+  }
+}

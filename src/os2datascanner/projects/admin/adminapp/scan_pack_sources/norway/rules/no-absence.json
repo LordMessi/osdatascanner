@@ -1,0 +1,21 @@
+{
+  "id": "no-absence",
+  "name": "Norway: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in Norwegian. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "regex",
+    "expression": "(?i)\\b(?:sykmeld\\w*|sykemeld\\w*|egenmeld\\w*|sykefravær\\w*|sykepenger\\w*|sykt?\\s+barn|legeerklæring\\w*|foreldrepermisjon\\w*|fødselspermisjon\\w*|pappaperm\\w*|permisjon\\w*|arbeidsavklaringspenger|oppfølgingsplan\\w*|dialogmøte\\w*|bedriftshelsetjeneste\\w*|yrkesskade\\w*|arbeidsulykke\\w*|uføretrygd\\w*)"
+  },
+  "samples": {
+    "match": [
+      "Hun er sykmeldt ut uka."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Møtet er flyttet til fredag."
+    ]
+  }
+}

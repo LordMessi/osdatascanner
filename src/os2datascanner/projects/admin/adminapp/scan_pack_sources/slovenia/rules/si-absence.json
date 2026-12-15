@@ -1,0 +1,21 @@
+{
+  "id": "si-absence",
+  "name": "Slovenia: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in Slovenian. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "regex",
+    "expression": "(?i)\\b(?:bolnišk(?:a|e|i|o|ega|em|ih)\\b|bolniški\\s+stalež\\w*|začasn\\w*\\s+nezmožnost\\w*|porodniš\\w*\\s+dopust\\w*|starševsk\\w*\\s+dopust\\w*|očetovsk\\w*\\s+dopust\\w*|neplačan\\w*\\s+dopust\\w*|odsotnost\\w*|nega\\s+otroka|nega\\s+družinskega\\s+člana|poškodb\\w*\\s+pri\\s+delu|medicin\\w*\\s+dela|zdravnišk\\w*\\s+potrdil\\w*)"
+  },
+  "samples": {
+    "match": [
+      "Sodelavka je na bolniški do petka."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Projekt se zaključi junija."
+    ]
+  }
+}

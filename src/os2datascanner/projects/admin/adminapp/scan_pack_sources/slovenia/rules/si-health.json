@@ -1,0 +1,30 @@
+{
+  "id": "si-health",
+  "name": "Slovenia: health words",
+  "description": "Words that often appear in information about a person's health (illnesses, diagnoses, treatment, pregnancy, disability, addiction), in Slovenian. A word alone doesn't show whose health it is, so findings need to be checked by hand.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:diabet\\w*|sladkorn\\w*\\s+bolez\\w*|epilepsij\\w*|depresij\\w*|shizofrenij\\w*|demenc\\w*|alzheimer\\w*|parkinson\\w*|multipl\\w*\\s+skleroz\\w*|astm\\w*|avtiz\\w*|avtist\\w*|adhd\\b|hiv\\b|hepatitis\\w*|tuberkuloz\\w*|rak\\w*\\s+(?:dojke|pljuč|črevesja|prostate|kože)\\w*|karcinom\\w*|tumor\\w*|levkemij\\w*|kemoterapij\\w*|onkolog\\w*|infarkt\\w*|možgansk\\w*\\s+kap\\w*|psihiatr\\w*|psihoterapij\\w*|izgorelost\\w*|odvisnost\\w*\\s+od\\s+(?:alkohol|drog)\\w*|alkoholiz\\w*|nosečnost\\w*|nosečn\\w*|invalidnost\\w*|invalidsk\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:alergij\\w*|migren\\w*|diskus\\s+hernij\\w*|diagnosticiran\\w*|zdravstven\\w*\\s+dokumentacij\\w*|odpustnic\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Pri njem so odkrili sladkorno bolezen."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Sestanek bo v petek."
+    ]
+  }
+}

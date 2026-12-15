@@ -348,6 +348,22 @@ msgid "Rules for finding messages about sick leave."
 msgstr "Pravila za pronalaženje poruka o bolovanju."
 
 #: adminapp/models/rules.py
+msgid "health"
+msgstr "zdravlje"
+
+#: adminapp/models/rules.py
+msgid "Rules for finding information about a person's health."
+msgstr "Pravila za pronalaženje podataka o zdravlju osobe."
+
+#: adminapp/models/rules.py
+msgid "absence"
+msgstr "odsutnost"
+
+#: adminapp/models/rules.py
+msgid "Rules for finding messages about absence from work."
+msgstr "Pravila za pronalaženje poruka o odsutnosti s posla."
+
+#: adminapp/models/rules.py
 msgid "SBSYS"
 msgstr "SBSYS"
 

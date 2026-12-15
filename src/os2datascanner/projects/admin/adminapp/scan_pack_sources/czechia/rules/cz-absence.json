@@ -1,0 +1,21 @@
+{
+  "id": "cz-absence",
+  "name": "Czechia: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in Czech. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "regex",
+    "expression": "(?i)\\b(?:pracovní\\w*\\s+neschopnost\\w*|neschopenk\\w*|nemocensk\\w*|mateřsk\\w*\\s+dovolen\\w*|rodičovsk\\w*\\s+dovolen\\w*|otcovsk\\w*\\s+poporodní\\w*|neplacen\\w*\\s+voln\\w*|ošetřovné\\w*|absenc\\w*|nepřítomnost\\w*|pracovní\\w*\\s+úraz\\w*|závodní\\w*\\s+lékař\\w*|pracovnělékařsk\\w*|lékařsk\\w*\\s+potvrzen\\w*|dlouhodob\\w*\\s+nemoc\\w*)"
+  },
+  "samples": {
+    "match": [
+      "Od pondělí je v pracovní neschopnosti."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Porada se přesouvá na pátek."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "es-absence",
+  "name": "Spain: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in Spanish. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "regex",
+    "expression": "(?i)\\b(?:baja\\s+(?:médica|laboral|por\\s+enfermedad)|parte\\s+de\\s+(?:baja|alta|confirmación)|incapacidad\\s+temporal|incapacidad\\s+permanente|permiso\\s+(?:de|por)\\s+(?:maternidad|paternidad|nacimiento|lactancia)|excedencia\\w*|permiso\\s+no\\s+retribuido|absentismo\\w*|ausencias?\\s+por\\s+enfermedad|certificado\\s+médico|médico\\s+del\\s+trabajo|accidente\\s+(?:de\\s+trabajo|laboral)|reincorporaci\\w*|vigilancia\\s+de\\s+la\\s+salud)"
+  },
+  "samples": {
+    "match": [
+      "Está de baja médica desde el lunes."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "La reunión se ha movido al viernes."
+    ]
+  }
+}

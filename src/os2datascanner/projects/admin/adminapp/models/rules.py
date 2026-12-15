@@ -41,6 +41,15 @@ class RuleCategory(models.Model):
             "name": gettext_noop("sick leave"),
             "description": gettext_noop("Rules for finding messages about sick leave.")
         },
+        "health": {
+            "name": gettext_noop("health"),
+            "description": gettext_noop("Rules for finding information about a person's "
+                                        "health.")
+        },
+        "absence": {
+            "name": gettext_noop("absence"),
+            "description": gettext_noop("Rules for finding messages about absence from work.")
+        },
         # Scanner types
         "sbsys": {
             "name": gettext_noop("SBSYS"),

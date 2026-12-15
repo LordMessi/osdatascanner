@@ -1,0 +1,30 @@
+{
+  "id": "lt-health",
+  "name": "Lithuania: health words",
+  "description": "Words that often appear in information about a person's health (illnesses, diagnoses, treatment, pregnancy, disability, addiction), in Lithuanian. A word alone doesn't show whose health it is, so findings need to be checked by hand.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:diabet\\w*|epilepsij\\w*|depresij\\w*|šizofrenij\\w*|demencij\\w*|alzheimer\\w*|parkinson\\w*|išsėtin\\w*\\s+skleroz\\w*|astm\\w*|autizm\\w*|autist\\w*|adhd\\b|hiv\\b|živ\\b|hepatit\\w*|tuberkulioz\\w*|vėž(?:ys|io|iu|iui|į)\\b|navik\\w*|leukemij\\w*|chemoterapij\\w*|onkolog\\w*|infarkt\\w*|insult\\w*|psichiatr\\w*|psichoterapij\\w*|perdegim\\w*|priklausomyb\\w*\\s+nuo\\s+(?:alkoholio|narkotik)\\w*|alkoholizm\\w*|nėštum\\w*|nėščia\\w*|neįgal\\w*|negali[aą]\\b|negalios\\b|alergij\\w*|migren\\w*|diagnozuot\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:medicinin\\w*\\s+dokument\\w*|ligos\\s+istorij\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Jam diagnozuotas cukrinis diabetas."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Vėžlys lėtai ėjo per kelią."
+    ]
+  }
+}

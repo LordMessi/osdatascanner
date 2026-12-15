@@ -2,14 +2,15 @@
 
 A scanning pack adds detection rules to OSdatascanner from a signed file, without a new image.
 A pack can hold many rules of different kinds (up to 50), for example everything needed for one
-country: its ID numbers today, and later its names, addresses or health terms. Packs are data,
+country: its ID numbers and its health and absence words today, and later its names or
+addresses. Packs are data,
 never code: a pack can only combine rule types that come with OSdatascanner.
 
 ## The country packs
 
 OSdatascanner comes with the sources of 18 packs, one per country, in
 `src/os2datascanner/projects/admin/adminapp/scan_pack_sources/`. So far they hold the country's
-ID numbers; new rules for a country are added to its pack as a new version, and an installed
+ID numbers (below) and, since version 1.1.0, health words and absence words; new rules for a country are added to its pack as a new version, and an installed
 pack is replaced in place, so scanner jobs keep their rules.
 
 | Pack | Rules so far |
@@ -36,6 +37,26 @@ Every rule checks the number's check digit(s) and, where the number holds one, i
 the algorithm the issuing authority publishes (sources are in each pack's `pack.json`). Numbers
 that carry no date and have a weak check (any 9- or 11-digit number passes by chance 1 time in
 10 or 11) are only reported next to a word that names them.
+
+### Health and absence words
+
+Every country pack also has two word-list rules in the country's languages (Belgium: Dutch,
+French and German; Luxembourg: French and German; Finland: Finnish and Swedish):
+
+- `<country>-health` (category **health**): words that often appear in information about a
+  person's health, such as illnesses, diagnoses, treatment, pregnancy, disability and addiction
+  (GDPR art. 9).
+- `<country>-absence` (category **absence**): words about absence from work, such as sick
+  leave, sick notes, parental and unpaid leave, work accidents and return-to-work meetings.
+  Out-of-office replies and holidays are left out on purpose.
+
+The words are matched case-insensitively at the start of a word, with any ending, so inflected
+forms are found too. Words that also have a harmless everyday meaning are left out or only
+matched in a longer phrase (for example German "sucht", Finnish "syövät", Hungarian "rákerül",
+Italian "disabilitare"); each rule's `no_match` samples hold such a word. A word alone doesn't
+show whose health or absence it is, so findings need to be checked by hand; combine the rules
+with an ID number or name rule in a scanner job to find the documents that matter most. The
+lists were written for these packs from general vocabulary, not copied from a licensed list.
 
 ## Built-in packs
 
@@ -131,7 +152,8 @@ file per rule in `rules/`:
 }
 ```
 
-`checked-id` runs the regular expression, takes the named group `id` (or the whole match) and
+`categories` are some of `number_id`, `names`, `addresses`, `sick_leave`, `health` and
+`absence`. `checked-id` runs the regular expression, takes the named group `id` (or the whole match) and
 reports it only if it passes the named check; the checks are listed in
 `engine2/rules/utilities/national_ids.py`. With `context_words`, one of the words must be
 within 50 characters (`context_distance`, at most 500).

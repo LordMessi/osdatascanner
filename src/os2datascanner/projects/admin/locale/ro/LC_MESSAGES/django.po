@@ -352,6 +352,22 @@ msgid "Rules for finding messages about sick leave."
 msgstr "Reguli pentru găsirea mesajelor despre concedii medicale."
 
 #: adminapp/models/rules.py
+msgid "health"
+msgstr "sănătate"
+
+#: adminapp/models/rules.py
+msgid "Rules for finding information about a person's health."
+msgstr "Reguli pentru găsirea informațiilor despre sănătatea unei persoane."
+
+#: adminapp/models/rules.py
+msgid "absence"
+msgstr "absență"
+
+#: adminapp/models/rules.py
+msgid "Rules for finding messages about absence from work."
+msgstr "Reguli pentru găsirea mesajelor despre absențe de la locul de muncă."
+
+#: adminapp/models/rules.py
 msgid "SBSYS"
 msgstr "SBSYS"
 

@@ -1,0 +1,21 @@
+{
+  "id": "se-absence",
+  "name": "Sweden: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in Swedish. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "regex",
+    "expression": "(?i)\\b(?:sjukskriv\\w*|sjukanmäl\\w*|sjukfrånvaro\\w*|sjukledig\\w*|sjukpenning\\w*|sjuklön\\w*|läkarintyg\\w*|föräldraledig\\w*|föräldrapenning\\w*|tjänstledig\\w*|vård\\s+av\\s+barn|vab(?:ba\\w*)?\\b|rehabiliteringsplan\\w*|rehabiliteringsmöte\\w*|företagshälsovård\\w*|arbetsskad\\w*|långtidssjuk\\w*|sjukersättning\\w*)"
+  },
+  "samples": {
+    "match": [
+      "Anna är sjukskriven hela veckan."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Kontoret är stängt under julen."
+    ]
+  }
+}

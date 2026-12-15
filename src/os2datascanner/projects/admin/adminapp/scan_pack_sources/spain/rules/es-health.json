@@ -1,0 +1,30 @@
+{
+  "id": "es-health",
+  "name": "Spain: health words",
+  "description": "Words that often appear in information about a person's health (illnesses, diagnoses, treatment, pregnancy, disability, addiction), in Spanish. A word alone doesn't show whose health it is, so findings need to be checked by hand.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:diabet\\w*|epileps\\w*|epiléptic\\w*|depresi\\w*|esquizofren\\w*|demencia\\w*|alzheimer\\w*|parkinson\\w*|esclerosis\\s+múltiple|asma\\b|asmátic\\w*|autism\\w*|autista\\w*|tdah\\b|vih\\b|seropositiv\\w*|hepatitis|tuberculosis|c[aá]ncer\\w*|tumor\\w*|carcinoma\\w*|leucemia|quimioterapia\\w*|oncolog\\w*|infarto\\w*|ictus|psiquiatr\\w*|psicoterap\\w*|burn-?out|drogodependen\\w*|alcoholism\\w*|adicci\\w*|embarazad\\w*|embarazos?\\b|discapacidad\\w*|alergi\\w*|migraña\\w*|hernia\\s+discal|diagnosticad\\w*|historia\\s+clínica)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:historial\\s+médico|informe\\s+médico|dio\\s+positivo)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Le diagnosticaron diabetes el año pasado."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Fue una situación embarazosa."
+    ]
+  }
+}

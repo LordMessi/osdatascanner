@@ -1,0 +1,30 @@
+{
+  "id": "sk-health",
+  "name": "Slovakia: health words",
+  "description": "Words that often appear in information about a person's health (illnesses, diagnoses, treatment, pregnancy, disability, addiction), in Slovak. A word alone doesn't show whose health it is, so findings need to be checked by hand.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:cukrovk\\w*|diabet\\w*|epilep\\w*|depres\\w*|schizofr\\w*|demenci\\w*|alzheimer\\w*|parkinson\\w*|skleróz\\w*\\s+multiplex|astm\\w*|autizm\\w*|autist\\w*|adhd\\b|hiv\\b|hepatitíd\\w*|žltačk\\w*|tuberkulóz\\w*|rakovin\\w*|nádor\\w*|leukémi\\w*|chemoterapi\\w*|onkol\\w*|infarkt\\w*|mozgov\\w*\\s+príhod\\w*|psychiatr\\w*|psychoterapi\\w*|vyhoren\\w*|závislos\\w*\\s+od\\s+(?:alkohol|drog)\\w*|alkoholizm\\w*|tehotens\\w*|tehotn\\w*|zdravotn\\w*\\s+postihnut\\w*|zdravotn\\w*\\s+znevýhodnen\\w*|alergi\\w*|migrén\\w*|diagnostikovan\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:zdravotn\\w*\\s+dokumentáci\\w*|lekársk\\w*\\s+správ\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Lekár mu diagnostikoval cukrovku."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Porada bude v piatok."
+    ]
+  }
+}

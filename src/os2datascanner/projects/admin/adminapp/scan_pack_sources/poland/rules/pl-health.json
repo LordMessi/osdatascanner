@@ -1,0 +1,30 @@
+{
+  "id": "pl-health",
+  "name": "Poland: health words",
+  "description": "Words that often appear in information about a person's health (illnesses, diagnoses, treatment, pregnancy, disability, addiction), in Polish. A word alone doesn't show whose health it is, so findings need to be checked by hand.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:cukrzyc\\w*|padaczk\\w*|epilep\\w*|depresj\\w*|schizofren\\w*|demencj\\w*|otępieni\\w*|alzheimer\\w*|parkinson\\w*|stwardnieni\\w*\\s+rozsian\\w*|astm\\w*|autyzm\\w*|autysty\\w*|adhd\\b|hiv\\b|gruźlic\\w*|nowotw\\w*|rak(?:a|iem|u)?\\s+(?:piersi|płuc|jelita|prostaty|skóry)|białacz\\w*|chemioterapi\\w*|onkolog\\w*|zawał\\w*|udar(?:u|em|ze|y|ów)?\\b|psychiatr\\w*|psychoterapi\\w*|wypaleni\\w*\\s+zawodow\\w*|uzależni\\w*|alkoholizm\\w*|ciąż\\w*|niepełnospraw\\w*|alergi\\w*|migren\\w*|dyskopati\\w*|zdiagnozowan\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:dokumentacj\\w*\\s+medyczn\\w*|histori\\w*\\s+chorob\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "U pacjenta zdiagnozowano cukrzycę typu 2."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Rakieta wystartowała o świcie."
+    ]
+  }
+}

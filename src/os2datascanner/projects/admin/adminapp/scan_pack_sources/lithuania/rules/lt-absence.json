@@ -1,0 +1,21 @@
+{
+  "id": "lt-absence",
+  "name": "Lithuania: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in Lithuanian. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "regex",
+    "expression": "(?i)\\b(?:nedarbingum\\w*|ligos\\s+išmok\\w*|ligonpinig\\w*|nėštumo\\s+ir\\s+gimdymo\\s+atostog\\w*|vaiko\\s+priežiūros\\s+atostog\\w*|tėvystės\\s+atostog\\w*|nemokam\\w*\\s+atostog\\w*|neatvyk\\w*\\s+į\\s+darbą|pravaikšt\\w*|nelaiming\\w*\\s+atsitikim\\w*\\s+darbe|medicinin\\w*\\s+pažym\\w*|profesin\\w*\\s+lig\\w*|sergan\\w*\\s+vaik\\w*|darbo\\s+medicin\\w*)"
+  },
+  "samples": {
+    "match": [
+      "Darbuotojas pateikė nedarbingumo pažymėjimą."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Susitikimas perkeltas į penktadienį."
+    ]
+  }
+}

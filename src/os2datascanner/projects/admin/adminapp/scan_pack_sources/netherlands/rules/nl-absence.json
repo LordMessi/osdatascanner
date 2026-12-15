@@ -1,0 +1,21 @@
+{
+  "id": "nl-absence",
+  "name": "Netherlands: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in Dutch. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "regex",
+    "expression": "(?i)\\b(?:ziekmelding\\w*|ziekgemeld\\w*|ziek\\s+gemeld|ziekteverzuim\\w*|verzuim\\w*|arbeidsongeschikt\\w*|ziekteverlof\\w*|ziektewet\\w*|bedrijfsarts\\w*|arbodienst\\w*|re-?integratie\\w*|poortwachter\\w*|zwangerschapsverlof\\w*|bevallingsverlof\\w*|ouderschapsverlof\\w*|geboorteverlof\\w*|onbetaald\\s+verlof|calamiteitenverlof\\w*|zorgverlof\\w*|langdurig\\s+ziek\\w*|doktersverklaring\\w*|medische\\s+verklaring\\w*|arbeidsongeval\\w*)"
+  },
+  "samples": {
+    "match": [
+      "Jan heeft zich vandaag ziek gemeld."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Het verslag van de vergadering staat online."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "hr-absence",
+  "name": "Croatia: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in Croatian. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "regex",
+    "expression": "(?i)\\b(?:bolovanj\\w*|privremen\\w*\\s+nesposobnost\\w*|rodiljn\\w*\\s+dopust\\w*|roditeljsk\\w*\\s+dopust\\w*|očinsk\\w*\\s+dopust\\w*|neplaćen\\w*\\s+dopust\\w*|izostan\\w*|ozljed\\w*\\s+na\\s+radu|medicin\\w*\\s+rada|liječničk\\w*\\s+potvrd\\w*|njeg\\w*\\s+bolesn\\w*\\s+djetet\\w*)"
+  },
+  "samples": {
+    "match": [
+      "Kolega je na bolovanju do petka."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Sastanak je pomaknut na petak."
+    ]
+  }
+}

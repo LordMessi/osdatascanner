@@ -1,0 +1,21 @@
+{
+  "id": "fr-absence",
+  "name": "France: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in French. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "regex",
+    "expression": "(?i)\\b(?:arr[êe]ts?\\s+(?:de\\s+)?travail|arr[êe]ts?\\s+maladie|cong[ée]s?\\s+maladie|cong[ée]s?\\s+(?:de\\s+)?maternit[ée]|cong[ée]s?\\s+(?:de\\s+)?paternit[ée]|cong[ée]s?\\s+parental\\w*|cong[ée]s?\\s+sans\\s+solde|absences?\\s+pour\\s+maladie|absente?s?\\s+pour\\s+maladie|certificats?\\s+m[ée]dica\\w*|indemnit[ée]s\\s+journali[èe]res|m[ée]decine?\\s+du\\s+travail|visite\\s+de\\s+reprise|mi-?temps\\s+th[ée]rapeutique|accidents?\\s+du\\s+travail|absent[ée]isme|longue\\s+maladie|incapacit[ée]\\s+de\\s+travail|invalidit[ée])"
+  },
+  "samples": {
+    "match": [
+      "Elle est en arrêt maladie jusqu'au 12 mai."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Les congés annuels commencent en juillet."
+    ]
+  }
+}

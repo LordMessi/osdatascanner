@@ -1,0 +1,30 @@
+{
+  "id": "se-health",
+  "name": "Sweden: health words",
+  "description": "Words that often appear in information about a person's health (illnesses, diagnoses, treatment, pregnancy, disability, addiction), in Swedish. A word alone doesn't show whose health it is, so findings need to be checked by hand.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:diabet\\w*|epilep\\w*|depression\\w*|deprimerad\\w*|schizofren\\w*|demens\\w*|alzheimer\\w*|parkinson\\w*|multipel\\s+skleros|astma\\w*|autis\\w*|adhd\\b|hiv\\b|hepatit\\w*|tuberkulos|cancer\\w*|bröstcancer\\w*|lungcancer\\w*|prostatacancer\\w*|leukemi\\w*|tumör\\w*|cytostatika|cellgift\\w*|onkolog\\w*|hjärtinfarkt\\w*|stroke|psykiatri\\w*|psykoterapi\\w*|utbränd\\w*|utmattningssyndrom\\w*|alkoholmissbruk\\w*|drogmissbruk\\w*|alkoholism\\w*|gravid\\w*|funktionsnedsättning\\w*|funktionshinder\\w*|allergi\\w*|migrän\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:diskbråck\\w*|diagnostiserad\\w*|testade?\\s+positiv|patientjournal\\w*|journalanteckning\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Hon fick diagnosen bröstcancer i fjol."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Vi gratulerar till examen."
+    ]
+  }
+}

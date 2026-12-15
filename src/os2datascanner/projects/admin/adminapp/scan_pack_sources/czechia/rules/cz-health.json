@@ -1,0 +1,30 @@
+{
+  "id": "cz-health",
+  "name": "Czechia: health words",
+  "description": "Words that often appear in information about a person's health (illnesses, diagnoses, treatment, pregnancy, disability, addiction), in Czech. A word alone doesn't show whose health it is, so findings need to be checked by hand.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:cukrovk\\w*|diabet\\w*|epilep\\w*|depres\\w*|schizofren\\w*|demenc\\w*|alzheimer\\w*|parkinson\\w*|roztroušen\\w*\\s+skleróz\\w*|astm\\w*|autism\\w*|autist\\w*|adhd\\b|hiv\\b|hepatitid\\w*|žloutenk\\w*|tuberkulóz\\w*|rakovin\\w*|nádor\\w*|leukemi\\w*|chemoterapi\\w*|onkolog\\w*|infarkt\\w*|mrtvic\\w*|cévní\\w*\\s+mozkov\\w*|psychiatr\\w*|psychoterapi\\w*|vyhořen\\w*|závislost\\w*\\s+na\\s+(?:alkohol|drog|návykov)\\w*|alkoholism\\w*|těhotens\\w*|těhotn\\w*|zdravotn\\w*\\s+postižen\\w*|alergi\\w*|migrén\\w*|výhřez\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:diagnostikován\\w*|zdravotn\\w*\\s+dokumentac\\w*|lékařsk\\w*\\s+zpráv\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Pacient se léčí s rakovinou plic."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Závislost balíčku je třeba aktualizovat."
+    ]
+  }
+}

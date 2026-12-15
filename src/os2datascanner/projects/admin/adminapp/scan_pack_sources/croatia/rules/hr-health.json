@@ -1,0 +1,30 @@
+{
+  "id": "hr-health",
+  "name": "Croatia: health words",
+  "description": "Words that often appear in information about a person's health (illnesses, diagnoses, treatment, pregnancy, disability, addiction), in Croatian. A word alone doesn't show whose health it is, so findings need to be checked by hand.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:dijabet\\w*|šećern\\w*\\s+bolest\\w*|epilepsij\\w*|depresij\\w*|shizofren\\w*|demencij\\w*|alzheimer\\w*|parkinson\\w*|multipl\\w*\\s+skleroz\\w*|astm\\w*|autiz\\w*|autist\\w*|adhd\\b|hiv\\b|hepatitis\\w*|tuberkuloz\\w*|karcinom\\w*|rak\\w*\\s+(?:dojke|pluća|debelog|prostate|kože)|tumor\\w*|leukemij\\w*|kemoterapij\\w*|onkolog\\w*|infarkt\\w*|moždan\\w*\\s+udar\\w*|psihijatr\\w*|psihoterapij\\w*|sagorijevanj\\w*|ovisnost\\w*\\s+o\\s+(?:alkohol|drog)\\w*|ovisni[kc]\\w*|alkoholiz\\w*|trudnoć\\w*|trudnic\\w*|invaliditet\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:alergij\\w*|migren\\w*|diskus\\s+hernij\\w*|dijagnosticiran\\w*|medicinsk\\w*\\s+dokumentacij\\w*|otpusn\\w*\\s+pism\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Pacijentici je dijagnosticiran dijabetes."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Trudi se završiti projekt."
+    ]
+  }
+}

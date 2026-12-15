@@ -1,0 +1,30 @@
+{
+  "id": "de-absence",
+  "name": "Germany: absence words",
+  "description": "Words about absence from work (sick leave, sick notes, parental and unpaid leave, work accidents, return-to-work meetings), in German. Out-of-office replies and holidays are not reported.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:krankmeldung\\w*|krankgemeldet\\w*|krank\\s+gemeldet|krankschreibung\\w*|krankgeschrieben\\w*|krank\\s+geschrieben|arbeitsunfähig\\w*|au-bescheinigung\\w*|krankheitsbedingt\\w*|wegen\\s+krankheit|fehlzeit\\w*|krankenstand\\w*|attest(?:e|s)?\\b|krankengeld\\w*|wiedereingliederung\\w*|eingliederungsmanagement\\w*|bem-gespräch\\w*|mutterschutz\\w*|mutterschaftsurlaub\\w*|elternzeit\\w*|sonderurlaub\\w*|unbezahlte[nmr]?\\s+urlaub\\w*|kuraufenthalt\\w*|reha-?maßnahme\\w*|reha-?klinik\\w*|arbeitsunfall\\w*)"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:langzeitkrank\\w*|betriebsarzt\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Herr Weber ist seit Montag krankgeschrieben."
+    ],
+    "no_match": [
+      "Nothing to find here.",
+      "Abwesenheitsnotiz: Ich bin ab Montag wieder im Büro."
+    ]
+  }
+}
