@@ -31,6 +31,7 @@ nav:
     - Conversion deduplication: architecture/deduplication.md
     - The model: engine2.md
     - The rule engine: rules.md
+    - Legal sources for rules: legal-sources.md
     - Pre-execution of rules (SmartDelta): smartdelta.md
     - Scanner settings: scanner-settings.md
     - Direct database scan: ddb.md
@@ -42,6 +43,7 @@ nav:
     - Installation: installation.md
     - Docker: docker.md
     - Configuration: configuration.md
+    - Language packs: language-packs.md
     - Single SignOn: single-sign-on.md
     - Requirements: requirements.md
     - Release procedure: release-procedure.md
@@ -50,6 +52,8 @@ nav:
     - Role, Special roles and Alias: roles.md
     - Statistics: statistics.md
     - Grants: grants.md
+    - Microsoft Graph import: msgraph-import.md
+    - Audit log: audit-log.md
   - Frontend:
     - Frontend Architecture: architecture/frontend.md
     - Buttons: frontend/buttons/buttons.md
@@ -59,6 +63,8 @@ nav:
       - Modal dialogs: frontend/components/modal-dialog.md
       - Popovers: frontend/components/popover.md
     - Tables: frontend/tables.md
+    - Light and dark theme: frontend/themes.md
+    - Languages and translations: frontend/translations.md
   - Other:
     - Reusable components: reusable-components.md
     - Release notes: changelog.md
