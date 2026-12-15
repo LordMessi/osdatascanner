@@ -4,7 +4,6 @@
   "name": "(SBSYS) Åbne sager hvor part er fraflyttet kommune",
   "description": "SBSYS-sager med sagspart og aktiv tilstand, men hvor sagsparten er flyttet fra kommunen.",
   "categories": [
-    "danish",
     "sbsys"
   ],
   "rule": {

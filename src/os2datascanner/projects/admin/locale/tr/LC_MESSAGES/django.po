@@ -8005,3 +8005,21 @@ msgstr "Tarama paketi dışa aktarıldı"
 
 msgid "Text tried against scanning packs"
 msgstr "Metin tarama paketlerine karşı denendi"
+
+msgid "rule category"
+msgstr "kural kategorisi"
+
+msgid "rule categories"
+msgstr "kural kategorileri"
+
+msgid "scanning pack"
+msgstr "tarama paketi"
+
+msgid "scanning pack switched on"
+msgstr "açılmış tarama paketi"
+
+msgid "scanning packs switched on"
+msgstr "açılmış tarama paketleri"
+
+msgid "type statistics"
+msgstr "tür istatistikleri"

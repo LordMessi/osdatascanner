@@ -4,7 +4,6 @@
   "name": "(SBSYS) Sager oprettet uden sagsskabelon",
   "description": "SBSYS sager som er oprettet uden sagsskabelon.",
   "categories": [
-    "danish",
     "sbsys"
   ],
   "rule": {

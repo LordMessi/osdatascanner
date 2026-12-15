@@ -6,12 +6,6 @@
         }
     },
     {
-        "model": "os2datascanner.rulecategory",
-        "fields": {
-            "identifier": "danish"
-        }
-    },
-    {
         "model": "os2datascanner.rule",
         "pk": 8880100,
         "fields": {
@@ -27,8 +21,7 @@
                 "surrounding_exceptions": ""
             },
             "categories": [
-                "number_id",
-                "danish"
+                "number_id"
             ]
         }
     }

@@ -4,7 +4,6 @@
   "name": "(SBSYS) Mine aktuelle sager",
   "description": "SBSYS-sager i aktiv tilstand.",
   "categories": [
-    "danish",
     "sbsys"
   ],
   "rule": {

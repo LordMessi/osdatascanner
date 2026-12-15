@@ -8003,3 +8003,21 @@ msgstr "Skannepakke eksportert"
 
 msgid "Text tried against scanning packs"
 msgstr "Tekst prøvd mot skannepakker"
+
+msgid "rule category"
+msgstr "regelkategori"
+
+msgid "rule categories"
+msgstr "regelkategorier"
+
+msgid "scanning pack"
+msgstr "skannepakke"
+
+msgid "scanning pack switched on"
+msgstr "skannepakke slått på"
+
+msgid "scanning packs switched on"
+msgstr "skannepakker slått på"
+
+msgid "type statistics"
+msgstr "typestatistikk"

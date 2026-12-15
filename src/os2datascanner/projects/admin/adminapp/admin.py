@@ -14,6 +14,7 @@ from .models.apikey import APIKey
 from .models.scannerjobs.scanner_helpers import CoveredAccount, MIMETypeProcessStat, DuplicationStat
 from .models.usererrorlog import UserErrorLog
 from .models.rules import Rule, RuleCategory
+from .models.scan_packs import ScanPack, ScanPackActivation
 from .models.scannerjobs.scanner import (ScanStatus,
                                          ScheduledCheckup,
                                          ScanStatusSnapshot)
@@ -78,6 +79,54 @@ class CustomRuleAdmin(admin.ModelAdmin):
     form = CustomRuleForm
 
     filter_horizontal = ('categories',)
+    # Which scanning pack a rule comes from, and the rule's id in the pack. They are set only
+    # by installing a pack, which is audited, so they can't be changed here.
+    list_display = ('name', 'organization', 'scan_pack', 'scan_pack_rule')
+    list_filter = ('scan_pack',)
+    search_fields = ('name', 'scan_pack_rule')
+    readonly_fields = ('scan_pack', 'scan_pack_rule')
+
+
+class ReadOnlyAdmin(admin.ModelAdmin):
+    """Shows what is installed. Scanning packs are only changed on the Packages and Scanning
+    packs pages and with the scan_pack command, which write them to the audit log."""
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+class ScanPackRuleInline(admin.TabularInline):
+    model = Rule
+    fk_name = 'scan_pack'
+    fields = ('scan_pack_rule', 'name')
+    readonly_fields = fields
+    extra = 0
+    can_delete = False
+    show_change_link = True
+    verbose_name_plural = _("rules")
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(ScanPack)
+class ScanPackAdmin(ReadOnlyAdmin):
+    list_display = ('identifier', 'name', 'version', 'country', 'built_in', 'installed_at')
+    list_filter = ('built_in', 'country')
+    exclude = ('file',)
+    inlines = (ScanPackRuleInline,)
+
+
+@admin.register(ScanPackActivation)
+class ScanPackActivationAdmin(ReadOnlyAdmin):
+    list_display = ('pack', 'organization', 'enabled_at')
+    list_filter = ('pack',)
 
 
 @admin.register(RuleCategory)

@@ -272,6 +272,21 @@
 
 ### General improvements
 
+- Rule categories now only say what kind of information a rule finds. The "Danish" category is
+  gone: the Danish CPR and bank account rules are in "number ID", and the SBSYS rules in
+  "SBSYS" (they are only for scanning the SBSYS case system). The Denmark (1.2.0) and SBSYS
+  (1.1.0) built-in packs are updated to match.
+  - **Note that**: migration `0200_remove_danish_rule_category` removes the category from every
+    rule that has it and then deletes it; rules keep their other categories, and a Denmark pack
+    rule that had only "Danish" is put in "number ID". Scanner jobs are not affected.
+- The Django admin calls the categories "Rule categories" (it said "Rule categorys"), type
+  statistics "Type statistics" (it said "Type statss"), and has "Scanning packs switched on".
+  Migration `0201_typestats_verbose_name` only changes the name.
+- The Django admin shows scanning packs (with their rules) and which organisations have switched
+  each one on, read-only; pack changes go through the Packages and Scanning packs pages, which
+  are audited. The rule list shows each rule's pack and its id in the pack, and can be filtered
+  by pack.
+
 - After an update, a normal reload shows the new version: style sheets and scripts get a content
   fingerprint in their file names (`os2datascanner.projects.shared.caching.FingerprintedStaticFilesStorage`
   as `STORAGES.staticfiles`), and pages are sent with `Cache-Control: no-store`, which also keeps

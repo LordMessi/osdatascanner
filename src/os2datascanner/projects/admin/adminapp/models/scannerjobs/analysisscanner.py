@@ -82,6 +82,11 @@ class TypeStats(models.Model):
         blank=True
     )
 
+    class Meta:
+        # Django would otherwise call them "Type statss"
+        verbose_name = _("type statistics")
+        verbose_name_plural = _("type statistics")
+
     @property
     def count(self):
         return len(self.sizes)

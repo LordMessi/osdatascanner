@@ -8033,3 +8033,21 @@ msgstr "Scanpakket geëxporteerd"
 
 msgid "Text tried against scanning packs"
 msgstr "Tekst geprobeerd met scanpakketten"
+
+msgid "rule category"
+msgstr "regelcategorie"
+
+msgid "rule categories"
+msgstr "regelcategorieën"
+
+msgid "scanning pack"
+msgstr "scanpakket"
+
+msgid "scanning pack switched on"
+msgstr "ingeschakeld scanpakket"
+
+msgid "scanning packs switched on"
+msgstr "ingeschakelde scanpakketten"
+
+msgid "type statistics"
+msgstr "typestatistieken"

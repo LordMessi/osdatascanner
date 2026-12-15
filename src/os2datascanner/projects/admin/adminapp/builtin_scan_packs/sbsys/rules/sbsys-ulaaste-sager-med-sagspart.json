@@ -4,7 +4,6 @@
   "name": "(SBSYS) Ulåste sager med sagspart",
   "description": "SBSYS-sager med sagspart, men som mangler beskyttelse.",
   "categories": [
-    "danish",
     "sbsys"
   ],
   "rule": {

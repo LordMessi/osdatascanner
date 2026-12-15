@@ -1,7 +1,7 @@
 {
   "id": "sbsys",
   "name": "SBSYS",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "country": "DK",
   "sources": [],
   "switch_on_at_upgrade": "users"

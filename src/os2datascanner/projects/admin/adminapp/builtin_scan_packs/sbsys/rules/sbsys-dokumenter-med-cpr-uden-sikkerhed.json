@@ -4,7 +4,6 @@
   "name": "(SBSYS) Dokumenter med CPR uden sikkerhed",
   "description": "Aktive SBSYS-sager med vedhæftede dokumenter med CPR-nummer i, som mangler beskyttelse.",
   "categories": [
-    "danish",
     "sbsys"
   ],
   "rule": {

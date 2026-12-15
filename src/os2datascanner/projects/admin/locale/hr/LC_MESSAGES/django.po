@@ -8017,3 +8017,21 @@ msgstr "Paket za skeniranje izvezen"
 
 msgid "Text tried against scanning packs"
 msgstr "Tekst isproban s paketima za skeniranje"
+
+msgid "rule category"
+msgstr "kategorija pravila"
+
+msgid "rule categories"
+msgstr "kategorije pravila"
+
+msgid "scanning pack"
+msgstr "paket za skeniranje"
+
+msgid "scanning pack switched on"
+msgstr "uključeni paket za skeniranje"
+
+msgid "scanning packs switched on"
+msgstr "uključeni paketi za skeniranje"
+
+msgid "type statistics"
+msgstr "statistika po vrsti"

@@ -6,12 +6,6 @@
     }
   },
   {
-    "model": "os2datascanner.rulecategory",
-    "fields": {
-      "identifier": "danish"
-    }
-  },
-  {
     "model": "os2datascanner.rule",
     "pk": 9990200,
     "fields": {
@@ -95,7 +89,6 @@
         ]
       },
       "categories": [
-        "danish",
         "sbsys"
       ]
     }
@@ -127,7 +120,6 @@
         ]
       },
       "categories": [
-        "danish",
         "sbsys"
       ]
     }
@@ -158,7 +150,6 @@
         ]
       },
       "categories": [
-        "danish",
         "sbsys"
       ]
     }
@@ -187,7 +178,6 @@
         ]
       },
       "categories": [
-        "danish",
         "sbsys"
       ]
     }
@@ -207,7 +197,6 @@
         "name": "Mine aktuelle sager"
       },
       "categories": [
-        "danish",
         "sbsys"
       ]
     }
@@ -246,7 +235,6 @@
         ]
       },
       "categories": [
-        "danish",
         "sbsys"
       ]
     }
@@ -285,7 +273,6 @@
         ]
       },
       "categories": [
-        "danish",
         "sbsys"
       ]
     }
@@ -317,7 +304,6 @@
         ]
       },
       "categories": [
-        "danish",
         "sbsys"
       ]
     }
@@ -361,7 +347,6 @@
         ]
       },
       "categories": [
-        "danish",
         "sbsys"
       ]
     }
@@ -393,7 +378,6 @@
         ]
       },
       "categories": [
-        "danish",
         "sbsys"
       ]
     }
@@ -437,7 +421,6 @@
         ]
       },
       "categories": [
-        "danish",
         "sbsys"
       ]
     }
@@ -457,7 +440,6 @@
         "name": "Sager oprettet uden sagsskabelon"
       },
       "categories": [
-        "danish",
         "sbsys"
       ]
     }
@@ -489,7 +471,6 @@
         ]
       },
       "categories": [
-        "danish",
         "sbsys"
       ]
     }

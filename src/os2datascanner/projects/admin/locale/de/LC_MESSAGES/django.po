@@ -8050,3 +8050,21 @@ msgstr "Scanpaket exportiert"
 
 msgid "Text tried against scanning packs"
 msgstr "Text mit Scanpaketen ausprobiert"
+
+msgid "rule category"
+msgstr "Regelkategorie"
+
+msgid "rule categories"
+msgstr "Regelkategorien"
+
+msgid "scanning pack"
+msgstr "Scanpaket"
+
+msgid "scanning pack switched on"
+msgstr "eingeschaltetes Scanpaket"
+
+msgid "scanning packs switched on"
+msgstr "eingeschaltete Scanpakete"
+
+msgid "type statistics"
+msgstr "Typstatistik"

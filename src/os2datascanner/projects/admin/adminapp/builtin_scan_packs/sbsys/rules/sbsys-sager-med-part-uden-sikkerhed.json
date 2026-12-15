@@ -4,7 +4,6 @@
   "name": "(SBSYS) Sager med Part uden sikkerhed",
   "description": "SBSYS-sager med en menneskelig sagspart, men som mangler beskyttelse.",
   "categories": [
-    "danish",
     "sbsys"
   ],
   "rule": {

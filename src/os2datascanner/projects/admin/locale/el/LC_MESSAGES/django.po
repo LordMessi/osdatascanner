@@ -8051,3 +8051,21 @@ msgstr "Εξήχθη πακέτο σάρωσης"
 
 msgid "Text tried against scanning packs"
 msgstr "Δοκιμή κειμένου με πακέτα σάρωσης"
+
+msgid "rule category"
+msgstr "κατηγορία κανόνων"
+
+msgid "rule categories"
+msgstr "κατηγορίες κανόνων"
+
+msgid "scanning pack"
+msgstr "πακέτο σάρωσης"
+
+msgid "scanning pack switched on"
+msgstr "ενεργοποιημένο πακέτο σάρωσης"
+
+msgid "scanning packs switched on"
+msgstr "ενεργοποιημένα πακέτα σάρωσης"
+
+msgid "type statistics"
+msgstr "στατιστικά τύπων"

@@ -69,7 +69,7 @@ class TestAfterMigrate:
                                        [])
         with pytest.raises(scan_packs.PackError, match="comes with OSdatascanner"):
             scan_packs.install(fake, ACTOR, replace=True)
-        assert ScanPack.objects.get(pk="denmark").version == "1.1.0"
+        assert ScanPack.objects.get(pk="denmark").version == "1.2.0"
 
 
 @pytest.mark.django_db
@@ -168,9 +168,9 @@ def test_the_pages_say_a_pack_is_built_in(client, superuser, test_org):
     from django.urls import reverse
     client.force_login(superuser)
     detail = client.get(reverse("scan_pack_detail", args=["denmark"])).content.decode()
-    assert "1.1.0 (indbygget)" in detail  # Danish is the default
+    assert "1.2.0 (indbygget)" in detail  # Danish is the default
     listing = client.get(reverse("scan_packs") + f"?selected_org={test_org.uuid}")
-    assert "1.1.0 (indbygget)" in listing.content.decode()
+    assert "1.2.0 (indbygget)" in listing.content.decode()
 
 
 @pytest.mark.django_db
@@ -209,7 +209,7 @@ class TestBankAccountNumbers:
         shutil.copytree(scan_packs.BUILT_IN_DIR, copy)
         (copy / "denmark" / "rules" / "dk-bankkonto.json").unlink()
         meta = copy / "denmark" / "pack.json"
-        meta.write_text(meta.read_text(encoding="utf-8").replace("1.1.0", "1.0.0"),
+        meta.write_text(meta.read_text(encoding="utf-8").replace("1.2.0", "1.0.0"),
                         encoding="utf-8")
         monkeypatch.setattr(scan_packs, "BUILT_IN_DIR", copy)
         sync()
@@ -217,7 +217,7 @@ class TestBankAccountNumbers:
 
         monkeypatch.undo()
         assert sync() == ["denmark"]
-        assert ScanPack.objects.get(pk="denmark").version == "1.1.0"
+        assert ScanPack.objects.get(pk="denmark").version == "1.2.0"
         assert Rule.objects.filter(scan_pack_id="denmark", scan_pack_rule="dk-bankkonto").exists()
         assert ScanPackActivation.objects.filter(pack_id="denmark", organization=test_org).exists()
 

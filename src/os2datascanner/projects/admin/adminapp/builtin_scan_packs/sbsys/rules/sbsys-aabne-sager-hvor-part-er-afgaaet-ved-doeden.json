@@ -4,7 +4,6 @@
   "name": "(SBSYS) Åbne sager hvor part er afgået ved døden",
   "description": "SBSYS-sager med sagspart og aktiv tilstand, men hvor sagsparten er afgået ved døden.",
   "categories": [
-    "danish",
     "sbsys"
   ],
   "rule": {

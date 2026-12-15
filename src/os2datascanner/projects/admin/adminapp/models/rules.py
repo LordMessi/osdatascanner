@@ -55,11 +55,6 @@ class RuleCategory(models.Model):
             "name": gettext_noop("SBSYS"),
             "description": gettext_noop("Rules specifically for SBSYS sources.")
         },
-        # Languages
-        "danish": {
-            "name": gettext_noop("Danish"),
-            "description": gettext_noop("Rules searching for Danish words or sentences.")
-        },
         # Misc
         -1: {
             "name": None,
@@ -89,6 +84,10 @@ class RuleCategory(models.Model):
 
     def __str__(self):
         return self.name
+
+    class Meta:
+        verbose_name = _("rule category")
+        verbose_name_plural = _("rule categories")
 
 
 class Rule(models.Model):

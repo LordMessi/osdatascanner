@@ -4,7 +4,6 @@
   "name": "(SBSYS) Sager der muligvis kan afsluttes",
   "description": "SBSYS-sager med sagspart og aktiv tilstand, som ikke er blevet opdateret indenfor 6 måneder (for personer) eller 12 måneder (for virksomheder).",
   "categories": [
-    "danish",
     "sbsys"
   ],
   "rule": {

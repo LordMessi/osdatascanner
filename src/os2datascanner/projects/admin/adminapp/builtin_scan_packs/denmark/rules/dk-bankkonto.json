@@ -3,7 +3,7 @@
   "name": "Bankkontonumre",
   "description": "Finder danske bankkontonumre (reg.nr. og kontonummer), når et ord som konto eller reg.nr. står tæt på.",
   "categories": [
-    "danish"
+    "number_id"
   ],
   "rule": {
     "type": "checked-id",

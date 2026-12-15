@@ -4,8 +4,7 @@
   "name": "CPR regel",
   "description": "Denne regel finder alle gyldige CPR-numre.",
   "categories": [
-    "number_id",
-    "danish"
+    "number_id"
   ],
   "rule": {
     "type": "cpr",

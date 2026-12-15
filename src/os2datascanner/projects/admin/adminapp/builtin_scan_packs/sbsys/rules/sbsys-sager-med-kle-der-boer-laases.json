@@ -4,7 +4,6 @@
   "name": "(SBSYS) Sager med KLE der bør låses",
   "description": "Der er fundet sager, der bør være låst, da de indeholder bestemte KLE-numre.",
   "categories": [
-    "danish",
     "sbsys"
   ],
   "rule": {

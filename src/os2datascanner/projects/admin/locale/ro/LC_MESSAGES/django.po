@@ -8048,3 +8048,21 @@ msgstr "Pachet de scanare exportat"
 
 msgid "Text tried against scanning packs"
 msgstr "Text încercat cu pachetele de scanare"
+
+msgid "rule category"
+msgstr "categorie de reguli"
+
+msgid "rule categories"
+msgstr "categorii de reguli"
+
+msgid "scanning pack"
+msgstr "pachet de scanare"
+
+msgid "scanning pack switched on"
+msgstr "pachet de scanare activat"
+
+msgid "scanning packs switched on"
+msgstr "pachete de scanare activate"
+
+msgid "type statistics"
+msgstr "statistici pe tip"

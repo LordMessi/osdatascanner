@@ -4,7 +4,6 @@
   "name": "(SBSYS) Aktive sager uden behandler",
   "description": "SBSYS-sager som er 'Aktive', men som ikke har en aktiv behandler.",
   "categories": [
-    "danish",
     "sbsys"
   ],
   "rule": {

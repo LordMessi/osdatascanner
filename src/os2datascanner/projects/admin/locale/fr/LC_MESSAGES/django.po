@@ -8051,3 +8051,21 @@ msgstr "Pack d'analyse exporté"
 
 msgid "Text tried against scanning packs"
 msgstr "Texte essayé avec les packs d'analyse"
+
+msgid "rule category"
+msgstr "catégorie de règles"
+
+msgid "rule categories"
+msgstr "catégories de règles"
+
+msgid "scanning pack"
+msgstr "pack d'analyse"
+
+msgid "scanning pack switched on"
+msgstr "pack d'analyse activé"
+
+msgid "scanning packs switched on"
+msgstr "packs d'analyse activés"
+
+msgid "type statistics"
+msgstr "statistiques par type"

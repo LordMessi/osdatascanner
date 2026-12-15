@@ -8120,3 +8120,21 @@ msgstr "Scanningspakke eksporteret"
 
 msgid "Text tried against scanning packs"
 msgstr "Tekst prøvet mod scanningspakker"
+
+msgid "rule category"
+msgstr "regelkategori"
+
+msgid "rule categories"
+msgstr "regelkategorier"
+
+msgid "scanning pack"
+msgstr "scanningspakke"
+
+msgid "scanning pack switched on"
+msgstr "scanningspakke slået til"
+
+msgid "scanning packs switched on"
+msgstr "scanningspakker slået til"
+
+msgid "type statistics"
+msgstr "typestatistik"

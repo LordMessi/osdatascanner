@@ -1912,3 +1912,23 @@ automatic baseline.
   language-pack audit rollback fix (754bc91e).
 - Tests: new `test_pack_import.py` (24 tests); all pack tests pass (125).
 
+## 2026-12-15 – T43: rule categories and scanning packs in the Django admin
+
+- `RuleCategory.Meta`: verbose_name "rule category", plural "rule categories" (Django showed
+  "Rule categorys"). `ScanPackActivation` plural "scanning packs switched on".
+- "danish" removed from `RuleCategory.name_desc_map`, from the Denmark (now 1.2.0) and SBSYS
+  (now 1.1.0) built-in pack rules, and from the `rules-cpr-da` and `rules-sbsys` fixtures. The
+  bank account rule had only "danish"; it is now in "number_id". SBSYS category kept (user).
+- Migration `0200_remove_danish_rule_category`: AlterModelOptions, then removes "danish" from
+  every rule and deletes it (a Denmark pack rule left with no category gets "number_id").
+  Checked on the separate upgrade database: categories before ['danish', 'number_id', 'sbsys'],
+  after ['number_id', 'sbsys']; SBSYS rules keep 'sbsys', dk-cpr keeps 'number_id'.
+- `admin.py`: ScanPack (with its rules inline) and ScanPackActivation registered read-only; Rule
+  admin list shows organisation, scan pack and pack rule id, filters by pack, and makes both
+  fields read-only.
+- `TypeStats` was shown as "Type statss": verbose name "type statistics" (migration 0201).
+- Translations for the 6 new admin texts in the 10 languages.
+- Full admin suite: 2502 passed, 13 skipped. Migration 0200 checked on the separate upgrade
+  database and on the demo.
+- Tests: new `test_rule_categories_and_admin.py` (9); built-in pack tests updated for 1.2.0.
+

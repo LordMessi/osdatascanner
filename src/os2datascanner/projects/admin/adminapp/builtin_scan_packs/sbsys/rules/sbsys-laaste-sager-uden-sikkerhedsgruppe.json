@@ -4,7 +4,6 @@
   "name": "(SBSYS) Låste sager uden sikkerhedsgruppe",
   "description": "SBSYS-sager med beskyttelse, men som mangler sikkerhedsgruppe.",
   "categories": [
-    "danish",
     "sbsys"
   ],
   "rule": {

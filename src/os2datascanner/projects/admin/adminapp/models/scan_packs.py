@@ -51,6 +51,7 @@ class ScanPackActivation(models.Model):
 
     class Meta:
         verbose_name = _("scanning pack switched on")
+        verbose_name_plural = _("scanning packs switched on")
         constraints = [models.UniqueConstraint(fields=("pack", "organization"),
                                                name="scan_pack_once_per_organization")]
 

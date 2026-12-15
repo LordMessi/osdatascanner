@@ -242,3 +242,10 @@ Each entry links to its task ID in `TASKS.md`.
 - *Export* downloads the signed file a pack came from, to import it elsewhere.
 - docs/pack-files.md describes both file formats and how rules link to packs in Django.
 
+## Rule categories and scanning packs in the Django admin (T43)
+
+- Rule categories only describe the kind of information (number ID, names, health, SBSYS …);
+  the "Danish" category is gone.
+- The Django admin reads "Rule categories", lists the installed scanning packs with their
+  rules, which organisations have switched them on, and which pack each rule belongs to.
+

@@ -234,6 +234,11 @@ Rule.objects.get(scan_pack_id="sweden", scan_pack_rule="se-personnummer")
 rule.scan_pack.name                                      # the pack a rule belongs to
 ```
 
+The Django admin (`/admin/`) shows the same: *Scanning packs* lists the installed packs with
+their rules, *Scanning packs switched on* lists which organisations use which pack, and the
+*Rules* list shows each rule's pack and can be filtered by it. These pages are read-only; packs
+are changed on the Packages and Scanning packs pages, which write to the audit log.
+
 Categories don't belong to packs: they describe what kind of information a rule finds. A rule
 can be in several categories, and a category holds rules from many packs and rules that no pack
 owns.
