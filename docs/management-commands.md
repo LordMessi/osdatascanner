@@ -197,6 +197,44 @@ with a User federation, may not behave as you expect. The user **will** be delet
 immediately be re-imported by Keycloak, just with a new id. 
 
 
+### `audit_verify`
+
+Checks that the audit log's hash chains are intact, and reports the first
+changed, missing or inserted event in each chain. Exits with an error if any
+chain fails. The check is itself recorded in the audit log. See
+[Audit log](audit-log.md).
+
+* `--chain <organization UUID or "global">`, checks only that chain; may be
+  given several times
+
+`docker compose exec admin python manage.py audit_verify`
+
+
+### `audit_purge`
+
+Removes audit events that are older than the retention decided for their
+organisation, leaving a signed checkpoint in each chain. Organisations with no
+retention decided keep all their events. Chains that fail verification are not
+purged, and the command then exits with an error. Run daily by `admin_cron`.
+
+* `--dry-run`, only reports how many events would be removed
+* `--chain <organization UUID or "global">`, purges only that chain; may be
+  given several times
+* `--batch-size <n>`, the most events to remove in one transaction (default
+  10000)
+
+`docker compose exec admin python manage.py audit_purge --dry-run`
+
+### `audit_rotate_key`
+
+After an audit key rotation (see the audit log documentation), adds an
+`audit.key_rotated` event, signed with the current key, to every chain that
+isn't on the current key yet. Does nothing when every chain already is. Also
+runs automatically after `migrate`.
+
+`docker compose exec admin python manage.py audit_rotate_key`
+
+
 ## Report application
 
 

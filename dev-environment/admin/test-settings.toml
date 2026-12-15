@@ -1,5 +1,9 @@
 SECRET_KEY = "DUMMYKEY(for testing)DUMMYKEY(for testing)"
 DECRYPTION_HEX = "09b40bd0633d09e77da00a2397869da69e53850abf72c29aaa11c622c2525729"
+AUDIT_HMAC_KEY = "057a2f2b5f4743ab6bb635fbe0da181fc1121f86f56ebdfe55f84dc09c5d3adf"
+# Tests start with an empty audit log; the built-in scanning packs are installed by the
+# tests that need them (T41)
+BUILT_IN_SCAN_PACKS_AT_MIGRATE = false
 
 # [scans]
 ENABLE_FILESCAN = true

@@ -518,3 +518,49 @@ the last run.
 [8]: https://flake8.pycqa.org/en/latest/ "Flake8 linter for python code"
 
 [9]: https://github.com/astral-sh/ruff "Ruff linter instead of flake8"
+
+## Audit log
+
+The audit log (see [Audit log](audit-log.md)) was designed around a few
+decisions that are easy to undo by accident:
+
+- **Recorded in the same transaction as the change, and fail closed.** A change
+  without its record is worse than a refused change, so `record()` refuses to
+  run outside `transaction.atomic()`, and a failure to record rolls the change
+  back. Signal handlers record on `pre_save`/`pre_delete` rather than
+  `post_save`, because the report module is told about changes in
+  `post_save`.
+
+- **Snapshots, not foreign keys.** Actors, organisations and targets are stored
+  as names and IDs. A foreign key would either block deleting a user or an
+  organisation, or change (and so break the hash of) the record of what they
+  did.
+
+- **One keyed hash chain per organisation.** HMAC rather than a plain hash, so
+  that write access to the database alone isn't enough to rewrite a chain
+  consistently; one chain per organisation, so that retention can remove an
+  organisation's old events without touching other chains. The key lives
+  outside the database, and the database only holds its fingerprint, so a lost
+  or wrong key is noticed before anything is signed with it.
+
+- **Append-only in the database too.** A trigger refuses `UPDATE` and `DELETE`
+  on audit events and retention decisions; only the purge may delete events,
+  and only while it has set a transaction-local flag. (It doesn't stop
+  `TRUNCATE` or someone who can drop the trigger; the hash chain is what
+  detects that.)
+
+- **The purge leaves signed checkpoints.** Removing old events would otherwise
+  look exactly like tampering. Each batch is removed together with an
+  `audit.purged` event recording where the chain now starts, signed like any
+  other event, and a chain that fails verification is never purged.
+
+- **Retention is decided by people, and shortening it is slow.** There is no
+  default retention: until someone decides (with a justification), nothing is
+  removed. A shorter retention, including the first decision, waits 30 days by
+  default and can be cancelled meanwhile, so retention can't be used to quickly
+  remove the record of something.
+
+- **Imports are recorded in bulk.** An import can change thousands of objects;
+  `prepare_and_publish` records them in one pass inside its transaction, and
+  the per-object signal handlers stand aside while it does
+  (`audited_in_bulk()`).
