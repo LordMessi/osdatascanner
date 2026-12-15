@@ -150,3 +150,22 @@ msgstr "fjern den valgte fil"
 #, python-format
 #~ msgid "(Hidden field %(name)s) %(error)s"
 #~ msgstr "(Skjult felt %(name)s) %(error)s"
+
+#: shared/views/signin_views.py
+#, python-format
+msgid ""
+"Too many failed sign-ins from your network address. Try again in "
+"%(minutes)d minute."
+msgid_plural ""
+"Too many failed sign-ins from your network address. Try again in "
+"%(minutes)d minutes."
+msgstr[0] ""
+"For mange mislykkede login-forsøg fra din netværksadresse. Prøv igen om "
+"%(minutes)d minut."
+msgstr[1] ""
+"For mange mislykkede login-forsøg fra din netværksadresse. Prøv igen om "
+"%(minutes)d minutter."
+
+#: T13
+msgid "language"
+msgstr "Sprog"

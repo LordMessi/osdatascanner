@@ -1,9 +1,14 @@
 {% load static %}
 {% load i18n %}
+{% load i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
 <!DOCTYPE html>
 {# djlint:off H016 #}
 {% comment %} Title is defined in header.html {% endcomment %}
-<html lang="da" class="{% block rendertype %}{% endblock rendertype %}">
+<html lang="{{ CURRENT_LANGUAGE }}"
+      class="{% block rendertype %}{% endblock rendertype %}"
+      data-ui-theme="{{ ui_theme|default:'classic' }}"
+        data-sticky-top-bar>
   {# djlint:on #}
 
   {% include "components/common/header.html" %}
@@ -24,8 +29,16 @@
     {% endblock additional_styles %}
 
     <main class="wrapper">
-      {% block body %}
-      {% endblock body %}
+      {# The "Klar" look (T34) has the menu as a column on the left #}
+      {% if ui_theme == "clear" and request.user.is_authenticated %}
+        <section class="sidemenu" id="sidemenu" aria-labelledby="navigation-toggle">
+          {% include "components/navigation/navigation.html" %}
+        </section>
+      {% endif %}
+      <div class="wrapper__main">
+        {% block body %}
+        {% endblock body %}
+      </div>
     </main>
 
     {% block scripts %}
@@ -55,5 +68,6 @@
       </footer>
     {% endblock footer %}
 
+    <script src="{% static 'js/page-title.js' %}"></script>
   </body>
 </html>

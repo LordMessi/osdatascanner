@@ -29,6 +29,29 @@
             </div>
           </div>
 
+          {# What was found, where and when, and the first match in context: "Klar" look (T34) #}
+          {% if ui_theme == "clear" %}
+            <div class="result-meta">
+              {% with counts=document_report.matches.matches|rule_match_counts %}
+                {% if counts %}
+                  <div class="result-meta__rules">
+                    {% for count, rule_name in counts %}<span class="result-chip">{{ count }} × {{ rule_name }}</span>{% endfor %}
+                  </div>
+                {% endif %}
+              {% endwith %}
+              <div class="result-meta__line">
+                {% find_scan_type type %}
+                {% if document_report.scanner_job %}· {{ document_report.scanner_job.scanner_name }}{% endif %}
+                {% if document_report.created_timestamp %}
+                  · {% blocktrans with date=document_report.created_timestamp|naturalday:"j. M" %}found {{ date }}{% endblocktrans %}
+                {% endif %}
+              </div>
+              {% if frag.matches.0.context %}
+                <div class="result-meta__context">… {{ frag.matches.0.context|truncatechars:160 }} …</div>
+              {% endif %}
+            </div>
+          {% endif %}
+
           <div class="table-ui__container">
             {% if document_report.last_opened_time or document_report.matches.handle|present_url or type == 'smbc' or type != 'ews' and type != 'msgraph-mail' and document_report.matches.handle|find_file_folder %}
               <div class="hit-link">

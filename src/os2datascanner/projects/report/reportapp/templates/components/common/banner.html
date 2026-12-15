@@ -1,7 +1,9 @@
+{% load i18n %}
 <header class="banner" role="banner">
   {% include "components/common/logo.html" %}
 
-  {% if request.user.is_authenticated %}
+  {# In the "Klar" look (T34) the menu is a column on the left instead, see base.html #}
+  {% if request.user.is_authenticated and ui_theme != "clear" %}
     <section class="banner_menu"
              id="banner_menu"
              aria-labelledby="navigation-toggle">
@@ -22,6 +24,16 @@
   {% endif %}
 
   {% if request.user.is_authenticated %}
+    {# The theme button sits here in the "Klar" look (T34), and in the menu otherwise #}
+    <button type="button"
+            class="banner__theme"
+            data-theme-toggle
+            data-label-prefix="{% trans "Theme" %}"
+            data-label-system="{% trans "Automatic" %}"
+            data-label-light="{% trans "Light" %}"
+            data-label-dark="{% trans "Dark" %}">
+      {% include "components/svg-icons/brightness_6.svg" %}
+    </button>
     {% include "components/navigation/user_menu.html" with account=request.user.account profile_url_name="account-me" %}
     <button id="navigation-toggle" aria-haspopup="true" aria-controls="sidemenu">
       <span class="screen-reader-only">Menu</span>

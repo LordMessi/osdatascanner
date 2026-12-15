@@ -1,0 +1,160 @@
+# Swedish translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid ""
+"Hold and drag your mouse to zoom in on part of the graph. Hold shift while "
+"using the mouse wheel to manually zoom. Use the reset button to return the "
+"graph to normal."
+msgstr ""
+"Håll ned musknappen och dra för att zooma in på en del av diagrammet. Håll ned Skift medan du använder mushjulet för att zooma manuellt. Använd återställningsknappen för att återställa diagrammet."
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid "Click here to reset the zoom level on the graph."
+msgstr "Klicka här för att återställa zoomnivån för diagrammet."
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid "reset"
+msgstr "återställ"
+
+#: templates/components/containers/permission_list.html
+msgid "Click to remove"
+msgstr "Klicka för att ta bort"
+
+#: templates/components/containers/permission_list.html
+msgid "Are you sure you want to remove"
+msgstr "Är du säker på att du vill ta bort"
+
+#: templates/components/containers/permission_list.html
+msgid "Click here to add a new permission"
+msgstr "Klicka här för att lägga till en ny rättighet"
+
+#: templates/components/containers/permission_list.html
+msgid "add permission"
+msgstr "lägg till rättighet"
+
+#: templates/components/containers/permission_list.html
+msgid "Choose permission"
+msgstr "Välj rättighet"
+
+#: templates/components/credits/credits.html
+msgid "Developer credits"
+msgstr "Utvecklare"
+
+#: templates/components/datatables/pagination.html
+msgid "of"
+msgstr "av"
+
+#: templates/components/datatables/pagination.html
+msgid "Previous"
+msgstr "Föregående"
+
+#: templates/components/datatables/pagination.html
+msgid "Next"
+msgstr "Nästa"
+
+#: templates/components/decoration/info-icon.html
+#, python-format
+msgid "%(tooltip)s"
+msgstr "%(tooltip)s"
+
+#: templates/components/feedback/modals/modal-dialog.html
+msgctxt "modal dialog"
+msgid "cancel"
+msgstr "avbryt"
+
+#: templates/components/feedback/password_reset_email.html
+msgid "Password reset"
+msgstr "Återställ lösenord"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+#, python-format
+msgid ""
+"You're receiving this email because you requested a password reset for your "
+"user account at %(site_name)s."
+msgstr ""
+"Du får detta e-postmeddelande eftersom du har begärt återställning av lösenordet för ditt användarkonto på %(site_name)s."
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Please go to the following page and choose a new password:"
+msgstr "Gå till följande sida och välj ett nytt lösenord:"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Your username, in case you've forgotten:"
+msgstr "Ditt användarnamn, om du har glömt det:"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Thank you for using our site!"
+msgstr "Tack för att du använder vår webbplats!"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Regards, the OSdatascanner team."
+msgstr "Med vänliga hälsningar, OSdatascanner-teamet."
+
+#: templates/components/navigation/user_menu.html
+msgid "show profile"
+msgstr "visa profil"
+
+#: templates/components/navigation/user_menu.html
+msgid "change password"
+msgstr "byt lösenord"
+
+#: templates/components/navigation/user_menu.html
+msgid "log out"
+msgstr "logga ut"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "browse"
+msgstr "bläddra"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "remove file"
+msgstr "ta bort fil"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "Click here to remove the previously saved file."
+msgstr "Klicka här för att ta bort den tidigare sparade filen."
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "no file chosen"
+msgstr "ingen fil vald"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "remove selected file"
+msgstr "ta bort vald fil"
+
+#: shared/views/signin_views.py
+#, python-format
+msgid ""
+"Too many failed sign-ins from your network address. Try again in "
+"%(minutes)d minute."
+msgid_plural ""
+"Too many failed sign-ins from your network address. Try again in "
+"%(minutes)d minutes."
+msgstr[0] ""
+"För många misslyckade inloggningsförsök från din nätverksadress. Försök igen om %(minutes)d minut."
+msgstr[1] ""
+"För många misslyckade inloggningsförsök från din nätverksadress. Försök igen om %(minutes)d minuter."
+
+#: T13
+msgid "language"
+msgstr "Språk"

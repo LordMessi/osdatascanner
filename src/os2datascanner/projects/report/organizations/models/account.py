@@ -359,6 +359,11 @@ class Account(Core_Account):
 
     @property
     def image(self):
+        # The picture from the import, while the organisation shows them (T37); otherwise an
+        # image set by hand, as before
+        if self.photo_sha256 and self.organization.profile_photos:
+            from django.urls import reverse
+            return reverse("account-photo", args=[self.pk, self.photo_sha256])
         return os.path.join(settings.MEDIA_ROOT, self._image.url) if self._image else None
 
     @property

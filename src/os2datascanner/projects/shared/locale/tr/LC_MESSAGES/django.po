@@ -1,0 +1,160 @@
+# Turkish translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid ""
+"Hold and drag your mouse to zoom in on part of the graph. Hold shift while "
+"using the mouse wheel to manually zoom. Use the reset button to return the "
+"graph to normal."
+msgstr ""
+"Grafiğin bir bölümünü yakınlaştırmak için fareyi basılı tutup sürükleyin. Elle yakınlaştırmak için fare tekerleğini kullanırken Shift tuşunu basılı tutun. Grafiği normale döndürmek için sıfırlama düğmesini kullanın."
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid "Click here to reset the zoom level on the graph."
+msgstr "Grafiğin yakınlaştırma düzeyini sıfırlamak için buraya tıklayın."
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid "reset"
+msgstr "sıfırla"
+
+#: templates/components/containers/permission_list.html
+msgid "Click to remove"
+msgstr "Kaldırmak için tıklayın"
+
+#: templates/components/containers/permission_list.html
+msgid "Are you sure you want to remove"
+msgstr "Şunu kaldırmak istediğinizden emin misiniz:"
+
+#: templates/components/containers/permission_list.html
+msgid "Click here to add a new permission"
+msgstr "Yeni bir izin eklemek için buraya tıklayın"
+
+#: templates/components/containers/permission_list.html
+msgid "add permission"
+msgstr "izin ekle"
+
+#: templates/components/containers/permission_list.html
+msgid "Choose permission"
+msgstr "İzin seçin"
+
+#: templates/components/credits/credits.html
+msgid "Developer credits"
+msgstr "Geliştirici katkıları"
+
+#: templates/components/datatables/pagination.html
+msgid "of"
+msgstr "/"
+
+#: templates/components/datatables/pagination.html
+msgid "Previous"
+msgstr "Önceki"
+
+#: templates/components/datatables/pagination.html
+msgid "Next"
+msgstr "Sonraki"
+
+#: templates/components/decoration/info-icon.html
+#, python-format
+msgid "%(tooltip)s"
+msgstr "%(tooltip)s"
+
+#: templates/components/feedback/modals/modal-dialog.html
+msgctxt "modal dialog"
+msgid "cancel"
+msgstr "iptal"
+
+#: templates/components/feedback/password_reset_email.html
+msgid "Password reset"
+msgstr "Parola sıfırlama"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+#, python-format
+msgid ""
+"You're receiving this email because you requested a password reset for your "
+"user account at %(site_name)s."
+msgstr ""
+"%(site_name)s üzerindeki kullanıcı hesabınız için parola sıfırlama talep ettiğiniz için bu e-postayı alıyorsunuz."
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Please go to the following page and choose a new password:"
+msgstr "Lütfen aşağıdaki sayfaya gidin ve yeni bir parola seçin:"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Your username, in case you've forgotten:"
+msgstr "Unuttuysanız kullanıcı adınız:"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Thank you for using our site!"
+msgstr "Sitemizi kullandığınız için teşekkür ederiz!"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Regards, the OSdatascanner team."
+msgstr "Saygılarımızla, OSdatascanner ekibi."
+
+#: templates/components/navigation/user_menu.html
+msgid "show profile"
+msgstr "profili göster"
+
+#: templates/components/navigation/user_menu.html
+msgid "change password"
+msgstr "parolayı değiştir"
+
+#: templates/components/navigation/user_menu.html
+msgid "log out"
+msgstr "oturumu kapat"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "browse"
+msgstr "gözat"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "remove file"
+msgstr "dosyayı kaldır"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "Click here to remove the previously saved file."
+msgstr "Daha önce kaydedilen dosyayı kaldırmak için buraya tıklayın."
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "no file chosen"
+msgstr "dosya seçilmedi"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "remove selected file"
+msgstr "seçili dosyayı kaldır"
+
+#: shared/views/signin_views.py
+#, python-format
+msgid ""
+"Too many failed sign-ins from your network address. Try again in "
+"%(minutes)d minute."
+msgid_plural ""
+"Too many failed sign-ins from your network address. Try again in "
+"%(minutes)d minutes."
+msgstr[0] ""
+"Ağ adresinizden çok fazla başarısız oturum açma denemesi yapıldı. %(minutes)d dakika sonra yeniden deneyin."
+msgstr[1] ""
+"Ağ adresinizden çok fazla başarısız oturum açma denemesi yapıldı. %(minutes)d dakika sonra yeniden deneyin."
+
+#: T13
+msgid "language"
+msgstr "Dil"

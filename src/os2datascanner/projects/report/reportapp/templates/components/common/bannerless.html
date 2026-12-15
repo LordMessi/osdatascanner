@@ -1,5 +1,12 @@
 {% load i18n %}
-{% include "components/common/header.html" %}
+{% get_current_language as CURRENT_LANGUAGE %}
+<!DOCTYPE html>
+{# Sign-in and password pages: the page's language for screen readers (T13) #}
+{# djlint:off H016 #}
+{% comment %} Title is defined in header.html {% endcomment %}
+<html lang="{{ CURRENT_LANGUAGE }}">
+  {# djlint:on #}
+  {% include "components/common/header.html" %}
 
 <body class="login-bg">
   <section class="login-card">
@@ -7,3 +14,4 @@
     {% endblock body %}
   </section>
 </body>
+</html>

@@ -23,6 +23,7 @@ from django.dispatch import receiver
 from django_structlog import signals
 
 from os2datascanner.projects.django_toml_configuration import process_toml_conf_for_django
+from os2datascanner.projects.language_packs import apply_to_settings as apply_language_packs
 from structlog.processors import CallsiteParameter
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
@@ -38,6 +39,8 @@ process_toml_conf_for_django(
     sys_var='OS2DS_REPORT_SYSTEM_CONFIG_PATH',
     user_var='OS2DS_REPORT_USER_CONFIG_PATH',
 )
+# Languages installed from language packs (T26)
+apply_language_packs(globals(), "report")
 
 
 TEMPLATES = [
@@ -53,6 +56,8 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'django_settings_export.settings_export',
                 'os2datascanner.projects.utils.context_processors.version',
+                'os2datascanner.projects.utils.logo.report_branding',
+                'os2datascanner.projects.shared.language_middleware.language_menu',
             ],
         },
     },

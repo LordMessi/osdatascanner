@@ -1,0 +1,162 @@
+# Romanian translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Romanian\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : (n == 0 || (n % 100 > 0 && n % 100 < 20)) ? 1 : 2);\n"
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid ""
+"Hold and drag your mouse to zoom in on part of the graph. Hold shift while "
+"using the mouse wheel to manually zoom. Use the reset button to return the "
+"graph to normal."
+msgstr ""
+"Țineți apăsat butonul mouse-ului și trageți pentru a mări o parte a graficului. Țineți apăsată tasta Shift în timp ce folosiți rotița mouse-ului pentru a mări manual. Folosiți butonul de resetare pentru a readuce graficul la normal."
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid "Click here to reset the zoom level on the graph."
+msgstr "Faceți clic aici pentru a reseta nivelul de mărire al graficului."
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid "reset"
+msgstr "resetați"
+
+#: templates/components/containers/permission_list.html
+msgid "Click to remove"
+msgstr "Faceți clic pentru a elimina"
+
+#: templates/components/containers/permission_list.html
+msgid "Are you sure you want to remove"
+msgstr "Sigur doriți să eliminați"
+
+#: templates/components/containers/permission_list.html
+msgid "Click here to add a new permission"
+msgstr "Faceți clic aici pentru a adăuga un drept nou"
+
+#: templates/components/containers/permission_list.html
+msgid "add permission"
+msgstr "adăugați un drept"
+
+#: templates/components/containers/permission_list.html
+msgid "Choose permission"
+msgstr "Alegeți dreptul"
+
+#: templates/components/credits/credits.html
+msgid "Developer credits"
+msgstr "Dezvoltatori"
+
+#: templates/components/datatables/pagination.html
+msgid "of"
+msgstr "din"
+
+#: templates/components/datatables/pagination.html
+msgid "Previous"
+msgstr "Înapoi"
+
+#: templates/components/datatables/pagination.html
+msgid "Next"
+msgstr "Înainte"
+
+#: templates/components/decoration/info-icon.html
+#, python-format
+msgid "%(tooltip)s"
+msgstr "%(tooltip)s"
+
+#: templates/components/feedback/modals/modal-dialog.html
+msgctxt "modal dialog"
+msgid "cancel"
+msgstr "anulați"
+
+#: templates/components/feedback/password_reset_email.html
+msgid "Password reset"
+msgstr "Resetarea parolei"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+#, python-format
+msgid ""
+"You're receiving this email because you requested a password reset for your "
+"user account at %(site_name)s."
+msgstr ""
+"Primiți acest e-mail deoarece ați solicitat resetarea parolei pentru contul dumneavoastră de utilizator de pe %(site_name)s."
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Please go to the following page and choose a new password:"
+msgstr "Accesați pagina următoare și alegeți o parolă nouă:"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Your username, in case you've forgotten:"
+msgstr "Numele dumneavoastră de utilizator, în caz că l-ați uitat:"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Thank you for using our site!"
+msgstr "Vă mulțumim că folosiți site-ul nostru!"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Regards, the OSdatascanner team."
+msgstr "Cu stimă, echipa OSdatascanner."
+
+#: templates/components/navigation/user_menu.html
+msgid "show profile"
+msgstr "afișați profilul"
+
+#: templates/components/navigation/user_menu.html
+msgid "change password"
+msgstr "schimbați parola"
+
+#: templates/components/navigation/user_menu.html
+msgid "log out"
+msgstr "deconectare"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "browse"
+msgstr "răsfoiți"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "remove file"
+msgstr "eliminați fișierul"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "Click here to remove the previously saved file."
+msgstr "Faceți clic aici pentru a elimina fișierul salvat anterior."
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "no file chosen"
+msgstr "niciun fișier ales"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "remove selected file"
+msgstr "eliminați fișierul selectat"
+
+#: shared/views/signin_views.py
+#, python-format
+msgid ""
+"Too many failed sign-ins from your network address. Try again in "
+"%(minutes)d minute."
+msgid_plural ""
+"Too many failed sign-ins from your network address. Try again in "
+"%(minutes)d minutes."
+msgstr[0] ""
+"Prea multe încercări de autentificare eșuate de la adresa dumneavoastră de rețea. Încercați din nou peste %(minutes)d minut."
+msgstr[1] ""
+"Prea multe încercări de autentificare eșuate de la adresa dumneavoastră de rețea. Încercați din nou peste %(minutes)d minute."
+msgstr[2] ""
+"Prea multe încercări de autentificare eșuate de la adresa dumneavoastră de rețea. Încercați din nou peste %(minutes)d de minute."
+
+#: T13
+msgid "language"
+msgstr "Limbă"

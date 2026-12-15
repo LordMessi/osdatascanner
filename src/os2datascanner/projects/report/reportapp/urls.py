@@ -12,6 +12,8 @@ from django.views.i18n import JavaScriptCatalog
 from django.views.generic import RedirectView
 
 from os2datascanner import __version__
+from os2datascanner.projects.utils.logo import serve_logo
+from os2datascanner.projects.utils.photo import serve_report_photo
 
 from .views.statistics import (
     LeaderUnitsStatisticsPageView, LeaderStatisticsRedirectView,
@@ -32,7 +34,7 @@ from .views.scannerjob_views import ScannerjobListView, ScannerjobDeleteView
 from .views.manual_views import ManualMainView
 from .views.support_views import SupportButtonView
 from os2datascanner.projects.shared.egg import EggView
-from os2datascanner.projects.shared.views import CustomPasswordResetView
+from os2datascanner.projects.shared.views import CustomPasswordResetView, LimitedLoginView
 
 
 results_patterns = [
@@ -60,6 +62,10 @@ handled_patterns = [
 ]
 
 urlpatterns = [
+    re_path(r"^organization-logo/(?P<pk>[0-9a-f-]{36})/(?P<sha256>[0-9a-f]{64})\.png$",
+            serve_logo, name="organization-logo"),
+    re_path(r"^account-photo/(?P<pk>[0-9a-f-]{36})/(?P<sha256>[0-9a-f]{64})\.jpg$",
+            serve_report_photo, name="account-photo"),
     # Document Report views
     path("",            UserReportView.as_view(),               name="index"),
     path("results/",    include((results_patterns, "results"),  namespace="results")),
@@ -141,7 +147,7 @@ urlpatterns = [
 
 def setup_username_password_login_urls(**extra_context):
     urlpatterns.append(re_path(r'^accounts/login/',
-                               auth_views.LoginView.as_view(
+                               LimitedLoginView.as_view(
                                    template_name='components/user/login.html',
                                    extra_context=extra_context),
                                name='login'))

@@ -54,7 +54,11 @@ MSGRAPH_TENANT_ID = ""
 # OAuth 2.0 services. (This value should end with a forward slash.)
 SITE_URL = "*"
 ALLOWED_HOSTS = []
-SESSION_COOKIE_NAME = "sessionid"
+# Admin and report have their own cookie names, so both can run on the same host name (on
+# different ports, e.g. a test or demo setup) without overwriting each other's cookies, which
+# makes signing in fail with "CSRF token from POST incorrect".
+SESSION_COOKIE_NAME = "osds_report_sessionid"
+CSRF_COOKIE_NAME = "osds_report_csrftoken"
 # Default value - required to be set properly in production.
 # https://docs.djangoproject.com/en/4.2/ref/settings/#csrf-trusted-origins
 CSRF_TRUSTED_ORIGINS = []
@@ -62,6 +66,24 @@ CSRF_TRUSTED_ORIGINS = []
 # TLS reverse proxy settings
 USE_X_FORWARDED_HOST = false
 SECURE_PROXY_SSL_HEADER = []
+# Reverse proxies (addresses or networks, e.g. ["10.0.0.0/8"]) whose
+# X-Forwarded-For header is trusted for the client's address, used by the
+# sign-in limit below. The same setting as in the admin module, where it is also
+# used for the audit log. The header can be set to anything by a client, so it's
+# ignored unless the request came through one of these.
+AUDIT_TRUSTED_PROXIES = []
+# The limit on failed sign-ins with a password (T29). After SIGNIN_LIMIT_FAILURES
+# failed sign-ins from one address within SIGNIN_LIMIT_WINDOW_SECONDS, sign-ins from
+# that address are refused for a minute, then twice as long after each further
+# failure, up to SIGNIN_LIMIT_MAX_BLOCK_SECONDS. Each block is logged as a warning
+# and counted in the metric os2datascanner_signin_blocked_total. 0 failures
+# switches the limit off. Behind a reverse proxy, the limit only applies once the
+# proxy is listed in AUDIT_TRUSTED_PROXIES: without it every request seems to come
+# from the proxy. Addresses in SIGNIN_LIMIT_EXEMPT_NETWORKS are never limited.
+SIGNIN_LIMIT_FAILURES = 20
+SIGNIN_LIMIT_WINDOW_SECONDS = 900
+SIGNIN_LIMIT_MAX_BLOCK_SECONDS = 900
+SIGNIN_LIMIT_EXEMPT_NETWORKS = []
 
 # Client info from keycloak
 OIDC_RP_CLIENT_ID = "OSdatascanner Report"
@@ -133,13 +155,19 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
+    # Picks the language from the user's choice or browser, among _LANGUAGES (T13)
+    "django.middleware.locale.LocaleMiddleware",
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    # The organisation's language setting (T20)
+    "os2datascanner.projects.shared.language_middleware.LanguagePolicyMiddleware",
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'django_structlog.middlewares.RequestMiddleware',
     "django_prometheus.middleware.PrometheusAfterMiddleware",
+    # Browsers don't keep pages, so a normal reload shows the current version
+    "os2datascanner.projects.shared.caching.NoStoredPagesMiddleware",
 ]
 
 SETTINGS_EXPORT = [
@@ -150,10 +178,8 @@ SETTINGS_EXPORT = [
     'ALLOW_SHOW_ERRORS',
     'DPO_CSV_EXPORT',
     'LEADER_CSV_EXPORT',
-    'MSGRAPH_APP_ID',
-    'MSGRAPH_CLIENT_SECRET',
     'ENGINE_OBJ_LIMIT',
-    'HYBRID_LOGIN'
+    'HYBRID_LOGIN',
 ]
 
 # [internationalization]
@@ -165,6 +191,17 @@ _LOCALE_PATHS = [
     ["*", "src", "os2datascanner", "core_organizational_structure", "locale"],
     ["*", "src", "os2datascanner", "projects", "grants", "locale"],
 ]
+# The languages users can choose (T13). Danish is the only complete translation; English
+# needs no translation files (the texts are written in English). With more than one language,
+# users get a language menu, and their browser's language is used until they choose one. Add
+# ["en", "English"] to offer English.
+# Language packs (T26): more languages, installed with `install_language_pack` in the admin
+# module instead of a new image. LANGUAGE_PACK_DIR must be writable by the admin module, kept
+# between restarts and shared with the report module (the same path in both); empty turns
+# language packs off. Only packs signed with one of LANGUAGE_PACK_PUBLIC_KEYS (Ed25519 public
+# keys, base64) are installed. See docs/language-packs.md.
+LANGUAGE_PACK_DIR = ""
+LANGUAGE_PACK_PUBLIC_KEYS = []
 _LANGUAGES = [
     ["da", "Danish"],
 ]
@@ -230,3 +267,11 @@ MEDIA_ROOT = ["*", "src", "os2datascanner", "projects", "report", "media", "imag
 [log]
 log_path = ""
 log_level = "INFO"
+
+[STORAGES]
+    [STORAGES.default]
+    BACKEND = "django.core.files.storage.FileSystemStorage"
+    [STORAGES.staticfiles]
+    # Fingerprinted file names, so browsers fetch a changed style sheet or script
+    # without a forced reload (see os2datascanner.projects.shared.caching)
+    BACKEND = "os2datascanner.projects.shared.caching.FingerprintedStaticFilesStorage"

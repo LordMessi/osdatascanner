@@ -23,6 +23,30 @@
       {% endblock content-header %}
     </div>
 
+    {# Figures above the results in the "Klar" look (T34) #}
+    {% if results_summary %}
+      <dl class="results-summary">
+        <div class="results-summary__item">
+          <dt>{% trans "results"|capfirst %}</dt>
+          <dd>{{ page_obj.paginator.count }}</dd>
+        </div>
+        <div class="results-summary__item">
+          <dt>{% trans "New in the last 7 days" %}</dt>
+          <dd>{{ results_summary.new }}</dd>
+        </div>
+        <div class="results-summary__item">
+          <dt>{% trans "Oldest result" %}</dt>
+          <dd>
+            {% if results_summary.oldest_days is None %}
+              –
+            {% else %}
+              {% blocktrans count days=results_summary.oldest_days %}{{ days }} day{% plural %}{{ days }} days{% endblocktrans %}
+            {% endif %}
+          </dd>
+        </div>
+      </dl>
+    {% endif %}
+
     {% block content %}
       {% comment %}
         Everything not inside the "content-header"-block has no side-margins

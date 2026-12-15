@@ -13,11 +13,15 @@ from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 
+from os2datascanner.projects.shared.views.language_views import choose_language
+
 _active_apps = settings.INSTALLED_APPS
 
 urlpatterns = [
     path('', include('os2datascanner.projects.report.reportapp.urls')),
     path('admin/', admin.site.urls),  # Enables admin
+    # The language menu (T13, T20)
+    path('language/', choose_language, name='choose-language'),
 ]
 
 # Conditionally include urls for relevant active osdatascanner apps:

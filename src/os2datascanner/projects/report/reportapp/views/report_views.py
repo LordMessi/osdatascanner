@@ -13,12 +13,13 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.core.paginator import Paginator, EmptyPage
-from django.db.models import Count, Q
+from django.db.models import Count, Min, Q
 from django.http import Http404, HttpResponseForbidden
 from django.utils.translation import gettext_lazy as _, ngettext
 from django.views.generic import ListView, DetailView
 
 from os2datascanner.utils.system_utilities import time_now
+from os2datascanner.projects.utils.logo import report_branding
 
 from .base_views import HTMXEndpointView, BaseMassView
 from .utilities.document_report_utilities import (
@@ -74,7 +75,8 @@ class ReportView(LoginRequiredMixin, ListView):
         reports = self.get_base_queryset()
         reports = self.apply_get_param_filters(self.request, self.org, reports)
 
-        return reports.only(
+        # The scanner job's name and when the result was found are shown in the "Klar" look (T34)
+        return reports.select_related("scanner_job").only(
             "resolution_status",
             "resolution_time",
             "last_opened_time",
@@ -86,6 +88,8 @@ class ReportView(LoginRequiredMixin, ListView):
             "source_type",
             "owner_status",
             "owner_status_time",
+            "created_timestamp",
+            "scanner_job__scanner_name",
             )
 
     @staticmethod
@@ -321,8 +325,26 @@ class ReportView(LoginRequiredMixin, ListView):
         context['paginate_by'] = int(self.request.GET.get('paginate_by', self.paginate_by))
         context['paginate_by_options'] = self.paginate_by_options
 
+        if report_branding(self.request).get("ui_theme") == "clear":
+            context["results_summary"] = self.results_summary()
+
         context['order_by'] = self.request.GET.get('order_by', 'sort_key')
         context['order'] = self.request.GET.get('order', 'ascending')
+
+    def results_summary(self):
+        """The figures above the results in the "Klar" look (T34), for the results shown
+        (filters included): how many were found in the last 7 days, and how many days ago the
+        oldest one was found. One query."""
+        now = time_now()
+        week_ago = now - timedelta(days=7)
+        figures = self.object_list.aggregate(
+            new=Count("pk", filter=Q(created_timestamp__gte=week_ago), distinct=True),
+            oldest=Min("created_timestamp"))
+        oldest = figures["oldest"]
+        return {
+            "new": figures["new"],
+            "oldest_days": (now - oldest).days if oldest else None,
+        }
 
     def get_paginate_by(self, queryset):
         # Overrides get_paginate_by to allow changing it in the template

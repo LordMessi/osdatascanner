@@ -8,7 +8,7 @@
   <div class="content-header__wrapper">
     <div class="content-header__left">
       <h1 class="page-title">{% trans "Results" %}</h1>
-      {{ page_obj.paginator.count }} {% trans "results" %}
+      {% if not results_summary %}{{ page_obj.paginator.count }} {% trans "results" %}{% endif %}
     </div>
     <div class="content-header__right">
       {% if perms.organizations.distribute_withheld_results %}

@@ -12,3 +12,6 @@ class OSdatascannerSharedConfig(AppConfig):
     label = 'osdatascanner_shared'
     verbose_name = "OSdatascanner shared UI resources"
     default = True
+
+    def ready(self):
+        from . import language_middleware  # noqa: F401 (registers its system check)

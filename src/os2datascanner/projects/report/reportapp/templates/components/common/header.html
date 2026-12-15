@@ -29,5 +29,7 @@
         content="{% static 'favicons/mstile-140x150.png' %}">
   <meta name="msapplication-TileColor" content="#000000">
 
+  {# Before the styles, so that the page is drawn in the right theme from the start #}
+  <script src="{% static 'js/theme.js' %}"></script>
   <link href="{% static 'css/master.css' %}" rel="stylesheet">
 </head>

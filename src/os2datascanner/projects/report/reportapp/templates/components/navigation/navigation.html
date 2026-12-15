@@ -4,6 +4,8 @@
 <nav class="navi">
   {% with path=request.resolver_match.namespace name=request.resolver_match.url_name %}
     <ul>
+      {# Group headings and the guide, shown only in the "Klar" look (T34) #}
+      <li class="navi__heading" role="presentation">{% translate "Results" context "menu group" %}</li>
       <li>
         <a href="{% url "results:personal" %}"
            class="{% if path == "results" or name == "index" or name == "scannerjobs" %}active{% endif %}">
@@ -20,6 +22,7 @@
           </a>
         </li>
       {% endif %}
+      <li class="navi__heading" role="presentation">{% translate "Overview" context "menu group" %}</li>
       {% if user.account.leadertab_access %}
         <li>
           <a href="{% url "statistics-leader" %}" class="{% if "/statistics/leader/" in request.path %}active{% endif %}">
@@ -49,11 +52,30 @@
           </a>
         </li>
       {% endif %}
+      <li class="navi__heading" role="presentation">{% translate "Help" context "menu group" %}</li>
+      <li class="navi__klar-only">
+        <a href="{% url "guide" %}" class="{% if name == "guide" %}active{% endif %}">
+          {% include "components/svg-icons/help.svg" %}
+          <span class="width">{% trans "Guide" %}</span>
+        </a>
+      </li>
       <li class="profile">
         <a href="{% url "account-me" %}" class="{% if request.path == "/user/" %}active{% endif %}">
           {% include "components/svg-icons/account_circle.svg" %}
           <span class="width">{% trans "User profile" %}</span>
         </a>
+      </li>
+      <li class="theme-toggle">
+        {# Cycles between the operating system's theme, light and dark (T17) #}
+        <button type="button"
+                data-theme-toggle
+                data-label-prefix="{% trans "Theme" %}"
+                data-label-system="{% trans "Automatic" %}"
+                data-label-light="{% trans "Light" %}"
+                data-label-dark="{% trans "Dark" %}">
+          {% include "components/svg-icons/brightness_6.svg" %}
+          <span class="width">{% trans "Theme" %}: <span data-theme-label>{% trans "Automatic" %}</span></span>
+        </button>
       </li>
       {% if request.user.is_authenticated %}
         <li class="logout">

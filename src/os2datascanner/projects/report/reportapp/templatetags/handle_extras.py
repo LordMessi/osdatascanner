@@ -198,3 +198,17 @@ def merge_renderable_match_fragments(match_fragments: list):
             for fragment in rest:
                 merged.extend(fragment.matches)
             return replace(first, matches=merged)
+
+
+@register.filter
+def rule_match_counts(match_fragments: list):
+    """For the "Klar" look (T34): how many matches each rule found in a result, as
+    [(count, rule name)], most first. Only rules whose matches are shown (see
+    merge_renderable_match_fragments)."""
+    counts = {}
+    for frag in match_fragments or []:
+        if frag.rule.synthetic or frag.rule.type_label not in RENDERABLE_RULES or not frag.matches:
+            continue
+        name = frag.rule.presentation
+        counts[name] = counts.get(name, 0) + len(frag.matches)
+    return sorted(((n, name) for name, n in counts.items()), key=lambda c: (-c[0], c[1]))

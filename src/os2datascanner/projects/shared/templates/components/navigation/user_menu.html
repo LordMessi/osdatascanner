@@ -65,6 +65,36 @@
             </div>
           {% endif %}
 
+          {% get_available_languages as AVAILABLE_LANGUAGES %}
+          {% if AVAILABLE_LANGUAGES|length > 1 and not language_menu_hidden %}
+            {# The language menu (T13): only with more than one language, where the organisation lets users choose (T20) #}
+            {% get_current_language as CURRENT_LANGUAGE %}
+            <div class="menu-item menu-item--language">
+              <form class="menu-item__wrapper" method="post" action="{% url "choose-language" %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <label class="button button--transparent-button button--icon-text-button"
+                       for="language-select">
+                  <i class="material-symbols">flag</i>
+                  <span>{% trans "language"|capfirst %}</span>
+                </label>
+                <select id="language-select" name="language" onchange="this.form.submit()">
+                  {# In alphabetical order of their own names (language_menu context processor) #}
+                  {% for language in language_options %}
+                    <option value="{{ language.code }}"
+                            lang="{{ language.code }}"
+                            {% if language.code == CURRENT_LANGUAGE %}selected{% endif %}>
+                      {{ language.name_local|capfirst }}
+                    </option>
+                  {% endfor %}
+                </select>
+                <noscript>
+                  <button type="submit" class="button button--transparent-button">{% trans "Save" %}</button>
+                </noscript>
+              </form>
+            </div>
+          {% endif %}
+
           <div class="menu-item menu-item--logout">
             <form class="menu-item__wrapper" method="post" action="{% url "logout" %}">
               {% csrf_token %}

@@ -4,3 +4,4 @@
 # obtain one at http://mozilla.org/MPL/2.0/.
 
 from .password_reset_views import CustomPasswordResetView  # noqa
+from .signin_views import LimitedLoginView  # noqa

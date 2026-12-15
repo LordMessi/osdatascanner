@@ -6,7 +6,7 @@
 
 {% block content-header %}
   <h1 class="page-title">{% trans "Results" %}</h1>
-  {{ page_obj.paginator.count }} {% trans "results" %}
+  {% if not results_summary %}{{ page_obj.paginator.count }} {% trans "results" %}{% endif %}
 {% endblock content-header %}
 
 {% block content %}

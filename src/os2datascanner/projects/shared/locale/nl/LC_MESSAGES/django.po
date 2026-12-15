@@ -1,0 +1,160 @@
+# Dutch translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid ""
+"Hold and drag your mouse to zoom in on part of the graph. Hold shift while "
+"using the mouse wheel to manually zoom. Use the reset button to return the "
+"graph to normal."
+msgstr ""
+"Houd de muisknop ingedrukt en sleep om in te zoomen op een deel van de grafiek. Houd Shift ingedrukt terwijl u het muiswiel gebruikt om handmatig te zoomen. Gebruik de herstelknop om de grafiek weer normaal te maken."
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid "Click here to reset the zoom level on the graph."
+msgstr "Klik hier om het zoomniveau van de grafiek te herstellen."
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid "reset"
+msgstr "herstellen"
+
+#: templates/components/containers/permission_list.html
+msgid "Click to remove"
+msgstr "Klik om te verwijderen"
+
+#: templates/components/containers/permission_list.html
+msgid "Are you sure you want to remove"
+msgstr "Weet u zeker dat u het volgende wilt verwijderen:"
+
+#: templates/components/containers/permission_list.html
+msgid "Click here to add a new permission"
+msgstr "Klik hier om een nieuw recht toe te voegen"
+
+#: templates/components/containers/permission_list.html
+msgid "add permission"
+msgstr "recht toevoegen"
+
+#: templates/components/containers/permission_list.html
+msgid "Choose permission"
+msgstr "Recht kiezen"
+
+#: templates/components/credits/credits.html
+msgid "Developer credits"
+msgstr "Ontwikkelaars"
+
+#: templates/components/datatables/pagination.html
+msgid "of"
+msgstr "van"
+
+#: templates/components/datatables/pagination.html
+msgid "Previous"
+msgstr "Vorige"
+
+#: templates/components/datatables/pagination.html
+msgid "Next"
+msgstr "Volgende"
+
+#: templates/components/decoration/info-icon.html
+#, python-format
+msgid "%(tooltip)s"
+msgstr "%(tooltip)s"
+
+#: templates/components/feedback/modals/modal-dialog.html
+msgctxt "modal dialog"
+msgid "cancel"
+msgstr "annuleren"
+
+#: templates/components/feedback/password_reset_email.html
+msgid "Password reset"
+msgstr "Wachtwoord herstellen"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+#, python-format
+msgid ""
+"You're receiving this email because you requested a password reset for your "
+"user account at %(site_name)s."
+msgstr ""
+"U ontvangt deze e-mail omdat u hebt gevraagd het wachtwoord van uw gebruikersaccount op %(site_name)s te herstellen."
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Please go to the following page and choose a new password:"
+msgstr "Ga naar de volgende pagina en kies een nieuw wachtwoord:"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Your username, in case you've forgotten:"
+msgstr "Uw gebruikersnaam, voor het geval u die bent vergeten:"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Thank you for using our site!"
+msgstr "Bedankt voor het gebruik van onze site!"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Regards, the OSdatascanner team."
+msgstr "Met vriendelijke groet, het OSdatascanner-team."
+
+#: templates/components/navigation/user_menu.html
+msgid "show profile"
+msgstr "profiel tonen"
+
+#: templates/components/navigation/user_menu.html
+msgid "change password"
+msgstr "wachtwoord wijzigen"
+
+#: templates/components/navigation/user_menu.html
+msgid "log out"
+msgstr "afmelden"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "browse"
+msgstr "bladeren"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "remove file"
+msgstr "bestand verwijderen"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "Click here to remove the previously saved file."
+msgstr "Klik hier om het eerder opgeslagen bestand te verwijderen."
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "no file chosen"
+msgstr "geen bestand gekozen"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "remove selected file"
+msgstr "geselecteerd bestand verwijderen"
+
+#: shared/views/signin_views.py
+#, python-format
+msgid ""
+"Too many failed sign-ins from your network address. Try again in "
+"%(minutes)d minute."
+msgid_plural ""
+"Too many failed sign-ins from your network address. Try again in "
+"%(minutes)d minutes."
+msgstr[0] ""
+"Te veel mislukte aanmeldpogingen vanaf uw netwerkadres. Probeer het over %(minutes)d minuut opnieuw."
+msgstr[1] ""
+"Te veel mislukte aanmeldpogingen vanaf uw netwerkadres. Probeer het over %(minutes)d minuten opnieuw."
+
+#: T13
+msgid "language"
+msgstr "Taal"
