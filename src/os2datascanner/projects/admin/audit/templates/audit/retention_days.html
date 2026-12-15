@@ -1,0 +1,8 @@
+{% load i18n %}
+{% if state.decided %}
+  {% include "audit/retention_value.html" with days=state.days %}
+{% else %}
+  <strong>{% trans "Not decided" %}</strong>
+  <br>
+  <small>{% trans "All events are kept until a retention is decided." %}</small>
+{% endif %}

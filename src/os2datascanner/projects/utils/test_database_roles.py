@@ -25,6 +25,7 @@ from os2datascanner.projects.django_toml_configuration import _process_database_
 from os2datascanner.projects.utils.database_roles import (
     MISSING_SEQUENCE_PRIVILEGES,
     MISSING_TABLE_PRIVILEGES,
+    WEB_ROLE_DENIED,
     connect_as,
     grant_row_access,
     refuse_migrate_unless_owner,
@@ -189,7 +190,64 @@ class TestGrantRowAccess:
             call_command("migrate", verbosity=0)
 
             cursor.execute(MISSING_TABLE_PRIVILEGES, [roles])
-            assert cursor.fetchall() == []
+            # Apart from what the web role is denied on purpose
+            assert [(role, table, privilege) for role, table, privilege in cursor.fetchall()
+                    if not (role == "waterdeep_web"
+                            and privilege in WEB_ROLE_DENIED.get(table, ()))] == []
+
+
+def audit_tables() -> list[str]:
+    """The tables of WEB_ROLE_DENIED in this database, skipping the test if there are none
+    (the report module has no audit log)."""
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT relname FROM pg_class WHERE relname = ANY(%s)",
+                       [list(WEB_ROLE_DENIED)])
+        tables = [table for [table] in cursor.fetchall()]
+    if not tables:
+        pytest.skip("this database has no audit log")
+    return tables
+
+
+@pytest.mark.django_db
+class TestWebRoleDenied:
+    """The web role may add to the audit log but never change or delete it (T38)."""
+
+    def test_migrate_takes_the_privileges_from_the_web_role_only(self, roles, settings):
+        tables = audit_tables()
+        settings.WEB_DATABASE_USER, settings.BACKGROUND_DATABASE_USER = roles
+        call_command("migrate", verbosity=0)
+        with connection.cursor() as cursor:
+            for table in tables:
+                for privilege in WEB_ROLE_DENIED[table]:
+                    cursor.execute("SELECT has_table_privilege(%s, %s, %s),"
+                                   " has_table_privilege(%s, %s, %s)",
+                                   ["waterdeep_web", table, privilege,
+                                    "waterdeep_background", table, privilege])
+                    assert cursor.fetchone() == (False, True), (table, privilege)
+                cursor.execute("SELECT has_table_privilege(%s, %s, 'INSERT')",
+                               ["waterdeep_web", table])
+                assert cursor.fetchone() == (True,)
+
+    def test_the_web_role_cannot_delete_audit_events(self, roles, settings):
+        audit_tables()
+        settings.WEB_DATABASE_USER, settings.BACKGROUND_DATABASE_USER = roles
+        call_command("migrate", verbosity=0)
+        with connection.cursor() as cursor:
+            cursor.execute("SET LOCAL ROLE waterdeep_web")
+            # Not even with the purge's session setting, which only the triggers look at
+            cursor.execute("SET LOCAL os2datascanner.audit_purge = 'on'")
+            with pytest.raises(Exception, match="permission denied"):
+                cursor.execute("DELETE FROM audit_auditevent")
+
+    def test_apply_denies_and_check_reports_a_web_role_that_may_delete(self, login_roles):
+        audit_tables()
+        out = apply(login_roles)
+        assert "neverwinter_web is set up correctly" in out
+        execute_as(login_roles, "GRANT DELETE ON audit_auditevent TO neverwinter_web")
+
+        with pytest.raises(CommandError,
+                           match="neverwinter_web may DELETE on audit_auditevent"):
+            call_command("database_roles", "check")
 
 
 @pytest.fixture

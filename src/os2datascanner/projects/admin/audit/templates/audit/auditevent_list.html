@@ -1,0 +1,134 @@
+{% extends 'components/common/base.html' %}
+{% load i18n %}
+{% load tz %}
+{% load audit_labels %}
+
+{% block title %}
+  {% trans "audit log"|capfirst %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="audit" %}
+
+    <div class="content">
+      <div class="content-header">
+        <div class="aside">
+          <h1 class="page-title">{% trans "audit log"|capfirst %}</h1>
+          <a class="button button--outline-button"
+             href="{% url 'audit-retention' %}">{% trans "retention"|capfirst %}</a>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section__header">
+          {% if undecided_retention %}
+            <p class="description">
+              {% blocktrans count n=undecided_retention %}No retention has been decided for {{ n }} organization, so its events are kept for ever.{% plural %}No retention has been decided for {{ n }} organizations, so their events are kept for ever.{% endblocktrans %}
+            </p>
+          {% endif %}
+        </div>
+
+        <div class="section__body">
+          <form method="get"
+                action="{% url 'audit-list' %}"
+                id="audit_filters"
+                class="form"
+                role="search">
+            {% include "components/form_fields/errors.html" %}
+            <section class="data-form">
+              <fieldset class="form__fieldset">
+                <h3>{% trans "filter"|capfirst %}</h3>
+                <div class="audit-filters">
+                  {% include "components/scanner/scanner_form_select_option_field.html" with field=form.organization %}
+                  {% include "components/form_fields/input.html" with field=form.date_from type="date" %}
+                  {% include "components/form_fields/input.html" with field=form.date_to type="date" %}
+                  {% include "components/form_fields/input.html" with field=form.action %}
+                  {% include "components/form_fields/input.html" with field=form.actor %}
+                  {% include "components/form_fields/input.html" with field=form.target %}
+                </div>
+              </fieldset>
+              <div class="audit-filters__actions">
+                <button type="submit" class="button button--cta-button">{% trans "filter"|capfirst %}</button>
+                <a class="button button--outline-button" href="{% url 'audit-list' %}">{% trans "clear"|capfirst %}</a>
+                {% if may_export and ui_theme == "clear" %}
+                  {# The "Klar" look (T34): both exports in one menu #}
+                  <details class="row-menu">
+                    <summary class="button button--outline-button button--text-button">{% trans "Export" %}</summary>
+                    <div class="row-menu__list">
+                      <a class="button button--icon-button"
+                         href="{% url 'audit-export' %}?{{ filter_query }}{% if filter_query %}&amp;{% endif %}format=csv">
+                        <span class="row-menu__label">{% trans "export as CSV" %}</span>
+                      </a>
+                      <a class="button button--icon-button"
+                         href="{% url 'audit-export' %}?{{ filter_query }}{% if filter_query %}&amp;{% endif %}format=jsonl">
+                        <span class="row-menu__label">{% trans "export as JSON Lines" %}</span>
+                      </a>
+                    </div>
+                  </details>
+                {% elif may_export %}
+                  <a class="button button--outline-button"
+                     href="{% url 'audit-export' %}?{{ filter_query }}{% if filter_query %}&amp;{% endif %}format=csv">{% trans "export as CSV" %}</a>
+                  <a class="button button--outline-button"
+                     href="{% url 'audit-export' %}?{{ filter_query }}{% if filter_query %}&amp;{% endif %}format=jsonl">{% trans "export as JSON Lines" %}</a>
+                {% endif %}
+              </div>
+            </section>
+          </form>
+
+          <div class="datatablex__card-container">
+            <div class="datatablex__wrapper">
+              <table class="datatablex">
+                <thead>
+                  <tr class="datatablex__row table-topbar">
+                    <th class="column">{% trans "time"|capfirst %}</th>
+                    <th class="column">{% trans "organization"|capfirst %}</th>
+                    <th class="column">{% trans "action"|capfirst %}</th>
+                    <th class="column">{% trans "done by"|capfirst %}</th>
+                    <th class="column">{% trans "changed object"|capfirst %}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for event in events %}
+                    <tr class="datatablex__row">
+                      <td class="column">
+                        <a href="{% url 'audit-detail' event.pk %}">{{ event.timestamp|localtime|date:"SHORT_DATETIME_FORMAT" }}</a>
+                      </td>
+                      <td class="column">{{ event.organization_name|default:"—" }}</td>
+                      <td class="column">
+                        {% if ui_theme == "clear" %}
+                          {# The "Klar" look (T34): a readable name, the code underneath #}
+                          <span class="audit-action">{{ event.action|action_label }}</span>
+                          <br>
+                          <code class="audit-action__code">{{ event.action }}</code>
+                        {% else %}
+                          <code>{{ event.action }}</code>
+                        {% endif %}
+                      </td>
+                      <td class="column">
+                        {{ event.actor_name|default:"—" }}
+                        {% if event.actor_ip %}
+                          <br>
+                          <small class="text-grey">{{ event.actor_ip }}</small>
+                        {% endif %}
+                      </td>
+                      <td class="column">{{ event.target_repr|default:event.target_id|default:"—" }}</td>
+                    </tr>
+                  {% empty %}
+                    <tr class="datatablex__row">
+                      <td class="nothing_found_row" colspan="5">{% trans "No events match the filters." %}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+                {% if events %}
+                  {% include "components/pagination/pagination.html" %}
+                {% endif %}
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+{% endblock body %}

@@ -1,0 +1,11 @@
+{% load i18n %}{% autoescape off %}{% if cancelled %}{% blocktrans %}The shortening of the audit log retention for {{ organization }} has been cancelled. The retention stays {{ new }}.{% endblocktrans %}{% else %}{% blocktrans %}The audit log retention for {{ organization }} has been shortened from {{ old }} to {{ new }}.{% endblocktrans %}
+{% if delayed %}{% blocktrans %}It takes effect on {{ effective_from }}, and can be cancelled until then.{% endblocktrans %}{% else %}{% blocktrans %}It takes effect now.{% endblocktrans %}{% endif %}{% endif %}
+
+{% trans "Decided by" %}: {{ decided_by }}
+{% trans "Justification" %}: {{ justification }}
+{% if link %}
+{{ link }}{% endif %}
+
+{% trans "If you didn't expect this, check the audit log." %}
+{% if institution %}
+({% blocktrans %}on behalf of {{ institution }}{% endblocktrans %}){% endif %}{% endautoescape %}

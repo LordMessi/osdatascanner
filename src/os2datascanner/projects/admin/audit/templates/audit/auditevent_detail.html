@@ -1,0 +1,115 @@
+{% extends 'components/common/base.html' %}
+{% load i18n %}
+{% load tz %}
+{% load audit_labels %}
+
+{% block title %}
+  {% trans "audit event"|capfirst %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="audit" %}
+
+    <div class="content">
+      <div class="content-header">
+        <div class="breadcrumb">
+          <a href="{% url 'audit-list' %}" class="link-color">{% trans "audit log"|capfirst %}</a>
+          <i class="material-symbols">chevron_right</i>
+          <span class="text-grey">{% trans "audit event"|capfirst %}</span>
+        </div>
+        <h1 class="page-title">
+          {% if ui_theme == "clear" %}
+            {{ event.action|action_label }} <code class="audit-action__code">{{ event.action }}</code>
+          {% else %}
+            <code>{{ event.action }}</code>
+          {% endif %}
+        </h1>
+      </div>
+
+      <section class="data-form">
+        <dl class="audit-summary">
+          <dt>{% trans "time"|capfirst %}</dt>
+          <dd>
+            {{ event.timestamp|localtime|date:"DATETIME_FORMAT" }}
+          </dd>
+          <dt>{% trans "organization"|capfirst %}</dt>
+          <dd>
+            {{ event.organization_name|default:"—" }}
+          </dd>
+          <dt>{% trans "done by"|capfirst %}</dt>
+          <dd>
+            {{ event.actor_name|default:"—" }} ({{ event.get_actor_type_display }})
+            {% if event.actor_ip %}· {{ event.actor_ip }}{% endif %}
+          </dd>
+          <dt>{% trans "changed object"|capfirst %}</dt>
+          <dd>
+            {{ event.target_repr|default:"—" }}
+            {% if event.target_type %}
+              <br>
+              <small class="text-grey">{{ event.target_type }} {{ event.target_id }}</small>
+            {% endif %}
+          </dd>
+          {% if event.import_job %}
+            <dt>{% trans "import job"|capfirst %}</dt>
+            <dd>
+              {{ event.import_job }}
+            </dd>
+          {% endif %}
+          <dt>{% trans "integrity"|capfirst %}</dt>
+          <dd>
+            {% if intact %}
+              {% trans "Unchanged since it was recorded, and linked to the event before it." %}
+            {% else %}
+              <strong>{% trans "This event has been changed, or the event before it is missing or has been changed." %}</strong>
+            {% endif %}
+            <br>
+            <small class="text-grey">{{ event.chain }} #{{ event.sequence }} · {{ event.hash }}</small>
+          </dd>
+        </dl>
+      </section>
+
+      {% if changes %}
+        <section class="section">
+          <div class="section__header">
+            <h2 class="page-title">{% trans "changes"|capfirst %}</h2>
+          </div>
+          <div class="section__body">
+            <div class="datatablex__card-container">
+              <div class="datatablex__wrapper">
+                <table class="datatablex">
+                  <thead>
+                    <tr class="datatablex__row table-topbar">
+                      <th class="column">{% trans "field"|capfirst %}</th>
+                      <th class="column">{% trans "before"|capfirst %}</th>
+                      <th class="column">{% trans "after"|capfirst %}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for field, before, after in changes %}
+                      <tr class="datatablex__row">
+                        <td class="column">
+                          <code>{{ field }}</code>
+                        </td>
+                        <td class="column">{{ before|default_if_none:"—" }}</td>
+                        <td class="column">{{ after|default_if_none:"—" }}</td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      {% endif %}
+
+      {% if event.context %}
+        <section class="data-form">
+          <h3>{% trans "details"|capfirst %}</h3>
+          <pre class="audit-context">{{ event.context|pprint }}</pre>
+        </section>
+      {% endif %}
+    </div>
+  </main>
+{% endblock body %}

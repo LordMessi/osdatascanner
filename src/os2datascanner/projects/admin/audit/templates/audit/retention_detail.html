@@ -1,0 +1,134 @@
+{% extends 'components/common/base.html' %}
+{% load i18n %}
+{% load tz %}
+
+{% block title %}
+  {% trans "audit log retention"|capfirst %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="audit" %}
+
+    <div class="content">
+      <div class="content-header">
+        <div class="breadcrumb">
+          <a href="{% url 'audit-list' %}" class="link-color">{% trans "audit log"|capfirst %}</a>
+          <i class="material-symbols">chevron_right</i>
+          <a href="{% url 'audit-retention' %}" class="link-color">{% trans "retention"|capfirst %}</a>
+          <i class="material-symbols">chevron_right</i>
+          <span class="text-grey">
+            {% if scope.organization %}
+              {{ scope.name }}
+            {% else %}
+              {% trans "Events that belong to no organization" %}
+            {% endif %}
+          </span>
+        </div>
+        <h1 class="page-title">
+          {% trans "audit log retention"|capfirst %}:
+          {% if scope.organization %}
+            {{ scope.name }}
+          {% else %}
+            {% trans "Events that belong to no organization" %}
+          {% endif %}
+        </h1>
+      </div>
+
+      <section class="data-form">
+        <dl class="audit-summary">
+          <dt>{% trans "retention"|capfirst %}</dt>
+          <dd>
+            {% include "audit/retention_days.html" with state=scope.state %}
+          </dd>
+          {% if scope.state.pending %}
+            <dt>{% trans "pending change"|capfirst %}</dt>
+            <dd>
+              <strong>{% include "audit/retention_value.html" with days=scope.state.pending.retention_days %}</strong>
+              {% blocktrans with date=scope.state.pending.effective_from|localtime|date:"DATETIME_FORMAT" name=scope.state.pending.set_by_name %}takes effect on {{ date }} (decided by {{ name }}){% endblocktrans %}
+            </dd>
+          {% endif %}
+        </dl>
+      </section>
+
+      {% if may_change %}
+        {% if scope.state.pending %}
+          <form method="post" class="form" role="form">
+            {% csrf_token %}
+            {% include "components/form_fields/errors.html" with form=cancel_form %}
+            <section class="data-form">
+              <fieldset class="form__fieldset">
+                <h3>{% trans "cancel the pending change"|capfirst %}</h3>
+                {% include "components/form_fields/textarea.html" with field=cancel_form.justification %}
+              </fieldset>
+            </section>
+            {% trans "cancel the change"|capfirst as cancel_label %}
+            {% include "components/form_fields/save.html" with label=cancel_label name="cancel" value="1" %}
+          </form>
+        {% endif %}
+
+        <form method="post" class="form" role="form">
+          {% csrf_token %}
+          {% include "components/form_fields/errors.html" %}
+          <section class="data-form">
+            <fieldset class="form__fieldset">
+              <h3>{% trans "change the retention"|capfirst %}</h3>
+              <p class="description">
+                {% blocktrans with min=min_days delay=delay_days %}At least {{ min }} days. A longer retention takes effect at once; a shorter one after {{ delay }} days. The first decision takes effect at once if no event would be removed within those {{ delay }} days.{% endblocktrans %}
+              </p>
+              {% for field in form %}
+                {% if field.field.widget.input_type == "checkbox" %}
+                  {% include "components/form_fields/checkbox.html" %}
+                {% elif field.field.widget.input_type %}
+                  {% include "components/form_fields/input.html" %}
+                {% else %}
+                  {% include "components/form_fields/textarea.html" %}
+                {% endif %}
+              {% endfor %}
+            </fieldset>
+          </section>
+          {% include "components/form_fields/save.html" %}
+        </form>
+      {% endif %}
+
+      <section class="section">
+        <div class="section__header">
+          <h2 class="page-title">{% trans "history"|capfirst %}</h2>
+        </div>
+        <div class="section__body">
+          <div class="datatablex__card-container">
+            <div class="datatablex__wrapper">
+              <table class="datatablex">
+                <thead>
+                  <tr class="datatablex__row table-topbar">
+                    <th class="column">{% trans "decided at"|capfirst %}</th>
+                    <th class="column">{% trans "decided by"|capfirst %}</th>
+                    <th class="column">{% trans "retention"|capfirst %}</th>
+                    <th class="column">{% trans "takes effect"|capfirst %}</th>
+                    <th class="column">{% trans "justification"|capfirst %}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for decision in history %}
+                    <tr class="datatablex__row">
+                      <td class="column">{{ decision.set_at|localtime|date:"SHORT_DATETIME_FORMAT" }}</td>
+                      <td class="column">{{ decision.set_by_name|default:"—" }}</td>
+                      <td class="column">{% include "audit/retention_value.html" with days=decision.retention_days %}</td>
+                      <td class="column">{{ decision.effective_from|localtime|date:"SHORT_DATETIME_FORMAT" }}</td>
+                      <td class="column">{{ decision.justification }}</td>
+                    </tr>
+                  {% empty %}
+                    <tr class="datatablex__row">
+                      <td class="nothing_found_row" colspan="5">{% trans "No retention has been decided yet." %}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+{% endblock body %}

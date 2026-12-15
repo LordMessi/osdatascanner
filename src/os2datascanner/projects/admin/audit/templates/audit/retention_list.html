@@ -1,0 +1,77 @@
+{% extends 'components/common/base.html' %}
+{% load i18n %}
+{% load tz %}
+
+{% block title %}
+  {% trans "audit log retention"|capfirst %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="audit" %}
+
+    <div class="content">
+      <div class="content-header">
+        <div class="breadcrumb">
+          <a href="{% url 'audit-list' %}" class="link-color">{% trans "audit log"|capfirst %}</a>
+          <i class="material-symbols">chevron_right</i>
+          <span class="text-grey">{% trans "retention"|capfirst %}</span>
+        </div>
+        <h1 class="page-title">{% trans "audit log retention"|capfirst %}</h1>
+      </div>
+
+      <section class="section">
+        <div class="section__header">
+          <p class="description">
+            {% blocktrans with min=min_days delay=delay_days %}Audit events are kept until a retention has been decided for their organization, and are then removed once they are older than it. The retention must be at least {{ min }} days. A shorter retention only takes effect after {{ delay }} days, and can be cancelled until then. The first decision takes effect at once if no event would be removed within those {{ delay }} days.{% endblocktrans %}
+          </p>
+        </div>
+
+        <div class="section__body">
+          <div class="datatablex__card-container">
+            <div class="datatablex__wrapper">
+              <table class="datatablex">
+                <thead>
+                  <tr class="datatablex__row table-topbar">
+                    <th class="column">{% trans "organization"|capfirst %}</th>
+                    <th class="column">{% trans "retention"|capfirst %}</th>
+                    <th class="column">{% trans "pending change"|capfirst %}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for scope in scopes %}
+                    <tr class="datatablex__row">
+                      <td class="column">
+                        <a href="{% url 'audit-retention-detail' scope.key %}">
+                          {% if scope.organization %}
+                            {{ scope.name }}
+                          {% else %}
+                            {% trans "Events that belong to no organization" %}
+                          {% endif %}
+                        </a>
+                        {% if not scope.exists %}
+                          <br>
+                          <small class="text-grey">{% trans "The organization has been deleted" %}</small>
+                        {% endif %}
+                      </td>
+                      <td class="column">{% include "audit/retention_days.html" with state=scope.state %}</td>
+                      <td class="column">
+                        {% if scope.state.pending %}
+                          {% include "audit/retention_value.html" with days=scope.state.pending.retention_days %}
+                          ({% blocktrans with date=scope.state.pending.effective_from|localtime|date:"SHORT_DATE_FORMAT" %}from {{ date }}{% endblocktrans %})
+                        {% else %}
+                          —
+                        {% endif %}
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+{% endblock body %}

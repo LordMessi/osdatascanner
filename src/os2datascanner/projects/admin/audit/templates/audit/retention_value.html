@@ -1,0 +1,6 @@
+{% load i18n %}
+{% if days is None %}
+  {% trans "Kept for ever" %}
+{% else %}
+  {% blocktrans count days=days %}{{ days }} day{% plural %}{{ days }} days{% endblocktrans %}
+{% endif %}

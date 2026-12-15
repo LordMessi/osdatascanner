@@ -50,6 +50,18 @@ OWNED_TABLES = """
     WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p')
       AND pg_has_role(%s, c.relowner, 'MEMBER')
 """
+# Privileges the web role must not have although every other table grants them (T38): the
+# audit log is append-only, and only background processes (the retention purge, key rotation)
+# may delete from it. The append-only triggers refuse such changes already; without these
+# privileges the web role can't even try, nor get round the triggers' session setting. Tables
+# missing from a database (the report module has no audit log) are skipped.
+WEB_ROLE_DENIED = {
+    "audit_auditevent": ("UPDATE", "DELETE"),
+    "audit_auditkey": ("UPDATE", "DELETE"),
+    "audit_auditretentionpolicy": ("UPDATE", "DELETE"),
+    # Recording locks the chain's head row (SELECT ... FOR UPDATE), which needs UPDATE
+    "audit_auditchainhead": ("DELETE",),
+}
 ESCALATING_ROLES = """
     SELECT rolname, rolsuper
     FROM pg_roles
@@ -109,6 +121,30 @@ def grant_row_access(
             cursor.execute(sql.SQL(statement).format(names=names, owner=sql.Identifier(owner)))
 
 
+def web_role_user() -> str | None:
+    """The configured web role's user, if roles are configured."""
+    return next((user for user, _, bypassrls in configured_roles() if not bypassrls), None)
+
+
+def existing_denied_tables(cursor) -> dict[str, tuple[str, ...]]:
+    """The tables of WEB_ROLE_DENIED that exist in this database, with their denied
+    privileges."""
+    cursor.execute(
+        "SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace"
+        " WHERE n.nspname = 'public' AND c.relname = ANY(%s)", [list(WEB_ROLE_DENIED)])
+    return {table: WEB_ROLE_DENIED[table] for [table] in cursor.fetchall()}
+
+
+def deny_web_role(connection: BaseDatabaseWrapper | Psycopg2Connection, user: str) -> None:
+    """Takes WEB_ROLE_DENIED away from the web role, after grant_row_access has given it every
+    privilege. Needs the owner or a superuser."""
+    with connection.cursor() as cursor:
+        for table, privileges in existing_denied_tables(cursor).items():
+            cursor.execute(sql.SQL("REVOKE {} ON TABLE {} FROM {}").format(
+                sql.SQL(", ").join(sql.SQL(p) for p in privileges),
+                sql.Identifier("public", table), sql.Identifier(user)))
+
+
 def refuse_migrate_unless_owner(using: str, **kwargs) -> None:
     """pre_migrate handler that refuses to migrate as any user but the owner."""
     user = connections[using].settings_dict["USER"]
@@ -125,6 +161,8 @@ def grant_row_access_after_migrate(using: str, **kwargs) -> None:
         grant_row_access(
             connections[using], [user for user, _, _ in roles], settings.DATABASE_OWNER
         )
+        if web := web_role_user():
+            deny_web_role(connections[using], web)
 
 
 def create_roles(connection: Psycopg2Connection) -> None:
@@ -149,6 +187,8 @@ def create_roles(connection: Psycopg2Connection) -> None:
     grant_row_access(
         connection, [user for user, _, _ in configured_roles()], settings.DATABASE_OWNER
     )
+    if web := web_role_user():
+        deny_web_role(connection, web)
 
 
 def find_role_problems(user: str, password: str, bypassrls: bool) -> list[str]:
@@ -188,6 +228,17 @@ def find_role_problems(user: str, password: str, bypassrls: bool) -> list[str]:
             problems += [f"{user} owns {table}" for [table] in cursor.fetchall()]
             cursor.execute(MISSING_TABLE_PRIVILEGES, [[user]])
             missing = cursor.fetchall()
+            if not bypassrls:
+                denied = existing_denied_tables(cursor)
+                missing = [row for row in missing if row[2] not in denied.get(row[1], ())]
+                for table, privileges in denied.items():
+                    for privilege in privileges:
+                        cursor.execute("SELECT has_table_privilege(%s, %s)",
+                                       [f"public.{table}", privilege])
+                        if cursor.fetchone()[0]:
+                            problems.append(f"{user} may {privilege} on {table}, which only"
+                                            " background processes may; run migrate or"
+                                            " database_roles apply")
             cursor.execute(MISSING_SEQUENCE_PRIVILEGES, [[user]])
             missing += cursor.fetchall()
             problems += [f"{user} lacks {privilege} on {name}" for _, name, privilege in missing]
