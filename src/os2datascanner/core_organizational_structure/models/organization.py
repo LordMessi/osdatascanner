@@ -11,11 +11,12 @@ from uuid import uuid4
 
 from django.db import models
 from django.utils.text import slugify
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, pgettext_lazy
 from django.core.exceptions import ValidationError
 from django.core.validators import URLValidator, EmailValidator, DomainNameValidator
 from drf_extra_fields.fields import Base64ImageField
 from rest_framework import serializers
+from ..logo import LogoField, logo_sha256
 from ..serializer import BaseSerializer
 
 
@@ -42,6 +43,24 @@ class StatisticsPageConfigChoices(models.TextChoices):
     DPOS = "D", "Data Protection Officers"
     SUPERUSERS = "S", "Superusers"
     NONE = "N", "None"
+
+
+class LanguageModeChoices(models.TextChoices):
+    """How the language of the pages is found for the organisation's users (T20)."""
+    BROWSER = "browser", _("The user chooses; until then, the browser's language")
+    INITIAL = "initial", _("Start with the language below; the user can change it")
+    FORCED = "forced", _("Always the language below")
+    GROUP = "group", _("From the user's organizational units or groups")
+    PROPERTY = "property", _("From the user's language in Entra ID or LDAP")
+
+
+class UIThemeChoices(models.TextChoices):
+    """The look of a module's pages (T34): Classic is the original look, Clear the newer
+    layout. Each organisation chooses one for the admin module and one for the report
+    module."""
+    # A context of their own: "Clear" is also the label of buttons that empty a filter
+    CLASSIC = "classic", pgettext_lazy("look of the pages", "Classic")
+    CLEAR = "clear", pgettext_lazy("look of the pages", "Clear")
 
 
 class SBSYSTabConfigChoices(models.TextChoices):
@@ -147,6 +166,40 @@ class Organization(models.Model):
 
     email_header_banner = ImageField(null=True, blank=True,
                                      verbose_name=_("Email header banner"))
+
+    # Shown in the top bar instead of the OSdatascanner logo (T19). Always a PNG made by
+    # logo.normalise_logo(), never the uploaded file; the hash names it in URLs.
+    logo = models.BinaryField(null=True, blank=True, editable=False, verbose_name=_("logo"))
+    logo_sha256 = models.CharField(max_length=64, blank=True, default="", editable=False)
+    # Shown instead of the logo above in dark mode (T30); only used together with it
+    logo_dark = models.BinaryField(
+        null=True, blank=True, editable=False, verbose_name=_("logo for dark mode"))
+    logo_dark_sha256 = models.CharField(max_length=64, blank=True, default="", editable=False)
+
+    # The look of the pages (T34), chosen separately for each module. Classic, the original
+    # look, is the default, so existing organisations look as before.
+    admin_theme = models.CharField(
+        max_length=16, choices=UIThemeChoices.choices, default=UIThemeChoices.CLASSIC,
+        verbose_name=_("look of the admin module"))
+    report_theme = models.CharField(
+        max_length=16, choices=UIThemeChoices.choices, default=UIThemeChoices.CLASSIC,
+        verbose_name=_("look of the report module"))
+    # Profile pictures of the organisation's people, from the import (T37). They are personal
+    # data, so they are off until an administrator switches them on; switching them off
+    # deletes the stored pictures.
+    profile_photos = models.BooleanField(
+        default=False, verbose_name=_("show profile pictures"))
+
+    # The language of the pages for the organisation's users (T20). `language` is the one to
+    # start with, the forced one, or the one used when nothing else gives one. With GROUP,
+    # `language_by_unit` is a list of {"unit": <unit UUID>, "language": <code>} tried in order.
+    language_mode = models.CharField(
+        max_length=16, choices=LanguageModeChoices.choices,
+        default=LanguageModeChoices.BROWSER, verbose_name=_("how the language is found"))
+    language = models.CharField(
+        max_length=16, blank=True, default="", verbose_name=_("language"))
+    language_by_unit = models.JSONField(
+        default=list, blank=True, verbose_name=_("language by organizational unit"))
 
     # Retention policy settings
     retention_policy = models.BooleanField(default=False, verbose_name=_("retention policy"))
@@ -361,6 +414,16 @@ class OrganizationSerializer(BaseSerializer):
     hostname = serializers.CharField(
         max_length=253, required=False, allow_null=True)
     slug = serializers.CharField(max_length=256, required=False)
+    logo = LogoField(required=False, allow_null=True)
+    logo_dark = LogoField(required=False, allow_null=True)
+
+    def validate(self, attrs):
+        attrs = super().validate(attrs)
+        # Computed by each module from its own copy, never taken from the message
+        for field in ("logo", "logo_dark"):
+            if field in attrs:
+                attrs[f"{field}_sha256"] = logo_sha256(attrs[field])
+        return attrs
 
     class Meta:
         fields = [
@@ -391,6 +454,14 @@ class OrganizationSerializer(BaseSerializer):
             'gmail_delete_permission',
             'gdrive_delete_permission',
             'email_header_banner',
+            'logo',
+            'logo_dark',
+            'admin_theme',
+            'report_theme',
+            'profile_photos',
+            'language_mode',
+            'language',
+            'language_by_unit',
             'dtstart',
             'retention_policy',
             'retention_days',

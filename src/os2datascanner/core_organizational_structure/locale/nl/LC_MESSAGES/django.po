@@ -1,0 +1,522 @@
+# Dutch translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps.py
+msgid "core_organizational_structure"
+msgstr "core_organizational_structure"
+
+#: models/account.py models/organization.py models/organizational_unit.py
+msgid "UUID"
+msgstr "UUID"
+
+#: models/account.py
+msgid "username"
+msgstr "gebruikersnaam"
+
+#: models/account.py
+msgid "first name"
+msgstr "voornaam"
+
+#: models/account.py
+msgid "last name"
+msgstr "achternaam"
+
+#: models/account.py
+msgid "contact email"
+msgstr "contact-e-mail"
+
+#: models/account.py models/organization.py
+msgid "organization"
+msgstr "organisatie"
+
+#: models/account.py
+msgid "universal dpo status"
+msgstr "universele FG-status"
+
+#: models/account.py
+msgid "represents a shared mailbox"
+msgstr "vertegenwoordigt een gedeelde mailbox"
+
+#: models/account.py
+msgid "superuser_status"
+msgstr "superuserstatus"
+
+#: models/account.py
+msgid "account permissions"
+msgstr "Accountrechten"
+
+#: models/account.py models/aliases.py models/position.py
+msgid "account"
+msgstr "account"
+
+#: models/account.py
+msgid "accounts"
+msgstr "accounts"
+
+#: models/aliases.py
+msgid "SID"
+msgstr "SID"
+
+#: models/aliases.py models/organization.py
+msgid "email"
+msgstr "e-mail"
+
+#: models/aliases.py
+msgid "remediator"
+msgstr "opschoonverantwoordelijke"
+
+# (yes, Microsoft really calls this "brugerens hovednavn" in their Danish
+# documentation)
+#: models/aliases.py
+msgid "user principal name"
+msgstr "user principal name (UPN)"
+
+#: models/aliases.py
+msgid "generic"
+msgstr "generiek"
+
+#: models/aliases.py
+msgid "Windows logon name"
+msgstr "Windows-aanmeldingsnaam"
+
+#: models/aliases.py
+msgid "alias ID"
+msgstr "alias-ID"
+
+#: models/aliases.py
+msgid "alias type"
+msgstr "aliastype"
+
+#: models/aliases.py
+msgid "value"
+msgstr "waarde"
+
+#: models/aliases.py
+msgid "shared"
+msgstr "gedeeld"
+
+#: models/aliases.py
+msgid ""
+"The results related to the user through this alias is shared with other "
+"users. Matches associated through this alias will not be taken into account "
+"in user statistics, except for in email notifications."
+msgstr ""
+"De resultaten die via deze alias aan de gebruiker zijn gekoppeld, worden gedeeld met andere gebruikers. Treffers die via deze alias zijn gekoppeld, worden niet meegeteld in de gebruikersstatistieken, behalve in e-mailmeldingen."
+
+#: models/aliases.py
+msgid "alias"
+msgstr "alias"
+
+#: models/aliases.py
+msgid "aliases"
+msgstr "aliassen"
+
+#: models/aliases.py
+#, python-brace-format
+msgid "Alias ({type}) for {account_user}: {value}"
+msgstr "Alias ({type}) voor {account_user}: {value}"
+
+#: models/organization.py
+msgid "Hidden for all"
+msgstr "Verborgen voor iedereen"
+
+#: models/organization.py
+msgid "Visible with permission"
+msgstr "Zichtbaar met toestemming"
+
+#: models/organization.py
+msgid "Visible for all"
+msgstr "Zichtbaar voor iedereen"
+
+#: models/organization.py
+msgid "None"
+msgstr "Geen"
+
+#: models/organization.py
+msgid "Website"
+msgstr "Website"
+
+#: models/organization.py
+msgid "Email"
+msgstr "E-mail"
+
+#: models/organization.py
+msgid "Single DPO"
+msgstr "Eén FG"
+
+#: models/organization.py
+msgid "Unit DPO"
+msgstr "FG per eenheid"
+
+#: models/organization.py
+msgid "Automatic categorization for everyone"
+msgstr "Automatische categorisering voor iedereen"
+
+#: models/organization.py
+msgid "Individual users manage categorization"
+msgstr "Gebruikers beheren de categorisering zelf"
+
+#: models/organization.py
+msgid "Categorization disabled"
+msgstr "Categorisering uitgeschakeld"
+
+#: models/organization.py
+msgid "Only allow managers to see units they manage in the leader overview"
+msgstr ""
+"Leidinggevenden zien in het overzicht leidinggevenden alleen de eenheden die zij leiden"
+
+#: models/organization.py
+msgid "Only allow managers to see accounts they manage in the leader overview"
+msgstr ""
+"Leidinggevenden zien in het overzicht leidinggevenden alleen de accounts die zij leiden"
+
+#: models/organization.py
+msgid ""
+"Allow managers to see both units and accounts they manage in the leader "
+"overview"
+msgstr ""
+"Leidinggevenden zien in het overzicht leidinggevenden zowel de eenheden als de accounts die zij leiden"
+
+#: models/organization.py models/organizational_unit.py
+msgid "name"
+msgstr "naam"
+
+#: models/organization.py
+msgid "enter a hostname without scheme, port or path"
+msgstr "voer een hostnaam in zonder schema, poort of pad"
+
+#: models/organization.py
+msgid "slug"
+msgstr "slug"
+
+#: models/organization.py
+msgid "hostname"
+msgstr "hostnaam"
+
+#: models/organization.py
+msgid ""
+"hostname of the report module for this organization, without scheme or port. "
+"Used to select the organization's Keycloak realm at login"
+msgstr ""
+"hostnaam van de rapportmodule voor deze organisatie, zonder schema of poort. Wordt gebruikt om bij het aanmelden de Keycloak-realm van de organisatie te kiezen"
+
+#: models/organization.py
+msgid "phone number"
+msgstr "telefoonnummer"
+
+#: models/organization.py
+msgid "Email notification interval"
+msgstr "Interval voor e-mailmeldingen"
+
+#: models/organization.py
+msgid "schedule start time"
+msgstr "geplande begintijd"
+
+#: models/organization.py
+msgid "Email header banner"
+msgstr "Banner in e-mailkop"
+
+#: models/organization.py
+msgid "retention policy"
+msgstr "Bewaarbeleid"
+
+#: models/organization.py
+msgid "retention days"
+msgstr "Bewaardagen"
+
+#: models/organization.py
+msgid "allow deletion of emails in Outlook directly"
+msgstr "e-mails direct verwijderen in Outlook toestaan"
+
+#: models/organization.py
+msgid "allow deletion of calendar events in Outlook directly"
+msgstr "agenda-items direct verwijderen in Outlook toestaan"
+
+#: models/organization.py
+msgid "Outlook category settings"
+msgstr "Instellingen voor Outlook-categorieën"
+
+#: models/organization.py
+msgid ""
+"Choose whether matched emails are automatically categorized for the entire "
+"organization, categorized individually by users, or not categorized at all."
+msgstr ""
+"Kies of e-mails met treffers automatisch worden gecategoriseerd voor de hele organisatie, door gebruikers afzonderlijk worden gecategoriseerd of helemaal niet worden gecategoriseerd."
+
+#: models/organization.py
+msgid "allow deletion of online drive files directly"
+msgstr "bestanden op onlineschijven direct verwijderen toestaan"
+
+#: models/organization.py
+msgid "allow deletion of on-premise drive files directly"
+msgstr "bestanden op lokale schijven direct verwijderen toestaan"
+
+#: models/organization.py
+msgid "allow deletion of emails on Exchange server directly"
+msgstr "e-mails direct verwijderen op de Exchange-server toestaan"
+
+#: models/organization.py
+msgid "allow deletion of calendar events on Exchange server directly"
+msgstr "agenda-items direct verwijderen op de Exchange-server toestaan"
+
+#: models/organization.py
+msgid "allow deletion of emails in gmail directly"
+msgstr "e-mails direct verwijderen in Gmail toestaan"
+
+#: models/organization.py
+msgid "allow deletion of files in Google Drive directly"
+msgstr "bestanden direct verwijderen in Google Drive toestaan"
+
+#: models/organization.py
+msgid "Leadertab access"
+msgstr "Toegang tot het tabblad leidinggevenden"
+
+#: models/organization.py
+msgid "Dpotab access"
+msgstr "Toegang tot het FG-tabblad"
+
+#: models/organization.py
+msgid "SBSYS tab access"
+msgstr "Toegang tot het SBSYS-tabblad"
+
+#: models/organization.py
+msgid "Leader tab configuration"
+msgstr "Configuratie van het tabblad leidinggevenden"
+
+#: models/organization.py
+msgid "Leader statistics snapshot interval"
+msgstr "Interval voor momentopnamen van statistieken leidinggevenden"
+
+#: models/organization.py
+msgid ""
+"How many hours may pass before the leader statistics snapshot is "
+"regenerated. The leader overview is served from the most recent snapshot "
+"rather than computed live on every page load. Set to 0 to disable "
+"snapshotting and always compute the overview live."
+msgstr ""
+"Hoeveel uur er mag verstrijken voordat de momentopname van de statistieken leidinggevenden opnieuw wordt gemaakt. Het overzicht leidinggevenden wordt getoond vanuit de meest recente momentopname in plaats van bij elke paginalading opnieuw te worden berekend. Stel in op 0 om momentopnamen uit te schakelen en het overzicht altijd live te berekenen."
+
+#: models/organization.py
+msgid "Prioritize MSGraph grant"
+msgstr "MSGraph-machtiging voorrang geven"
+
+#: models/organization.py
+msgid ""
+"prioritize a Microsoft Graph Grant over an EWS Service Account for example "
+"when using Exchange online rather than Exchange on-premises"
+msgstr ""
+"een Microsoft Graph-machtiging voorrang geven boven een EWS-serviceaccount, bijvoorbeeld bij gebruik van Exchange Online in plaats van Exchange on-premises"
+
+#: models/organization.py
+msgid "show support button"
+msgstr "ondersteuningsknop tonen"
+
+#: models/organization.py
+msgid "support contact method"
+msgstr "contactmethode ondersteuning"
+
+#: models/organization.py
+msgid "support name"
+msgstr "naam ondersteuning"
+
+#: models/organization.py
+msgid "support value"
+msgstr "waarde ondersteuning"
+
+#: models/organization.py
+msgid "DPO contact method"
+msgstr "contactmethode FG"
+
+#: models/organization.py
+msgid "DPO name"
+msgstr "naam FG"
+
+#: models/organization.py
+msgid "DPO value"
+msgstr "waarde FG"
+
+#: models/organization.py
+msgid "Provide a name of the support contact."
+msgstr "Geef een naam op voor de ondersteuningscontactpersoon."
+
+#: models/organization.py
+msgid "Provide a name of the DPO."
+msgstr "Geef de naam van de FG op."
+
+#: models/organization.py
+msgid "organizations"
+msgstr "organisaties"
+
+#: models/organizational_unit.py
+msgid "parent unit"
+msgstr "bovenliggende eenheid"
+
+#: models/organizational_unit.py
+msgid "hidden"
+msgstr "verborgen"
+
+#: models/organizational_unit.py models/position.py
+msgid "organizational unit"
+msgstr "organisatie-eenheid"
+
+#: models/organizational_unit.py
+msgid "organizational units"
+msgstr "organisatie-eenheden"
+
+#: models/position.py
+msgid "employee"
+msgstr "medewerker"
+
+#: models/position.py
+msgid "manager"
+msgstr "leidinggevende"
+
+#: models/position.py
+msgid "data protection officer"
+msgstr "functionaris gegevensbescherming"
+
+#: models/position.py
+msgid "position"
+msgstr "positie"
+
+#: models/position.py
+msgid "positions"
+msgstr "posities"
+
+#: models/position.py
+#, python-brace-format
+msgid "{cls}: {account} ({role}) at {unit}"
+msgstr "{cls}: {account} ({role}) in {unit}"
+
+#: models/syncedpermission.py
+msgid "Can view the SBSYS tab in the report module"
+msgstr "Mag het SBSYS-tabblad in de rapportmodule bekijken"
+
+#: models/syncedpermission.py
+msgid "Can filter by scannerjob in the leader overview"
+msgstr "Mag in het overzicht leidinggevenden filteren op scantaak"
+
+#: models/syncedpermission.py
+msgid "Can view the scannerjob list in the report module"
+msgstr "Mag de lijst met scantaken in de rapportmodule bekijken"
+
+#: models/syncedpermission.py
+msgid "Can permanently delete reports in the report module"
+msgstr "Mag rapporten definitief verwijderen in de rapportmodule"
+
+#: models/syncedpermission.py
+msgid "Can view the withheld results tab in the report module"
+msgstr ""
+"Mag het tabblad met achtergehouden resultaten in de rapportmodule bekijken"
+
+#: models/syncedpermission.py
+msgid "Can handle withheld results in the report module"
+msgstr "Mag achtergehouden resultaten afhandelen in de rapportmodule"
+
+#: models/syncedpermission.py
+msgid "Can distribute withheld results to users in the report module"
+msgstr ""
+"Mag achtergehouden resultaten verdelen onder gebruikers in de rapportmodule"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo"
+msgstr "logo"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo for dark mode"
+msgstr "logo voor donkere modus"
+
+#: core_organizational_structure/models/organization.py
+msgid "keep the top bar in view while scrolling"
+msgstr "bovenbalk zichtbaar houden tijdens scrollen"
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 1 MB."
+msgstr "Het logo mag maximaal 1 MB groot zijn."
+
+#: core_organizational_structure/logo.py
+msgid "The logo must be a PNG, JPEG or WebP image."
+msgstr "Het logo moet een PNG-, JPEG- of WebP-afbeelding zijn."
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 4096 × 4096 pixels."
+msgstr "Het logo mag maximaal 4096 × 4096 pixels groot zijn."
+
+#: core_organizational_structure/logo.py
+msgid "The logo could not be read. Save it again as PNG and try again."
+msgstr ""
+"Het logo kon niet worden gelezen. Sla het opnieuw op als PNG en probeer het nogmaals."
+
+#: T20
+msgid "The user chooses; until then, the browser's language"
+msgstr "De gebruiker kiest; tot die tijd de taal van de browser"
+
+#: T20
+msgid "Start with the language below; the user can change it"
+msgstr "Beginnen met de onderstaande taal; de gebruiker kan deze wijzigen"
+
+#: T20
+msgid "Always the language below"
+msgstr "Altijd de onderstaande taal"
+
+#: T20
+msgid "From the user's organizational units or groups"
+msgstr "Uit de organisatie-eenheden of groepen van de gebruiker"
+
+#: T20
+msgid "From the user's language in Entra ID or LDAP"
+msgstr "Uit de taal van de gebruiker in Entra ID of LDAP"
+
+#: T20
+msgid "how the language is found"
+msgstr "Hoe de taal wordt bepaald"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Classic"
+msgstr "Klassiek"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Clear"
+msgstr "Helder"
+
+#: T34
+msgid "look of the admin module"
+msgstr "uiterlijk van de beheermodule"
+
+#: T34
+msgid "look of the report module"
+msgstr "uiterlijk van de rapportmodule"
+
+#: T20
+msgid "language"
+msgstr "Taal"
+
+#: T20
+msgid "language by organizational unit"
+msgstr "Taal per organisatie-eenheid"
+
+#: T20
+msgid "language in Entra ID or LDAP"
+msgstr "Taal in Entra ID of LDAP"
+
+msgid "profile picture"
+msgstr "Profielfoto"
+
+msgid "show profile pictures"
+msgstr "Profielfoto's weergeven"

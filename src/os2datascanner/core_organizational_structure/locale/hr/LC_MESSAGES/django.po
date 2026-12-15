@@ -1,0 +1,519 @@
+# Croatian translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Croatian\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
+
+#: apps.py
+msgid "core_organizational_structure"
+msgstr "core_organizational_structure"
+
+#: models/account.py models/organization.py models/organizational_unit.py
+msgid "UUID"
+msgstr "UUID"
+
+#: models/account.py
+msgid "username"
+msgstr "korisničko ime"
+
+#: models/account.py
+msgid "first name"
+msgstr "ime"
+
+#: models/account.py
+msgid "last name"
+msgstr "prezime"
+
+#: models/account.py
+msgid "contact email"
+msgstr "kontaktna e-pošta"
+
+#: models/account.py models/organization.py
+msgid "organization"
+msgstr "organizacija"
+
+#: models/account.py
+msgid "universal dpo status"
+msgstr "status univerzalnog službenika za zaštitu podataka"
+
+#: models/account.py
+msgid "represents a shared mailbox"
+msgstr "predstavlja dijeljeni poštanski sandučić"
+
+#: models/account.py
+msgid "superuser_status"
+msgstr "status superkorisnika"
+
+#: models/account.py
+msgid "account permissions"
+msgstr "Ovlasti računa"
+
+#: models/account.py models/aliases.py models/position.py
+msgid "account"
+msgstr "račun"
+
+#: models/account.py
+msgid "accounts"
+msgstr "računi"
+
+#: models/aliases.py
+msgid "SID"
+msgstr "SID"
+
+#: models/aliases.py models/organization.py
+msgid "email"
+msgstr "e-pošta"
+
+#: models/aliases.py
+msgid "remediator"
+msgstr "odgovorna osoba za uklanjanje"
+
+# (yes, Microsoft really calls this "brugerens hovednavn" in their Danish
+# documentation)
+#: models/aliases.py
+msgid "user principal name"
+msgstr "glavno korisničko ime (UPN)"
+
+#: models/aliases.py
+msgid "generic"
+msgstr "generički"
+
+#: models/aliases.py
+msgid "Windows logon name"
+msgstr "Windows ime za prijavu"
+
+#: models/aliases.py
+msgid "alias ID"
+msgstr "ID aliasa"
+
+#: models/aliases.py
+msgid "alias type"
+msgstr "vrsta aliasa"
+
+#: models/aliases.py
+msgid "value"
+msgstr "vrijednost"
+
+#: models/aliases.py
+msgid "shared"
+msgstr "dijeljeno"
+
+#: models/aliases.py
+msgid ""
+"The results related to the user through this alias is shared with other "
+"users. Matches associated through this alias will not be taken into account "
+"in user statistics, except for in email notifications."
+msgstr ""
+"Rezultati povezani s korisnikom putem ovog aliasa dijele se s drugim korisnicima. Pogoci povezani putem ovog aliasa ne uzimaju se u obzir u statistici korisnika, osim u obavijestima e-poštom."
+
+#: models/aliases.py
+msgid "alias"
+msgstr "alias"
+
+#: models/aliases.py
+msgid "aliases"
+msgstr "aliasi"
+
+#: models/aliases.py
+#, python-brace-format
+msgid "Alias ({type}) for {account_user}: {value}"
+msgstr "Alias ({type}) za {account_user}: {value}"
+
+#: models/organization.py
+msgid "Hidden for all"
+msgstr "Skriveno za sve"
+
+#: models/organization.py
+msgid "Visible with permission"
+msgstr "Vidljivo uz dopuštenje"
+
+#: models/organization.py
+msgid "Visible for all"
+msgstr "Vidljivo za sve"
+
+#: models/organization.py
+msgid "None"
+msgstr "Ništa"
+
+#: models/organization.py
+msgid "Website"
+msgstr "Web-stranica"
+
+#: models/organization.py
+msgid "Email"
+msgstr "E-pošta"
+
+#: models/organization.py
+msgid "Single DPO"
+msgstr "Jedan službenik za zaštitu podataka"
+
+#: models/organization.py
+msgid "Unit DPO"
+msgstr "Službenik za zaštitu podataka po jedinici"
+
+#: models/organization.py
+msgid "Automatic categorization for everyone"
+msgstr "Automatsko kategoriziranje za sve"
+
+#: models/organization.py
+msgid "Individual users manage categorization"
+msgstr "Korisnici sami upravljaju kategoriziranjem"
+
+#: models/organization.py
+msgid "Categorization disabled"
+msgstr "Kategoriziranje isključeno"
+
+#: models/organization.py
+msgid "Only allow managers to see units they manage in the leader overview"
+msgstr "Voditelji u pregledu za voditelje vide samo jedinice kojima upravljaju"
+
+#: models/organization.py
+msgid "Only allow managers to see accounts they manage in the leader overview"
+msgstr "Voditelji u pregledu za voditelje vide samo račune kojima upravljaju"
+
+#: models/organization.py
+msgid ""
+"Allow managers to see both units and accounts they manage in the leader "
+"overview"
+msgstr ""
+"Voditelji u pregledu za voditelje vide i jedinice i račune kojima upravljaju"
+
+#: models/organization.py models/organizational_unit.py
+msgid "name"
+msgstr "naziv"
+
+#: models/organization.py
+msgid "enter a hostname without scheme, port or path"
+msgstr "unesite naziv računala bez sheme, porta ili putanje"
+
+#: models/organization.py
+msgid "slug"
+msgstr "slug"
+
+#: models/organization.py
+msgid "hostname"
+msgstr "naziv računala"
+
+#: models/organization.py
+msgid ""
+"hostname of the report module for this organization, without scheme or port. "
+"Used to select the organization's Keycloak realm at login"
+msgstr ""
+"naziv računala modula izvješća za ovu organizaciju, bez sheme ili porta. Koristi se za odabir Keycloak realma organizacije pri prijavi"
+
+#: models/organization.py
+msgid "phone number"
+msgstr "broj telefona"
+
+#: models/organization.py
+msgid "Email notification interval"
+msgstr "Interval obavijesti e-poštom"
+
+#: models/organization.py
+msgid "schedule start time"
+msgstr "planirano vrijeme početka"
+
+#: models/organization.py
+msgid "Email header banner"
+msgstr "Natpis u zaglavlju e-pošte"
+
+#: models/organization.py
+msgid "retention policy"
+msgstr "Pravila čuvanja"
+
+#: models/organization.py
+msgid "retention days"
+msgstr "Dani čuvanja"
+
+#: models/organization.py
+msgid "allow deletion of emails in Outlook directly"
+msgstr "dopusti izravno brisanje e-pošte u Outlooku"
+
+#: models/organization.py
+msgid "allow deletion of calendar events in Outlook directly"
+msgstr "dopusti izravno brisanje kalendarskih događaja u Outlooku"
+
+#: models/organization.py
+msgid "Outlook category settings"
+msgstr "Postavke Outlook kategorija"
+
+#: models/organization.py
+msgid ""
+"Choose whether matched emails are automatically categorized for the entire "
+"organization, categorized individually by users, or not categorized at all."
+msgstr ""
+"Odaberite hoće li se poruke e-pošte s pogocima automatski kategorizirati za cijelu organizaciju, hoće li ih korisnici kategorizirati pojedinačno ili se uopće neće kategorizirati."
+
+#: models/organization.py
+msgid "allow deletion of online drive files directly"
+msgstr "dopusti izravno brisanje datoteka na mrežnim pogonima"
+
+#: models/organization.py
+msgid "allow deletion of on-premise drive files directly"
+msgstr "dopusti izravno brisanje datoteka na lokalnim pogonima"
+
+#: models/organization.py
+msgid "allow deletion of emails on Exchange server directly"
+msgstr "dopusti izravno brisanje e-pošte na Exchange poslužitelju"
+
+#: models/organization.py
+msgid "allow deletion of calendar events on Exchange server directly"
+msgstr ""
+"dopusti izravno brisanje kalendarskih događaja na Exchange poslužitelju"
+
+#: models/organization.py
+msgid "allow deletion of emails in gmail directly"
+msgstr "dopusti izravno brisanje e-pošte u Gmailu"
+
+#: models/organization.py
+msgid "allow deletion of files in Google Drive directly"
+msgstr "dopusti izravno brisanje datoteka na Google disku"
+
+#: models/organization.py
+msgid "Leadertab access"
+msgstr "Pristup kartici za voditelje"
+
+#: models/organization.py
+msgid "Dpotab access"
+msgstr "Pristup kartici službenika za zaštitu podataka"
+
+#: models/organization.py
+msgid "SBSYS tab access"
+msgstr "Pristup kartici SBSYS"
+
+#: models/organization.py
+msgid "Leader tab configuration"
+msgstr "Konfiguracija kartice za voditelje"
+
+#: models/organization.py
+msgid "Leader statistics snapshot interval"
+msgstr "Interval snimki stanja statistike za voditelje"
+
+#: models/organization.py
+msgid ""
+"How many hours may pass before the leader statistics snapshot is "
+"regenerated. The leader overview is served from the most recent snapshot "
+"rather than computed live on every page load. Set to 0 to disable "
+"snapshotting and always compute the overview live."
+msgstr ""
+"Koliko sati smije proći prije ponovnog stvaranja snimke stanja statistike za voditelje. Pregled za voditelje prikazuje se iz najnovije snimke stanja umjesto da se izračunava pri svakom učitavanju stranice. Postavite na 0 da biste isključili snimke stanja i uvijek izračunavali pregled uživo."
+
+#: models/organization.py
+msgid "Prioritize MSGraph grant"
+msgstr "Daj prednost ovlaštenju MSGraph"
+
+#: models/organization.py
+msgid ""
+"prioritize a Microsoft Graph Grant over an EWS Service Account for example "
+"when using Exchange online rather than Exchange on-premises"
+msgstr ""
+"daj prednost ovlaštenju Microsoft Graph pred servisnim računom EWS, na primjer kada se koristi Exchange Online umjesto lokalnog Exchangea"
+
+#: models/organization.py
+msgid "show support button"
+msgstr "prikaži gumb za podršku"
+
+#: models/organization.py
+msgid "support contact method"
+msgstr "način kontakta podrške"
+
+#: models/organization.py
+msgid "support name"
+msgstr "naziv podrške"
+
+#: models/organization.py
+msgid "support value"
+msgstr "vrijednost podrške"
+
+#: models/organization.py
+msgid "DPO contact method"
+msgstr "način kontakta službenika za zaštitu podataka"
+
+#: models/organization.py
+msgid "DPO name"
+msgstr "ime službenika za zaštitu podataka"
+
+#: models/organization.py
+msgid "DPO value"
+msgstr "vrijednost službenika za zaštitu podataka"
+
+#: models/organization.py
+msgid "Provide a name of the support contact."
+msgstr "Navedite ime kontakta za podršku."
+
+#: models/organization.py
+msgid "Provide a name of the DPO."
+msgstr "Navedite ime službenika za zaštitu podataka."
+
+#: models/organization.py
+msgid "organizations"
+msgstr "organizacije"
+
+#: models/organizational_unit.py
+msgid "parent unit"
+msgstr "nadređena jedinica"
+
+#: models/organizational_unit.py
+msgid "hidden"
+msgstr "skriveno"
+
+#: models/organizational_unit.py models/position.py
+msgid "organizational unit"
+msgstr "organizacijska jedinica"
+
+#: models/organizational_unit.py
+msgid "organizational units"
+msgstr "organizacijske jedinice"
+
+#: models/position.py
+msgid "employee"
+msgstr "zaposlenik"
+
+#: models/position.py
+msgid "manager"
+msgstr "voditelj"
+
+#: models/position.py
+msgid "data protection officer"
+msgstr "službenik za zaštitu podataka"
+
+#: models/position.py
+msgid "position"
+msgstr "pripadnost"
+
+#: models/position.py
+msgid "positions"
+msgstr "pripadnosti"
+
+#: models/position.py
+#, python-brace-format
+msgid "{cls}: {account} ({role}) at {unit}"
+msgstr "{cls}: {account} ({role}) u jedinici {unit}"
+
+#: models/syncedpermission.py
+msgid "Can view the SBSYS tab in the report module"
+msgstr "Smije vidjeti karticu SBSYS u modulu izvješća"
+
+#: models/syncedpermission.py
+msgid "Can filter by scannerjob in the leader overview"
+msgstr "Smije filtrirati po zadatku skeniranja u pregledu za voditelje"
+
+#: models/syncedpermission.py
+msgid "Can view the scannerjob list in the report module"
+msgstr "Smije vidjeti popis zadataka skeniranja u modulu izvješća"
+
+#: models/syncedpermission.py
+msgid "Can permanently delete reports in the report module"
+msgstr "Smije trajno brisati izvješća u modulu izvješća"
+
+#: models/syncedpermission.py
+msgid "Can view the withheld results tab in the report module"
+msgstr "Smije vidjeti karticu zadržanih rezultata u modulu izvješća"
+
+#: models/syncedpermission.py
+msgid "Can handle withheld results in the report module"
+msgstr "Smije obrađivati zadržane rezultate u modulu izvješća"
+
+#: models/syncedpermission.py
+msgid "Can distribute withheld results to users in the report module"
+msgstr "Smije dodjeljivati zadržane rezultate korisnicima u modulu izvješća"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo"
+msgstr "logotip"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo for dark mode"
+msgstr "logotip za tamni način"
+
+#: core_organizational_structure/models/organization.py
+msgid "keep the top bar in view while scrolling"
+msgstr "zadrži gornju traku vidljivom pri pomicanju"
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 1 MB."
+msgstr "Logotip smije imati najviše 1 MB."
+
+#: core_organizational_structure/logo.py
+msgid "The logo must be a PNG, JPEG or WebP image."
+msgstr "Logotip mora biti slika u formatu PNG, JPEG ili WebP."
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 4096 × 4096 pixels."
+msgstr "Logotip smije imati najviše 4096 × 4096 piksela."
+
+#: core_organizational_structure/logo.py
+msgid "The logo could not be read. Save it again as PNG and try again."
+msgstr ""
+"Logotip nije moguće pročitati. Ponovno ga spremite kao PNG i pokušajte ponovno."
+
+#: T20
+msgid "The user chooses; until then, the browser's language"
+msgstr "Korisnik bira; do tada jezik preglednika"
+
+#: T20
+msgid "Start with the language below; the user can change it"
+msgstr "Započni s jezikom u nastavku; korisnik ga može promijeniti"
+
+#: T20
+msgid "Always the language below"
+msgstr "Uvijek jezik u nastavku"
+
+#: T20
+msgid "From the user's organizational units or groups"
+msgstr "Iz korisnikovih organizacijskih jedinica ili grupa"
+
+#: T20
+msgid "From the user's language in Entra ID or LDAP"
+msgstr "Iz korisnikova jezika u Entra ID-u ili LDAP-u"
+
+#: T20
+msgid "how the language is found"
+msgstr "Kako se određuje jezik"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Classic"
+msgstr "Klasično"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Clear"
+msgstr "Pregledno"
+
+#: T34
+msgid "look of the admin module"
+msgstr "izgled administracijskog modula"
+
+#: T34
+msgid "look of the report module"
+msgstr "izgled modula izvješća"
+
+#: T20
+msgid "language"
+msgstr "Jezik"
+
+#: T20
+msgid "language by organizational unit"
+msgstr "Jezik prema organizacijskoj jedinici"
+
+#: T20
+msgid "language in Entra ID or LDAP"
+msgstr "Jezik u Entra ID-u ili LDAP-u"
+
+msgid "profile picture"
+msgstr "Profilna slika"
+
+msgid "show profile pictures"
+msgstr "Prikaži profilne slike"

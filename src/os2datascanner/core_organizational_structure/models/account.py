@@ -11,6 +11,7 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
 from .position import Role
+from ..photo import PhotoField, photo_sha256
 from ..utils import validate_mail
 from functools import cached_property
 
@@ -86,6 +87,17 @@ class Account(models.Model):
         verbose_name=_('superuser_status'),
         default=False
     )
+    # The user's language as Entra ID or LDAP has it (for example "da-DK"), for organisations
+    # that take the language from there (T20). Set by the imports.
+    preferred_language = models.CharField(
+        max_length=35, blank=True, default="",
+        verbose_name=_("language in Entra ID or LDAP"))
+    # The person's profile picture (T37), only while the organisation has them switched on.
+    # Always a JPEG made by photo.normalise_photo(), never the picture as received; the hash
+    # names it in URLs.
+    photo = models.BinaryField(null=True, blank=True, editable=False,
+                               verbose_name=_("profile picture"))
+    photo_sha256 = models.CharField(max_length=64, blank=True, default="", editable=False)
     permissions = models.ManyToManyField(
         "auth.Permission",
         verbose_name=_("account permissions"),
@@ -182,6 +194,14 @@ class PermissionSerializer(serializers.ModelSerializer):
 
 class AccountSerializer(serializers.ModelSerializer):
     permissions = PermissionSerializer(many=True, required=False, allow_null=True)
+    photo = PhotoField(required=False, allow_null=True)
+
+    def validate(self, attrs):
+        attrs = super().validate(attrs)
+        # Computed by each module from its own copy, never taken from the message
+        if "photo" in attrs:
+            attrs["photo_sha256"] = photo_sha256(attrs["photo"])
+        return attrs
 
     class Meta:
         fields = [
@@ -195,6 +215,8 @@ class AccountSerializer(serializers.ModelSerializer):
             "email",
             "is_universal_dpo",
             "is_shared",
+            "preferred_language",
+            "photo",
             "permissions"]
 
     def get_unique_together_validators(self):

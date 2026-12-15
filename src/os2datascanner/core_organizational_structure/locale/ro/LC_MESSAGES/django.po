@@ -1,0 +1,523 @@
+# Romanian translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Romanian\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : (n == 0 || (n % 100 > 0 && n % 100 < 20)) ? 1 : 2);\n"
+
+#: apps.py
+msgid "core_organizational_structure"
+msgstr "core_organizational_structure"
+
+#: models/account.py models/organization.py models/organizational_unit.py
+msgid "UUID"
+msgstr "UUID"
+
+#: models/account.py
+msgid "username"
+msgstr "nume de utilizator"
+
+#: models/account.py
+msgid "first name"
+msgstr "prenume"
+
+#: models/account.py
+msgid "last name"
+msgstr "nume de familie"
+
+#: models/account.py
+msgid "contact email"
+msgstr "e-mail de contact"
+
+#: models/account.py models/organization.py
+msgid "organization"
+msgstr "organizație"
+
+#: models/account.py
+msgid "universal dpo status"
+msgstr "statut DPO universal"
+
+#: models/account.py
+msgid "represents a shared mailbox"
+msgstr "reprezintă o cutie poștală partajată"
+
+#: models/account.py
+msgid "superuser_status"
+msgstr "statut de superutilizator"
+
+#: models/account.py
+msgid "account permissions"
+msgstr "Permisiuni ale contului"
+
+#: models/account.py models/aliases.py models/position.py
+msgid "account"
+msgstr "cont"
+
+#: models/account.py
+msgid "accounts"
+msgstr "conturi"
+
+#: models/aliases.py
+msgid "SID"
+msgstr "SID"
+
+#: models/aliases.py models/organization.py
+msgid "email"
+msgstr "e-mail"
+
+#: models/aliases.py
+msgid "remediator"
+msgstr "responsabil cu remedierea"
+
+# (yes, Microsoft really calls this "brugerens hovednavn" in their Danish
+# documentation)
+#: models/aliases.py
+msgid "user principal name"
+msgstr "nume principal de utilizator (UPN)"
+
+#: models/aliases.py
+msgid "generic"
+msgstr "generic"
+
+#: models/aliases.py
+msgid "Windows logon name"
+msgstr "nume de autentificare Windows"
+
+#: models/aliases.py
+msgid "alias ID"
+msgstr "ID alias"
+
+#: models/aliases.py
+msgid "alias type"
+msgstr "tip de alias"
+
+#: models/aliases.py
+msgid "value"
+msgstr "valoare"
+
+#: models/aliases.py
+msgid "shared"
+msgstr "partajat"
+
+#: models/aliases.py
+msgid ""
+"The results related to the user through this alias is shared with other "
+"users. Matches associated through this alias will not be taken into account "
+"in user statistics, except for in email notifications."
+msgstr ""
+"Rezultatele asociate utilizatorului prin acest alias sunt partajate cu alți utilizatori. Potrivirile asociate prin acest alias nu sunt luate în considerare în statisticile utilizatorilor, cu excepția notificărilor prin e-mail."
+
+#: models/aliases.py
+msgid "alias"
+msgstr "alias"
+
+#: models/aliases.py
+msgid "aliases"
+msgstr "aliasuri"
+
+#: models/aliases.py
+#, python-brace-format
+msgid "Alias ({type}) for {account_user}: {value}"
+msgstr "Alias ({type}) pentru {account_user}: {value}"
+
+#: models/organization.py
+msgid "Hidden for all"
+msgstr "Ascuns pentru toți"
+
+#: models/organization.py
+msgid "Visible with permission"
+msgstr "Vizibil cu permisiune"
+
+#: models/organization.py
+msgid "Visible for all"
+msgstr "Vizibil pentru toți"
+
+#: models/organization.py
+msgid "None"
+msgstr "Niciunul"
+
+#: models/organization.py
+msgid "Website"
+msgstr "Site web"
+
+#: models/organization.py
+msgid "Email"
+msgstr "E-mail"
+
+#: models/organization.py
+msgid "Single DPO"
+msgstr "DPO unic"
+
+#: models/organization.py
+msgid "Unit DPO"
+msgstr "DPO pe unitate"
+
+#: models/organization.py
+msgid "Automatic categorization for everyone"
+msgstr "Categorisire automată pentru toți"
+
+#: models/organization.py
+msgid "Individual users manage categorization"
+msgstr "Utilizatorii gestionează singuri categorisirea"
+
+#: models/organization.py
+msgid "Categorization disabled"
+msgstr "Categorisire dezactivată"
+
+#: models/organization.py
+msgid "Only allow managers to see units they manage in the leader overview"
+msgstr ""
+"Managerii văd în prezentarea generală pentru manageri doar unitățile pe care le conduc"
+
+#: models/organization.py
+msgid "Only allow managers to see accounts they manage in the leader overview"
+msgstr ""
+"Managerii văd în prezentarea generală pentru manageri doar conturile pe care le conduc"
+
+#: models/organization.py
+msgid ""
+"Allow managers to see both units and accounts they manage in the leader "
+"overview"
+msgstr ""
+"Managerii văd în prezentarea generală pentru manageri atât unitățile, cât și conturile pe care le conduc"
+
+#: models/organization.py models/organizational_unit.py
+msgid "name"
+msgstr "nume"
+
+#: models/organization.py
+msgid "enter a hostname without scheme, port or path"
+msgstr "introduceți un nume de gazdă fără schemă, port sau cale"
+
+#: models/organization.py
+msgid "slug"
+msgstr "slug"
+
+#: models/organization.py
+msgid "hostname"
+msgstr "nume de gazdă"
+
+#: models/organization.py
+msgid ""
+"hostname of the report module for this organization, without scheme or port. "
+"Used to select the organization's Keycloak realm at login"
+msgstr ""
+"numele de gazdă al modulului de rapoarte pentru această organizație, fără schemă sau port. Se folosește pentru a alege realm-ul Keycloak al organizației la autentificare"
+
+#: models/organization.py
+msgid "phone number"
+msgstr "număr de telefon"
+
+#: models/organization.py
+msgid "Email notification interval"
+msgstr "Intervalul notificărilor prin e-mail"
+
+#: models/organization.py
+msgid "schedule start time"
+msgstr "ora de începere programată"
+
+#: models/organization.py
+msgid "Email header banner"
+msgstr "Banner în antetul e-mailului"
+
+#: models/organization.py
+msgid "retention policy"
+msgstr "Politică de păstrare"
+
+#: models/organization.py
+msgid "retention days"
+msgstr "Zile de păstrare"
+
+#: models/organization.py
+msgid "allow deletion of emails in Outlook directly"
+msgstr "permite ștergerea directă a e-mailurilor în Outlook"
+
+#: models/organization.py
+msgid "allow deletion of calendar events in Outlook directly"
+msgstr "permite ștergerea directă a evenimentelor din calendar în Outlook"
+
+#: models/organization.py
+msgid "Outlook category settings"
+msgstr "Setări pentru categoriile Outlook"
+
+#: models/organization.py
+msgid ""
+"Choose whether matched emails are automatically categorized for the entire "
+"organization, categorized individually by users, or not categorized at all."
+msgstr ""
+"Alegeți dacă e-mailurile cu potriviri sunt categorisite automat pentru întreaga organizație, categorisite individual de utilizatori sau deloc."
+
+#: models/organization.py
+msgid "allow deletion of online drive files directly"
+msgstr "permite ștergerea directă a fișierelor de pe unitățile online"
+
+#: models/organization.py
+msgid "allow deletion of on-premise drive files directly"
+msgstr "permite ștergerea directă a fișierelor de pe unitățile locale"
+
+#: models/organization.py
+msgid "allow deletion of emails on Exchange server directly"
+msgstr "permite ștergerea directă a e-mailurilor de pe serverul Exchange"
+
+#: models/organization.py
+msgid "allow deletion of calendar events on Exchange server directly"
+msgstr ""
+"permite ștergerea directă a evenimentelor din calendar de pe serverul Exchange"
+
+#: models/organization.py
+msgid "allow deletion of emails in gmail directly"
+msgstr "permite ștergerea directă a e-mailurilor în Gmail"
+
+#: models/organization.py
+msgid "allow deletion of files in Google Drive directly"
+msgstr "permite ștergerea directă a fișierelor din Google Drive"
+
+#: models/organization.py
+msgid "Leadertab access"
+msgstr "Acces la fila pentru manageri"
+
+#: models/organization.py
+msgid "Dpotab access"
+msgstr "Acces la fila DPO"
+
+#: models/organization.py
+msgid "SBSYS tab access"
+msgstr "Acces la fila SBSYS"
+
+#: models/organization.py
+msgid "Leader tab configuration"
+msgstr "Configurarea filei pentru manageri"
+
+#: models/organization.py
+msgid "Leader statistics snapshot interval"
+msgstr "Intervalul instantaneelor statisticilor pentru manageri"
+
+#: models/organization.py
+msgid ""
+"How many hours may pass before the leader statistics snapshot is "
+"regenerated. The leader overview is served from the most recent snapshot "
+"rather than computed live on every page load. Set to 0 to disable "
+"snapshotting and always compute the overview live."
+msgstr ""
+"Câte ore pot trece înainte ca instantaneul statisticilor pentru manageri să fie regenerat. Prezentarea generală pentru manageri este afișată din cel mai recent instantaneu, în loc să fie calculată la fiecare încărcare a paginii. Setați 0 pentru a dezactiva instantaneele și a calcula întotdeauna prezentarea în timp real."
+
+#: models/organization.py
+msgid "Prioritize MSGraph grant"
+msgstr "Prioritizați autorizarea MSGraph"
+
+#: models/organization.py
+msgid ""
+"prioritize a Microsoft Graph Grant over an EWS Service Account for example "
+"when using Exchange online rather than Exchange on-premises"
+msgstr ""
+"prioritizați o autorizare Microsoft Graph față de un cont de serviciu EWS, de exemplu când folosiți Exchange Online în loc de Exchange local"
+
+#: models/organization.py
+msgid "show support button"
+msgstr "afișează butonul de asistență"
+
+#: models/organization.py
+msgid "support contact method"
+msgstr "metodă de contact pentru asistență"
+
+#: models/organization.py
+msgid "support name"
+msgstr "nume asistență"
+
+#: models/organization.py
+msgid "support value"
+msgstr "valoare asistență"
+
+#: models/organization.py
+msgid "DPO contact method"
+msgstr "metodă de contact pentru DPO"
+
+#: models/organization.py
+msgid "DPO name"
+msgstr "numele DPO"
+
+#: models/organization.py
+msgid "DPO value"
+msgstr "valoare DPO"
+
+#: models/organization.py
+msgid "Provide a name of the support contact."
+msgstr "Indicați numele persoanei de contact pentru asistență."
+
+#: models/organization.py
+msgid "Provide a name of the DPO."
+msgstr "Indicați numele DPO."
+
+#: models/organization.py
+msgid "organizations"
+msgstr "organizații"
+
+#: models/organizational_unit.py
+msgid "parent unit"
+msgstr "unitate părinte"
+
+#: models/organizational_unit.py
+msgid "hidden"
+msgstr "ascuns"
+
+#: models/organizational_unit.py models/position.py
+msgid "organizational unit"
+msgstr "unitate organizatorică"
+
+#: models/organizational_unit.py
+msgid "organizational units"
+msgstr "unități organizatorice"
+
+#: models/position.py
+msgid "employee"
+msgstr "angajat"
+
+#: models/position.py
+msgid "manager"
+msgstr "manager"
+
+#: models/position.py
+msgid "data protection officer"
+msgstr "responsabil cu protecția datelor"
+
+#: models/position.py
+msgid "position"
+msgstr "afiliere"
+
+#: models/position.py
+msgid "positions"
+msgstr "afilieri"
+
+#: models/position.py
+#, python-brace-format
+msgid "{cls}: {account} ({role}) at {unit}"
+msgstr "{cls}: {account} ({role}) în {unit}"
+
+#: models/syncedpermission.py
+msgid "Can view the SBSYS tab in the report module"
+msgstr "Poate vedea fila SBSYS în modulul de rapoarte"
+
+#: models/syncedpermission.py
+msgid "Can filter by scannerjob in the leader overview"
+msgstr ""
+"Poate filtra după jobul de scanare în prezentarea generală pentru manageri"
+
+#: models/syncedpermission.py
+msgid "Can view the scannerjob list in the report module"
+msgstr "Poate vedea lista joburilor de scanare în modulul de rapoarte"
+
+#: models/syncedpermission.py
+msgid "Can permanently delete reports in the report module"
+msgstr "Poate șterge definitiv rapoarte în modulul de rapoarte"
+
+#: models/syncedpermission.py
+msgid "Can view the withheld results tab in the report module"
+msgstr "Poate vedea fila rezultatelor reținute în modulul de rapoarte"
+
+#: models/syncedpermission.py
+msgid "Can handle withheld results in the report module"
+msgstr "Poate gestiona rezultatele reținute în modulul de rapoarte"
+
+#: models/syncedpermission.py
+msgid "Can distribute withheld results to users in the report module"
+msgstr ""
+"Poate distribui rezultatele reținute utilizatorilor în modulul de rapoarte"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo"
+msgstr "siglă"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo for dark mode"
+msgstr "siglă pentru modul întunecat"
+
+#: core_organizational_structure/models/organization.py
+msgid "keep the top bar in view while scrolling"
+msgstr "păstrează bara de sus vizibilă la derulare"
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 1 MB."
+msgstr "Sigla poate avea cel mult 1 MB."
+
+#: core_organizational_structure/logo.py
+msgid "The logo must be a PNG, JPEG or WebP image."
+msgstr "Sigla trebuie să fie o imagine PNG, JPEG sau WebP."
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 4096 × 4096 pixels."
+msgstr "Sigla poate avea cel mult 4096 × 4096 pixeli."
+
+#: core_organizational_structure/logo.py
+msgid "The logo could not be read. Save it again as PNG and try again."
+msgstr ""
+"Sigla nu a putut fi citită. Salvați-o din nou ca PNG și încercați din nou."
+
+#: T20
+msgid "The user chooses; until then, the browser's language"
+msgstr "Utilizatorul alege; până atunci, limba browserului"
+
+#: T20
+msgid "Start with the language below; the user can change it"
+msgstr "Începe cu limba de mai jos; utilizatorul o poate schimba"
+
+#: T20
+msgid "Always the language below"
+msgstr "Întotdeauna limba de mai jos"
+
+#: T20
+msgid "From the user's organizational units or groups"
+msgstr "Din unitățile organizatorice sau grupurile utilizatorului"
+
+#: T20
+msgid "From the user's language in Entra ID or LDAP"
+msgstr "Din limba utilizatorului în Entra ID sau LDAP"
+
+#: T20
+msgid "how the language is found"
+msgstr "Cum se stabilește limba"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Classic"
+msgstr "Clasic"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Clear"
+msgstr "Clar"
+
+#: T34
+msgid "look of the admin module"
+msgstr "aspectul modulului de administrare"
+
+#: T34
+msgid "look of the report module"
+msgstr "aspectul modulului de rapoarte"
+
+#: T20
+msgid "language"
+msgstr "Limbă"
+
+#: T20
+msgid "language by organizational unit"
+msgstr "Limbă după unitatea organizatorică"
+
+#: T20
+msgid "language in Entra ID or LDAP"
+msgstr "Limba din Entra ID sau LDAP"
+
+msgid "profile picture"
+msgstr "Fotografie de profil"
+
+msgid "show profile pictures"
+msgstr "Afișează fotografiile de profil"

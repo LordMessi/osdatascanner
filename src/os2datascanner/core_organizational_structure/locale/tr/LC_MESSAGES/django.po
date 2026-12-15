@@ -1,0 +1,520 @@
+# Turkish translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps.py
+msgid "core_organizational_structure"
+msgstr "core_organizational_structure"
+
+#: models/account.py models/organization.py models/organizational_unit.py
+msgid "UUID"
+msgstr "UUID"
+
+#: models/account.py
+msgid "username"
+msgstr "kullanıcı adı"
+
+#: models/account.py
+msgid "first name"
+msgstr "ad"
+
+#: models/account.py
+msgid "last name"
+msgstr "soyad"
+
+#: models/account.py
+msgid "contact email"
+msgstr "iletişim e-postası"
+
+#: models/account.py models/organization.py
+msgid "organization"
+msgstr "kuruluş"
+
+#: models/account.py
+msgid "universal dpo status"
+msgstr "evrensel DPO durumu"
+
+#: models/account.py
+msgid "represents a shared mailbox"
+msgstr "paylaşılan bir posta kutusunu temsil eder"
+
+#: models/account.py
+msgid "superuser_status"
+msgstr "süper kullanıcı durumu"
+
+#: models/account.py
+msgid "account permissions"
+msgstr "Hesap izinleri"
+
+#: models/account.py models/aliases.py models/position.py
+msgid "account"
+msgstr "hesap"
+
+#: models/account.py
+msgid "accounts"
+msgstr "hesaplar"
+
+#: models/aliases.py
+msgid "SID"
+msgstr "SID"
+
+#: models/aliases.py models/organization.py
+msgid "email"
+msgstr "e-posta"
+
+#: models/aliases.py
+msgid "remediator"
+msgstr "düzeltme sorumlusu"
+
+# (yes, Microsoft really calls this "brugerens hovednavn" in their Danish
+# documentation)
+#: models/aliases.py
+msgid "user principal name"
+msgstr "kullanıcı asıl adı (UPN)"
+
+#: models/aliases.py
+msgid "generic"
+msgstr "genel"
+
+#: models/aliases.py
+msgid "Windows logon name"
+msgstr "Windows oturum açma adı"
+
+#: models/aliases.py
+msgid "alias ID"
+msgstr "takma ad kimliği"
+
+#: models/aliases.py
+msgid "alias type"
+msgstr "takma ad türü"
+
+#: models/aliases.py
+msgid "value"
+msgstr "değer"
+
+#: models/aliases.py
+msgid "shared"
+msgstr "paylaşılan"
+
+#: models/aliases.py
+msgid ""
+"The results related to the user through this alias is shared with other "
+"users. Matches associated through this alias will not be taken into account "
+"in user statistics, except for in email notifications."
+msgstr ""
+"Bu takma ad aracılığıyla kullanıcıyla ilişkilendirilen sonuçlar diğer kullanıcılarla paylaşılır. Bu takma ad aracılığıyla ilişkilendirilen eşleşmeler, e-posta bildirimleri dışında kullanıcı istatistiklerinde dikkate alınmaz."
+
+#: models/aliases.py
+msgid "alias"
+msgstr "takma ad"
+
+#: models/aliases.py
+msgid "aliases"
+msgstr "takma adlar"
+
+#: models/aliases.py
+#, python-brace-format
+msgid "Alias ({type}) for {account_user}: {value}"
+msgstr "{account_user} için takma ad ({type}): {value}"
+
+#: models/organization.py
+msgid "Hidden for all"
+msgstr "Herkese gizli"
+
+#: models/organization.py
+msgid "Visible with permission"
+msgstr "İzinle görünür"
+
+#: models/organization.py
+msgid "Visible for all"
+msgstr "Herkese görünür"
+
+#: models/organization.py
+msgid "None"
+msgstr "Yok"
+
+#: models/organization.py
+msgid "Website"
+msgstr "Web sitesi"
+
+#: models/organization.py
+msgid "Email"
+msgstr "E-posta"
+
+#: models/organization.py
+msgid "Single DPO"
+msgstr "Tek DPO"
+
+#: models/organization.py
+msgid "Unit DPO"
+msgstr "Birim DPO'su"
+
+#: models/organization.py
+msgid "Automatic categorization for everyone"
+msgstr "Herkes için otomatik kategorilendirme"
+
+#: models/organization.py
+msgid "Individual users manage categorization"
+msgstr "Kategorilendirmeyi kullanıcılar yönetir"
+
+#: models/organization.py
+msgid "Categorization disabled"
+msgstr "Kategorilendirme devre dışı"
+
+#: models/organization.py
+msgid "Only allow managers to see units they manage in the leader overview"
+msgstr ""
+"Yöneticiler, yönetici genel bakışında yalnızca yönettikleri birimleri görebilir"
+
+#: models/organization.py
+msgid "Only allow managers to see accounts they manage in the leader overview"
+msgstr ""
+"Yöneticiler, yönetici genel bakışında yalnızca yönettikleri hesapları görebilir"
+
+#: models/organization.py
+msgid ""
+"Allow managers to see both units and accounts they manage in the leader "
+"overview"
+msgstr ""
+"Yöneticiler, yönetici genel bakışında yönettikleri hem birimleri hem hesapları görebilir"
+
+#: models/organization.py models/organizational_unit.py
+msgid "name"
+msgstr "ad"
+
+#: models/organization.py
+msgid "enter a hostname without scheme, port or path"
+msgstr "şema, bağlantı noktası veya yol olmadan bir ana bilgisayar adı girin"
+
+#: models/organization.py
+msgid "slug"
+msgstr "kısa ad"
+
+#: models/organization.py
+msgid "hostname"
+msgstr "ana bilgisayar adı"
+
+#: models/organization.py
+msgid ""
+"hostname of the report module for this organization, without scheme or port. "
+"Used to select the organization's Keycloak realm at login"
+msgstr ""
+"bu kuruluşun rapor modülünün şema veya bağlantı noktası içermeyen ana bilgisayar adı. Oturum açarken kuruluşun Keycloak realm'ini seçmek için kullanılır"
+
+#: models/organization.py
+msgid "phone number"
+msgstr "telefon numarası"
+
+#: models/organization.py
+msgid "Email notification interval"
+msgstr "E-posta bildirim aralığı"
+
+#: models/organization.py
+msgid "schedule start time"
+msgstr "planlanan başlangıç saati"
+
+#: models/organization.py
+msgid "Email header banner"
+msgstr "E-posta başlık afişi"
+
+#: models/organization.py
+msgid "retention policy"
+msgstr "Saklama politikası"
+
+#: models/organization.py
+msgid "retention days"
+msgstr "Saklama günleri"
+
+#: models/organization.py
+msgid "allow deletion of emails in Outlook directly"
+msgstr "Outlook'ta e-postaların doğrudan silinmesine izin ver"
+
+#: models/organization.py
+msgid "allow deletion of calendar events in Outlook directly"
+msgstr "Outlook'ta takvim etkinliklerinin doğrudan silinmesine izin ver"
+
+#: models/organization.py
+msgid "Outlook category settings"
+msgstr "Outlook kategori ayarları"
+
+#: models/organization.py
+msgid ""
+"Choose whether matched emails are automatically categorized for the entire "
+"organization, categorized individually by users, or not categorized at all."
+msgstr ""
+"Eşleşme içeren e-postaların tüm kuruluş için otomatik olarak mı, kullanıcılar tarafından tek tek mi kategorilendirileceğini yoksa hiç kategorilendirilmeyeceğini seçin."
+
+#: models/organization.py
+msgid "allow deletion of online drive files directly"
+msgstr "çevrimiçi sürücülerdeki dosyaların doğrudan silinmesine izin ver"
+
+#: models/organization.py
+msgid "allow deletion of on-premise drive files directly"
+msgstr "yerel sürücülerdeki dosyaların doğrudan silinmesine izin ver"
+
+#: models/organization.py
+msgid "allow deletion of emails on Exchange server directly"
+msgstr "Exchange sunucusundaki e-postaların doğrudan silinmesine izin ver"
+
+#: models/organization.py
+msgid "allow deletion of calendar events on Exchange server directly"
+msgstr ""
+"Exchange sunucusundaki takvim etkinliklerinin doğrudan silinmesine izin ver"
+
+#: models/organization.py
+msgid "allow deletion of emails in gmail directly"
+msgstr "Gmail'deki e-postaların doğrudan silinmesine izin ver"
+
+#: models/organization.py
+msgid "allow deletion of files in Google Drive directly"
+msgstr "Google Drive'daki dosyaların doğrudan silinmesine izin ver"
+
+#: models/organization.py
+msgid "Leadertab access"
+msgstr "Yönetici sekmesine erişim"
+
+#: models/organization.py
+msgid "Dpotab access"
+msgstr "DPO sekmesine erişim"
+
+#: models/organization.py
+msgid "SBSYS tab access"
+msgstr "SBSYS sekmesine erişim"
+
+#: models/organization.py
+msgid "Leader tab configuration"
+msgstr "Yönetici sekmesi yapılandırması"
+
+#: models/organization.py
+msgid "Leader statistics snapshot interval"
+msgstr "Yönetici istatistikleri anlık görüntü aralığı"
+
+#: models/organization.py
+msgid ""
+"How many hours may pass before the leader statistics snapshot is "
+"regenerated. The leader overview is served from the most recent snapshot "
+"rather than computed live on every page load. Set to 0 to disable "
+"snapshotting and always compute the overview live."
+msgstr ""
+"Yönetici istatistikleri anlık görüntüsü yeniden oluşturulmadan önce kaç saat geçebileceği. Yönetici genel bakışı, her sayfa yüklemesinde yeniden hesaplanmak yerine en son anlık görüntüden gösterilir. Anlık görüntüleri devre dışı bırakmak ve genel bakışı her zaman canlı hesaplamak için 0 olarak ayarlayın."
+
+#: models/organization.py
+msgid "Prioritize MSGraph grant"
+msgstr "MSGraph yetkisine öncelik ver"
+
+#: models/organization.py
+msgid ""
+"prioritize a Microsoft Graph Grant over an EWS Service Account for example "
+"when using Exchange online rather than Exchange on-premises"
+msgstr ""
+"örneğin şirket içi Exchange yerine Exchange Online kullanılırken, bir Microsoft Graph yetkisini bir EWS hizmet hesabına tercih et"
+
+#: models/organization.py
+msgid "show support button"
+msgstr "destek düğmesini göster"
+
+#: models/organization.py
+msgid "support contact method"
+msgstr "destek iletişim yöntemi"
+
+#: models/organization.py
+msgid "support name"
+msgstr "destek adı"
+
+#: models/organization.py
+msgid "support value"
+msgstr "destek değeri"
+
+#: models/organization.py
+msgid "DPO contact method"
+msgstr "DPO iletişim yöntemi"
+
+#: models/organization.py
+msgid "DPO name"
+msgstr "DPO adı"
+
+#: models/organization.py
+msgid "DPO value"
+msgstr "DPO değeri"
+
+#: models/organization.py
+msgid "Provide a name of the support contact."
+msgstr "Destek iletişim kişisinin adını girin."
+
+#: models/organization.py
+msgid "Provide a name of the DPO."
+msgstr "DPO'nun adını girin."
+
+#: models/organization.py
+msgid "organizations"
+msgstr "kuruluşlar"
+
+#: models/organizational_unit.py
+msgid "parent unit"
+msgstr "üst birim"
+
+#: models/organizational_unit.py
+msgid "hidden"
+msgstr "gizli"
+
+#: models/organizational_unit.py models/position.py
+msgid "organizational unit"
+msgstr "organizasyon birimi"
+
+#: models/organizational_unit.py
+msgid "organizational units"
+msgstr "organizasyon birimleri"
+
+#: models/position.py
+msgid "employee"
+msgstr "çalışan"
+
+#: models/position.py
+msgid "manager"
+msgstr "yönetici"
+
+#: models/position.py
+msgid "data protection officer"
+msgstr "veri koruma görevlisi"
+
+#: models/position.py
+msgid "position"
+msgstr "pozisyon"
+
+#: models/position.py
+msgid "positions"
+msgstr "pozisyonlar"
+
+#: models/position.py
+#, python-brace-format
+msgid "{cls}: {account} ({role}) at {unit}"
+msgstr "{cls}: {account} ({role}), {unit}"
+
+#: models/syncedpermission.py
+msgid "Can view the SBSYS tab in the report module"
+msgstr "Rapor modülünde SBSYS sekmesini görebilir"
+
+#: models/syncedpermission.py
+msgid "Can filter by scannerjob in the leader overview"
+msgstr "Yönetici genel bakışında tarama işine göre filtreleyebilir"
+
+#: models/syncedpermission.py
+msgid "Can view the scannerjob list in the report module"
+msgstr "Rapor modülünde tarama işleri listesini görebilir"
+
+#: models/syncedpermission.py
+msgid "Can permanently delete reports in the report module"
+msgstr "Rapor modülünde raporları kalıcı olarak silebilir"
+
+#: models/syncedpermission.py
+msgid "Can view the withheld results tab in the report module"
+msgstr "Rapor modülünde bekletilen sonuçlar sekmesini görebilir"
+
+#: models/syncedpermission.py
+msgid "Can handle withheld results in the report module"
+msgstr "Rapor modülünde bekletilen sonuçları işleyebilir"
+
+#: models/syncedpermission.py
+msgid "Can distribute withheld results to users in the report module"
+msgstr "Rapor modülünde bekletilen sonuçları kullanıcılara dağıtabilir"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo"
+msgstr "logo"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo for dark mode"
+msgstr "karanlık mod için logo"
+
+#: core_organizational_structure/models/organization.py
+msgid "keep the top bar in view while scrolling"
+msgstr "kaydırırken üst çubuğu görünür tut"
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 1 MB."
+msgstr "Logo en fazla 1 MB olabilir."
+
+#: core_organizational_structure/logo.py
+msgid "The logo must be a PNG, JPEG or WebP image."
+msgstr "Logo PNG, JPEG veya WebP görüntüsü olmalıdır."
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 4096 × 4096 pixels."
+msgstr "Logo en fazla 4096 × 4096 piksel olabilir."
+
+#: core_organizational_structure/logo.py
+msgid "The logo could not be read. Save it again as PNG and try again."
+msgstr "Logo okunamadı. PNG olarak yeniden kaydedip tekrar deneyin."
+
+#: T20
+msgid "The user chooses; until then, the browser's language"
+msgstr "Kullanıcı seçer; o zamana kadar tarayıcının dili"
+
+#: T20
+msgid "Start with the language below; the user can change it"
+msgstr "Aşağıdaki dille başla; kullanıcı değiştirebilir"
+
+#: T20
+msgid "Always the language below"
+msgstr "Her zaman aşağıdaki dil"
+
+#: T20
+msgid "From the user's organizational units or groups"
+msgstr "Kullanıcının organizasyon birimlerinden veya gruplarından"
+
+#: T20
+msgid "From the user's language in Entra ID or LDAP"
+msgstr "Kullanıcının Entra ID veya LDAP'deki dilinden"
+
+#: T20
+msgid "how the language is found"
+msgstr "Dilin nasıl belirlendiği"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Classic"
+msgstr "Klasik"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Clear"
+msgstr "Sade"
+
+#: T34
+msgid "look of the admin module"
+msgstr "yönetim modülünün görünümü"
+
+#: T34
+msgid "look of the report module"
+msgstr "rapor modülünün görünümü"
+
+#: T20
+msgid "language"
+msgstr "Dil"
+
+#: T20
+msgid "language by organizational unit"
+msgstr "Organizasyon birimine göre dil"
+
+#: T20
+msgid "language in Entra ID or LDAP"
+msgstr "Entra ID veya LDAP'deki dil"
+
+msgid "profile picture"
+msgstr "Profil fotoğrafı"
+
+msgid "show profile pictures"
+msgstr "Profil fotoğraflarını göster"

@@ -1,0 +1,516 @@
+# Norwegian Bokmål translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Norwegian Bokmål\n"
+"Language: nb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps.py
+msgid "core_organizational_structure"
+msgstr "core_organizational_structure"
+
+#: models/account.py models/organization.py models/organizational_unit.py
+msgid "UUID"
+msgstr "UUID"
+
+#: models/account.py
+msgid "username"
+msgstr "brukernavn"
+
+#: models/account.py
+msgid "first name"
+msgstr "fornavn"
+
+#: models/account.py
+msgid "last name"
+msgstr "etternavn"
+
+#: models/account.py
+msgid "contact email"
+msgstr "kontakt-e-post"
+
+#: models/account.py models/organization.py
+msgid "organization"
+msgstr "organisasjon"
+
+#: models/account.py
+msgid "universal dpo status"
+msgstr "universell personvernombudsstatus"
+
+#: models/account.py
+msgid "represents a shared mailbox"
+msgstr "representerer en delt postboks"
+
+#: models/account.py
+msgid "superuser_status"
+msgstr "superbrukerstatus"
+
+#: models/account.py
+msgid "account permissions"
+msgstr "Kontorettigheter"
+
+#: models/account.py models/aliases.py models/position.py
+msgid "account"
+msgstr "konto"
+
+#: models/account.py
+msgid "accounts"
+msgstr "kontoer"
+
+#: models/aliases.py
+msgid "SID"
+msgstr "SID"
+
+#: models/aliases.py models/organization.py
+msgid "email"
+msgstr "e-post"
+
+#: models/aliases.py
+msgid "remediator"
+msgstr "oppryddingsansvarlig"
+
+# (yes, Microsoft really calls this "brugerens hovednavn" in their Danish
+# documentation)
+#: models/aliases.py
+msgid "user principal name"
+msgstr "brukerens hovednavn (UPN)"
+
+#: models/aliases.py
+msgid "generic"
+msgstr "generisk"
+
+#: models/aliases.py
+msgid "Windows logon name"
+msgstr "Windows-påloggingsnavn"
+
+#: models/aliases.py
+msgid "alias ID"
+msgstr "alias-ID"
+
+#: models/aliases.py
+msgid "alias type"
+msgstr "aliastype"
+
+#: models/aliases.py
+msgid "value"
+msgstr "verdi"
+
+#: models/aliases.py
+msgid "shared"
+msgstr "delt"
+
+#: models/aliases.py
+msgid ""
+"The results related to the user through this alias is shared with other "
+"users. Matches associated through this alias will not be taken into account "
+"in user statistics, except for in email notifications."
+msgstr ""
+"Resultatene som er knyttet til brukeren via dette aliaset, deles med andre brukere. Treff som er knyttet via dette aliaset, tas ikke med i brukerstatistikken, unntatt i e-postvarsler."
+
+#: models/aliases.py
+msgid "alias"
+msgstr "alias"
+
+#: models/aliases.py
+msgid "aliases"
+msgstr "aliaser"
+
+#: models/aliases.py
+#, python-brace-format
+msgid "Alias ({type}) for {account_user}: {value}"
+msgstr "Alias ({type}) for {account_user}: {value}"
+
+#: models/organization.py
+msgid "Hidden for all"
+msgstr "Skjult for alle"
+
+#: models/organization.py
+msgid "Visible with permission"
+msgstr "Synlig med tillatelse"
+
+#: models/organization.py
+msgid "Visible for all"
+msgstr "Synlig for alle"
+
+#: models/organization.py
+msgid "None"
+msgstr "Ingen"
+
+#: models/organization.py
+msgid "Website"
+msgstr "Nettsted"
+
+#: models/organization.py
+msgid "Email"
+msgstr "E-post"
+
+#: models/organization.py
+msgid "Single DPO"
+msgstr "Ett personvernombud"
+
+#: models/organization.py
+msgid "Unit DPO"
+msgstr "Personvernombud per enhet"
+
+#: models/organization.py
+msgid "Automatic categorization for everyone"
+msgstr "Automatisk kategorisering for alle"
+
+#: models/organization.py
+msgid "Individual users manage categorization"
+msgstr "Brukerne styrer kategoriseringen selv"
+
+#: models/organization.py
+msgid "Categorization disabled"
+msgstr "Kategorisering deaktivert"
+
+#: models/organization.py
+msgid "Only allow managers to see units they manage in the leader overview"
+msgstr "La ledere bare se enhetene de leder, i lederoversikten"
+
+#: models/organization.py
+msgid "Only allow managers to see accounts they manage in the leader overview"
+msgstr "La ledere bare se kontoene de leder, i lederoversikten"
+
+#: models/organization.py
+msgid ""
+"Allow managers to see both units and accounts they manage in the leader "
+"overview"
+msgstr "La ledere se både enhetene og kontoene de leder, i lederoversikten"
+
+#: models/organization.py models/organizational_unit.py
+msgid "name"
+msgstr "navn"
+
+#: models/organization.py
+msgid "enter a hostname without scheme, port or path"
+msgstr "angi et vertsnavn uten skjema, port eller bane"
+
+#: models/organization.py
+msgid "slug"
+msgstr "slug"
+
+#: models/organization.py
+msgid "hostname"
+msgstr "vertsnavn"
+
+#: models/organization.py
+msgid ""
+"hostname of the report module for this organization, without scheme or port. "
+"Used to select the organization's Keycloak realm at login"
+msgstr ""
+"vertsnavn for rapportmodulen for denne organisasjonen, uten skjema eller port. Brukes til å velge organisasjonens Keycloak-realm ved pålogging"
+
+#: models/organization.py
+msgid "phone number"
+msgstr "telefonnummer"
+
+#: models/organization.py
+msgid "Email notification interval"
+msgstr "Intervall for e-postvarsler"
+
+#: models/organization.py
+msgid "schedule start time"
+msgstr "planlagt starttid"
+
+#: models/organization.py
+msgid "Email header banner"
+msgstr "Banner i e-posthode"
+
+#: models/organization.py
+msgid "retention policy"
+msgstr "Lagringspolicy"
+
+#: models/organization.py
+msgid "retention days"
+msgstr "Lagringsdager"
+
+#: models/organization.py
+msgid "allow deletion of emails in Outlook directly"
+msgstr "tillat direkte sletting av e-post i Outlook"
+
+#: models/organization.py
+msgid "allow deletion of calendar events in Outlook directly"
+msgstr "tillat direkte sletting av kalenderhendelser i Outlook"
+
+#: models/organization.py
+msgid "Outlook category settings"
+msgstr "Innstillinger for Outlook-kategorier"
+
+#: models/organization.py
+msgid ""
+"Choose whether matched emails are automatically categorized for the entire "
+"organization, categorized individually by users, or not categorized at all."
+msgstr ""
+"Velg om e-post med treff skal kategoriseres automatisk for hele organisasjonen, kategoriseres individuelt av brukerne eller ikke kategoriseres i det hele tatt."
+
+#: models/organization.py
+msgid "allow deletion of online drive files directly"
+msgstr "tillat direkte sletting av filer på nettbaserte stasjoner"
+
+#: models/organization.py
+msgid "allow deletion of on-premise drive files directly"
+msgstr "tillat direkte sletting av filer på lokale stasjoner"
+
+#: models/organization.py
+msgid "allow deletion of emails on Exchange server directly"
+msgstr "tillat direkte sletting av e-post på Exchange-serveren"
+
+#: models/organization.py
+msgid "allow deletion of calendar events on Exchange server directly"
+msgstr "tillat direkte sletting av kalenderhendelser på Exchange-serveren"
+
+#: models/organization.py
+msgid "allow deletion of emails in gmail directly"
+msgstr "tillat direkte sletting av e-post i Gmail"
+
+#: models/organization.py
+msgid "allow deletion of files in Google Drive directly"
+msgstr "tillat direkte sletting av filer i Google Disk"
+
+#: models/organization.py
+msgid "Leadertab access"
+msgstr "Tilgang til lederfanen"
+
+#: models/organization.py
+msgid "Dpotab access"
+msgstr "Tilgang til personvernombudsfanen"
+
+#: models/organization.py
+msgid "SBSYS tab access"
+msgstr "Tilgang til SBSYS-fanen"
+
+#: models/organization.py
+msgid "Leader tab configuration"
+msgstr "Konfigurasjon av lederfanen"
+
+#: models/organization.py
+msgid "Leader statistics snapshot interval"
+msgstr "Intervall for øyeblikksbilder av lederstatistikken"
+
+#: models/organization.py
+msgid ""
+"How many hours may pass before the leader statistics snapshot is "
+"regenerated. The leader overview is served from the most recent snapshot "
+"rather than computed live on every page load. Set to 0 to disable "
+"snapshotting and always compute the overview live."
+msgstr ""
+"Hvor mange timer som kan gå før øyeblikksbildet av lederstatistikken lages på nytt. Lederoversikten vises fra det nyeste øyeblikksbildet i stedet for å beregnes ved hver sideinnlasting. Sett til 0 for å slå av øyeblikksbilder og alltid beregne oversikten direkte."
+
+#: models/organization.py
+msgid "Prioritize MSGraph grant"
+msgstr "Prioriter MSGraph-tilgang"
+
+#: models/organization.py
+msgid ""
+"prioritize a Microsoft Graph Grant over an EWS Service Account for example "
+"when using Exchange online rather than Exchange on-premises"
+msgstr ""
+"prioriter en Microsoft Graph-tilgang framfor en EWS-tjenestekonto, for eksempel ved bruk av Exchange Online i stedet for lokal Exchange"
+
+#: models/organization.py
+msgid "show support button"
+msgstr "vis støtteknapp"
+
+#: models/organization.py
+msgid "support contact method"
+msgstr "kontaktmåte for støtte"
+
+#: models/organization.py
+msgid "support name"
+msgstr "navn på støtte"
+
+#: models/organization.py
+msgid "support value"
+msgstr "verdi for støtte"
+
+#: models/organization.py
+msgid "DPO contact method"
+msgstr "kontaktmåte for personvernombud"
+
+#: models/organization.py
+msgid "DPO name"
+msgstr "personvernombudets navn"
+
+#: models/organization.py
+msgid "DPO value"
+msgstr "verdi for personvernombud"
+
+#: models/organization.py
+msgid "Provide a name of the support contact."
+msgstr "Angi navnet på støttekontakten."
+
+#: models/organization.py
+msgid "Provide a name of the DPO."
+msgstr "Angi personvernombudets navn."
+
+#: models/organization.py
+msgid "organizations"
+msgstr "organisasjoner"
+
+#: models/organizational_unit.py
+msgid "parent unit"
+msgstr "overordnet enhet"
+
+#: models/organizational_unit.py
+msgid "hidden"
+msgstr "skjult"
+
+#: models/organizational_unit.py models/position.py
+msgid "organizational unit"
+msgstr "organisasjonsenhet"
+
+#: models/organizational_unit.py
+msgid "organizational units"
+msgstr "organisasjonsenheter"
+
+#: models/position.py
+msgid "employee"
+msgstr "medarbeider"
+
+#: models/position.py
+msgid "manager"
+msgstr "leder"
+
+#: models/position.py
+msgid "data protection officer"
+msgstr "personvernombud"
+
+#: models/position.py
+msgid "position"
+msgstr "tilknytning"
+
+#: models/position.py
+msgid "positions"
+msgstr "tilknytninger"
+
+#: models/position.py
+#, python-brace-format
+msgid "{cls}: {account} ({role}) at {unit}"
+msgstr "{cls}: {account} ({role}) i {unit}"
+
+#: models/syncedpermission.py
+msgid "Can view the SBSYS tab in the report module"
+msgstr "Kan se SBSYS-fanen i rapportmodulen"
+
+#: models/syncedpermission.py
+msgid "Can filter by scannerjob in the leader overview"
+msgstr "Kan filtrere på skannejobb i lederoversikten"
+
+#: models/syncedpermission.py
+msgid "Can view the scannerjob list in the report module"
+msgstr "Kan se listen over skannejobber i rapportmodulen"
+
+#: models/syncedpermission.py
+msgid "Can permanently delete reports in the report module"
+msgstr "Kan slette rapporter permanent i rapportmodulen"
+
+#: models/syncedpermission.py
+msgid "Can view the withheld results tab in the report module"
+msgstr "Kan se fanen med tilbakeholdte resultater i rapportmodulen"
+
+#: models/syncedpermission.py
+msgid "Can handle withheld results in the report module"
+msgstr "Kan håndtere tilbakeholdte resultater i rapportmodulen"
+
+#: models/syncedpermission.py
+msgid "Can distribute withheld results to users in the report module"
+msgstr "Kan fordele tilbakeholdte resultater til brukere i rapportmodulen"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo"
+msgstr "logo"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo for dark mode"
+msgstr "logo for mørk modus"
+
+#: core_organizational_structure/models/organization.py
+msgid "keep the top bar in view while scrolling"
+msgstr "hold topplinjen synlig ved rulling"
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 1 MB."
+msgstr "Logoen kan være på høyst 1 MB."
+
+#: core_organizational_structure/logo.py
+msgid "The logo must be a PNG, JPEG or WebP image."
+msgstr "Logoen må være et PNG-, JPEG- eller WebP-bilde."
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 4096 × 4096 pixels."
+msgstr "Logoen kan være på høyst 4096 × 4096 piksler."
+
+#: core_organizational_structure/logo.py
+msgid "The logo could not be read. Save it again as PNG and try again."
+msgstr "Logoen kunne ikke leses. Lagre den på nytt som PNG og prøv igjen."
+
+#: T20
+msgid "The user chooses; until then, the browser's language"
+msgstr "Brukeren velger; inntil da nettleserens språk"
+
+#: T20
+msgid "Start with the language below; the user can change it"
+msgstr "Start med språket nedenfor; brukeren kan endre det"
+
+#: T20
+msgid "Always the language below"
+msgstr "Alltid språket nedenfor"
+
+#: T20
+msgid "From the user's organizational units or groups"
+msgstr "Fra brukerens organisasjonsenheter eller grupper"
+
+#: T20
+msgid "From the user's language in Entra ID or LDAP"
+msgstr "Fra brukerens språk i Entra ID eller LDAP"
+
+#: T20
+msgid "how the language is found"
+msgstr "Hvordan språket bestemmes"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Classic"
+msgstr "Klassisk"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Clear"
+msgstr "Klar"
+
+#: T34
+msgid "look of the admin module"
+msgstr "utseende i administrasjonsmodulen"
+
+#: T34
+msgid "look of the report module"
+msgstr "utseende i rapportmodulen"
+
+#: T20
+msgid "language"
+msgstr "Språk"
+
+#: T20
+msgid "language by organizational unit"
+msgstr "Språk per organisasjonsenhet"
+
+#: T20
+msgid "language in Entra ID or LDAP"
+msgstr "Språk i Entra ID eller LDAP"
+
+msgid "profile picture"
+msgstr "Profilbilde"
+
+msgid "show profile pictures"
+msgstr "Vis profilbilder"

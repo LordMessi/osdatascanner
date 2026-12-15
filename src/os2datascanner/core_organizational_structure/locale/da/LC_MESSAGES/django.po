@@ -234,11 +234,11 @@ msgstr "E-mail-header banner"
 
 #: models/organization.py
 msgid "retention policy"
-msgstr ""
+msgstr "Opbevaringspolitik"
 
 #: models/organization.py
 msgid "retention days"
-msgstr ""
+msgstr "Opbevaringsdage"
 
 #: models/organization.py
 msgid "allow deletion of emails in Outlook directly"
@@ -437,3 +437,91 @@ msgstr "Må håndtere tilbageholdte resultater i rapportmodulet"
 #: models/syncedpermission.py
 msgid "Can distribute withheld results to users in the report module"
 msgstr "Må uddele tilbageholdte resultater i rapportmodulet"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo"
+msgstr "logo"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo for dark mode"
+msgstr "logo til mørk tilstand"
+
+#: core_organizational_structure/models/organization.py
+msgid "keep the top bar in view while scrolling"
+msgstr "hold topbjælken synlig, når siden rulles"
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 1 MB."
+msgstr "Logoet må højst fylde 1 MB."
+
+#: core_organizational_structure/logo.py
+msgid "The logo must be a PNG, JPEG or WebP image."
+msgstr "Logoet skal være et PNG-, JPEG- eller WebP-billede."
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 4096 × 4096 pixels."
+msgstr "Logoet må højst være 4096 × 4096 pixels."
+
+#: core_organizational_structure/logo.py
+msgid "The logo could not be read. Save it again as PNG and try again."
+msgstr "Logoet kunne ikke læses. Gem det igen som PNG, og prøv igen."
+
+#: T20
+msgid "The user chooses; until then, the browser's language"
+msgstr "Brugeren vælger; indtil da browserens sprog"
+
+#: T20
+msgid "Start with the language below; the user can change it"
+msgstr "Start med sproget nedenfor; brugeren kan ændre det"
+
+#: T20
+msgid "Always the language below"
+msgstr "Altid sproget nedenfor"
+
+#: T20
+msgid "From the user's organizational units or groups"
+msgstr "Fra brugerens organisatoriske enheder eller grupper"
+
+#: T20
+msgid "From the user's language in Entra ID or LDAP"
+msgstr "Fra brugerens sprog i Entra ID eller LDAP"
+
+#: T20
+msgid "how the language is found"
+msgstr "Hvordan sproget findes"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Classic"
+msgstr "Klassisk"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Clear"
+msgstr "Klar"
+
+#: T34
+msgid "look of the admin module"
+msgstr "Udseende i administrationsmodulet"
+
+#: T34
+msgid "look of the report module"
+msgstr "Udseende i rapportmodulet"
+
+#: T20
+msgid "language"
+msgstr "Sprog"
+
+#: T20
+msgid "language by organizational unit"
+msgstr "Sprog efter organisatorisk enhed"
+
+#: T20
+msgid "language in Entra ID or LDAP"
+msgstr "Sprog i Entra ID eller LDAP"
+
+msgid "profile picture"
+msgstr "Profilbillede"
+
+msgid "show profile pictures"
+msgstr "Vis profilbilleder"

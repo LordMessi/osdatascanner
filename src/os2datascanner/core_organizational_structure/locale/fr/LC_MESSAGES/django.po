@@ -1,0 +1,525 @@
+# French translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps.py
+msgid "core_organizational_structure"
+msgstr "core_organizational_structure"
+
+#: models/account.py models/organization.py models/organizational_unit.py
+msgid "UUID"
+msgstr "UUID"
+
+#: models/account.py
+msgid "username"
+msgstr "nom d'utilisateur"
+
+#: models/account.py
+msgid "first name"
+msgstr "prénom"
+
+#: models/account.py
+msgid "last name"
+msgstr "nom"
+
+#: models/account.py
+msgid "contact email"
+msgstr "e-mail de contact"
+
+#: models/account.py models/organization.py
+msgid "organization"
+msgstr "organisation"
+
+#: models/account.py
+msgid "universal dpo status"
+msgstr "statut DPD universel"
+
+#: models/account.py
+msgid "represents a shared mailbox"
+msgstr "représente une boîte aux lettres partagée"
+
+#: models/account.py
+msgid "superuser_status"
+msgstr "statut de superutilisateur"
+
+#: models/account.py
+msgid "account permissions"
+msgstr "Droits du compte"
+
+#: models/account.py models/aliases.py models/position.py
+msgid "account"
+msgstr "compte"
+
+#: models/account.py
+msgid "accounts"
+msgstr "comptes"
+
+#: models/aliases.py
+msgid "SID"
+msgstr "SID"
+
+#: models/aliases.py models/organization.py
+msgid "email"
+msgstr "e-mail"
+
+#: models/aliases.py
+msgid "remediator"
+msgstr "responsable de la remédiation"
+
+# (yes, Microsoft really calls this "brugerens hovednavn" in their Danish
+# documentation)
+#: models/aliases.py
+msgid "user principal name"
+msgstr "nom d'utilisateur principal (UPN)"
+
+#: models/aliases.py
+msgid "generic"
+msgstr "générique"
+
+#: models/aliases.py
+msgid "Windows logon name"
+msgstr "nom de connexion Windows"
+
+#: models/aliases.py
+msgid "alias ID"
+msgstr "ID d'alias"
+
+#: models/aliases.py
+msgid "alias type"
+msgstr "type d'alias"
+
+#: models/aliases.py
+msgid "value"
+msgstr "valeur"
+
+#: models/aliases.py
+msgid "shared"
+msgstr "partagé"
+
+#: models/aliases.py
+msgid ""
+"The results related to the user through this alias is shared with other "
+"users. Matches associated through this alias will not be taken into account "
+"in user statistics, except for in email notifications."
+msgstr ""
+"Les résultats liés à l'utilisateur par cet alias sont partagés avec d'autres utilisateurs. Les correspondances associées par cet alias ne sont pas prises en compte dans les statistiques des utilisateurs, sauf dans les notifications par e-mail."
+
+#: models/aliases.py
+msgid "alias"
+msgstr "alias"
+
+#: models/aliases.py
+msgid "aliases"
+msgstr "alias"
+
+#: models/aliases.py
+#, python-brace-format
+msgid "Alias ({type}) for {account_user}: {value}"
+msgstr "Alias ({type}) pour {account_user} : {value}"
+
+#: models/organization.py
+msgid "Hidden for all"
+msgstr "Masqué pour tous"
+
+#: models/organization.py
+msgid "Visible with permission"
+msgstr "Visible avec autorisation"
+
+#: models/organization.py
+msgid "Visible for all"
+msgstr "Visible pour tous"
+
+#: models/organization.py
+msgid "None"
+msgstr "Aucun"
+
+#: models/organization.py
+msgid "Website"
+msgstr "Site web"
+
+#: models/organization.py
+msgid "Email"
+msgstr "E-mail"
+
+#: models/organization.py
+msgid "Single DPO"
+msgstr "DPD unique"
+
+#: models/organization.py
+msgid "Unit DPO"
+msgstr "DPD par unité"
+
+#: models/organization.py
+msgid "Automatic categorization for everyone"
+msgstr "Catégorisation automatique pour tous"
+
+#: models/organization.py
+msgid "Individual users manage categorization"
+msgstr "Les utilisateurs gèrent eux-mêmes la catégorisation"
+
+#: models/organization.py
+msgid "Categorization disabled"
+msgstr "Catégorisation désactivée"
+
+#: models/organization.py
+msgid "Only allow managers to see units they manage in the leader overview"
+msgstr ""
+"Les responsables ne voient que les unités qu'ils gèrent dans la vue d'ensemble des responsables"
+
+#: models/organization.py
+msgid "Only allow managers to see accounts they manage in the leader overview"
+msgstr ""
+"Les responsables ne voient que les comptes qu'ils gèrent dans la vue d'ensemble des responsables"
+
+#: models/organization.py
+msgid ""
+"Allow managers to see both units and accounts they manage in the leader "
+"overview"
+msgstr ""
+"Les responsables voient à la fois les unités et les comptes qu'ils gèrent dans la vue d'ensemble des responsables"
+
+#: models/organization.py models/organizational_unit.py
+msgid "name"
+msgstr "nom"
+
+#: models/organization.py
+msgid "enter a hostname without scheme, port or path"
+msgstr "saisissez un nom d'hôte sans schéma, port ni chemin"
+
+#: models/organization.py
+msgid "slug"
+msgstr "slug"
+
+#: models/organization.py
+msgid "hostname"
+msgstr "nom d'hôte"
+
+#: models/organization.py
+msgid ""
+"hostname of the report module for this organization, without scheme or port. "
+"Used to select the organization's Keycloak realm at login"
+msgstr ""
+"nom d'hôte du module de rapport de cette organisation, sans schéma ni port. Sert à choisir le realm Keycloak de l'organisation lors de la connexion"
+
+#: models/organization.py
+msgid "phone number"
+msgstr "numéro de téléphone"
+
+#: models/organization.py
+msgid "Email notification interval"
+msgstr "Intervalle des notifications par e-mail"
+
+#: models/organization.py
+msgid "schedule start time"
+msgstr "heure de début planifiée"
+
+#: models/organization.py
+msgid "Email header banner"
+msgstr "Bannière d'en-tête des e-mails"
+
+#: models/organization.py
+msgid "retention policy"
+msgstr "Politique de conservation"
+
+#: models/organization.py
+msgid "retention days"
+msgstr "Jours de conservation"
+
+#: models/organization.py
+msgid "allow deletion of emails in Outlook directly"
+msgstr "autoriser la suppression directe des e-mails dans Outlook"
+
+#: models/organization.py
+msgid "allow deletion of calendar events in Outlook directly"
+msgstr ""
+"autoriser la suppression directe des événements du calendrier dans Outlook"
+
+#: models/organization.py
+msgid "Outlook category settings"
+msgstr "Paramètres des catégories Outlook"
+
+#: models/organization.py
+msgid ""
+"Choose whether matched emails are automatically categorized for the entire "
+"organization, categorized individually by users, or not categorized at all."
+msgstr ""
+"Choisissez si les e-mails comportant des correspondances sont catégorisés automatiquement pour toute l'organisation, catégorisés individuellement par les utilisateurs ou pas du tout."
+
+#: models/organization.py
+msgid "allow deletion of online drive files directly"
+msgstr ""
+"autoriser la suppression directe des fichiers sur les lecteurs en ligne"
+
+#: models/organization.py
+msgid "allow deletion of on-premise drive files directly"
+msgstr "autoriser la suppression directe des fichiers sur les lecteurs locaux"
+
+#: models/organization.py
+msgid "allow deletion of emails on Exchange server directly"
+msgstr "autoriser la suppression directe des e-mails sur le serveur Exchange"
+
+#: models/organization.py
+msgid "allow deletion of calendar events on Exchange server directly"
+msgstr ""
+"autoriser la suppression directe des événements du calendrier sur le serveur Exchange"
+
+#: models/organization.py
+msgid "allow deletion of emails in gmail directly"
+msgstr "autoriser la suppression directe des e-mails dans Gmail"
+
+#: models/organization.py
+msgid "allow deletion of files in Google Drive directly"
+msgstr "autoriser la suppression directe des fichiers dans Google Drive"
+
+#: models/organization.py
+msgid "Leadertab access"
+msgstr "Accès à l'onglet des responsables"
+
+#: models/organization.py
+msgid "Dpotab access"
+msgstr "Accès à l'onglet DPD"
+
+#: models/organization.py
+msgid "SBSYS tab access"
+msgstr "Accès à l'onglet SBSYS"
+
+#: models/organization.py
+msgid "Leader tab configuration"
+msgstr "Configuration de l'onglet des responsables"
+
+#: models/organization.py
+msgid "Leader statistics snapshot interval"
+msgstr "Intervalle des instantanés des statistiques des responsables"
+
+#: models/organization.py
+msgid ""
+"How many hours may pass before the leader statistics snapshot is "
+"regenerated. The leader overview is served from the most recent snapshot "
+"rather than computed live on every page load. Set to 0 to disable "
+"snapshotting and always compute the overview live."
+msgstr ""
+"Nombre d'heures pouvant s'écouler avant que l'instantané des statistiques des responsables soit régénéré. La vue d'ensemble des responsables est affichée à partir de l'instantané le plus récent au lieu d'être recalculée à chaque chargement de page. Indiquez 0 pour désactiver les instantanés et toujours calculer la vue d'ensemble en direct."
+
+#: models/organization.py
+msgid "Prioritize MSGraph grant"
+msgstr "Privilégier l'autorisation MSGraph"
+
+#: models/organization.py
+msgid ""
+"prioritize a Microsoft Graph Grant over an EWS Service Account for example "
+"when using Exchange online rather than Exchange on-premises"
+msgstr ""
+"privilégier une autorisation Microsoft Graph plutôt qu'un compte de service EWS, par exemple lorsque vous utilisez Exchange Online plutôt qu'Exchange sur site"
+
+#: models/organization.py
+msgid "show support button"
+msgstr "afficher le bouton d'assistance"
+
+#: models/organization.py
+msgid "support contact method"
+msgstr "moyen de contact de l'assistance"
+
+#: models/organization.py
+msgid "support name"
+msgstr "nom de l'assistance"
+
+#: models/organization.py
+msgid "support value"
+msgstr "valeur de l'assistance"
+
+#: models/organization.py
+msgid "DPO contact method"
+msgstr "moyen de contact du DPD"
+
+#: models/organization.py
+msgid "DPO name"
+msgstr "nom du DPD"
+
+#: models/organization.py
+msgid "DPO value"
+msgstr "valeur du DPD"
+
+#: models/organization.py
+msgid "Provide a name of the support contact."
+msgstr "Indiquez le nom du contact de l'assistance."
+
+#: models/organization.py
+msgid "Provide a name of the DPO."
+msgstr "Indiquez le nom du DPD."
+
+#: models/organization.py
+msgid "organizations"
+msgstr "organisations"
+
+#: models/organizational_unit.py
+msgid "parent unit"
+msgstr "unité parente"
+
+#: models/organizational_unit.py
+msgid "hidden"
+msgstr "masqué"
+
+#: models/organizational_unit.py models/position.py
+msgid "organizational unit"
+msgstr "unité organisationnelle"
+
+#: models/organizational_unit.py
+msgid "organizational units"
+msgstr "unités organisationnelles"
+
+#: models/position.py
+msgid "employee"
+msgstr "employé"
+
+#: models/position.py
+msgid "manager"
+msgstr "responsable"
+
+#: models/position.py
+msgid "data protection officer"
+msgstr "délégué à la protection des données"
+
+#: models/position.py
+msgid "position"
+msgstr "rattachement"
+
+#: models/position.py
+msgid "positions"
+msgstr "rattachements"
+
+#: models/position.py
+#, python-brace-format
+msgid "{cls}: {account} ({role}) at {unit}"
+msgstr "{cls} : {account} ({role}) dans {unit}"
+
+#: models/syncedpermission.py
+msgid "Can view the SBSYS tab in the report module"
+msgstr "Peut voir l'onglet SBSYS dans le module de rapport"
+
+#: models/syncedpermission.py
+msgid "Can filter by scannerjob in the leader overview"
+msgstr ""
+"Peut filtrer par tâche d'analyse dans la vue d'ensemble des responsables"
+
+#: models/syncedpermission.py
+msgid "Can view the scannerjob list in the report module"
+msgstr "Peut voir la liste des tâches d'analyse dans le module de rapport"
+
+#: models/syncedpermission.py
+msgid "Can permanently delete reports in the report module"
+msgstr "Peut supprimer définitivement des rapports dans le module de rapport"
+
+#: models/syncedpermission.py
+msgid "Can view the withheld results tab in the report module"
+msgstr "Peut voir l'onglet des résultats retenus dans le module de rapport"
+
+#: models/syncedpermission.py
+msgid "Can handle withheld results in the report module"
+msgstr "Peut traiter les résultats retenus dans le module de rapport"
+
+#: models/syncedpermission.py
+msgid "Can distribute withheld results to users in the report module"
+msgstr ""
+"Peut distribuer les résultats retenus aux utilisateurs dans le module de rapport"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo"
+msgstr "logo"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo for dark mode"
+msgstr "logo pour le mode sombre"
+
+#: core_organizational_structure/models/organization.py
+msgid "keep the top bar in view while scrolling"
+msgstr "garder la barre supérieure visible lors du défilement"
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 1 MB."
+msgstr "Le logo ne doit pas dépasser 1 Mo."
+
+#: core_organizational_structure/logo.py
+msgid "The logo must be a PNG, JPEG or WebP image."
+msgstr "Le logo doit être une image PNG, JPEG ou WebP."
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 4096 × 4096 pixels."
+msgstr "Le logo ne doit pas dépasser 4096 × 4096 pixels."
+
+#: core_organizational_structure/logo.py
+msgid "The logo could not be read. Save it again as PNG and try again."
+msgstr ""
+"Le logo n'a pas pu être lu. Enregistrez-le de nouveau au format PNG et réessayez."
+
+#: T20
+msgid "The user chooses; until then, the browser's language"
+msgstr "L'utilisateur choisit ; d'ici là, la langue du navigateur"
+
+#: T20
+msgid "Start with the language below; the user can change it"
+msgstr "Commencer avec la langue ci-dessous ; l'utilisateur peut la modifier"
+
+#: T20
+msgid "Always the language below"
+msgstr "Toujours la langue ci-dessous"
+
+#: T20
+msgid "From the user's organizational units or groups"
+msgstr "À partir des unités organisationnelles ou des groupes de l'utilisateur"
+
+#: T20
+msgid "From the user's language in Entra ID or LDAP"
+msgstr "À partir de la langue de l'utilisateur dans Entra ID ou LDAP"
+
+#: T20
+msgid "how the language is found"
+msgstr "Comment la langue est déterminée"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Classic"
+msgstr "Classique"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Clear"
+msgstr "Épuré"
+
+#: T34
+msgid "look of the admin module"
+msgstr "apparence du module d'administration"
+
+#: T34
+msgid "look of the report module"
+msgstr "apparence du module de rapport"
+
+#: T20
+msgid "language"
+msgstr "Langue"
+
+#: T20
+msgid "language by organizational unit"
+msgstr "Langue par unité organisationnelle"
+
+#: T20
+msgid "language in Entra ID or LDAP"
+msgstr "Langue dans Entra ID ou LDAP"
+
+msgid "profile picture"
+msgstr "Photo de profil"
+
+msgid "show profile pictures"
+msgstr "Afficher les photos de profil"
