@@ -23,6 +23,8 @@ import os
 import zipfile
 from pathlib import Path
 
+import shutil
+
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
@@ -109,12 +111,21 @@ class Command(BaseCommand):
             pack, compiled = lp.check_pack(
                     file, getattr(settings, "LANGUAGE_PACK_PUBLIC_KEYS", []),
                     lp.builtin_languages(settings, directory))
-            replaced = lp.install(pack, compiled, directory, replace=replace)
         except lp.PackError as e:
             raise CommandError(f"The language pack was not installed: {e}") from e
+        saved = lp.snapshot(directory, pack.language)
+        try:
+            replaced = lp.install(pack, compiled, directory, replace=replace)
+        except Exception as e:
+            # install() may have written some files before it failed: put them back
+            lp.restore(directory, pack.language, saved)
+            if isinstance(e, lp.PackError):
+                raise CommandError(f"The language pack was not installed: {e}") from e
+            raise
         record = {"language": pack.language, "name": pack.name, "version": pack.version,
                   "made_for": pack.made_for, "sha256": pack.sha256}
-        _record("language_pack.replaced" if replaced else "language_pack.installed", record)
+        self._audited(directory, pack.language, saved, "installed", lambda: _record(
+                "language_pack.replaced" if replaced else "language_pack.installed", record))
         if pack.made_for != __version__:
             self.stdout.write(self.style.WARNING(
                     f"The pack was made for OSdatascanner {pack.made_for}, this is "
@@ -124,13 +135,29 @@ class Command(BaseCommand):
                 "and report modules to offer it."))
 
     def _remove(self, language, **options):
-        removed = lp.remove(self._directory(), language)
+        directory = self._directory()
+        saved = lp.snapshot(directory, language)
+        removed = lp.remove(directory, language)
         if not removed:
+            lp.restore(directory, language, saved)
             raise CommandError(f"No language pack for {language} is installed.")
-        _record("language_pack.removed", removed)
+        self._audited(directory, language, saved, "removed",
+                      lambda: _record("language_pack.removed", removed))
         self.stdout.write(self.style.SUCCESS(
                 f"Removed {removed['name']} ({language}). Restart the admin and report "
                 "modules."))
+
+    @staticmethod
+    def _audited(directory, language, saved, what, record):
+        """Records the change in the audit log; if that fails, the files are put back as they
+        were, so no pack change takes effect without an audit event."""
+        try:
+            record()
+        except Exception as e:
+            lp.restore(directory, language, saved)
+            raise CommandError(f"The language pack was not {what}: the change could not be "
+                               f"recorded in the audit log ({e}), so it was undone.") from e
+        shutil.rmtree(saved, ignore_errors=True)
 
     def _keygen(self, private_key, **options):
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey

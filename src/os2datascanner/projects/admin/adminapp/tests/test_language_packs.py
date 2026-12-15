@@ -119,6 +119,48 @@ class TestInstalling:
 
 
 @pytest.mark.django_db
+class TestAuditFailing:
+    """If the change can't be recorded in the audit log, the pack files are put back as they
+    were: no unaudited pack change may take effect at the next restart."""
+
+    @staticmethod
+    def make_audit_fail(monkeypatch):
+        from ..management.commands import language_pack
+
+        def fail(*args, **kwargs):
+            raise RuntimeError("audit log unavailable")
+        monkeypatch.setattr(language_pack, "_record", fail)
+
+    def test_a_new_pack_is_taken_away_again(self, tmp_path, key, pack_dir, monkeypatch):
+        self.make_audit_fail(monkeypatch)
+        with pytest.raises(CommandError, match="could not be recorded"):
+            install(build(tmp_path, key))
+        assert lp.installed(pack_dir) == []
+        assert not (pack_dir / "catalogs" / "core" / "es").exists()
+
+    def test_a_replaced_pack_is_put_back(self, tmp_path, key, pack_dir, monkeypatch):
+        install(build(tmp_path, key))
+        mo = pack_dir / "catalogs" / "core" / "es" / "LC_MESSAGES" / "django.mo"
+        before, listed = mo.read_bytes(), lp.installed(pack_dir)
+        newer = build(tmp_path / "newer", key,
+                      files={"core/django.po": po(("Signed in", "Conectado"))})
+        self.make_audit_fail(monkeypatch)
+        with pytest.raises(CommandError, match="could not be recorded"):
+            install(newer, "--replace")
+        assert mo.read_bytes() == before
+        assert lp.installed(pack_dir) == listed
+
+    def test_a_removed_pack_is_put_back(self, tmp_path, key, pack_dir, monkeypatch):
+        install(build(tmp_path, key))
+        listed = lp.installed(pack_dir)
+        self.make_audit_fail(monkeypatch)
+        with pytest.raises(CommandError, match="could not be recorded"):
+            call_command("language_pack", "remove", "es", stdout=io.StringIO())
+        assert lp.installed(pack_dir) == listed
+        assert (pack_dir / "catalogs" / "core" / "es" / "LC_MESSAGES" / "django.mo").is_file()
+
+
+@pytest.mark.django_db
 class TestRefusing:
 
     def refused(self, path, match):

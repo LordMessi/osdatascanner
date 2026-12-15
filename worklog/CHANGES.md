@@ -1874,3 +1874,17 @@ automatic baseline.
 - Same day, user: always commit and push to `main`. The fork's main was fast-forwarded to the
   work (76a0e18a), `feature/audit-log` deleted locally and on GitHub (PR #1 shows as merged);
   the checkout is on `main` tracking `fork/main`. Only `main` is left on the fork.
+- Worklog published (user agreed): `C:\osds\tools\sync-worklog.py` copies this folder to the
+  repo's `worklog/`, replacing the test VM's names, the Windows user and local folder paths,
+  and refuses if any are left. Pushed to main as 2641081e. Run it before every commit.
+
+## 2026-12-15 — Review finding: language pack change without an audit event (fixed)
+- `language_pack install/remove` changed the catalog files and installed.json before recording
+  the audit event; if recording failed, the command failed but the change took effect at the
+  next restart, unaudited. Now `language_packs.snapshot()` saves the language's catalogs and
+  installed.json first, and `restore()` puts them back if recording (or install itself) fails.
+- Scanning packs were not affected: their install/remove and audit events are in one database
+  transaction, so a failed recording rolls everything back.
+- Tests: 3 new (new pack taken away, replaced pack put back, removed pack put back); the
+  language pack tests pass (18), lint clean. CHANGELOG entry goes in with T42 (the T31 session
+  owns CHANGELOG.md tonight).

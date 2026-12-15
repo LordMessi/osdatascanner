@@ -254,6 +254,37 @@ def remove(directory, language) -> dict | None:
     return removed
 
 
+def snapshot(directory, language) -> Path:
+    """Copies what install() and remove() change for one language (its catalogs and the list of
+    installed packs) to a temporary folder, so restore() can undo the change if it can't be
+    audited."""
+    import tempfile
+    saved = Path(tempfile.mkdtemp(prefix="language-pack-"))
+    if _installed_path(directory).exists():
+        shutil.copy2(_installed_path(directory), saved / INSTALLED)
+    for catalog in CATALOGS:
+        source = _catalog_dir(directory, catalog, language)
+        if source.exists():
+            shutil.copytree(source, saved / "catalogs" / catalog)
+    return saved
+
+
+def restore(directory, language, saved: Path):
+    """Puts back what snapshot() saved, then deletes the snapshot."""
+    try:
+        if (saved / INSTALLED).exists():
+            shutil.copy2(saved / INSTALLED, _installed_path(directory))
+        else:
+            _installed_path(directory).unlink(missing_ok=True)
+        for catalog in CATALOGS:
+            target = _catalog_dir(directory, catalog, language)
+            shutil.rmtree(target, ignore_errors=True)
+            if (saved / "catalogs" / catalog).exists():
+                shutil.copytree(saved / "catalogs" / catalog, target)
+    finally:
+        shutil.rmtree(saved, ignore_errors=True)
+
+
 def builtin_languages(settings, directory) -> set[str]:
     """The languages that come with OSdatascanner: English (the texts are written in it), the
     configured ones and every language with a catalog in the image. Installed packs don't
