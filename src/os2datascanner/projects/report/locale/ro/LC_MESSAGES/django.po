@@ -1,0 +1,2804 @@
+# Romanian translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Romanian\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : (n == 0 || (n % 100 > 0 && n % 100 < 20)) ? 1 : 2);\n"
+
+#: organizations/models/account.py
+msgid "Completed"
+msgstr "Finalizat"
+
+#: organizations/models/account.py
+msgid "Accepted"
+msgstr "Acceptat"
+
+#: organizations/models/account.py
+msgid "Not accepted"
+msgstr "Neacceptat"
+
+#: organizations/models/account.py
+msgid "User"
+msgstr "Utilizator"
+
+#: organizations/models/account.py
+msgid "Last handle"
+msgstr "Ultima gestionare"
+
+#: organizations/models/account.py
+msgid "image"
+msgstr "imagine"
+
+#: organizations/models/account.py
+msgid "Contact person"
+msgstr "Persoană de contact"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Created {created_category_count} categories!"
+msgstr "Au fost create {created_category_count} categorii!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Successfully categorized {categorized_count} emails!"
+msgstr "Au fost categorizate cu succes {categorized_count} e-mailuri!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Updated {updated_category_count} categories!"
+msgstr "Au fost actualizate {updated_category_count} categorii!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Deleted {deleted_category_count} categories!"
+msgstr "Au fost șterse {deleted_category_count} categorii!"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize emails"
+msgstr "Categorizați e-mailurile"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Red"
+msgstr "Roșu"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Orange"
+msgstr "Portocaliu"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Brown"
+msgstr "Maro"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Yellow"
+msgstr "Galben"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Green"
+msgstr "Verde"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Teal"
+msgstr "Turcoaz"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Olive"
+msgstr "Oliv"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Blue"
+msgstr "Albastru"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Purple"
+msgstr "Mov"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Cranberry"
+msgstr "Merișor"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Steel"
+msgstr "Oțel"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Steel"
+msgstr "Oțel închis"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Gray"
+msgstr "Gri"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Gray"
+msgstr "Gri închis"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Black"
+msgstr "Negru"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Red"
+msgstr "Roșu închis"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Orange"
+msgstr "Portocaliu închis"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Brown"
+msgstr "Maro închis"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Yellow"
+msgstr "Galben închis"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Green"
+msgstr "Verde închis"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Teal"
+msgstr "Turcoaz închis"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Olive"
+msgstr "Oliv închis"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Blue"
+msgstr "Albastru închis"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Purple"
+msgstr "Mov închis"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Cranberry"
+msgstr "Merișor închis"
+
+#: organizations/models/account_outlook_setting.py
+msgid "account Outlook setting"
+msgstr "setarea Outlook a contului"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category UUID"
+msgstr "UUID categorie"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category name"
+msgstr "numele categoriei"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category colour"
+msgstr "culoarea categoriei"
+
+#: organizations/models/account_outlook_setting.py
+msgid "match"
+msgstr "potrivire"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "false positive"
+msgstr "fals pozitiv"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/report_table/table.html
+msgid "name"
+msgstr "nume"
+
+#: organizations/models/aliases.py
+msgid "user"
+msgstr "utilizator"
+
+#: organizations/models/aliases.py
+msgid "account"
+msgstr "cont"
+
+#: organizations/models/organization.py
+msgid "Keycloak realm id"
+msgstr "ID realm Keycloak"
+
+#: organizations/models/organization.py
+msgid "single sign-on enabled"
+msgstr "single sign-on activat"
+
+#: reportapp/admin.py
+#, python-brace-format
+msgid "{count} JSON messages imported."
+msgstr "Au fost importate {count} mesaje JSON."
+
+#: reportapp/admin.py
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "case number"
+msgstr "numărul dosarului"
+
+#: reportapp/admin.py
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "case title"
+msgstr "titlul dosarului"
+
+#: reportapp/admin.py
+msgid "documents"
+msgstr "documente"
+
+#: reportapp/admin.py
+msgid "Personal info"
+msgstr "Informații personale"
+
+#: reportapp/admin.py
+msgid "Important dates"
+msgstr "Date importante"
+
+#: reportapp/models/documentreport.py
+msgid "Alias relation"
+msgstr "Relație de alias"
+
+#: reportapp/models/documentreport.py
+msgid "scan time"
+msgstr "momentul scanării"
+
+#: reportapp/models/documentreport.py
+msgid "created timestamp"
+msgstr "marcaj temporal de creare"
+
+#: reportapp/models/documentreport.py
+msgid "time last opened"
+msgstr "momentul ultimei deschideri"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/report_table/table.html
+msgid "path"
+msgstr "cale"
+
+#: reportapp/models/documentreport.py
+msgid "sort key"
+msgstr "cheie de sortare"
+
+#: reportapp/models/documentreport.py
+msgid "source type"
+msgstr "tipul sursei"
+
+#: reportapp/models/documentreport.py
+msgid "probability"
+msgstr "probabilitate"
+
+#: reportapp/models/documentreport.py
+msgid "No access (reported by owner)"
+msgstr "Fără acces (raportat de proprietar)"
+
+#: reportapp/models/documentreport.py
+msgid "No access (detected automatically)"
+msgstr "Fără acces (detectat automat)"
+
+#: reportapp/models/documentreport.py
+msgid "Returned to owner"
+msgstr "Returnat proprietarului"
+
+#: reportapp/models/documentreport.py
+msgid "owner status"
+msgstr "starea proprietarului"
+
+#: reportapp/models/documentreport.py
+msgid "owner status time"
+msgstr "momentul stării proprietarului"
+
+#: reportapp/models/documentreport.py
+msgid "Other"
+msgstr "Altele"
+
+#: reportapp/models/documentreport.py
+msgid "Edited"
+msgstr "Editat"
+
+#: reportapp/models/documentreport.py
+msgid "Journalized and deleted"
+msgstr "Înregistrat la dosar și șters"
+
+#: reportapp/models/documentreport.py
+msgid "Deleted"
+msgstr "Șters"
+
+#: reportapp/models/documentreport.py
+msgid "False positive"
+msgstr "Fals pozitiv"
+
+#: reportapp/models/documentreport.py
+msgid "No longer relevant"
+msgstr "Nu mai este relevant"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/manual.html
+msgid "Handled"
+msgstr "Gestionat"
+
+#: reportapp/models/documentreport.py
+msgid "number of matches"
+msgstr "numărul de potriviri"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "resolution status"
+msgstr "starea gestionării"
+
+#: reportapp/models/documentreport.py
+msgid "resolution time"
+msgstr "momentul gestionării"
+
+#: reportapp/models/documentreport.py
+msgid "justification"
+msgstr "Justificare"
+
+#: reportapp/models/documentreport.py
+msgid "document reports"
+msgstr "rapoarte de documente"
+
+#: reportapp/models/leader_statistic_snapshot.py
+msgid "organization"
+msgstr "organizație"
+
+#: reportapp/models/leader_statistic_snapshot.py
+msgid "created at"
+msgstr "creat la"
+
+#: reportapp/templates/400.html
+msgid "Bad Request"
+msgstr "Cerere nevalidă"
+
+#: reportapp/templates/400.html
+msgid "Something went wrong!"
+msgstr "Ceva nu a funcționat!"
+
+#: reportapp/templates/400.html
+msgid ""
+"Something went wrong while trying to access this page. Please click the "
+"button to refresh the page correctly."
+msgstr ""
+"Ceva nu a funcționat la accesarea acestei pagini. Faceți clic pe buton pentru a reîncărca pagina corect."
+
+#: reportapp/templates/400.html
+msgid "Refresh"
+msgstr "Reîmprospătați"
+
+#: reportapp/templates/403.html reportapp/templates/404.html
+msgid "Page not found"
+msgstr "Pagina nu a fost găsită"
+
+#: reportapp/templates/403.html
+msgid "You need permission to perform this action"
+msgstr "Aveți nevoie de permisiune pentru a efectua această acțiune"
+
+#: reportapp/templates/403.html
+msgid ""
+"You lack the required permission to perform this action. Please contact us "
+"if you think this is an error."
+msgstr ""
+"Nu aveți permisiunea necesară pentru a efectua această acțiune. Vă rugăm să ne contactați dacă considerați că este o eroare."
+
+#: reportapp/templates/404.html
+msgid "The page could not be found"
+msgstr "Pagina nu a putut fi găsită"
+
+#: reportapp/templates/404.html
+msgid "Unfortunately, we could not find the page"
+msgstr "Din păcate, nu am găsit pagina"
+
+#: reportapp/templates/404.html
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "Go to the front page"
+msgstr "Mergeți la pagina principală"
+
+#: reportapp/templates/500.html
+#: reportapp/templates/django_saml2_auth/error.html
+msgid "Server error"
+msgstr "Eroare de server"
+
+#: reportapp/templates/500.html
+msgid "It looks like something went wrong"
+msgstr "Se pare că ceva nu a funcționat"
+
+#: reportapp/templates/500.html
+msgid ""
+"Unfortunately, we can't process your request at the moment. If the problem "
+"persists, you're more than welcome to contact us."
+msgstr ""
+"Din păcate, nu vă putem procesa solicitarea în acest moment. Dacă problema persistă, nu ezitați să ne contactați."
+
+#: reportapp/templates/500.html
+msgid "In the meantime, you may attempt to refresh the page or"
+msgstr "Între timp, puteți încerca să reîncărcați pagina sau"
+
+#: reportapp/templates/500.html
+msgid "go to the front page"
+msgstr "să mergeți la pagina principală"
+
+#: reportapp/templates/admin/documentreport_import.html
+msgid "One or more JSON objects (or lists of JSON objects)"
+msgstr "Unul sau mai multe obiecte JSON (sau liste de obiecte JSON)"
+
+#: reportapp/templates/admin/documentreport_import.html
+#: reportapp/templates/user.html
+msgid "Organization"
+msgstr "Organizație"
+
+#: reportapp/templates/admin/documentreport_import.html
+msgid "Import"
+msgstr "Importați"
+
+#: reportapp/templates/components/common/base.html
+msgid ""
+"<strong>We're sorry but <em>OSDatascanner</em> doesn't work properly without "
+"JavaScript enabled. Please enable it to continue.</strong>"
+msgstr ""
+"<strong>Ne pare rău, dar <em>OSdatascanner</em> nu funcționează corect fără JavaScript activat. Activați-l pentru a continua.</strong>"
+
+#: reportapp/templates/components/common/base.html
+msgid "OSdatascanner version"
+msgstr "Versiunea OSdatascanner"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Are you experiencing issues with OSdatascanner, and have no luck resolving "
+"it by consulting the manual or FAQ? You can contact Magenta ApS by clicking "
+"this button."
+msgstr ""
+"Întâmpinați probleme cu OSdatascanner și nu le-ați putut rezolva consultând manualul sau întrebările frecvente? Puteți contacta Magenta ApS făcând clic pe acest buton."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact Magenta"
+msgstr "Contactați Magenta"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Do you have a question about some of your matches or which actions you "
+"should take to handle them? You can contact one of your DPOs by clicking "
+"this button."
+msgstr ""
+"Aveți o întrebare despre unele dintre potrivirile dumneavoastră sau despre acțiunile pe care trebuie să le luați pentru a le gestiona? Puteți contacta unul dintre DPO făcând clic pe acest buton."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact DPO"
+msgstr "Contactați DPO"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Question about OSdatascanner"
+msgstr "Întrebare despre OSdatascanner"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact"
+msgstr "Contact"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Issue with OSdatascanner"
+msgstr "Problemă cu OSdatascanner"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Are you experiencing issues with OSdatascanner, and have no luck resolving "
+"it by consulting the manual or FAQ? You can contact your IT department by "
+"clicking this button."
+msgstr ""
+"Întâmpinați probleme cu OSdatascanner și nu le-ați putut rezolva consultând manualul sau întrebările frecvente? Puteți contacta departamentul IT făcând clic pe acest buton."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Consult the manual to find instructions for using OSdatascanner."
+msgstr "Consultați manualul pentru instrucțiuni de utilizare a OSdatascanner."
+
+#: reportapp/templates/components/common/support_button.html
+#: reportapp/templates/manual.html
+msgid "Manual"
+msgstr "Manual"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Consult the FAQ to read answers to the most frequently asked questions asked "
+"by other users."
+msgstr ""
+"Consultați întrebările frecvente pentru a citi răspunsurile la cele mai des puse întrebări de alți utilizatori."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "FAQ"
+msgstr "Întrebări frecvente"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why doesn't 'handle' delete my file or email?"
+msgstr "De ce „Gestionați” nu îmi șterge fișierul sau e-mailul?"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why can't I open file scan matches?"
+msgstr "De ce nu pot deschide potrivirile din scanarea fișierelor?"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why are my emails not categorized in Outlook?"
+msgstr "De ce nu sunt categorizate e-mailurile mele în Outlook?"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "release results to users"
+msgstr "eliberați rezultatele către utilizatori"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid ""
+"Choose the scanner jobs from the list below to include in the release. The "
+"targeted results will be made available immediately for the users when you "
+"click on &quot;release&quot;. This action cannot be reversed."
+msgstr ""
+"Alegeți din lista de mai jos joburile de scanare care vor fi incluse în eliberare. Rezultatele vizate vor fi puse imediat la dispoziția utilizatorilor când faceți clic pe &quot;eliberați&quot;. Această acțiune nu poate fi anulată."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "search"
+msgstr "căutați"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "search for scannerjob"
+msgstr "căutați un job de scanare"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "Clear all selected scannerjobs."
+msgstr "Ștergeți toate joburile de scanare selectate."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "clear selected"
+msgstr "ștergeți selecția"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "scannerjobs to release"
+msgstr "joburi de scanare de eliberat"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "Release results from the selected scannerjobs."
+msgstr "Eliberați rezultatele joburilor de scanare selectate."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid ""
+"Are you sure you want to release the selected results to the users? This "
+"action cannot be reversed."
+msgstr ""
+"Sigur doriți să eliberați rezultatele selectate către utilizatori? Această acțiune nu poate fi anulată."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "release"
+msgstr "eliberați"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Personal"
+msgstr "Personal"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Personal - SBSYS"
+msgstr "Personal - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+#: reportapp/views/user_views.py
+msgid "Remediator"
+msgstr "Responsabil cu remedierea"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Remediator - SBSYS"
+msgstr "Responsabil cu remedierea - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Undistributed"
+msgstr "Reținute"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Undistributed - SBSYS"
+msgstr "Reținute - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Scannerjob"
+msgstr "Job de scanare"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+#: reportapp/views/statistics/leader.py
+msgid "Organizational units"
+msgstr "Unități organizatorice"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+msgid "Employees"
+msgstr "Angajați"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+msgid "Statistics"
+msgstr "Statistici"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/report_content--personal.html
+#: reportapp/templates/report_content--personal_sbsys.html
+#: reportapp/templates/report_content--remediator.html
+#: reportapp/templates/report_content--remediator_sbsys.html
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "Results"
+msgstr "Rezultate"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "Leader overview"
+msgstr "Prezentare generală pentru manageri"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "DPO Overview"
+msgstr "Prezentare generală DPO"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/manual.html
+msgid "My Overview"
+msgstr "Prezentarea mea generală"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "User profile"
+msgstr "Profil de utilizator"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "Logout"
+msgstr "Deconectare"
+
+#: reportapp/templates/components/pagination/load_results.html
+msgid "per page"
+msgstr "pe pagină"
+
+#: reportapp/templates/components/pagination/pagination.html
+#: reportapp/templates/components/report_table/toolbar.html
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "of"
+msgstr "din"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Previous"
+msgstr "Înapoi"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Next"
+msgstr "Înainte"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Go to page"
+msgstr "Accesați pagina"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Go"
+msgstr "Mergi"
+
+#: reportapp/templates/components/password/password_change.html
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid "Change password"
+msgstr "Schimbați parola"
+
+#: reportapp/templates/components/password/password_change_done.html
+msgid "Your password was changed."
+msgstr "Parola dumneavoastră a fost schimbată."
+
+#: reportapp/templates/components/password/password_change_done.html
+#: reportapp/templates/components/password/password_reset_complete.html
+#: reportapp/templates/components/user/login.html
+#: reportapp/templates/components/user/logout.html
+msgid "Log in"
+msgstr "Autentificare"
+
+#: reportapp/templates/components/password/password_reset_complete.html
+msgid "Your password has been set. You may go ahead and log in now."
+msgstr "Parola dumneavoastră a fost setată. Acum vă puteți autentifica."
+
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid ""
+"Please enter your new password twice so we can verify you typed it in "
+"correctly."
+msgstr ""
+"Vă rugăm să introduceți parola nouă de două ori, ca să putem verifica dacă ați tastat-o corect."
+
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used. Please request a new password reset."
+msgstr ""
+"Linkul de resetare a parolei nu este valid, posibil pentru că a fost deja folosit. Vă rugăm să solicitați o nouă resetare a parolei."
+
+#: reportapp/templates/components/password/password_reset_done.html
+msgid ""
+"We've emailed you instructions for setting your password, if an account "
+"exists with the email you entered. You should receive them shortly."
+msgstr ""
+"Dacă există un cont cu adresa de e-mail introdusă, v-am trimis instrucțiunile pentru setarea parolei. Ar trebui să le primiți în curând."
+
+#: reportapp/templates/components/password/password_reset_done.html
+msgid ""
+"If you don't receive an email, please make sure you've entered the address "
+"you registered with, and check your spam folder."
+msgstr ""
+"Dacă nu primiți un e-mail, verificați dacă ați introdus adresa cu care v-ați înregistrat și verificați dosarul de spam."
+
+#: reportapp/templates/components/password/password_reset_form.html
+msgid ""
+"Forgotten your password? Enter your email address below, and we'll email "
+"instructions for setting a new one."
+msgstr ""
+"Ați uitat parola? Introduceți adresa de e-mail mai jos și vă vom trimite instrucțiunile pentru setarea uneia noi."
+
+#: reportapp/templates/components/password/password_reset_form.html
+msgid "Reset my password"
+msgstr "Resetați-mi parola"
+
+#: reportapp/templates/components/report_table/actions_handled.html
+#: reportapp/templates/components/report_table/actions_unhandled.html
+#: reportapp/templates/components/report_table/toolbar.html
+msgid ""
+"OSdatascanner will not delete results from the system that was scanned. "
+"Marking a result as handled will only remove the result from OSdatascanner."
+msgstr ""
+"OSdatascanner nu șterge rezultatele din sistemul scanat. Marcarea unui rezultat ca gestionat îl elimină doar din OSdatascanner."
+
+#: reportapp/templates/components/report_table/actions_handled.html
+msgid "edit"
+msgstr "editați"
+
+#: reportapp/templates/components/report_table/actions_handled.html
+msgid ""
+"Revert the selected handling status for this result. This will remove the "
+"result from the handled tab and return it to the result overview."
+msgstr ""
+"Anulați starea de gestionare aleasă pentru acest rezultat. Rezultatul va fi eliminat din fila rezultatelor gestionate și readus în prezentarea generală a rezultatelor."
+
+#: reportapp/templates/components/report_table/actions_handled.html
+msgid "revert"
+msgstr "anulați"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "handle"
+msgstr "gestionați"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid ""
+"You are about to handle this result. This action does not change the file, "
+"that the result is about. Please do not handle a result before action has "
+"been manually taken to the file."
+msgstr ""
+"Sunteți pe cale să gestionați acest rezultat. Această acțiune nu modifică fișierul la care se referă rezultatul. Nu gestionați un rezultat înainte de a acționa manual asupra fișierului."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Handle"
+msgstr "Gestionați"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "More actions"
+msgstr "Mai multe acțiuni"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Handle this result by marking it as a false positive."
+msgstr "Gestionați acest rezultat marcându-l ca fals pozitiv."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid ""
+"Pass this result on to a remediator, if you can no longer open or edit the "
+"file."
+msgstr ""
+"Transmiteți acest rezultat unui responsabil cu remedierea dacă nu mai puteți deschide sau edita fișierul."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid ""
+"You are about to pass this result on to a remediator, because you do not "
+"have access to the file. It will no longer be shown to you. Are you sure?"
+msgstr ""
+"Sunteți pe cale să transmiteți acest rezultat unui responsabil cu remedierea, deoarece nu aveți acces la fișier. Nu vă va mai fi afișat. Sunteți sigur?"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "No access"
+msgstr "Fără acces"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Return this result to its owner."
+msgstr "Returnați acest rezultat proprietarului."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "You are about to return this result to its owner. Are you sure?"
+msgstr ""
+"Sunteți pe cale să returnați acest rezultat proprietarului. Sunteți sigur?"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Return to owner"
+msgstr "Returnați proprietarului"
+
+#: reportapp/templates/components/report_table/filters.html
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/views/statistics/utils.py
+msgid "Source Type"
+msgstr "Tipul sursei"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "Clear"
+msgstr "Ștergeți"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All source types"
+msgstr "Toate tipurile de surse"
+
+#: reportapp/templates/components/report_table/filters.html
+#: reportapp/views/statistics/utils.py
+msgid "Resolution Status"
+msgstr "Starea gestionării"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All resolution statuses"
+msgstr "Toate stările de gestionare"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "Scan"
+msgstr "Scanare"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All scannerjobs"
+msgstr "Toate joburile de scanare"
+
+#: reportapp/templates/components/report_table/filters.html
+#, python-format
+msgid " Include results, that are less than %(retention_days)s days old "
+msgstr " Includeți rezultatele mai noi de %(retention_days)s zile "
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "Include results from shared mailboxes"
+msgstr "Includeți rezultatele din cutiile poștale partajate"
+
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid "Change status to"
+msgstr "Schimbați starea în"
+
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid "Set status to"
+msgstr "Setați starea la"
+
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid "revert handling"
+msgstr "anulați gestionarea"
+
+#: reportapp/templates/components/report_table/mass_delete.html
+#, python-format
+msgid "Deletes the selected %(source_type)s from %(source)s"
+msgstr "Șterge %(source_type)s selectate din %(source)s"
+
+#: reportapp/templates/components/report_table/mass_delete.html
+#, python-format
+msgid ""
+"You are about to delete the selected %(source_type)s from %(source)s. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Sunteți pe cale să ștergeți %(source_type)s selectate din %(source)s. OSdatascanner nu poate anula această acțiune. Sunteți sigur?"
+
+#: reportapp/templates/components/report_table/mass_delete.html
+msgid "delete selected"
+msgstr "ștergeți selecția"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Select result"
+msgstr "Selectați rezultatul"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Open"
+msgstr "Deschideți"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Open folder"
+msgstr "Deschideți folderul"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes email from your mailbox"
+msgstr "Șterge e-mailul din cutia dumneavoastră poștală"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete selected email from your mailbox. OSdatascanner "
+"cannot reverse this action. Are you sure?"
+msgstr ""
+"Sunteți pe cale să ștergeți e-mailul selectat din cutia poștală. OSdatascanner nu poate anula această acțiune. Sunteți sigur?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Delete"
+msgstr "Ștergeți"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes file from your online drive"
+msgstr "Șterge fișierul de pe unitatea dumneavoastră online"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete selected file from your online drive. OSdatascanner "
+"cannot reverse this action. Are you sure?"
+msgstr ""
+"Sunteți pe cale să ștergeți fișierul selectat de pe unitatea online. OSdatascanner nu poate anula această acțiune. Sunteți sigur?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes file from the shared drive"
+msgstr "Șterge fișierul de pe unitatea partajată"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected file from your shared drive. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Sunteți pe cale să ștergeți fișierul selectat de pe unitatea partajată. OSdatascanner nu poate anula această acțiune. Sunteți sigur?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes mail from Exchange server"
+msgstr "Șterge e-mailul de pe serverul Exchange"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected mail from your Exchange server. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Sunteți pe cale să ștergeți e-mailul selectat de pe serverul Exchange. OSdatascanner nu poate anula această acțiune. Sunteți sigur?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes calendar event from Exchange server"
+msgstr "Șterge evenimentul din calendar de pe serverul Exchange"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected calendar event from your Exchange "
+"server. OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Sunteți pe cale să ștergeți evenimentul din calendar selectat de pe serverul Exchange. OSdatascanner nu poate anula această acțiune. Sunteți sigur?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes calendar event from Outlook"
+msgstr "Șterge evenimentul din calendar din Outlook"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected calendar event from Outlook. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Sunteți pe cale să ștergeți evenimentul din calendar selectat din Outlook. OSdatascanner nu poate anula această acțiune. Sunteți sigur?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes mail from Gmail"
+msgstr "Șterge e-mailul din Gmail"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected mail. OSdatascanner cannot reverse this "
+"action. Are you sure?"
+msgstr ""
+"Sunteți pe cale să ștergeți e-mailul selectat. OSdatascanner nu poate anula această acțiune. Sunteți sigur?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes file from Google drive"
+msgstr "Șterge fișierul din Google Drive"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected file. OSdatascanner cannot reverse this "
+"action. Are you sure?"
+msgstr ""
+"Sunteți pe cale să ștergeți fișierul selectat. OSdatascanner nu poate anula această acțiune. Sunteți sigur?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Opened for"
+msgstr "Deschis pentru"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "show more"
+msgstr "afișați mai mult"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "show less"
+msgstr "afișați mai puțin"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Copy folder path"
+msgstr "Copiați calea folderului"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Copy path"
+msgstr "Copiați calea"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Copy link"
+msgstr "Copiați linkul"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Show/hide matches"
+msgstr "Afișați/ascundeți potrivirile"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Anonymized match"
+msgstr "Potrivire anonimizată"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Context"
+msgstr "Context"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Probability"
+msgstr "Probabilitate"
+
+#: reportapp/templates/components/report_table/row_matches_list.html
+msgid "Show more matches"
+msgstr "Afișați mai multe potriviri"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "select case"
+msgstr "selectați dosarul"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "untitled case"
+msgstr "dosar fără titlu"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+#, python-format
+msgid ""
+"\n"
+"              %(counter)s finding on this case\n"
+"            "
+msgid_plural ""
+"\n"
+"              %(counter)s findings on this case\n"
+"          "
+msgstr[0] ""
+"\n"
+"              %(counter)s constatare în acest dosar\n"
+"            "
+msgstr[1] ""
+"\n"
+"              %(counter)s constatări în acest dosar\n"
+"            "
+msgstr[2] ""
+"\n"
+"              %(counter)s de constatări în acest dosar\n"
+"            "
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Click here to open this case in SBSYS"
+msgstr "Faceți clic aici pentru a deschide acest dosar în SBSYS"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "open case"
+msgstr "deschideți dosarul"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Click to copy the case number to the clipboard"
+msgstr "Faceți clic pentru a copia numărul dosarului în clipboard"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Click to copy to clipboard."
+msgstr "Faceți clic pentru a copia în clipboard."
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "unknown"
+msgstr "necunoscut"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Reverts this case to unhandled."
+msgstr "Readuce acest dosar la starea negestionat."
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "undo handling"
+msgstr "anulați gestionarea"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Marks this case as handled."
+msgstr "Marchează acest dosar ca gestionat."
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "handle case"
+msgstr "gestionați dosarul"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Show/hide the individual results on this case"
+msgstr "Afișați/ascundeți rezultatele individuale ale acestui dosar"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "findings"
+msgstr "constatări"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+#: reportapp/templates/report_content--personal.html
+#: reportapp/templates/report_content--personal_sbsys.html
+#: reportapp/templates/report_content--remediator.html
+#: reportapp/templates/report_content--remediator_sbsys.html
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "results"
+msgstr "rezultate"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "Select all results."
+msgstr "Selectați toate rezultatele."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "deviations"
+msgstr "abateri"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "Sort the results by case number."
+msgstr "Sortați rezultatele după numărul dosarului."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "Time when the source object was created."
+msgstr "Momentul în care a fost creat obiectul sursă."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "creation date"
+msgstr "data creării"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "Sort the results by when the source object was created."
+msgstr "Sortați rezultatele după momentul creării obiectului sursă."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "Time when the source object was last modified."
+msgstr "Momentul în care obiectul sursă a fost modificat ultima dată."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "last modified"
+msgstr "ultima modificare"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by when the source object was last modified."
+msgstr ""
+"Sortați rezultatele după momentul ultimei modificări a obiectului sursă."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "actions"
+msgstr "acțiuni"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "No results were found"
+msgstr "Nu s-au găsit rezultate"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Show match probability"
+msgstr "Afișați probabilitatea potrivirii"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Show/hide all matches"
+msgstr "Afișați/ascundeți toate potrivirile"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "matches"
+msgstr "potriviri"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by number of matches."
+msgstr "Sortați rezultatele după numărul de potriviri."
+
+#: reportapp/templates/components/report_table/table.html
+msgid "source"
+msgstr "sursă"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by path name."
+msgstr "Sortați rezultatele după cale."
+
+#: reportapp/templates/components/report_table/table.html
+msgid "status"
+msgstr "stare"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by resolution status."
+msgstr "Sortați rezultatele după starea gestionării."
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "edit handle status for selected results"
+msgstr "editați starea gestionării pentru rezultatele selectate"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "edit selected"
+msgstr "editați selecția"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "handle selected results"
+msgstr "gestionați rezultatele selectate"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "handle selected"
+msgstr "gestionați selecția"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid ""
+"You are about to handle the marked results. This action does not change the "
+"files, that the results are about. Please do not handle a result before "
+"action has been manually taken to the file."
+msgstr ""
+"Sunteți pe cale să gestionați rezultatele marcate. Această acțiune nu modifică fișierele la care se referă rezultatele. Nu gestionați un rezultat înainte de a acționa manual asupra fișierului."
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "revert handling of selected"
+msgstr "anulați gestionarea selecției"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "emails"
+msgstr "e-mailuri"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the mailbox"
+msgstr "cutia poștală"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "files"
+msgstr "fișiere"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the online drive"
+msgstr "unitatea online"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the shared drive"
+msgstr "unitatea partajată"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the Exchange server"
+msgstr "serverul Exchange"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "calendar events"
+msgstr "evenimente din calendar"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "Outlook"
+msgstr "Outlook"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "gmail"
+msgstr "Gmail"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the Google drive"
+msgstr "Google Drive"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "selected"
+msgstr "selectate"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "The user's false positive rate is unusually high:"
+msgstr ""
+"Rata de rezultate fals pozitive a utilizatorului este neobișnuit de mare:"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Send notification to"
+msgstr "Trimiteți un memento către"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Send notification"
+msgstr "Trimiteți un memento"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Show/hide overview"
+msgstr "Afișați/ascundeți prezentarea generală"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/bar_new.html
+#: reportapp/templates/components/statistics/results_statistics/charts/line_unhandled.html
+#: reportapp/templates/user_statistics_template.html
+msgid "Development overview"
+msgstr "Prezentarea evoluției"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/bar_new.html
+msgid "New results by month"
+msgstr "Rezultate noi pe lună"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "result handling"
+msgstr "gestionarea rezultatelor"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "the percentage of handled results for the selected filtering"
+msgstr "procentul de rezultate gestionate pentru filtrarea selectată"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "handled results"
+msgstr "rezultate gestionate"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/line_unhandled.html
+msgid "Accumulated unhandled results by month"
+msgstr "Rezultate negestionate cumulate pe lună"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "distribution of results"
+msgstr "distribuția rezultatelor"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "the distribution of results based on data sources"
+msgstr "distribuția rezultatelor în funcție de sursele de date"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "data source"
+msgstr "sursa de date"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "the distribution of results based on resolution status"
+msgstr "distribuția rezultatelor în funcție de starea gestionării"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "organizational unit"
+msgstr "unitate organizatorică"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "all"
+msgstr "toate"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "scanner job"
+msgstr "job de scanare"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "all scanner jobs"
+msgstr "toate joburile de scanare"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Reset selected filters in the overview"
+msgstr "Resetați filtrele selectate din prezentarea generală"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Remove selected filters and refresh the overview"
+msgstr "Eliminați filtrele selectate și reîmprospătați prezentarea generală"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "reset"
+msgstr "resetați"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Export CSV of the shown data"
+msgstr "Exportați CSV cu datele afișate"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Export the shown data as a CSV file"
+msgstr "Exportați datele afișate ca fișier CSV"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "Export CSV"
+msgstr "Exportați CSV"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Unhandled results from"
+msgstr "Rezultate negestionate din"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Current total number of unhandled matches from"
+msgstr "Numărul total actual de potriviri negestionate din"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Total number of unhandled matches from"
+msgstr "Numărul total de potriviri negestionate din"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid " the last 30 days"
+msgstr " ultimele 30 de zile"
+
+#: reportapp/templates/components/user/login.html
+msgid "report module"
+msgstr "modulul de rapoarte"
+
+#: reportapp/templates/components/user/login.html reportapp/templates/user.html
+#: reportapp/views/statistics/leader.py
+msgid "Username"
+msgstr "Nume de utilizator"
+
+#: reportapp/templates/components/user/login.html reportapp/templates/user.html
+msgid "Password"
+msgstr "Parolă"
+
+#: reportapp/templates/components/user/login.html
+msgid "Did you forget your password?"
+msgstr "Ați uitat parola?"
+
+#: reportapp/templates/components/user/login.html
+msgid "Click here"
+msgstr "Faceți clic aici"
+
+#: reportapp/templates/components/user/login.html
+msgid "Remember me"
+msgstr "Ține-mă minte"
+
+#: reportapp/templates/components/user/login.html
+msgid "Login"
+msgstr "Autentificare"
+
+#: reportapp/templates/components/user/login.html
+msgid "or"
+msgstr "sau"
+
+#: reportapp/templates/components/user/login.html
+msgid "Log in through your organization's identity provider"
+msgstr ""
+"Autentificați-vă prin furnizorul de identitate al organizației dumneavoastră"
+
+#: reportapp/templates/components/user/login.html
+msgid "Use Single Sign-On (SSO)"
+msgstr "Folosiți Single Sign-On (SSO)"
+
+#: reportapp/templates/components/user/logout.html
+msgid "Thank you for using OSdatascanner."
+msgstr "Vă mulțumim că folosiți OSdatascanner."
+
+#: reportapp/templates/components/user/logout.html
+msgid "again"
+msgstr "din nou"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Outlook Settings"
+msgstr "Setări Outlook"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Match category colour"
+msgstr "Culoarea categoriei pentru potriviri"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "False positive category colour"
+msgstr "Culoarea categoriei pentru fals pozitive"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize all existing"
+msgstr "Categorizați toate cele existente"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid ""
+"Categorizes your emails based on your existing results. Be aware that "
+"scannerjob runs will also do this for you, if you've enabled categorizing."
+msgstr ""
+"Categorizează e-mailurile pe baza rezultatelor existente. Rețineți că rulările joburilor de scanare fac și ele acest lucru dacă ați activat categorizarea."
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid ""
+"This action will categorize your emails based on your existing results. Be "
+"aware that scannerjob runs will also do this for you, if you've enabled "
+"categorizing."
+msgstr ""
+"Această acțiune vă categorizează e-mailurile pe baza rezultatelor existente. Rețineți că rulările joburilor de scanare fac și ele acest lucru dacă ați activat categorizarea."
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize"
+msgstr "Categorizați"
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid "Permission denied"
+msgstr "Acces refuzat"
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid "Sorry, you are not allowed to access this app."
+msgstr "Ne pare rău, nu aveți permisiunea de a accesa această aplicație."
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid ""
+"If you believe you should have access to this app, please contact your "
+"system administrator."
+msgstr ""
+"Dacă considerați că ar trebui să aveți acces la această aplicație, contactați administratorul de sistem."
+
+#: reportapp/templates/django_saml2_auth/error.html
+msgid "SSO login failed"
+msgstr "Autentificarea SSO a eșuat"
+
+#: reportapp/templates/django_saml2_auth/error.html
+msgid ""
+"An unexpected error occurred while handling the login information received "
+"from the remote server."
+msgstr ""
+"A apărut o eroare neașteptată la procesarea informațiilor de autentificare primite de la serverul la distanță."
+
+#: reportapp/templates/django_saml2_auth/error.html
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Contact your system administrator for more information."
+msgstr "Contactați administratorul de sistem pentru mai multe informații."
+
+#: reportapp/templates/django_saml2_auth/signout.html
+msgid "Signed out"
+msgstr "Deconectat"
+
+#: reportapp/templates/django_saml2_auth/signout.html
+msgid "You have signed out successfully."
+msgstr "V-ați deconectat cu succes."
+
+#: reportapp/templates/dpo_statistics_template.html
+msgid "DPO statistics"
+msgstr "Statistici DPO"
+
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "No organizational units associated with account"
+msgstr "Nicio unitate organizatorică nu este asociată contului"
+
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "There are no organizational units associated with"
+msgstr "Nu există unități organizatorice asociate cu"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "OIDC login failed!"
+msgstr "Autentificarea OIDC a eșuat!"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Your organisation's identity provider returned the following error:"
+msgstr ""
+"Furnizorul de identitate al organizației dumneavoastră a returnat următoarea eroare:"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Copy"
+msgstr "Copie"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Something went wrong when logging you in."
+msgstr "Ceva nu a funcționat la autentificare."
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Click here to restart the login process."
+msgstr "Faceți clic aici pentru a reporni procesul de autentificare."
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Technical information"
+msgstr "Informații tehnice"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Request parameters"
+msgstr "Parametrii cererii"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Session information"
+msgstr "Informații despre sesiune"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Session identifier:"
+msgstr "Identificatorul sesiunii:"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "OIDC claims"
+msgstr "Revendicări OIDC"
+
+# used by Styrelsen for It og Læring
+#: reportapp/templates/error_pages/remediator-error-page.html
+msgid "You are not assigned as remediator!"
+msgstr "Nu sunteți desemnat responsabil cu remedierea!"
+
+#: reportapp/templates/error_pages/remediator-error-page.html
+msgid ""
+"\n"
+"              You have access to this page due to being superadmin.\n"
+"              If you wish to gain remediator privileges you must configure "
+"this in the admin module.\n"
+"        "
+msgstr ""
+"\n"
+"              Aveți acces la această pagină deoarece sunteți superadministrator. Dacă doriți privilegii de responsabil cu remedierea, trebuie să le configurați în modulul de administrare.\n"
+"        "
+
+#: reportapp/templates/leader_results_statistics_template.html
+msgid "Leader statistics"
+msgstr "Statistici pentru manageri"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Leader overview for:"
+msgstr "Prezentare generală pentru manageri pentru:"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "employees"
+msgstr "angajați"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid "Data from %(age)s ago"
+msgstr "Date de acum %(age)s"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "All"
+msgstr "Toate"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Reset the leader overview"
+msgstr "Resetați prezentarea generală pentru manageri"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Click here to reset the leader overview"
+msgstr "Faceți clic aici pentru a reseta prezentarea generală pentru manageri"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Reset"
+msgstr "Resetați"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Export leader data as a csv-file"
+msgstr "Exportați datele managerilor ca fișier CSV"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Click here to export leader data as a csv-file"
+msgstr "Faceți clic aici pentru a exporta datele managerilor ca fișier CSV"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Show only employees with results"
+msgstr "Afișați doar angajații cu rezultate"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Search for employee"
+msgstr "Căutați un angajat"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Employee"
+msgstr "Angajat"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid "Over %(retention_days)s days"
+msgstr "Peste %(retention_days)s zile"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid ""
+"The number of results stemming from a source, which is older than "
+"%(retention_days)s days. Your organization has defined, that results may be "
+"stored for a maximum of %(retention_days)s days. Results older than this "
+"should be handled as soon as possible."
+msgstr ""
+"Numărul de rezultate provenite dintr-o sursă mai veche de %(retention_days)s zile. Organizația dumneavoastră a stabilit că rezultatele pot fi păstrate cel mult %(retention_days)s zile. Rezultatele mai vechi trebuie gestionate cât mai curând posibil."
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Withheld"
+msgstr "Reținute"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid ""
+"Withheld results are results that aren't yet visible to the user, but can be "
+"delegated by a superuser. These results won't count in the development "
+"overview."
+msgstr ""
+"Rezultatele reținute sunt rezultate care nu sunt încă vizibile pentru utilizator, dar pot fi eliberate de un superutilizator. Aceste rezultate nu sunt luate în calcul în prezentarea evoluției."
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/manual.html reportapp/views/statistics/leader.py
+msgid "Status"
+msgstr "Stare"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid ""
+"The status of each user is determined by how many matches that user has, and "
+"how often they have handled their matches recently. A user with a "
+"“Completed” status has no matches. A user with a “Accepted” status has "
+"handled at least 75%% of their recent matches."
+msgstr ""
+"Starea fiecărui utilizator este determinată de numărul de potriviri pe care le are și de cât de des și-a gestionat recent potrivirile. Un utilizator cu starea „Finalizat” nu are potriviri. Un utilizator cu starea „Acceptat” a gestionat cel puțin 75%% din potrivirile sale recente."
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Actions"
+msgstr "Acțiuni"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "No employees found."
+msgstr "Nu s-au găsit angajați."
+
+#: reportapp/templates/manual.html
+msgid "User Interface Walkthrough"
+msgstr "Prezentarea interfeței cu utilizatorul"
+
+#: reportapp/templates/manual.html
+msgid "How to Sign in"
+msgstr "Cum vă autentificați"
+
+#: reportapp/templates/manual.html
+msgid "Handling Matches"
+msgstr "Gestionarea potrivirilor"
+
+#: reportapp/templates/manual.html
+msgid "Leader Overview"
+msgstr "Prezentare generală pentru manageri"
+
+#: reportapp/templates/manual.html
+msgid "Categorization in Outlook"
+msgstr "Categorizarea în Outlook"
+
+#: reportapp/templates/manual.html
+msgid "Deletion of OneDrive files"
+msgstr "Ștergerea fișierelor OneDrive"
+
+#: reportapp/templates/manual.html
+msgid "Frequently Asked Questions"
+msgstr "Întrebări frecvente"
+
+#: reportapp/templates/manual.html
+msgid "Figure 20: Functional overview 1 - Report module"
+msgstr "Figura 20: Prezentarea funcțiilor 1 - Modulul de rapoarte"
+
+#: reportapp/templates/manual.html
+msgid "Figure 21: Functional overview 2 - Report module"
+msgstr "Figura 21: Prezentarea funcțiilor 2 - Modulul de rapoarte"
+
+#: reportapp/templates/manual.html
+msgid "Open your browser (for instance Chrome, Edge, or Firefox) and go to:"
+msgstr ""
+"Deschideți browserul (de exemplu Chrome, Edge sau Firefox) și accesați:"
+
+#: reportapp/templates/manual.html
+msgid "organizationname"
+msgstr "numeleorganizatiei"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Note that, instead of \"organizationname\" the part of the link to the "
+"organization's website that comes before \".dk\" should be input."
+msgstr ""
+"Rețineți că în loc de \"numeleorganizatiei\" trebuie introdusă partea din adresa site-ului organizației care se află înainte de \".dk\"."
+
+#: reportapp/templates/manual.html
+msgid ""
+"From here, sign in using the username and password usually used for these "
+"systems."
+msgstr ""
+"Autentificați-vă aici cu numele de utilizator și parola pe care le folosiți de obicei pentru aceste sisteme."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If a different username and password has been provided, sign in using those "
+"instead."
+msgstr ""
+"Dacă vi s-au furnizat alt nume de utilizator și altă parolă, autentificați-vă cu acestea."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If questions arise refer to your nearest manager, co-worker, or superuser."
+msgstr ""
+"Dacă aveți întrebări, adresați-vă managerului direct, unui coleg sau unui superutilizator."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If different login information is provided for every program used in the "
+"organization, this screen will be displayed. If, like most other "
+"orgnizations, you're provided with one username and password for all "
+"programs, a different page will be displayed."
+msgstr ""
+"Dacă în organizație se folosesc date de autentificare diferite pentru fiecare program, se afișează această pagină. Dacă, la fel ca în majoritatea organizațiilor, aveți un singur nume de utilizator și o singură parolă pentru toate programele, se va afișa o altă pagină."
+
+#: reportapp/templates/manual.html
+msgid "Figure 22: Sign in - Report module"
+msgstr "Figura 22: Autentificare - Modulul de rapoarte"
+
+#: reportapp/templates/manual.html
+msgid ""
+"When signing in, all matches assigned to you will be displayed. From the "
+"report module, all relevant files can be opened and checked for matches. "
+"Note that, for this function to work on files from a network drive, some "
+"configurations have to be set."
+msgstr ""
+"După autentificare se afișează toate potrivirile care v-au fost atribuite. Din modulul de rapoarte pot fi deschise și verificate toate fișierele relevante. Rețineți că, pentru ca această funcție să meargă cu fișiere de pe o unitate de rețea, este necesară o configurare suplimentară."
+
+#: reportapp/templates/manual.html
+msgid "Figure 23: Office365 mailscan - Report module"
+msgstr "Figura 23: Scanare e-mail Office365 - Modulul de rapoarte"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Matches generated from scanners like Web- or Office365-scans on cloud "
+"services, can be opened from the report module."
+msgstr ""
+"Potrivirile generate de scanări ale serviciilor cloud, cum ar fi scanările web sau Office365, pot fi deschise din modulul de rapoarte."
+
+#: reportapp/templates/manual.html
+msgid "Figure 27: Filescan - Report module"
+msgstr "Figura 27: Scanare de fișiere - Modulul de rapoarte"
+
+#: reportapp/templates/manual.html
+msgid ""
+"For matches generated from File- or Exchange-scans on an on-premise services "
+"to be opened, some configurations have to be set. If this isn't an option, "
+"the path to the file or folder where the match is found, can be copied from "
+"the report module."
+msgstr ""
+"Pentru a deschide potrivirile generate de scanări de fișiere sau Exchange ale serviciilor locale este necesară o configurare suplimentară. Dacă acest lucru nu este posibil, calea către fișierul sau folderul în care se află potrivirea poate fi copiată din modulul de rapoarte."
+
+#: reportapp/templates/manual.html
+msgid "Matches found be the scanners have to be manually removed."
+msgstr "Potrivirile găsite de scanări trebuie eliminate manual."
+
+#: reportapp/templates/manual.html
+msgid ""
+"This can be done by, opening the file, mail, or website and delete or edit "
+"the part marked as a match by the scanner."
+msgstr ""
+"Pentru aceasta, deschideți fișierul, e-mailul sau site-ul web și ștergeți sau editați partea marcată ca potrivire."
+
+#: reportapp/templates/manual.html
+msgid ""
+"When this has been done, mark the match as handled in the report module."
+msgstr "După aceea, marcați potrivirea ca gestionată în modulul de rapoarte."
+
+#: reportapp/templates/manual.html
+msgid "Mass handling matches"
+msgstr "Gestionarea mai multor potriviri deodată"
+
+#: reportapp/templates/manual.html
+msgid "If you want to handle more than one match at a time, you have to: "
+msgstr "Dacă doriți să gestionați mai multe potriviri deodată, trebuie să: "
+
+#: reportapp/templates/manual.html
+msgid ""
+"Check the checkbox on each individual match you have handled, or check the "
+"top checkbox to select all matches on that page."
+msgstr ""
+"Bifați caseta fiecărei potriviri gestionate sau bifați caseta de sus pentru a selecta toate potrivirile de pe pagină."
+
+#: reportapp/templates/manual.html
+msgid "Click mark as handled at the top of the list."
+msgstr "Faceți clic pe marcare ca gestionate în partea de sus a listei."
+
+#: reportapp/templates/manual.html
+msgid "Figure 26: Homepage - Report module"
+msgstr "Figura 26: Pagina principală - Modulul de rapoarte"
+
+#: reportapp/templates/manual.html
+msgid ""
+"If a file or mail has been deleted but not marked as handled in the report "
+"module, it will be done automatically next time the same scannerjob is run."
+msgstr ""
+"Dacă un fișier sau un e-mail a fost șters, dar nu a fost marcat ca gestionat în modulul de rapoarte, acest lucru se va face automat la următoarea rulare a aceluiași job de scanare."
+
+#: reportapp/templates/manual.html
+msgid ""
+"On the handled tab all already handled matches are displayed. It's possible "
+"to revert a match marked as handled, in case of a mistake."
+msgstr ""
+"Fila rezultatelor gestionate afișează toate potrivirile deja gestionate. În caz de eroare, gestionarea unei potriviri poate fi anulată."
+
+#: reportapp/templates/manual.html
+msgid "Figure 24: Handled - Report module"
+msgstr "Figura 24: Gestionate - Modulul de rapoarte"
+
+#: reportapp/templates/manual.html
+msgid "On my overview, the amount of unhandled matches per week is displayed."
+msgstr ""
+"În Prezentarea mea generală se afișează numărul de potriviri negestionate pe săptămână."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The large number under each week indicates unhandled matches in total. The "
+"red number indicates the amount of matches found in that week, and the green "
+"indicates how many have been handled."
+msgstr ""
+"Numărul mare de sub fiecare săptămână indică totalul potrivirilor negestionate. Numărul roșu indică potrivirile găsite în acea săptămână, iar cel verde câte au fost gestionate."
+
+#: reportapp/templates/manual.html
+msgid "The graph showcases the development of matches during the past year."
+msgstr "Graficul arată evoluția potrivirilor în ultimul an."
+
+#: reportapp/templates/manual.html
+msgid "Figure 25: My overview - Report module"
+msgstr "Figura 25: Prezentarea mea generală - Modulul de rapoarte"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Note that, matches will be assigned to you over the course of a scan so keep "
+"an eye out for new matches to be handled."
+msgstr ""
+"Rețineți că potrivirile vă sunt atribuite pe parcursul unei scanări, așa că urmăriți apariția de noi potriviri de gestionat."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The leader overview serves as a way for managers in OSdatascanner to gain an "
+"overview of the organizational units they manage. Here you can see a list of "
+"the users from each organizational unit and how many unhandled results are "
+"related to each user, as well as the calculated \"status\" of the user. Each "
+"table row, corresponding to a user, can be expanded to show that user's \"my "
+"overview\" page."
+msgstr ""
+"Prezentarea generală pentru manageri le oferă managerilor din OSdatascanner o imagine de ansamblu asupra unităților organizatorice pe care le conduc. Aici vedeți lista utilizatorilor din fiecare unitate organizatorică, câte rezultate negestionate are fiecare utilizator, precum și „starea” calculată a utilizatorului. Fiecare rând din tabel, corespunzător unui utilizator, poate fi extins pentru a afișa pagina „Prezentarea mea generală” a acelui utilizator."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The \"status\" of a user is calculated from the way they have been handling "
+"results in the past 3 weeks. The intention is to indicate if a user is "
+"taking a fair amount of action or no action at all."
+msgstr ""
+"„Starea” unui utilizator este calculată după modul în care a gestionat rezultatele în ultimele 3 săptămâni. Scopul este de a indica dacă utilizatorul acționează suficient sau deloc."
+
+#: reportapp/templates/manual.html
+msgid ""
+"A user can have one of three different statuses: \"Finished\", \"Accepted\", "
+"or \"Not accepted\"."
+msgstr ""
+"Un utilizator poate avea una dintre trei stări: „Finalizat”, „Acceptat” sau „Neacceptat”."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The \"Finished\" status indicates that the user has no unhandled results."
+msgstr ""
+"Starea „Finalizat” indică faptul că utilizatorul nu are rezultate negestionate."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"The \"Accepted\" status indicates that the user has handled at least 75%% of "
+"the results they have received in OSdatascanner during the last 3 weeks. The "
+"total amount of unhandled results is not considered, as long as the user "
+"have any unhandled results."
+msgstr ""
+"Starea „Acceptat” indică faptul că utilizatorul a gestionat cel puțin 75%% din rezultatele primite în OSdatascanner în ultimele 3 săptămâni. Numărul total de rezultate negestionate nu este luat în calcul, atâta timp cât utilizatorul are rezultate negestionate."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"The \"Not accepted\" status indicates that the user has handled less than "
+"75%% of the results they received during the last 3 weeks."
+msgstr ""
+"Starea „Neacceptat” indică faptul că utilizatorul a gestionat mai puțin de 75%% din rezultatele primite în ultimele 3 săptămâni."
+
+#: reportapp/templates/manual.html
+msgid "Sending Notifications"
+msgstr "Trimiterea mementourilor"
+
+#: reportapp/templates/manual.html
+msgid ""
+"It is possible to easily send notifications to users in your organizational "
+"units through the UI. Simply press the \"Send notification\"-button on the "
+"user's table row, and your preferred email client will open with the "
+"recipient's address pre-populated."
+msgstr ""
+"Puteți trimite cu ușurință mementouri utilizatorilor din unitățile dumneavoastră organizatorice prin interfață. Faceți clic pe butonul „Trimiteți un memento” de pe rândul utilizatorului, iar clientul de e-mail preferat se va deschide cu adresa destinatarului deja completată."
+
+#: reportapp/templates/manual.html
+msgid ""
+"It is generally recommended to send personalized notifications in this way, "
+"as users already receive automated notifications about their results in "
+"OSdatascanner."
+msgstr ""
+"În general, se recomandă trimiterea de mementouri personalizate în acest mod, deoarece utilizatorii primesc deja notificări automate despre rezultatele lor din OSdatascanner."
+
+#: reportapp/templates/manual.html
+msgid "Retention policy"
+msgstr "Politică de păstrare"
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"Your organization has a retention policy of %(retention_days)s days. This "
+"means that users are allowed to keep potential results for up to "
+"%(retention_days)s days, before they must be handled in an appropriate way."
+msgstr ""
+"Organizația dumneavoastră are o politică de păstrare de %(retention_days)s zile. Aceasta înseamnă că utilizatorii pot păstra rezultatele potențiale până la %(retention_days)s zile, înainte de a trebui să le gestioneze în mod corespunzător."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For this reason, you can see the number of unhandled \"old\" results related "
+"to each user in the leader overview. The number of old results indicate how "
+"many unhandled results related to each user are no longer covered by the "
+"retention policy."
+msgstr ""
+"Din acest motiv, în prezentarea generală pentru manageri vedeți numărul de rezultate „vechi” negestionate ale fiecărui utilizator. Acest număr indică câte rezultate negestionate ale utilizatorului nu mai sunt acoperite de politica de păstrare."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"With OSdatascanner, it is possible to mark mails containing matches with a "
+"match-category in Outlook. To enable this feature, access your <a "
+"href=\"%(my-account)s\">profile page</a> and check the box called Categorize "
+"emails. Now when a scan is run, mails containing matchs will automatically "
+"be marked with a match category"
+msgstr ""
+"Cu OSdatascanner, e-mailurile care conțin potriviri pot fi marcate cu o categorie de potrivire în Outlook. Pentru a activa această funcție, deschideți <a href=\"%(my-account)s\">pagina de profil</a> și bifați caseta Categorizați e-mailurile. La rularea scanărilor, e-mailurile care conțin potriviri vor fi marcate automat cu o categorie de potrivire"
+
+#: reportapp/templates/manual.html
+msgid ""
+"When the feature has been enabled, mark mails with already found matches by "
+"clicking the button called Categorize."
+msgstr ""
+"După activarea funcției, marcați e-mailurile cu potriviri deja găsite făcând clic pe butonul Categorizați."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Enabling this feature also adds a False positive category to Outlook. Mails "
+"marked with this category will no longer be seen as a match by OSdatascanner."
+msgstr ""
+"Activarea acestei funcții adaugă și o categorie Fals pozitiv în Outlook. E-mailurile marcate cu această categorie nu vor mai fi considerate potriviri de OSdatascanner."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Pressing the \"delete\" button on a OneDrive result will move the given file "
+"to your recycling bin and mark the result as \"Deleted\" in OSdatascanner. "
+"Mass deletion is possible by first filtering by source type."
+msgstr ""
+"Apăsarea butonului „ștergeți” pentru un rezultat OneDrive mută fișierul respectiv în coșul de reciclare și marchează rezultatul ca „Șters” în OSdatascanner. Ștergerea în masă este posibilă filtrând mai întâi după tipul sursei."
+
+#: reportapp/templates/manual.html
+msgid "Disclaimer:"
+msgstr "Atenție:"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Be aware that OSdatascanner does not back up your files or hold any "
+"responsibility in regard to potential loss of data. OSdatascanner cannot "
+"reverse your deletion."
+msgstr ""
+"Rețineți că OSdatascanner nu face copii de rezervă ale fișierelor și nu își asumă nicio răspundere pentru eventuala pierdere de date. OSdatascanner nu poate anula ștergerea."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Here you can find answers to questions frequently asked by other users of "
+"OSdatascanner."
+msgstr ""
+"Aici găsiți răspunsuri la întrebările puse frecvent de alți utilizatori ai OSdatascanner."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For security reasons, OSdatascanner cannot interact with your files or "
+"emails in any way. For this reason, you must manually delete or handle the "
+"matched file. Pressing the 'handle'-button in OSdatascanner only removes the "
+"match from the overview."
+msgstr ""
+"Din motive de securitate, OSdatascanner nu poate interacționa în niciun fel cu fișierele sau e-mailurile dumneavoastră. Din acest motiv, trebuie să ștergeți sau să gestionați manual fișierul cu potrivirea. Butonul „gestionați” din OSdatascanner doar elimină potrivirea din prezentarea generală."
+
+#: reportapp/templates/manual.html
+msgid ""
+"You can manually access the file or email by pressing the 'copy'- or 'open'-"
+"buttons below the name of the match."
+msgstr ""
+"Puteți accesa manual fișierul sau e-mailul apăsând butoanele „copiați” sau „deschideți” de sub numele potrivirii."
+
+#: reportapp/templates/manual.html
+msgid ""
+"OSdatascanner is not located on your computer, but on an external server. "
+"You are accessing that server through your browser."
+msgstr ""
+"OSdatascanner nu se află pe computerul dumneavoastră, ci pe un server extern. Accesați acel server prin browser."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For security reasons, modern browsers are not allowed to open a file on your "
+"computer. This also prevents OSdatascanner from doing the same."
+msgstr ""
+"Din motive de securitate, browserele moderne nu au voie să deschidă fișiere de pe computerul dumneavoastră. Acest lucru împiedică și OSdatascanner să o facă."
+
+#: reportapp/templates/manual.html
+msgid ""
+"To find the file, which a match has been found in, click the 'Copy Folder' "
+"button on the match, then open your pathfinder on your computer, and paste "
+"in the content of your clipboard."
+msgstr ""
+"Pentru a găsi fișierul în care s-a găsit o potrivire, faceți clic pe butonul „Copiați folderul” al potrivirii, apoi deschideți exploratorul de fișiere de pe computer și lipiți conținutul clipboardului."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"To categorize emails in your Outlook client, you must toggle the setting "
+"\"Categorize emails\" on your <a href=\"%(my-account)s\">profile page</a>. "
+"See more information in <a href=\"#categorize\">the manual</a>."
+msgstr ""
+"Pentru a categoriza e-mailurile în clientul Outlook, trebuie să activați setarea „Categorizați e-mailurile” pe <a href=\"%(my-account)s\">pagina de profil</a>. Mai multe informații găsiți în <a href=\"#categorize\">manual</a>."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"If the setting is already on, future matches will categorize the "
+"corresponding email in your Outlook client. To categorize the previously "
+"matched emails, you must use the \"Categorize\" function on your <a "
+"href=\"%(my-account)s\">profile page</a>."
+msgstr ""
+"Dacă setarea este deja activată, potrivirile viitoare vor categoriza e-mailul corespunzător în clientul Outlook. Pentru a categoriza e-mailurile cu potriviri anterioare, folosiți funcția „Categorizați” de pe <a href=\"%(my-account)s\">pagina de profil</a>."
+
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "distribute results"
+msgstr "eliberați rezultatele"
+
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "Close the window without releasing results."
+msgstr "Închideți fereastra fără a elibera rezultate."
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Scannerjobs"
+msgstr "Joburi de scanare"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+#: reportapp/templates/user.html
+msgid "Name"
+msgstr "Nume"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Source"
+msgstr "Sursă"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "All results"
+msgstr "Toate rezultatele"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Handled results"
+msgstr "Rezultate gestionate"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+#: reportapp/templates/user_statistics_template.html
+msgid "Unhandled results"
+msgstr "Rezultate negestionate"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Do you really want to delete all reports from this scanner?"
+msgstr "Sigur doriți să ștergeți toate rezultatele acestui scaner?"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "The action cannot be reversed"
+msgstr "Acțiunea nu poate fi anulată"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Delete reports from scanner job"
+msgstr "Ștergeți rezultatele jobului de scanare"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "No scanner jobs found."
+msgstr "Nu s-au găsit joburi de scanare."
+
+#: reportapp/templates/user.html
+msgid "Account"
+msgstr "Cont"
+
+#: reportapp/templates/user.html
+msgid "Account information"
+msgstr "Informații despre cont"
+
+#: reportapp/templates/user.html
+msgid "E-mail"
+msgstr "E-mail"
+
+#: reportapp/templates/user.html
+msgid "Manager"
+msgstr "Manager"
+
+#: reportapp/templates/user.html
+msgid "Manager for employees"
+msgstr "Manager pentru angajați"
+
+#: reportapp/templates/user.html
+msgid "Manager for units"
+msgstr "Manager pentru unități"
+
+#: reportapp/templates/user.html
+msgid "DPO for"
+msgstr "DPO pentru"
+
+#: reportapp/templates/user.html
+msgid "Contact Person"
+msgstr "Persoană de contact"
+
+#: reportapp/templates/user.html
+msgid ""
+"By checking this box, users will be presented with your email address for "
+"DPO-related questions."
+msgstr ""
+"Dacă bifați această casetă, adresa dumneavoastră de e-mail va fi afișată utilizatorilor pentru întrebările adresate DPO."
+
+#: reportapp/templates/user.html
+msgid "User Rights"
+msgstr "Drepturile utilizatorului"
+
+#: reportapp/templates/user.html
+msgid "Active"
+msgstr "Activ"
+
+#: reportapp/templates/user.html
+msgid "Yes"
+msgstr "Da"
+
+#: reportapp/templates/user.html
+msgid "Staff"
+msgstr "Membru al personalului"
+
+#: reportapp/templates/user.html
+msgid "Superuser"
+msgstr "Superutilizator"
+
+#: reportapp/templates/user.html
+msgid "Aliases"
+msgstr "Aliasuri"
+
+#: reportapp/templates/user.html
+msgid "Permissions"
+msgstr "Permisiuni"
+
+#: reportapp/templates/user.html
+msgid "Login Information"
+msgstr "Informații de autentificare"
+
+#: reportapp/templates/user.html
+msgid "Change"
+msgstr "Schimbați"
+
+#: reportapp/templates/user.html
+msgid "User since"
+msgstr "Utilizator din"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Statistics for"
+msgstr "Statistici pentru"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Number of matches per week"
+msgstr "Numărul de potriviri pe săptămână"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Week"
+msgstr "Săptămâna"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Unhandled matches at the end of week"
+msgstr "Potriviri negestionate la sfârșitul săptămânii"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "New matches during week"
+msgstr "Potriviri noi în timpul săptămânii"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Matches handled during week"
+msgstr "Potriviri gestionate în timpul săptămânii"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Number of unhandled results per scanner job"
+msgstr "Numărul de rezultate negestionate pe job de scanare"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Delete results from"
+msgstr "Ștergeți rezultatele din"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "You are about to delete all results from the scannerjob"
+msgstr "Sunteți pe cale să ștergeți toate rezultatele jobului de scanare"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "associated with the user"
+msgstr "asociate utilizatorului"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Are you sure? This action cannot be reversed."
+msgstr "Sunteți sigur? Această acțiune nu poate fi anulată."
+
+#: reportapp/templates/user_statistics_template.html
+msgid "There are no unhandled results to show"
+msgstr "Nu există rezultate negestionate de afișat"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Accumulated matches over the past 52 weeks"
+msgstr "Potriviri cumulate în ultimele 52 de săptămâni"
+
+#: reportapp/templates/user_statistics_template.html
+msgid ""
+"Chart of the change in the amount of the user's unhandled matches over the "
+"past year on a weekly basis."
+msgstr ""
+"Graficul evoluției săptămânale a numărului de potriviri negestionate ale utilizatorului în ultimul an."
+
+#: reportapp/templates/user_statistics_template.html
+msgid "False positive percentage:"
+msgstr "Procentul de fals pozitive:"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "No rule"
+msgstr "Nicio regulă"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "File"
+msgstr "Fișier"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 File"
+msgstr "Fișier Microsoft 365"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "MS Teams file"
+msgstr "Fișier MS Teams"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Exchange Mail"
+msgstr "E-mail Exchange"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Exchange Calendar"
+msgstr "Calendar Exchange"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Gmail"
+msgstr "Gmail"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 Mail"
+msgstr "E-mail Microsoft 365"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Web"
+msgstr "Web"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 Calendar"
+msgstr "Calendar Microsoft 365"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "MS SharePoint List"
+msgstr "Listă MS SharePoint"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "SBSYS"
+msgstr "SBSYS"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Unrecognized scan type"
+msgstr "Tip de scanare nerecunoscut"
+
+#: reportapp/utils.py
+msgid "%0D%0A%0D%0A--- Do not alter text below this line! ---%0D%0A"
+msgstr "%0D%0A%0D%0A--- Nu modificați textul de sub această linie! ---%0D%0A"
+
+#: reportapp/utils.py
+msgid ""
+"It appears that the one-time authentication token issued by your "
+"organisation's identity provider has already been used. Please start the log-"
+"in process again."
+msgstr ""
+"Se pare că tokenul de autentificare de unică folosință emis de furnizorul de identitate al organizației dumneavoastră a fost deja folosit. Reluați procesul de autentificare."
+
+#: reportapp/utils.py
+msgid ""
+"Your organisation's identity provider did not send a username for your "
+"account to OSdatascanner."
+msgstr ""
+"Furnizorul de identitate al organizației dumneavoastră nu a trimis către OSdatascanner un nume de utilizator pentru contul dumneavoastră."
+
+#: reportapp/utils.py
+msgid ""
+"Several accounts match the username sent by your organisation's identity "
+"provider."
+msgstr ""
+"Mai multe conturi corespund numelui de utilizator trimis de furnizorul de identitate al organizației dumneavoastră."
+
+#: reportapp/utils.py
+msgid ""
+"No account could be found that matched the username sent by your "
+"organisation's identity provider."
+msgstr ""
+"Nu s-a găsit niciun cont care să corespundă numelui de utilizator trimis de furnizorul de identitate al organizației dumneavoastră."
+
+#: reportapp/views/delete_views.py
+#, python-brace-format
+msgid "Failed to delete {pn}: {e}"
+msgstr "Nu s-a putut șterge {pn}: {e}"
+
+#: reportapp/views/report_views.py
+msgid "The page does not exist"
+msgstr "Pagina nu există"
+
+#: reportapp/views/report_views.py
+msgid "No action required:"
+msgstr "Nu este necesară nicio acțiune:"
+
+#: reportapp/views/report_views.py
+msgid ""
+"A temporary error occurred during the latest check of this result. "
+"OSdatascanner will automatically check this result again as part of the next "
+"scan."
+msgstr ""
+"A apărut o eroare temporară la ultima verificare a acestui rezultat. OSdatascanner va verifica automat din nou acest rezultat la următoarea scanare."
+
+#: reportapp/views/report_views.py
+msgid "You do not have permission to release results."
+msgstr "Nu aveți permisiunea de a elibera rezultate."
+
+#: reportapp/views/report_views.py
+#, python-format
+msgid "%(count)d result has been released."
+msgid_plural "%(count)d results have been released."
+msgstr[0] "%(count)d rezultat a fost eliberat."
+msgstr[1] "%(count)d rezultate au fost eliberate."
+msgstr[2] "%(count)d de rezultate au fost eliberate."
+
+#: reportapp/views/report_views.py
+msgid ""
+"0 results have been released. They may already have been released or deleted."
+msgstr ""
+"Au fost eliberate 0 rezultate. Este posibil să fi fost deja eliberate sau șterse."
+
+#: reportapp/views/report_views.py
+msgid ""
+"The result could not be passed on, as its scanner job has no remediator."
+msgstr ""
+"Rezultatul nu a putut fi transmis, deoarece jobul său de scanare nu are un responsabil cu remedierea."
+
+#: reportapp/views/report_views.py
+msgid "The result has been passed on to a remediator."
+msgstr "Rezultatul a fost transmis unui responsabil cu remedierea."
+
+#: reportapp/views/report_views.py
+msgid "The result could not be returned, as its owner was not found."
+msgstr ""
+"Rezultatul nu a putut fi returnat, deoarece proprietarul său nu a fost găsit."
+
+#: reportapp/views/report_views.py
+msgid "The result has been returned to its owner."
+msgstr "Rezultatul a fost returnat proprietarului."
+
+#: reportapp/views/sbsys_report_views.py
+msgid ""
+"The SBSYS tab is enabled for your organization, but you do not have the "
+"required permission to view it."
+msgstr ""
+"Fila SBSYS este activată pentru organizația dumneavoastră, dar nu aveți permisiunea necesară pentru a o vizualiza."
+
+#: reportapp/views/sbsys_report_views.py
+msgid "The SBSYS tab is not enabled for your organization."
+msgstr "Fila SBSYS nu este activată pentru organizația dumneavoastră."
+
+#: reportapp/views/sbsys_report_views.py
+msgid ""
+"Unexpected error: The system is unable to verify your SBSYS tab access at "
+"this time."
+msgstr ""
+"Eroare neașteptată: sistemul nu vă poate verifica în acest moment accesul la fila SBSYS."
+
+#: reportapp/views/statistics/leader.py
+msgid "First name"
+msgstr "Prenume"
+
+#: reportapp/views/statistics/leader.py
+msgid "Last name"
+msgstr "Nume de familie"
+
+#: reportapp/views/statistics/leader.py
+msgid "Matches"
+msgstr "Potriviri"
+
+#: reportapp/views/statistics/leader.py
+msgid "Withheld matches"
+msgstr "Potriviri reținute"
+
+#: reportapp/views/statistics/leader.py
+#, python-format
+msgid "Results older than %(days)s days"
+msgstr "Rezultate mai vechi de %(days)s zile"
+
+#: reportapp/views/statistics/user.py
+#, python-format
+msgid ""
+"You have deleted all results from %(scannerjob)s associated with %(account)s."
+msgstr ""
+"Ați șters toate rezultatele din %(scannerjob)s asociate cu %(account)s."
+
+#: reportapp/views/statistics/utils.py
+msgid "Jan"
+msgstr "ian"
+
+#: reportapp/views/statistics/utils.py
+msgid "Feb"
+msgstr "feb"
+
+#: reportapp/views/statistics/utils.py
+msgid "Mar"
+msgstr "mar"
+
+#: reportapp/views/statistics/utils.py
+msgid "Apr"
+msgstr "apr"
+
+#: reportapp/views/statistics/utils.py
+msgid "May"
+msgstr "mai"
+
+#: reportapp/views/statistics/utils.py
+msgid "Jun"
+msgstr "iun"
+
+#: reportapp/views/statistics/utils.py
+msgid "Jul"
+msgstr "iul"
+
+#: reportapp/views/statistics/utils.py
+msgid "Aug"
+msgstr "aug"
+
+#: reportapp/views/statistics/utils.py
+msgid "Sep"
+msgstr "sep"
+
+#: reportapp/views/statistics/utils.py
+msgid "Oct"
+msgstr "oct"
+
+#: reportapp/views/statistics/utils.py
+msgid "Nov"
+msgstr "noi"
+
+#: reportapp/views/statistics/utils.py
+msgid "Dec"
+msgstr "dec"
+
+#: reportapp/views/statistics/utils.py
+msgid "handled"
+msgstr "gestionat"
+
+#: reportapp/views/statistics/utils.py
+msgid "unhandled"
+msgstr "negestionat"
+
+#: reportapp/views/statistics/utils.py
+msgid "other source"
+msgstr "Altă sursă"
+
+#: reportapp/views/statistics/utils.py
+msgid "web scan"
+msgstr "scanare web"
+
+#: reportapp/views/statistics/utils.py
+msgid "file scan"
+msgstr "scanare de fișiere"
+
+#: reportapp/views/statistics/utils.py
+msgid "mail scan"
+msgstr "Scanare e-mail"
+
+#: reportapp/views/statistics/utils.py
+msgid "Teams scan"
+msgstr "Scanare Teams"
+
+#: reportapp/views/statistics/utils.py
+msgid "SBSYS scan"
+msgstr "scanare SBSYS"
+
+#: reportapp/views/statistics/utils.py
+msgid "calendar scan"
+msgstr "Scanare calendar"
+
+#: reportapp/views/statistics/utils.py
+msgid "The user does not have an account."
+msgstr "Utilizatorul nu are cont."
+
+#: reportapp/views/statistics/utils.py
+#, python-brace-format
+msgid "An organizational unit with the UUID '{0}' was not found."
+msgstr "Nu s-a găsit nicio unitate organizatorică cu UUID-ul '{0}'."
+
+#: reportapp/views/statistics/utils.py
+msgid "Handled/Unhandled"
+msgstr "Gestionat/Negestionat"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Handled/Unhandled"
+msgstr "Potriviri după Gestionat/Negestionat"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Source Type"
+msgstr "Potriviri după tipul sursei"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Resolution Status"
+msgstr "Potriviri după starea gestionării"
+
+#: reportapp/views/statistics/utils.py
+msgid "Month"
+msgstr "Luna"
+
+#: reportapp/views/statistics/utils.py
+msgid "Unhandled Matches by Month"
+msgstr "Potriviri negestionate pe lună"
+
+#: reportapp/views/statistics/utils.py
+msgid "New Matches by Month"
+msgstr "Potriviri noi pe lună"
+
+#: reportapp/views/user_views.py
+msgid "match category colour"
+msgstr "culoarea categoriei pentru potriviri"
+
+#: reportapp/views/user_views.py
+msgid "false positive category colour"
+msgstr "culoarea categoriei pentru fals pozitive"
+
+#: reportapp/views/user_views.py
+msgid ""
+"Your organization has configured this setting for you, disallowing change."
+msgstr ""
+"Organizația dumneavoastră a configurat această setare pentru dumneavoastră și nu permite modificarea ei."
+
+#: reportapp/views/user_views.py
+msgid "Failed to update your Outlook category settings."
+msgstr "Setările categoriilor Outlook nu au putut fi actualizate."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "%(count)d result could not be deleted: %(reason)s"
+msgid_plural "%(count)d results could not be deleted: %(reason)s"
+msgstr[0] "%(count)d rezultat nu a putut fi șters: %(reason)s"
+msgstr[1] "%(count)d rezultate nu au putut fi șterse: %(reason)s"
+msgstr[2] "%(count)d de rezultate nu au putut fi șterse: %(reason)s"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "%(count)d result could not be deleted"
+msgid_plural "%(count)d results could not be deleted"
+msgstr[0] "%(count)d rezultat nu a putut fi șters"
+msgstr[1] "%(count)d rezultate nu au putut fi șterse"
+msgstr[2] "%(count)d de rezultate nu au putut fi șterse"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid ""
+"Status was changed to \"unhandled\" and the result has been moved to the "
+"\"Results\" tab."
+msgid_plural ""
+"%(count)d results had their status changed to \"unhandled\" and have been "
+"moved to the \"Results\" tab."
+msgstr[0] ""
+"Starea a fost schimbată în „negestionat”, iar rezultatul a fost mutat în fila „Rezultate”."
+msgstr[1] ""
+"La %(count)d rezultate starea a fost schimbată în „negestionat” și au fost mutate în fila „Rezultate”."
+msgstr[2] ""
+"La %(count)d de rezultate starea a fost schimbată în „negestionat” și au fost mutate în fila „Rezultate”."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "Status was changed to \"unhandled\""
+msgid_plural "%(count)d results had their status changed to \"unhandled\""
+msgstr[0] "Starea a fost schimbată în „negestionat”"
+msgstr[1] "La %(count)d rezultate starea a fost schimbată în „negestionat”"
+msgstr[2] "La %(count)d de rezultate starea a fost schimbată în „negestionat”"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "Status was changed to \"%(label)s\""
+msgid_plural "%(count)d results had their status changed to \"%(label)s\""
+msgstr[0] "Starea a fost schimbată în „%(label)s”"
+msgstr[1] "La %(count)d rezultate starea a fost schimbată în „%(label)s”"
+msgstr[2] "La %(count)d de rezultate starea a fost schimbată în „%(label)s”"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid ""
+"The result was marked as \"%(label)s\" and has been moved to the \"Handled\" "
+"tab."
+msgid_plural ""
+"%(count)d results were marked as \"%(label)s\" and have been moved to the "
+"\"Handled\" tab."
+msgstr[0] ""
+"Rezultatul a fost marcat ca „%(label)s” și a fost mutat în fila „Gestionate”."
+msgstr[1] ""
+"%(count)d rezultate au fost marcate ca „%(label)s” și au fost mutate în fila „Gestionate”."
+msgstr[2] ""
+"%(count)d de rezultate au fost marcate ca „%(label)s” și au fost mutate în fila „Gestionate”."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "The result was marked as \"%(label)s\""
+msgid_plural "%(count)d results were marked as \"%(label)s\""
+msgstr[0] "Rezultatul a fost marcat ca „%(label)s”"
+msgstr[1] "%(count)d rezultate au fost marcate ca „%(label)s”"
+msgstr[2] "%(count)d de rezultate au fost marcate ca „%(label)s”"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Too many credentials available"
+msgstr "Prea multe autorizări disponibile"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "No credentials available"
+msgstr "Nicio autorizare disponibilă"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/msgraph_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Function not enabled"
+msgstr "Funcția nu este activată"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Your organization is missing a valid MSGraph grant."
+msgstr "Organizației dumneavoastră îi lipsește o autorizare MSGraph validă."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid ""
+"Unexpected error: More than one MSGraph grant was found for your "
+"organization."
+msgstr ""
+"Eroare neașteptată: s-a găsit mai mult de o autorizare MSGraph pentru organizația dumneavoastră."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Your organization does not allow this operation."
+msgstr "Organizația dumneavoastră nu permite această operațiune."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete email! Code: {status_code}"
+msgstr "E-mailul nu a putut fi șters! Cod: {status_code}"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Couldn't find a calendar event to delete!"
+msgstr "Nu s-a găsit niciun eveniment din calendar de șters!"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete calendar event! Code: {status_code}"
+msgstr "Evenimentul din calendar nu a putut fi șters! Cod: {status_code}"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "You currently have no Outlook reports. Can't create categories!"
+msgstr "Momentan nu aveți rezultate Outlook. Nu se pot crea categorii!"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete file! Code: {status_code}"
+msgstr "Fișierul nu a putut fi șters! Cod: {status_code}"
+
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Target file is not on a Windows network drive"
+msgstr "Fișierul țintă nu se află pe o unitate de rețea Windows"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Theme"
+msgstr "Temă"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Automatic"
+msgstr "Automat"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Light"
+msgstr "Luminos"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Dark"
+msgstr "Întunecat"
+
+#: T34
+msgctxt "menu group"
+msgid "Results"
+msgstr "Rezultate"
+
+#: T34
+msgctxt "menu group"
+msgid "Overview"
+msgstr "Prezentare generală"
+
+#: T34
+msgctxt "menu group"
+msgid "Help"
+msgstr "Ajutor"
+
+#: T34
+msgid "Guide"
+msgstr "Ghid"
+
+#: T34
+msgid "New in the last 7 days"
+msgstr "Noi în ultimele 7 zile"
+
+#: T34
+msgid "Oldest result"
+msgstr "Cel mai vechi rezultat"
+
+#: T34
+#, python-format
+msgid "found %(date)s"
+msgstr "găsit pe %(date)s"
+
+#: T34
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s zi"
+msgstr[1] "%(days)s zile"
+msgstr[2] "%(days)s de zile"

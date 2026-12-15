@@ -1,5 +1,296 @@
 # Changelog
 
+## Unreleased (not yet in an upstream release)
+
+### New in this release
+
+- The Denmark scanning pack (version 1.1.0) adds a rule for Danish bank account numbers: a
+  four-digit reg.nr. and a 6–10-digit account number, reported only when a word such as "konto"
+  or "reg.nr." is close by, since these numbers have no check digit.
+
+- The built-in Danish CPR rule and the SBSYS rules are now built-in scanning packs, "Denmark" and
+  "SBSYS", that come with OSdatascanner. `migrate` installs and updates them, so the rules get
+  updates with each release. They're marked "built in", can be switched on and off per
+  organisation like other packs, and can't be removed.
+  - **Note that**: at the upgrade, the existing rules (from the `rules-cpr-da` and
+    `rules-sbsys` fixtures) are taken over by the packs with the same primary keys, so scanner
+    jobs and organisations keep them. A rule someone changed is left as it is, and the pack's
+    rule is then named "… (Denmark)" or "… (SBSYS)".
+  - **Note that**: Denmark is switched on for every organisation that exists at the upgrade,
+    SBSYS for those that used its rules. Organisations created later switch them on themselves
+    (`initial_setup --load-cpr-rule` and `quickstart_dev` switch Denmark on).
+  - **Note that**: the CPR rule is now read-only, like other pack rules. Migration
+    `0198_scanpack_built_in` adds one field; `BUILT_IN_SCAN_PACKS_AT_MIGRATE = false` turns the
+    install off.
+
+- Scanner jobs can add rules from the scanning packs switched on for their organisation, next to
+  their own rule: whole packs (which follow the pack as new versions add rules) or single rules,
+  from several packs at once. Changes to the choice are audited, and a pack in use can't be
+  switched off or removed.
+  - **Note that**: migration `0197_scanner_pack_rules` adds two empty link tables; existing
+    scanner jobs scan exactly as before.
+- The scanning packs list shows a green or red dot for each pack's status and an on/off switch.
+
+- Scanning packs: detection rules can be installed from a signed file (`django-admin scan_pack install`), switched on per organisation (by its administrators under Rules → Scanning packs, where each pack's page shows what its rules look for, or with `scan_pack enable`) and are recorded in the audit log. 18 country packs come with it, so far holding each country's ID numbers (Sweden, Norway, Finland, Germany, Netherlands, Poland, Czechia, Slovakia, France, Italy, Spain, Lithuania, Croatia, Hungary, Slovenia, Belgium, Bulgaria, Luxembourg), using each country's published check-digit algorithm. New rule type `checked-id`; new setting `SCAN_PACK_PUBLIC_KEYS`. See `docs/scanning-packs.md`.
+
+- Regular expressions in rules (custom regex rules, CPR and passport numbers) now have a time limit per file, `REGEX_TIMEOUT_SECONDS` (60 s) in the engine settings. A pattern that takes longer is stopped and the file is reported as a problem, instead of holding up a matcher. **Upgrade note:** regular-expression rules are now matched with the `regex` library instead of `re`; ordinary patterns behave the same.
+
+- A read-only "Packages" page for superusers in the admin module lists the installed packages (language packs for now), whether each kind is set up, and each package's version, target OSdatascanner version, install time and SHA-256.
+
+- Profile pictures can also come from Active Directory (`thumbnailPhoto`) at the LDAP import, through a Keycloak mapper that exists only while the organisation shows profile pictures. Pictures are read after the import, a page at a time, redrawn as small JPEGs and audited, as for Entra ID. **Upgrade note:** nothing changes until profile pictures are switched on; Keycloak must return the attribute to the admin API (as it already must for `objectSid`).
+
+- With separate database roles, the web role can add to the audit log but not change or delete it; only background processes (retention purge, key rotation) can. `migrate` and `database_roles apply` set this up and `database_roles check` reports it when it's missing. **Upgrade note:** applied at the next `migrate`; nothing changes without database roles.
+
+- Saving an organisation no longer records a false change to its e-mail banner in the audit log.
+
+- Language packs: more languages can be installed from signed pack files with the new `language_pack` command in the admin module, without building a new image. Packs are checked before they are installed (signature against the operator's keys, file list, catalogs, no HTML added by translations) and installing or removing one is audited. See `docs/language-packs.md`. **Upgrade note:** off until `LANGUAGE_PACK_DIR` and `LANGUAGE_PACK_PUBLIC_KEYS` are set in both modules.
+
+- Profile pictures: organisations can switch on "Show profile pictures". The Microsoft Graph import then fetches people's pictures from Entra ID (only new or changed ones), and they are shown in the report module's top bar, on account pages and on the admin person page, with initials as before for people without one. Pictures are redrawn as small JPEGs without metadata, every change is audited, and switching the setting off deletes them. **Upgrade note:** off for every existing organisation. To use it, give the import's app registration the Microsoft Graph application permission `ProfilePhoto.Read.All`; without it the organisation page shows a warning and nothing is fetched.
+
+- Report module permissions can now also come from Active Directory security groups (through Keycloak): members of an AD group that is attached to a role get the role's report module permissions at every LDAP import, and lose them when they leave the group. Only direct members count. **Upgrade note:** if an AD group is already attached to a role that holds report module permissions, its members get those permissions at the first import after upgrading.
+
+- The admin and report modules now have their own cookie names (`osds_admin_sessionid`, `osds_admin_csrftoken`, `osds_report_sessionid`, `osds_report_csrftoken`), so both can run on the same host name without signing in failing with "CSRF token from POST incorrect". **Upgrade note:** users are signed out once after upgrading. Installations that set `SESSION_COOKIE_NAME` themselves keep their own name; check any proxy or firewall rules that refer to the cookie `sessionid`.
+
+- In the "Klar" look, the report module has the menu as a column on the left, and the results lists show how many results there are, how many are new in the last 7 days and how old the oldest is. Each result shows how many matches each rule found, the source, scanner job and date found, and the first match in its context.
+
+- In the "Klar" look, the admin scanner-job list has a scanner-type drop-down instead of tabs, status labels as badges, and "Run", "Edit" and a "More" menu per row. The drop-down can show all scanner types at once, shows how many jobs each type has, and remembers the choice after creating, editing or deleting a job. Long forms number their sections, show an index of them beside the form, and keep the save button in view.
+
+- Pages without a title of their own now show their main heading in the browser tab, e.g. "Scanner jobs | OSdatascanner". In the "Klar" look, the rules and grants lists have labelled buttons and the same add menu as the scanner jobs.
+
+- The audit log in the "Klar" look, and the change history on the person page, show a readable name for each action (e.g. "Role given") with the stored code underneath.
+
+- The top bar, with the organization's logo, and the left menu now always stay in view while a page scrolls, in both modules. The organization setting for this is gone.
+
+- Roles can hold report module permissions. Attach an Entra security group to a role (Organizations → More → Sign in with Microsoft) and its members get the role's report permissions at every import; while an organization uses groups, report permissions can't be given to people directly. A new page lists the report permissions given directly, lets you remove them and creates a matching role. New "Find a person" page shows a person's roles, permissions, settings, where each comes from, and the changes made to them (from the audit log). Upgrading adds one empty table; existing permissions count as given directly.
+
+- The look of the admin and report modules can be chosen per organisation on the organisation
+  page: "Klassisk" (the existing look, default) or "Klar". The setting is sent to the report
+  module; run `django-admin broadcast --update-orgs` after upgrading as usual. (Work in progress:
+  "Klar" does not change the pages yet.)
+
+- Sign-ins, sign-outs and failed sign-ins to the admin module are recorded in the audit log
+  (`auth.login`, `auth.logout`, `auth.login_failed`), whichever way the user signs in. A failed
+  sign-in only names the user if the username exists.
+
+- Each organisation can have its own logo, uploaded on the organisation's edit page. It is shown
+  in the top bar instead of the OSdatascanner logo: in the report module to the organisation's
+  users, and in the admin module when exactly one of the user's organisations has a logo.
+  PNG, JPEG and WebP up to 1 MB are accepted (not SVG); the image is re-encoded as a new PNG
+  (at most 600 × 120 px) and stored in the database, so no media volume is needed. Changes are
+  audited by the image's SHA-256.
+  - **Note that**: the migrations `organizations.0078` (admin) and `organizations.0074`
+    (report) add two empty columns; existing organisations keep the OSdatascanner logo.
+
+- Administrators can sign in to the admin module with Microsoft Entra ID ("Log ind med
+  Microsoft" on the sign-in page), with their permissions given by Entra ID security groups.
+  Administrators set it up per organisation (the key button in the organisation list; the new
+  permission "change admin sign-in", given to "admins" and "superadmins"), but can only hand out
+  permissions they hold themselves: they only see permission groups within their own
+  permissions, a mapping that gives more is read-only to them, and the sign-in settings are
+  locked while any mapping gives more than they have. The setup holds an app
+  registration for signing in, the Graph grant used to look up group membership, and which
+  security groups give which permission groups. A user in several groups gets the
+  permissions of all of them, set again at every sign-in; each group can say whether members
+  of nested groups count. Microsoft 365 groups can't be used, and no group can give access to
+  all clients or make a superuser. Accounts are created at first sign-in and linked by the
+  Entra object ID, never by e-mail. While the user works, their Microsoft token is renewed and
+  their groups checked again every `ADMIN_SSO_REFRESH_SECONDS` (15 minutes), on any page or
+  htmx request: the session ends at once if Microsoft refuses (signed out, disabled, sessions
+  revoked) or the user has left the groups. An idle session ends after
+  `ADMIN_SSO_SESSION_SECONDS` (8 hours). Everything is audited. The password sign-in is
+  unchanged.
+  - **Note that**: the new middleware `organizations.entra_session.EntraSessionMiddleware` is
+    in the default `MIDDLEWARE`. An installation that sets its own `MIDDLEWARE` must add it;
+    without it, "Sign in with Microsoft" is refused.
+  - **Note that**: the migrations `organizations.0081` and `0082` add new, empty tables and
+    give the new permission to the "admins" and "superadmins" groups; nothing changes
+    until a superuser sets it up. The Graph grant needs `User.ReadBasic.All` and
+    `GroupMember.Read.All`. Behind a reverse proxy, `SECURE_PROXY_SSL_HEADER` must be set so
+    the redirect URI starts with `https://`.
+
+- Each organisation can decide how the language of the pages is found for its users (the
+  new "Sprog" button in the organisation list): the user chooses; start with a language and
+  let the user change it; always one language; by organizational unit or imported group; or
+  from the user's language in Entra ID or LDAP (`preferredLanguage`). A user's own choice is
+  now saved with their user. Changes are audited. Note that the upgrade adds the new
+  `LanguagePolicyMiddleware` to `MIDDLEWARE` in both modules' default settings; an
+  installation that sets its own `MIDDLEWARE` must add it after the authentication
+  middleware (a system check warns), or the organisations' settings are not applied. The
+  Entra ID import now reads each user's `preferredLanguage`, and the LDAP import adds a
+  read-only `preferredLanguage` attribute mapper to the user federation in Keycloak.
+
+- The admin and report modules can now offer more than one language. Add languages to
+  `_LANGUAGES` in each module's settings (for example `["en", "English"]`); users then get a
+  language menu in the user menu, and pages follow their browser's language until they choose.
+  The default is still Danish only, so nothing changes until a language is added. Note that
+  the report module now uses `LocaleMiddleware`: an installation that sets its own
+  `MIDDLEWARE` must add `django.middleware.locale.LocaleMiddleware` after the session
+  middleware to get the language menu. See "Languages and translations" in the documentation.
+
+- Pages now tell the browser the language they are in (`<html lang>`), including the report
+  module's sign-in and password pages, which had no language before.
+
+- Missing Danish translations were added (mostly the report module's JavaScript texts, which
+  were shown in English), and a test now checks every translation file.
+
+- A new "Roller" page lets administrators make roles for their own client: a name, the
+  permissions it gives (grouped by area, in Danish) and the client's administrators who sign
+  in with a password. Nobody can put a permission they don't hold into a role, or change,
+  delete or hand out a role that gives more than they have. Roles shared by every client
+  ("admins", "superadmins") are shown but can't be changed there. Sign-in with Microsoft or
+  Active Directory can give a client's own roles, never another client's. Note that the
+  upgrade gives the new permission "Kan administrere roller" to the "admins" and
+  "superadmins" groups; take it away from "admins" in Django's admin pages if only some
+  administrators should manage roles.
+
+- Changes to who may do what in the admin module are now audited, however they're made
+  (including the Django admin pages, the shell and management commands): admin users created,
+  changed (username, e-mail, active, staff, superuser), deleted or given a new password (never
+  the password itself); which client a user administers; roles (permission groups) created,
+  renamed, deleted and the permissions in them; and the roles and permissions given to users.
+
+- Administrators can also sign in with Active Directory through Keycloak ("Log ind med Active
+  Directory"), set up per organisation next to Microsoft sign-in. Keycloak checks the password
+  against AD, using the organisation's existing LDAP federation. Only users that come from the
+  organisation's AD configuration can sign in; they are linked by their AD object GUID. Groups
+  are chosen from the groups the LDAP import reads; only security groups can be chosen and
+  count, and only direct members (Keycloak doesn't keep nested groups). The session is renewed
+  and the groups checked again while the user works, as for Microsoft.
+  - **Note that**: this needs an Active Directory LDAP configuration that imports users into
+    groups. Enabling it creates the client `os2datascanner-admin-sign-in` in the
+    organisation's realm and makes the import's group mapper also copy AD's `groupType` onto
+    the groups (nothing else about the import changes). If browsers reach Keycloak on another
+    address than `KEYCLOAK_BASE_URL`, set the new `KEYCLOAK_PUBLIC_URL`.
+
+- Failed sign-ins with a password are limited per address, in the admin and report modules.
+  After 20 failed sign-ins from one address within 15 minutes, that address is refused for a
+  minute, then twice as long after each further failure, up to 15 minutes. While refused, the
+  password isn't checked, so nothing further is audited. Each block is logged as a warning,
+  counted in the metric `os2datascanner_signin_blocked_total` and, in the admin module,
+  audited as `auth.signin_blocked`. Usernames are never locked. Settings:
+  `SIGNIN_LIMIT_FAILURES` (0 switches it off), `SIGNIN_LIMIT_WINDOW_SECONDS`,
+  `SIGNIN_LIMIT_MAX_BLOCK_SECONDS`, `SIGNIN_LIMIT_EXEMPT_NETWORKS`.
+  - **Note that**: behind a reverse proxy, list it in `AUDIT_TRUSTED_PROXIES` (now also read by
+    the report module). Until then private addresses aren't limited, because every request
+    seems to come from the proxy, and a warning is logged.
+  - **Note that**: the migration `osdatascanner_shared.0001` adds a new, empty table in both
+    modules.
+
+- An organisation can also upload a version of its logo for dark mode, for example with light
+  text. It is shown instead of the logo whenever the dark theme is used, and can only be used
+  together with the logo. Same checks and auditing as the logo.
+  - **Note that**: the migrations `organizations.0080` (admin) and `organizations.0076`
+    (report) add two empty columns; nothing changes for existing organisations.
+
+- The admin and report modules have a dark theme. By default they follow the operating
+  system's light or dark setting; the new "Tema" button in the menu lets each user choose
+  "Automatisk", "Lys" or "Mørk" (stored in the browser). Text keeps WCAG AA contrast in both
+  themes. Charts on the statistics pages don't follow the theme yet.
+
+- The admin module now keeps an audit log of changes to organisations and the people in them:
+  - Imports, roles (manager, DPO, universal DPO), account permissions, organisational units,
+    organisation settings, and import and SSO configuration are recorded with who made the
+    change, when, from which IP address, and the values before and after. Secrets are never
+    recorded.
+  - The log is append-only, also in the database, and each organisation's events form a keyed
+    hash chain. `manage.py audit_verify` detects changed, removed or inserted events.
+  - A new "Revisionslog" page lets users with the new permissions view, filter and export the
+    log (CSV or JSON Lines). Viewing and exporting is recorded too.
+  - Events are also written to the `audit` log, for shipping to a SIEM.
+  - **Note that**: the admin module now requires a secret key for the audit log. Set
+    `AUDIT_HMAC_KEY` (generate it with
+    `python -c "import secrets; print(secrets.token_hex(32))"`) in the admin settings file used
+    by **all** admin containers, or set `AUDIT_HMAC_KEY_FILE` to a path on a persistent volume
+    mounted in all of them. Without it, `migrate` stops with `audit.E001` and nothing is
+    changed. Back the key up: without it, the audit log can't be verified.
+  - **Note that**: after migrating, a baseline of each organisation's units, accounts, positions
+    and roles is recorded in the audit log.
+  - **Note that**: behind a reverse proxy, set `AUDIT_TRUSTED_PROXIES` to record users' real IP
+    addresses.
+
+- The audit log's retention is decided per organisation, with a justification, on a new
+  "Opbevaring" page. Until it has been decided, nothing is removed. A shorter retention only
+  takes effect after 30 days and can be cancelled until then. `manage.py audit_purge` (run daily
+  by `admin_cron`) removes expired events and leaves a signed checkpoint.
+  When the retention is shortened, or a shortening is cancelled, the organisation's notification
+  addresses are emailed.
+
+- The audit key can be rotated: the old key is kept as a retired key, used only to verify the
+  events it signed, and every chain gets an `audit.key_rotated` event signed with the new key,
+  after which the old key can't be used to add or change events. See "Rotating the key" in the
+  audit log documentation and `manage.py audit_rotate_key`.
+
+- The Microsoft Graph import can be limited to chosen Entra groups and name rules, on a new
+  "Grupper og roller fra Entra" page (see the documentation, "Microsoft Graph import"):
+  - Each group has its own settings: members and/or owners of Microsoft 365 groups, whether
+    disabled users are included, and whether owners become leaders.
+  - Leaders and DPOs per unit, and universal DPOs, can come from Entra groups. While Entra
+    decides them, they can't be changed by hand. Public Microsoft 365 groups can't give roles.
+  - A preview shows what the next import would do, including role changes, without changing
+    anything.
+  - Up to 10 notification addresses get a summary when an import finds problems, is stopped, or
+    changes roles.
+  - **Note that**: a new safety guard stops a Microsoft Graph import that would remove more than
+    10 % and at least 3 of the imported accounts, also for existing configurations that import
+    all groups. The limits can be changed per organisation, and an administrator can let the
+    next import through once.
+  - The import makes far fewer Graph requests (managers 20 at a time, larger pages).
+
+### General improvements
+
+- After an update, a normal reload shows the new version: style sheets and scripts get a content
+  fingerprint in their file names (`os2datascanner.projects.shared.caching.FingerprintedStaticFilesStorage`
+  as `STORAGES.staticfiles`), and pages are sent with `Cache-Control: no-store`, which also keeps
+  pages with personal data out of the browser's cache.
+  - **Note that**: an installation that sets `STORAGES.staticfiles` or `MIDDLEWARE` in its own
+    settings keeps its value; add the new storage and
+    `os2datascanner.projects.shared.caching.NoStoredPagesMiddleware` there to get this.
+
+- Table rows in the admin and report modules are lower: 10 px above and below the text instead of
+  32 px, so more rows fit on the screen.
+
+- LDAP/Keycloak and Microsoft Graph imports read the organisation's data once instead of once
+  per user, and each LDAP/Keycloak import uses one Keycloak access token.
+
+- LDAP imports have Keycloak read only the users changed in LDAP since the last import. All
+  users are read on the first import after upgrading, after the LDAP configuration is changed,
+  and when the last full read is `KEYCLOAK_FULL_SYNC_DAYS` (default 7) days old; set it to 0 to
+  always read all users, as before. Users deleted in LDAP are still removed at every import.
+  - **Note that**: OSdatascanner now sets "Remove invalid users during searches" on the LDAP
+    provider in Keycloak explicitly (it is Keycloak's default, and it is what removes users
+    deleted in LDAP). It is applied the next time the LDAP configuration is saved.
+
+- Keycloak requests made during imports now give up after their timeout instead of possibly
+  waiting forever.
+
+- Page headers start at the same height on every admin page, and the organisation list is more
+  compact.
+
+### Bugfixes
+
+- The lists of select fields had select2's white background in the dark theme (rule
+  categories, and the remediator, contact and SMB grant lists on scanner job forms); they now
+  follow the theme. Help texts, select placeholders and the light theme's blue tags are a little
+  darker, to reach 4.5:1 contrast.
+
+- In the dark theme, the chosen items in multi-select fields (such as rule categories) had
+  dark blue text on dark blue and were hard to read; they now use a light text colour.
+- The "back" button on a scanning pack's page goes back to Packages when opened from there,
+  instead of always going to the scanning packs under Rules.
+
+- The report module no longer makes the Microsoft Graph client secret available to page
+  templates.
+
+- A `Retry-After` header with a date no longer makes scans fail; servers can't make a worker
+  wait more than 15 minutes.
+
+- Rule category names (such as "number ID") follow the user's language; they were always shown
+  in the language the admin module started in.
+
+- Fixed the account page accepting any permission ID when granting a permission to an account.
+  Only the permissions shown on the page can be granted, only the account's own permissions can
+  be removed, and invalid IDs no longer cause a server error.
+
 ## Version 3.34.3 15th December 2026
 
 "Yippee-ki-yay ❄️"

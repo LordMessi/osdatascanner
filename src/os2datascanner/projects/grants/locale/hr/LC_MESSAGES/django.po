@@ -1,0 +1,132 @@
+# Croatian translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Croatian\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
+
+#: admin.py
+msgid "(unchanged)"
+msgstr "(nepromijenjeno)"
+
+#: admin.py
+msgid "Invalid file format"
+msgstr "Nevaljan format datoteke"
+
+#: admin.py
+msgid "This field is required."
+msgstr "Ovo je polje obavezno."
+
+#: admin.py
+msgid "Username"
+msgstr "Korisničko ime"
+
+#: admin.py
+msgid "Password"
+msgstr "Lozinka"
+
+#: admin.py models/smbgrant.py
+msgid "Domain"
+msgstr "Domena"
+
+#: apps.py
+msgid "grants"
+msgstr "ovlaštenja"
+
+#: models/googleapigrant.py
+msgid "Service account json"
+msgstr "JSON servisnog računa"
+
+#: models/googleapigrant.py
+msgid "Google Api Grant"
+msgstr "Ovlaštenje Google API"
+
+#: models/googleapigrant.py
+msgid "(no service account)"
+msgstr "(nema servisnog računa)"
+
+#: models/googleapigrant.py
+msgid "A grant using this service account already exists."
+msgstr "Ovlaštenje koje koristi ovaj servisni račun već postoji."
+
+#: models/googleapigrant.py
+msgid "Service account is required"
+msgstr "Servisni račun je obavezan"
+
+#: models/googleapigrant.py
+msgid "Invalid service account"
+msgstr "Nevaljan servisni račun"
+
+#: models/googleapigrant.py
+msgid "Service account must be in JSON format"
+msgstr "Servisni račun mora biti u formatu JSON"
+
+#: models/grant.py
+msgid "UUID"
+msgstr "UUID"
+
+#: models/grant.py
+msgid "Organization"
+msgstr "Organizacija"
+
+#: models/grant.py
+msgid "last updated"
+msgstr "zadnje ažuriranje"
+
+#: models/grant.py
+msgid "Not known"
+msgstr "Nepoznato"
+
+#: models/grant.py
+msgid "username"
+msgstr "korisničko ime"
+
+#: models/grant.py
+msgid "password (encrypted)"
+msgstr "lozinka (šifrirana)"
+
+#: models/grant.py
+msgid "A grant using this username already exists."
+msgstr "Ovlaštenje s ovim korisničkim imenom već postoji."
+
+#: models/graphgrant.py
+msgid "app ID"
+msgstr "ID aplikacije"
+
+#: models/graphgrant.py
+msgid "tenant ID"
+msgstr "ID zakupca"
+
+#: models/graphgrant.py
+msgid "expiry date"
+msgstr "datum isteka"
+
+#: models/graphgrant.py
+msgid "client secret"
+msgstr "tajna klijenta"
+
+#: models/graphgrant.py
+msgid "contacts"
+msgstr "kontakti"
+
+#: models/graphgrant.py
+msgid "last email date"
+msgstr "datum posljednje e-pošte"
+
+#: models/graphgrant.py
+msgid "A grant for this tenant already exists."
+msgstr "Ovlaštenje za ovog zakupca već postoji."
+
+#: models/smbgrant.py
+msgid "A grant using this username and domain already exists."
+msgstr "Ovlaštenje s ovim korisničkim imenom i domenom već postoji."

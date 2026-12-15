@@ -1,0 +1,132 @@
+# Dutch translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: admin.py
+msgid "(unchanged)"
+msgstr "(ongewijzigd)"
+
+#: admin.py
+msgid "Invalid file format"
+msgstr "Ongeldige bestandsindeling"
+
+#: admin.py
+msgid "This field is required."
+msgstr "Dit veld is verplicht."
+
+#: admin.py
+msgid "Username"
+msgstr "Gebruikersnaam"
+
+#: admin.py
+msgid "Password"
+msgstr "Wachtwoord"
+
+#: admin.py models/smbgrant.py
+msgid "Domain"
+msgstr "Domein"
+
+#: apps.py
+msgid "grants"
+msgstr "machtigingen"
+
+#: models/googleapigrant.py
+msgid "Service account json"
+msgstr "JSON van het serviceaccount"
+
+#: models/googleapigrant.py
+msgid "Google Api Grant"
+msgstr "Google API-machtiging"
+
+#: models/googleapigrant.py
+msgid "(no service account)"
+msgstr "(geen serviceaccount)"
+
+#: models/googleapigrant.py
+msgid "A grant using this service account already exists."
+msgstr "Er bestaat al een machtiging die dit serviceaccount gebruikt."
+
+#: models/googleapigrant.py
+msgid "Service account is required"
+msgstr "Een serviceaccount is verplicht"
+
+#: models/googleapigrant.py
+msgid "Invalid service account"
+msgstr "Ongeldig serviceaccount"
+
+#: models/googleapigrant.py
+msgid "Service account must be in JSON format"
+msgstr "Het serviceaccount moet in JSON-indeling zijn"
+
+#: models/grant.py
+msgid "UUID"
+msgstr "UUID"
+
+#: models/grant.py
+msgid "Organization"
+msgstr "Organisatie"
+
+#: models/grant.py
+msgid "last updated"
+msgstr "laatst bijgewerkt"
+
+#: models/grant.py
+msgid "Not known"
+msgstr "Onbekend"
+
+#: models/grant.py
+msgid "username"
+msgstr "gebruikersnaam"
+
+#: models/grant.py
+msgid "password (encrypted)"
+msgstr "wachtwoord (versleuteld)"
+
+#: models/grant.py
+msgid "A grant using this username already exists."
+msgstr "Er bestaat al een machtiging met deze gebruikersnaam."
+
+#: models/graphgrant.py
+msgid "app ID"
+msgstr "app-ID"
+
+#: models/graphgrant.py
+msgid "tenant ID"
+msgstr "tenant-ID"
+
+#: models/graphgrant.py
+msgid "expiry date"
+msgstr "vervaldatum"
+
+#: models/graphgrant.py
+msgid "client secret"
+msgstr "clientgeheim"
+
+#: models/graphgrant.py
+msgid "contacts"
+msgstr "contactpersonen"
+
+#: models/graphgrant.py
+msgid "last email date"
+msgstr "datum van laatste e-mail"
+
+#: models/graphgrant.py
+msgid "A grant for this tenant already exists."
+msgstr "Er bestaat al een machtiging voor deze tenant."
+
+#: models/smbgrant.py
+msgid "A grant using this username and domain already exists."
+msgstr "Er bestaat al een machtiging met deze gebruikersnaam en dit domein."

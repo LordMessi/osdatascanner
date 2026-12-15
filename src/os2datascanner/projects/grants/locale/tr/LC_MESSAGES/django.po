@@ -1,0 +1,132 @@
+# Turkish translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: admin.py
+msgid "(unchanged)"
+msgstr "(değiştirilmedi)"
+
+#: admin.py
+msgid "Invalid file format"
+msgstr "Geçersiz dosya biçimi"
+
+#: admin.py
+msgid "This field is required."
+msgstr "Bu alan zorunludur."
+
+#: admin.py
+msgid "Username"
+msgstr "Kullanıcı adı"
+
+#: admin.py
+msgid "Password"
+msgstr "Parola"
+
+#: admin.py models/smbgrant.py
+msgid "Domain"
+msgstr "Etki alanı"
+
+#: apps.py
+msgid "grants"
+msgstr "yetkiler"
+
+#: models/googleapigrant.py
+msgid "Service account json"
+msgstr "Hizmet hesabı JSON'u"
+
+#: models/googleapigrant.py
+msgid "Google Api Grant"
+msgstr "Google API yetkisi"
+
+#: models/googleapigrant.py
+msgid "(no service account)"
+msgstr "(hizmet hesabı yok)"
+
+#: models/googleapigrant.py
+msgid "A grant using this service account already exists."
+msgstr "Bu hizmet hesabını kullanan bir yetki zaten var."
+
+#: models/googleapigrant.py
+msgid "Service account is required"
+msgstr "Hizmet hesabı gereklidir"
+
+#: models/googleapigrant.py
+msgid "Invalid service account"
+msgstr "Geçersiz hizmet hesabı"
+
+#: models/googleapigrant.py
+msgid "Service account must be in JSON format"
+msgstr "Hizmet hesabı JSON biçiminde olmalıdır"
+
+#: models/grant.py
+msgid "UUID"
+msgstr "UUID"
+
+#: models/grant.py
+msgid "Organization"
+msgstr "Kuruluş"
+
+#: models/grant.py
+msgid "last updated"
+msgstr "son güncelleme"
+
+#: models/grant.py
+msgid "Not known"
+msgstr "Bilinmiyor"
+
+#: models/grant.py
+msgid "username"
+msgstr "kullanıcı adı"
+
+#: models/grant.py
+msgid "password (encrypted)"
+msgstr "parola (şifrelenmiş)"
+
+#: models/grant.py
+msgid "A grant using this username already exists."
+msgstr "Bu kullanıcı adını kullanan bir yetki zaten var."
+
+#: models/graphgrant.py
+msgid "app ID"
+msgstr "uygulama kimliği"
+
+#: models/graphgrant.py
+msgid "tenant ID"
+msgstr "kiracı kimliği"
+
+#: models/graphgrant.py
+msgid "expiry date"
+msgstr "son kullanma tarihi"
+
+#: models/graphgrant.py
+msgid "client secret"
+msgstr "istemci gizli anahtarı"
+
+#: models/graphgrant.py
+msgid "contacts"
+msgstr "kişiler"
+
+#: models/graphgrant.py
+msgid "last email date"
+msgstr "son e-posta tarihi"
+
+#: models/graphgrant.py
+msgid "A grant for this tenant already exists."
+msgstr "Bu kiracı için bir yetki zaten var."
+
+#: models/smbgrant.py
+msgid "A grant using this username and domain already exists."
+msgstr "Bu kullanıcı adını ve etki alanını kullanan bir yetki zaten var."

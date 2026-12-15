@@ -1,0 +1,609 @@
+# Greek translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Greek\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: dist/js/charts/analysis/analysisBarCharts.js
+#: dist/js/charts/analysis/analysisChartWrapper.js
+#: js/charts/analysis/analysisBarCharts.js
+#: js/charts/analysis/analysisChartWrapper.js
+msgid "Number of files"
+msgstr "Αριθμός αρχείων"
+
+#: dist/js/charts/analysis/analysisBarCharts.js
+#: dist/js/charts/analysis/analysisPieCharts.js
+#: js/charts/analysis/analysisBarCharts.js
+#: js/charts/analysis/analysisPieCharts.js
+msgid "file"
+msgstr "αρχείο"
+
+#: dist/js/charts/analysis/analysisBarCharts.js
+#: dist/js/charts/analysis/analysisPieCharts.js
+#: js/charts/analysis/analysisBarCharts.js
+#: js/charts/analysis/analysisPieCharts.js
+msgid "files"
+msgstr "αρχεία"
+
+#: dist/js/charts/analysis/analysisChartWrapper.js
+#: js/charts/analysis/analysisChartWrapper.js
+msgid "Storage space"
+msgstr "Χώρος αποθήκευσης"
+
+#: dist/js/charts/chartPlugins.js js/charts/chartPlugins.js
+msgid "No data available"
+msgstr "Δεν υπάρχουν διαθέσιμα δεδομένα"
+
+#: dist/js/charts/doughnutCharts.js dist/js/charts/pieCharts.js
+#: js/charts/doughnutCharts.js js/charts/pieCharts.js
+msgid "No data"
+msgstr "Χωρίς δεδομένα"
+
+#: dist/js/forms/clearUploadedFile.js js/forms/clearUploadedFile.js
+msgid "No file chosen"
+msgstr "Δεν επιλέχθηκε αρχείο"
+
+#: dist/js/forms/select2.js js/forms/select2.js
+msgid "Search..."
+msgstr "Αναζήτηση..."
+
+#: dist/js/forms/select2.js js/forms/select2.js
+msgid "Type here to start searching in the available options for this setting."
+msgstr ""
+"Πληκτρολογήστε εδώ για να αναζητήσετε στις διαθέσιμες επιλογές αυτής της ρύθμισης."
+
+#: dist/js/forms/select2.js js/forms/select2.js
+msgid "Click here to remove this selection."
+msgstr "Κάντε κλικ εδώ για να αφαιρέσετε αυτήν την επιλογή."
+
+#: dist/js/ldap/ldapSync.js js/ldap/ldapSync.js
+msgid "Pending..."
+msgstr "Σε αναμονή..."
+
+#: dist/js/ldap/ldapSync.js js/ldap/ldapSync.js
+msgid "Synchronization succeeded"
+msgstr "Ο συγχρονισμός ολοκληρώθηκε"
+
+#: dist/js/ldap/ldapSync.js js/ldap/ldapSync.js
+msgid "Synchronization failed"
+msgstr "Ο συγχρονισμός απέτυχε"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "including"
+msgstr "συμπεριλαμβάνοντας"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "excluding"
+msgstr "εξαιρώντας"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Frequency"
+msgstr "Συχνότητα"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "On the"
+msgstr "Στις"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Each"
+msgstr "Κάθε"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Every"
+msgstr "Ανά"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Until"
+msgstr "Έως"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Occurs %(number)s time"
+msgstr "Συμβαίνει %(number)s φορά"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Occurs %(number)s times"
+msgstr "Συμβαίνει %(number)s φορές"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Date"
+msgstr "Ημερομηνία"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Time"
+msgstr "Φορά"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Repeat until"
+msgstr "Επανάληψη έως"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Exclude these occurences"
+msgstr "Εξαίρεση αυτών των επαναλήψεων"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Exclude this date"
+msgstr "Εξαίρεση αυτής της ημερομηνίας"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Add interval"
+msgstr "Προσθήκη διαστήματος"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Add date"
+msgstr "Προσθήκη ημερομηνίας"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Calendar"
+msgstr "Ημερολόγιο"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "th"
+msgstr "η"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "st"
+msgstr "η"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "nd"
+msgstr "η"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "rd"
+msgstr "η"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "midnight"
+msgstr "μεσάνυχτα"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "noon"
+msgstr "μεσημέρι"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "on the %(items)s"
+msgstr "στις %(items)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "every %(number)s %(freq)s"
+msgstr "κάθε %(number)s %(freq)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "each %(items)s"
+msgstr "κάθε %(items)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "occuring %(number)s time"
+msgstr "που συμβαίνει %(number)s φορά"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "occuring %(number)s times"
+msgstr "που συμβαίνει %(number)s φορές"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "until %(date)s"
+msgstr "έως %(date)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "year"
+msgstr "έτος"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "month"
+msgstr "μήνας"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "week"
+msgstr "εβδομάδα"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "day"
+msgstr "ημέρα"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "hour"
+msgstr "ώρα"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "minute"
+msgstr "λεπτό"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "second"
+msgstr "δευτερόλεπτο"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "years"
+msgstr "έτη"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "months"
+msgstr "μήνες"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "weeks"
+msgstr "εβδομάδες"
+
+#: dist/js/recurrence_widget/recurrence.js
+#: dist/js/scannerjob/statusTimelines.js js/recurrence_widget/recurrence.js
+#: js/scannerjob/statusTimelines.js
+msgid "days"
+msgstr "ημέρες"
+
+#: dist/js/recurrence_widget/recurrence.js
+#: dist/js/scannerjob/statusTimelines.js js/recurrence_widget/recurrence.js
+#: js/scannerjob/statusTimelines.js
+msgid "hours"
+msgstr "ώρες"
+
+#: dist/js/recurrence_widget/recurrence.js
+#: dist/js/scannerjob/statusTimelines.js js/recurrence_widget/recurrence.js
+#: js/scannerjob/statusTimelines.js
+msgid "minutes"
+msgstr "λεπτά"
+
+#: dist/js/recurrence_widget/recurrence.js
+#: dist/js/scannerjob/statusTimelines.js js/recurrence_widget/recurrence.js
+#: js/scannerjob/statusTimelines.js
+msgid "seconds"
+msgstr "δευτερόλεπτα"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "annually"
+msgstr "ετησίως"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "monthly"
+msgstr "μηνιαίως"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "weekly"
+msgstr "εβδομαδιαίως"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "daily"
+msgstr "καθημερινά"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "hourly"
+msgstr "κάθε ώρα"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "minutely"
+msgstr "κάθε λεπτό"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "secondly"
+msgstr "κάθε δευτερόλεπτο"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Monday"
+msgstr "Δευτέρα"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Tuesday"
+msgstr "Τρίτη"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Wednesday"
+msgstr "Τετάρτη"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Thursday"
+msgstr "Πέμπτη"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Friday"
+msgstr "Παρασκευή"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Saturday"
+msgstr "Σάββατο"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Sunday"
+msgstr "Κυριακή"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Mon"
+msgstr "Δευ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Tue"
+msgstr "Τρι"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Wed"
+msgstr "Τετ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Thu"
+msgstr "Πεμ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Fri"
+msgstr "Παρ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Sat"
+msgstr "Σαβ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Sun"
+msgstr "Κυρ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgctxt "Monday abbr."
+msgid "M"
+msgstr "Δ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgctxt "Tuesday abbr."
+msgid "T"
+msgstr "Τ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgctxt "Wednesday abbr."
+msgid "W"
+msgstr "Τ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgctxt "Thursday abbr."
+msgid "T"
+msgstr "Π"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgctxt "Friday abbr."
+msgid "F"
+msgstr "Π"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgctxt "Saturday abbr."
+msgid "S"
+msgstr "Σ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgctxt "Sunday abbr."
+msgid "S"
+msgstr "Κ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "first %(weekday)s"
+msgstr "πρώτη %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "second %(weekday)s"
+msgstr "δεύτερη %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "third %(weekday)s"
+msgstr "τρίτη %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "last %(weekday)s"
+msgstr "τελευταία %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "second last %(weekday)s"
+msgstr "προτελευταία %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "third last %(weekday)s"
+msgstr "τρίτη από το τέλος %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "1st %(weekday)s"
+msgstr "1η %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "2nd %(weekday)s"
+msgstr "2η %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "3rd %(weekday)s"
+msgstr "3η %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "2nd last %(weekday)s"
+msgstr "2η από το τέλος %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "3rd last %(weekday)s"
+msgstr "3η από το τέλος %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "January"
+msgstr "Ιανουάριος"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "February"
+msgstr "Φεβρουάριος"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "March"
+msgstr "Μάρτιος"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "April"
+msgstr "Απρίλιος"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "May"
+msgstr "Μάιος"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "June"
+msgstr "Ιούνιος"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "July"
+msgstr "Ιούλιος"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "August"
+msgstr "Αύγουστος"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "September"
+msgstr "Σεπτέμβριος"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "October"
+msgstr "Οκτώβριος"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "November"
+msgstr "Νοέμβριος"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "December"
+msgstr "Δεκέμβριος"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Jan"
+msgstr "Ιαν"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Feb"
+msgstr "Φεβ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Mar"
+msgstr "Μαρ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Apr"
+msgstr "Απρ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Jun"
+msgstr "Ιουν"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Jul"
+msgstr "Ιουλ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Aug"
+msgstr "Αυγ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Sep"
+msgstr "Σεπ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Oct"
+msgstr "Οκτ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Nov"
+msgstr "Νοε"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Dec"
+msgstr "Δεκ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Jan."
+msgstr "Ιαν."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Feb."
+msgstr "Φεβ."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Aug."
+msgstr "Αύγ."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Sept."
+msgstr "Σεπτ."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Oct."
+msgstr "Οκτ."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Nov."
+msgstr "Νοέ."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Dec."
+msgstr "Δεκ."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "a.m."
+msgstr "π.μ."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "p.m."
+msgstr "μ.μ."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "AM"
+msgstr "ΠΜ"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "PM"
+msgstr "ΜΜ"
+
+#: dist/js/scannerjob/dropdowntree.js js/scannerjob/dropdowntree.js
+msgid "Select one or more organizational units"
+msgstr "Επιλέξτε μία ή περισσότερες οργανωτικές μονάδες"
+
+#: dist/js/scannerjob/dropdowntree.js js/scannerjob/dropdowntree.js
+msgid "Clear all selected units"
+msgstr "Απαλοιφή όλων των επιλεγμένων μονάδων"
+
+#: dist/js/scannerjob/dropdowntree.js js/scannerjob/dropdowntree.js
+msgid "Clear selected"
+msgstr "Απαλοιφή επιλογής"
+
+#: dist/js/scannerjob/statusTimelines.js js/scannerjob/statusTimelines.js
+msgid "%(unit)s since start of scan"
+msgstr "%(unit)s από την έναρξη της σάρωσης"
+
+#: dist/js/scannerjob/statusTimelines.js js/scannerjob/statusTimelines.js
+msgid "% scanned"
+msgstr "% σαρώθηκε"
+
+#: dist/js/tables/tableBehavior.js js/tables/tableBehavior.js
+msgid "Copied to clipboard"
+msgstr "Αντιγράφηκε στο πρόχειρο"
+
+#: dist/js/tables/tableBehavior.js js/tables/tableBehavior.js
+msgid "Failed to copy to clipboard"
+msgstr "Αποτυχία αντιγραφής στο πρόχειρο"

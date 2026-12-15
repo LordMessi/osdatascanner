@@ -1,0 +1,2796 @@
+# Greek translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Greek\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: organizations/models/account.py
+msgid "Completed"
+msgstr "Ολοκληρώθηκε"
+
+#: organizations/models/account.py
+msgid "Accepted"
+msgstr "Αποδεκτό"
+
+#: organizations/models/account.py
+msgid "Not accepted"
+msgstr "Μη αποδεκτό"
+
+#: organizations/models/account.py
+msgid "User"
+msgstr "Χρήστης"
+
+#: organizations/models/account.py
+msgid "Last handle"
+msgstr "Τελευταία διεκπεραίωση"
+
+#: organizations/models/account.py
+msgid "image"
+msgstr "εικόνα"
+
+#: organizations/models/account.py
+msgid "Contact person"
+msgstr "Υπεύθυνος επικοινωνίας"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Created {created_category_count} categories!"
+msgstr "Δημιουργήθηκαν {created_category_count} κατηγορίες!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Successfully categorized {categorized_count} emails!"
+msgstr "Κατηγοριοποιήθηκαν επιτυχώς {categorized_count} μηνύματα email!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Updated {updated_category_count} categories!"
+msgstr "Ενημερώθηκαν {updated_category_count} κατηγορίες!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Deleted {deleted_category_count} categories!"
+msgstr "Διαγράφηκαν {deleted_category_count} κατηγορίες!"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize emails"
+msgstr "Κατηγοριοποίηση μηνυμάτων email"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Red"
+msgstr "Κόκκινο"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Orange"
+msgstr "Πορτοκαλί"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Brown"
+msgstr "Καφέ"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Yellow"
+msgstr "Κίτρινο"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Green"
+msgstr "Πράσινο"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Teal"
+msgstr "Γαλαζοπράσινο"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Olive"
+msgstr "Λαδί"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Blue"
+msgstr "Μπλε"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Purple"
+msgstr "Μωβ"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Cranberry"
+msgstr "Κράνμπερι"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Steel"
+msgstr "Ατσαλί"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Steel"
+msgstr "Σκούρο ατσαλί"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Gray"
+msgstr "Γκρι"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Gray"
+msgstr "Σκούρο γκρι"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Black"
+msgstr "Μαύρο"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Red"
+msgstr "Σκούρο κόκκινο"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Orange"
+msgstr "Σκούρο πορτοκαλί"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Brown"
+msgstr "Σκούρο καφέ"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Yellow"
+msgstr "Σκούρο κίτρινο"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Green"
+msgstr "Σκούρο πράσινο"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Teal"
+msgstr "Σκούρο γαλαζοπράσινο"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Olive"
+msgstr "Σκούρο λαδί"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Blue"
+msgstr "Σκούρο μπλε"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Purple"
+msgstr "Σκούρο μωβ"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Cranberry"
+msgstr "Σκούρο κράνμπερι"
+
+#: organizations/models/account_outlook_setting.py
+msgid "account Outlook setting"
+msgstr "ρύθμιση Outlook λογαριασμού"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category UUID"
+msgstr "UUID κατηγορίας"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category name"
+msgstr "όνομα κατηγορίας"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category colour"
+msgstr "χρώμα κατηγορίας"
+
+#: organizations/models/account_outlook_setting.py
+msgid "match"
+msgstr "εύρημα"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "false positive"
+msgstr "ψευδώς θετικό"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/report_table/table.html
+msgid "name"
+msgstr "όνομα"
+
+#: organizations/models/aliases.py
+msgid "user"
+msgstr "χρήστης"
+
+#: organizations/models/aliases.py
+msgid "account"
+msgstr "λογαριασμός"
+
+#: organizations/models/organization.py
+msgid "Keycloak realm id"
+msgstr "αναγνωριστικό realm Keycloak"
+
+#: organizations/models/organization.py
+msgid "single sign-on enabled"
+msgstr "ενιαία σύνδεση ενεργοποιημένη"
+
+#: reportapp/admin.py
+#, python-brace-format
+msgid "{count} JSON messages imported."
+msgstr "Εισήχθησαν {count} μηνύματα JSON."
+
+#: reportapp/admin.py
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "case number"
+msgstr "αριθμός υπόθεσης"
+
+#: reportapp/admin.py
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "case title"
+msgstr "τίτλος υπόθεσης"
+
+#: reportapp/admin.py
+msgid "documents"
+msgstr "έγγραφα"
+
+#: reportapp/admin.py
+msgid "Personal info"
+msgstr "Προσωπικές πληροφορίες"
+
+#: reportapp/admin.py
+msgid "Important dates"
+msgstr "Σημαντικές ημερομηνίες"
+
+#: reportapp/models/documentreport.py
+msgid "Alias relation"
+msgstr "Σχέση ψευδωνύμου"
+
+#: reportapp/models/documentreport.py
+msgid "scan time"
+msgstr "χρόνος σάρωσης"
+
+#: reportapp/models/documentreport.py
+msgid "created timestamp"
+msgstr "χρονοσφραγίδα δημιουργίας"
+
+#: reportapp/models/documentreport.py
+msgid "time last opened"
+msgstr "χρόνος τελευταίου ανοίγματος"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/report_table/table.html
+msgid "path"
+msgstr "διαδρομή"
+
+#: reportapp/models/documentreport.py
+msgid "sort key"
+msgstr "κλειδί ταξινόμησης"
+
+#: reportapp/models/documentreport.py
+msgid "source type"
+msgstr "τύπος πηγής"
+
+#: reportapp/models/documentreport.py
+msgid "probability"
+msgstr "πιθανότητα"
+
+#: reportapp/models/documentreport.py
+msgid "No access (reported by owner)"
+msgstr "Χωρίς πρόσβαση (αναφέρθηκε από τον κάτοχο)"
+
+#: reportapp/models/documentreport.py
+msgid "No access (detected automatically)"
+msgstr "Χωρίς πρόσβαση (εντοπίστηκε αυτόματα)"
+
+#: reportapp/models/documentreport.py
+msgid "Returned to owner"
+msgstr "Επιστράφηκε στον κάτοχο"
+
+#: reportapp/models/documentreport.py
+msgid "owner status"
+msgstr "κατάσταση κατόχου"
+
+#: reportapp/models/documentreport.py
+msgid "owner status time"
+msgstr "χρόνος κατάστασης κατόχου"
+
+#: reportapp/models/documentreport.py
+msgid "Other"
+msgstr "Άλλο"
+
+#: reportapp/models/documentreport.py
+msgid "Edited"
+msgstr "Επεξεργάστηκε"
+
+#: reportapp/models/documentreport.py
+msgid "Journalized and deleted"
+msgstr "Πρωτοκολλήθηκε και διαγράφηκε"
+
+#: reportapp/models/documentreport.py
+msgid "Deleted"
+msgstr "Διαγράφηκε"
+
+#: reportapp/models/documentreport.py
+msgid "False positive"
+msgstr "Ψευδώς θετικό"
+
+#: reportapp/models/documentreport.py
+msgid "No longer relevant"
+msgstr "Δεν είναι πλέον σχετικό"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/manual.html
+msgid "Handled"
+msgstr "Διεκπεραιώθηκε"
+
+#: reportapp/models/documentreport.py
+msgid "number of matches"
+msgstr "αριθμός ευρημάτων"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "resolution status"
+msgstr "κατάσταση διεκπεραίωσης"
+
+#: reportapp/models/documentreport.py
+msgid "resolution time"
+msgstr "χρόνος διεκπεραίωσης"
+
+#: reportapp/models/documentreport.py
+msgid "justification"
+msgstr "Αιτιολόγηση"
+
+#: reportapp/models/documentreport.py
+msgid "document reports"
+msgstr "αναφορές εγγράφων"
+
+#: reportapp/models/leader_statistic_snapshot.py
+msgid "organization"
+msgstr "οργανισμός"
+
+#: reportapp/models/leader_statistic_snapshot.py
+msgid "created at"
+msgstr "δημιουργήθηκε στις"
+
+#: reportapp/templates/400.html
+msgid "Bad Request"
+msgstr "Εσφαλμένο αίτημα"
+
+#: reportapp/templates/400.html
+msgid "Something went wrong!"
+msgstr "Κάτι πήγε στραβά!"
+
+#: reportapp/templates/400.html
+msgid ""
+"Something went wrong while trying to access this page. Please click the "
+"button to refresh the page correctly."
+msgstr ""
+"Κάτι πήγε στραβά κατά την πρόσβαση σε αυτήν τη σελίδα. Κάντε κλικ στο κουμπί για να ανανεώσετε σωστά τη σελίδα."
+
+#: reportapp/templates/400.html
+msgid "Refresh"
+msgstr "Ανανέωση"
+
+#: reportapp/templates/403.html reportapp/templates/404.html
+msgid "Page not found"
+msgstr "Η σελίδα δεν βρέθηκε"
+
+#: reportapp/templates/403.html
+msgid "You need permission to perform this action"
+msgstr "Χρειάζεστε δικαίωμα για να εκτελέσετε αυτήν την ενέργεια"
+
+#: reportapp/templates/403.html
+msgid ""
+"You lack the required permission to perform this action. Please contact us "
+"if you think this is an error."
+msgstr ""
+"Δεν έχετε το απαιτούμενο δικαίωμα για να εκτελέσετε αυτήν την ενέργεια. Επικοινωνήστε μαζί μας αν πιστεύετε ότι πρόκειται για σφάλμα."
+
+#: reportapp/templates/404.html
+msgid "The page could not be found"
+msgstr "Δεν ήταν δυνατή η εύρεση της σελίδας"
+
+#: reportapp/templates/404.html
+msgid "Unfortunately, we could not find the page"
+msgstr "Δυστυχώς, δεν βρήκαμε τη σελίδα"
+
+#: reportapp/templates/404.html
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "Go to the front page"
+msgstr "Μετάβαση στην αρχική σελίδα"
+
+#: reportapp/templates/500.html
+#: reportapp/templates/django_saml2_auth/error.html
+msgid "Server error"
+msgstr "Σφάλμα διακομιστή"
+
+#: reportapp/templates/500.html
+msgid "It looks like something went wrong"
+msgstr "Φαίνεται ότι κάτι πήγε στραβά"
+
+#: reportapp/templates/500.html
+msgid ""
+"Unfortunately, we can't process your request at the moment. If the problem "
+"persists, you're more than welcome to contact us."
+msgstr ""
+"Δυστυχώς, δεν μπορούμε να επεξεργαστούμε το αίτημά σας αυτή τη στιγμή. Αν το πρόβλημα παραμένει, μπορείτε να επικοινωνήσετε μαζί μας."
+
+#: reportapp/templates/500.html
+msgid "In the meantime, you may attempt to refresh the page or"
+msgstr "Στο μεταξύ, μπορείτε να δοκιμάσετε να ανανεώσετε τη σελίδα ή"
+
+#: reportapp/templates/500.html
+msgid "go to the front page"
+msgstr "να μεταβείτε στην αρχική σελίδα"
+
+#: reportapp/templates/admin/documentreport_import.html
+msgid "One or more JSON objects (or lists of JSON objects)"
+msgstr "Ένα ή περισσότερα αντικείμενα JSON (ή λίστες αντικειμένων JSON)"
+
+#: reportapp/templates/admin/documentreport_import.html
+#: reportapp/templates/user.html
+msgid "Organization"
+msgstr "Οργανισμός"
+
+#: reportapp/templates/admin/documentreport_import.html
+msgid "Import"
+msgstr "Εισαγωγή"
+
+#: reportapp/templates/components/common/base.html
+msgid ""
+"<strong>We're sorry but <em>OSDatascanner</em> doesn't work properly without "
+"JavaScript enabled. Please enable it to continue.</strong>"
+msgstr ""
+"<strong>Λυπούμαστε, αλλά το <em>OSdatascanner</em> δεν λειτουργεί σωστά χωρίς ενεργοποιημένη JavaScript. Ενεργοποιήστε την για να συνεχίσετε.</strong>"
+
+#: reportapp/templates/components/common/base.html
+msgid "OSdatascanner version"
+msgstr "Έκδοση OSdatascanner"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Are you experiencing issues with OSdatascanner, and have no luck resolving "
+"it by consulting the manual or FAQ? You can contact Magenta ApS by clicking "
+"this button."
+msgstr ""
+"Αντιμετωπίζετε προβλήματα με το OSdatascanner και δεν καταφέρατε να τα επιλύσετε μέσω του εγχειριδίου ή των συχνών ερωτήσεων; Μπορείτε να επικοινωνήσετε με τη Magenta ApS κάνοντας κλικ σε αυτό το κουμπί."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact Magenta"
+msgstr "Επικοινωνία με τη Magenta"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Do you have a question about some of your matches or which actions you "
+"should take to handle them? You can contact one of your DPOs by clicking "
+"this button."
+msgstr ""
+"Έχετε απορία σχετικά με κάποια από τα ευρήματά σας ή με τις ενέργειες που πρέπει να κάνετε για να τα διεκπεραιώσετε; Μπορείτε να επικοινωνήσετε με έναν από τους ΥΠΔ σας κάνοντας κλικ σε αυτό το κουμπί."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact DPO"
+msgstr "Επικοινωνία με ΥΠΔ"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Question about OSdatascanner"
+msgstr "Ερώτηση σχετικά με το OSdatascanner"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact"
+msgstr "Επικοινωνία"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Issue with OSdatascanner"
+msgstr "Πρόβλημα με το OSdatascanner"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Are you experiencing issues with OSdatascanner, and have no luck resolving "
+"it by consulting the manual or FAQ? You can contact your IT department by "
+"clicking this button."
+msgstr ""
+"Αντιμετωπίζετε προβλήματα με το OSdatascanner και δεν καταφέρατε να τα επιλύσετε μέσω του εγχειριδίου ή των συχνών ερωτήσεων; Μπορείτε να επικοινωνήσετε με το τμήμα πληροφορικής σας κάνοντας κλικ σε αυτό το κουμπί."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Consult the manual to find instructions for using OSdatascanner."
+msgstr "Συμβουλευτείτε το εγχειρίδιο για οδηγίες χρήσης του OSdatascanner."
+
+#: reportapp/templates/components/common/support_button.html
+#: reportapp/templates/manual.html
+msgid "Manual"
+msgstr "Εγχειρίδιο"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Consult the FAQ to read answers to the most frequently asked questions asked "
+"by other users."
+msgstr ""
+"Συμβουλευτείτε τις συχνές ερωτήσεις για να διαβάσετε απαντήσεις στις πιο συχνές ερωτήσεις άλλων χρηστών."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "FAQ"
+msgstr "Συχνές ερωτήσεις"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why doesn't 'handle' delete my file or email?"
+msgstr "Γιατί η «Διεκπεραίωση» δεν διαγράφει το αρχείο ή το email μου;"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why can't I open file scan matches?"
+msgstr "Γιατί δεν μπορώ να ανοίξω ευρήματα από τη σάρωση αρχείων;"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why are my emails not categorized in Outlook?"
+msgstr "Γιατί δεν κατηγοριοποιούνται τα email μου στο Outlook;"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "release results to users"
+msgstr "αποδέσμευση αποτελεσμάτων στους χρήστες"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid ""
+"Choose the scanner jobs from the list below to include in the release. The "
+"targeted results will be made available immediately for the users when you "
+"click on &quot;release&quot;. This action cannot be reversed."
+msgstr ""
+"Επιλέξτε από την παρακάτω λίστα τις εργασίες σάρωσης που θα συμπεριληφθούν στην αποδέσμευση. Τα σχετικά αποτελέσματα θα γίνουν αμέσως διαθέσιμα στους χρήστες όταν κάνετε κλικ στο &quot;αποδέσμευση&quot;. Η ενέργεια δεν μπορεί να αναιρεθεί."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "search"
+msgstr "αναζήτηση"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "search for scannerjob"
+msgstr "αναζήτηση εργασίας σάρωσης"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "Clear all selected scannerjobs."
+msgstr "Απαλοιφή όλων των επιλεγμένων εργασιών σάρωσης."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "clear selected"
+msgstr "απαλοιφή επιλογής"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "scannerjobs to release"
+msgstr "εργασίες σάρωσης προς αποδέσμευση"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "Release results from the selected scannerjobs."
+msgstr "Αποδέσμευση των αποτελεσμάτων των επιλεγμένων εργασιών σάρωσης."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid ""
+"Are you sure you want to release the selected results to the users? This "
+"action cannot be reversed."
+msgstr ""
+"Είστε βέβαιοι ότι θέλετε να αποδεσμεύσετε τα επιλεγμένα αποτελέσματα στους χρήστες; Η ενέργεια δεν μπορεί να αναιρεθεί."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "release"
+msgstr "αποδέσμευση"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Personal"
+msgstr "Προσωπικά"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Personal - SBSYS"
+msgstr "Προσωπικά - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+#: reportapp/views/user_views.py
+msgid "Remediator"
+msgstr "Υπεύθυνος αποκατάστασης"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Remediator - SBSYS"
+msgstr "Υπεύθυνος αποκατάστασης - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Undistributed"
+msgstr "Σε αναμονή"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Undistributed - SBSYS"
+msgstr "Σε αναμονή - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Scannerjob"
+msgstr "Εργασία σάρωσης"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+#: reportapp/views/statistics/leader.py
+msgid "Organizational units"
+msgstr "Οργανωτικές μονάδες"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+msgid "Employees"
+msgstr "Υπάλληλοι"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+msgid "Statistics"
+msgstr "Στατιστικά"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/report_content--personal.html
+#: reportapp/templates/report_content--personal_sbsys.html
+#: reportapp/templates/report_content--remediator.html
+#: reportapp/templates/report_content--remediator_sbsys.html
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "Results"
+msgstr "Αποτελέσματα"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "Leader overview"
+msgstr "Επισκόπηση προϊσταμένων"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "DPO Overview"
+msgstr "Επισκόπηση ΥΠΔ"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/manual.html
+msgid "My Overview"
+msgstr "Η επισκόπησή μου"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "User profile"
+msgstr "Προφίλ χρήστη"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "Logout"
+msgstr "Αποσύνδεση"
+
+#: reportapp/templates/components/pagination/load_results.html
+msgid "per page"
+msgstr "ανά σελίδα"
+
+#: reportapp/templates/components/pagination/pagination.html
+#: reportapp/templates/components/report_table/toolbar.html
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "of"
+msgstr "από"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Previous"
+msgstr "Προηγούμενο"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Next"
+msgstr "Επόμενο"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Go to page"
+msgstr "Μετάβαση στη σελίδα"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Go"
+msgstr "Μετάβαση"
+
+#: reportapp/templates/components/password/password_change.html
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid "Change password"
+msgstr "Αλλαγή κωδικού πρόσβασης"
+
+#: reportapp/templates/components/password/password_change_done.html
+msgid "Your password was changed."
+msgstr "Ο κωδικός πρόσβασής σας άλλαξε."
+
+#: reportapp/templates/components/password/password_change_done.html
+#: reportapp/templates/components/password/password_reset_complete.html
+#: reportapp/templates/components/user/login.html
+#: reportapp/templates/components/user/logout.html
+msgid "Log in"
+msgstr "Σύνδεση"
+
+#: reportapp/templates/components/password/password_reset_complete.html
+msgid "Your password has been set. You may go ahead and log in now."
+msgstr "Ο κωδικός πρόσβασής σας ορίστηκε. Μπορείτε τώρα να συνδεθείτε."
+
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid ""
+"Please enter your new password twice so we can verify you typed it in "
+"correctly."
+msgstr ""
+"Εισαγάγετε τον νέο κωδικό πρόσβασης δύο φορές, ώστε να επαληθεύσουμε ότι τον πληκτρολογήσατε σωστά."
+
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used. Please request a new password reset."
+msgstr ""
+"Ο σύνδεσμος επαναφοράς κωδικού πρόσβασης δεν είναι έγκυρος, ίσως επειδή έχει ήδη χρησιμοποιηθεί. Ζητήστε νέα επαναφορά κωδικού πρόσβασης."
+
+#: reportapp/templates/components/password/password_reset_done.html
+msgid ""
+"We've emailed you instructions for setting your password, if an account "
+"exists with the email you entered. You should receive them shortly."
+msgstr ""
+"Αν υπάρχει λογαριασμός με το email που εισαγάγατε, σας στείλαμε οδηγίες για τον ορισμό του κωδικού πρόσβασης. Θα πρέπει να τις λάβετε σύντομα."
+
+#: reportapp/templates/components/password/password_reset_done.html
+msgid ""
+"If you don't receive an email, please make sure you've entered the address "
+"you registered with, and check your spam folder."
+msgstr ""
+"Αν δεν λάβετε email, βεβαιωθείτε ότι εισαγάγατε τη διεύθυνση με την οποία εγγραφήκατε και ελέγξτε τον φάκελο ανεπιθύμητης αλληλογραφίας."
+
+#: reportapp/templates/components/password/password_reset_form.html
+msgid ""
+"Forgotten your password? Enter your email address below, and we'll email "
+"instructions for setting a new one."
+msgstr ""
+"Ξεχάσατε τον κωδικό πρόσβασης; Εισαγάγετε τη διεύθυνση email σας παρακάτω και θα σας στείλουμε οδηγίες για τον ορισμό νέου."
+
+#: reportapp/templates/components/password/password_reset_form.html
+msgid "Reset my password"
+msgstr "Επαναφορά του κωδικού πρόσβασής μου"
+
+#: reportapp/templates/components/report_table/actions_handled.html
+#: reportapp/templates/components/report_table/actions_unhandled.html
+#: reportapp/templates/components/report_table/toolbar.html
+msgid ""
+"OSdatascanner will not delete results from the system that was scanned. "
+"Marking a result as handled will only remove the result from OSdatascanner."
+msgstr ""
+"Το OSdatascanner δεν διαγράφει αποτελέσματα από το σύστημα που σαρώθηκε. Η επισήμανση ενός αποτελέσματος ως διεκπεραιωμένου το αφαιρεί μόνο από το OSdatascanner."
+
+#: reportapp/templates/components/report_table/actions_handled.html
+msgid "edit"
+msgstr "επεξεργασία"
+
+#: reportapp/templates/components/report_table/actions_handled.html
+msgid ""
+"Revert the selected handling status for this result. This will remove the "
+"result from the handled tab and return it to the result overview."
+msgstr ""
+"Αναίρεση της επιλεγμένης κατάστασης διεκπεραίωσης για αυτό το αποτέλεσμα. Το αποτέλεσμα θα αφαιρεθεί από την καρτέλα διεκπεραιωμένων και θα επιστρέψει στην επισκόπηση αποτελεσμάτων."
+
+#: reportapp/templates/components/report_table/actions_handled.html
+msgid "revert"
+msgstr "αναίρεση"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "handle"
+msgstr "διεκπεραίωση"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid ""
+"You are about to handle this result. This action does not change the file, "
+"that the result is about. Please do not handle a result before action has "
+"been manually taken to the file."
+msgstr ""
+"Πρόκειται να διεκπεραιώσετε αυτό το αποτέλεσμα. Η ενέργεια δεν αλλάζει το αρχείο στο οποίο αναφέρεται το αποτέλεσμα. Μη διεκπεραιώνετε ένα αποτέλεσμα πριν ενεργήσετε χειροκίνητα στο αρχείο."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Handle"
+msgstr "Διεκπεραίωση"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "More actions"
+msgstr "Περισσότερες ενέργειες"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Handle this result by marking it as a false positive."
+msgstr ""
+"Διεκπεραίωση αυτού του αποτελέσματος με επισήμανσή του ως ψευδώς θετικού."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid ""
+"Pass this result on to a remediator, if you can no longer open or edit the "
+"file."
+msgstr ""
+"Προωθήστε αυτό το αποτέλεσμα σε υπεύθυνο αποκατάστασης, αν δεν μπορείτε πλέον να ανοίξετε ή να επεξεργαστείτε το αρχείο."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid ""
+"You are about to pass this result on to a remediator, because you do not "
+"have access to the file. It will no longer be shown to you. Are you sure?"
+msgstr ""
+"Πρόκειται να προωθήσετε αυτό το αποτέλεσμα σε υπεύθυνο αποκατάστασης, επειδή δεν έχετε πρόσβαση στο αρχείο. Δεν θα εμφανίζεται πλέον σε εσάς. Είστε βέβαιοι;"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "No access"
+msgstr "Χωρίς πρόσβαση"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Return this result to its owner."
+msgstr "Επιστροφή αυτού του αποτελέσματος στον κάτοχό του."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "You are about to return this result to its owner. Are you sure?"
+msgstr ""
+"Πρόκειται να επιστρέψετε αυτό το αποτέλεσμα στον κάτοχό του. Είστε βέβαιοι;"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Return to owner"
+msgstr "Επιστροφή στον κάτοχο"
+
+#: reportapp/templates/components/report_table/filters.html
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/views/statistics/utils.py
+msgid "Source Type"
+msgstr "Τύπος πηγής"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "Clear"
+msgstr "Απαλοιφή"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All source types"
+msgstr "Όλοι οι τύποι πηγών"
+
+#: reportapp/templates/components/report_table/filters.html
+#: reportapp/views/statistics/utils.py
+msgid "Resolution Status"
+msgstr "Κατάσταση διεκπεραίωσης"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All resolution statuses"
+msgstr "Όλες οι καταστάσεις διεκπεραίωσης"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "Scan"
+msgstr "Σάρωση"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All scannerjobs"
+msgstr "Όλες οι εργασίες σάρωσης"
+
+#: reportapp/templates/components/report_table/filters.html
+#, python-format
+msgid " Include results, that are less than %(retention_days)s days old "
+msgstr ""
+" Συμπερίληψη αποτελεσμάτων με ηλικία μικρότερη από %(retention_days)s ημέρες "
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "Include results from shared mailboxes"
+msgstr "Συμπερίληψη αποτελεσμάτων από κοινόχρηστα γραμματοκιβώτια"
+
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid "Change status to"
+msgstr "Αλλαγή κατάστασης σε"
+
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid "Set status to"
+msgstr "Ορισμός κατάστασης σε"
+
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid "revert handling"
+msgstr "αναίρεση διεκπεραίωσης"
+
+#: reportapp/templates/components/report_table/mass_delete.html
+#, python-format
+msgid "Deletes the selected %(source_type)s from %(source)s"
+msgstr "Διαγράφει τα επιλεγμένα %(source_type)s από %(source)s"
+
+#: reportapp/templates/components/report_table/mass_delete.html
+#, python-format
+msgid ""
+"You are about to delete the selected %(source_type)s from %(source)s. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Πρόκειται να διαγράψετε τα επιλεγμένα %(source_type)s από %(source)s. Το OSdatascanner δεν μπορεί να αναιρέσει αυτήν την ενέργεια. Είστε βέβαιοι;"
+
+#: reportapp/templates/components/report_table/mass_delete.html
+msgid "delete selected"
+msgstr "διαγραφή επιλεγμένων"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Select result"
+msgstr "Επιλογή αποτελέσματος"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Open"
+msgstr "Άνοιγμα"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Open folder"
+msgstr "Άνοιγμα φακέλου"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes email from your mailbox"
+msgstr "Διαγράφει το email από το γραμματοκιβώτιό σας"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete selected email from your mailbox. OSdatascanner "
+"cannot reverse this action. Are you sure?"
+msgstr ""
+"Πρόκειται να διαγράψετε το επιλεγμένο email από το γραμματοκιβώτιό σας. Το OSdatascanner δεν μπορεί να αναιρέσει αυτήν την ενέργεια. Είστε βέβαιοι;"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Delete"
+msgstr "Διαγραφή"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes file from your online drive"
+msgstr "Διαγράφει το αρχείο από τον διαδικτυακό σας χώρο αποθήκευσης"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete selected file from your online drive. OSdatascanner "
+"cannot reverse this action. Are you sure?"
+msgstr ""
+"Πρόκειται να διαγράψετε το επιλεγμένο αρχείο από τον διαδικτυακό σας χώρο αποθήκευσης. Το OSdatascanner δεν μπορεί να αναιρέσει αυτήν την ενέργεια. Είστε βέβαιοι;"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes file from the shared drive"
+msgstr "Διαγράφει το αρχείο από την κοινόχρηστη μονάδα δίσκου"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected file from your shared drive. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Πρόκειται να διαγράψετε το επιλεγμένο αρχείο από την κοινόχρηστη μονάδα δίσκου σας. Το OSdatascanner δεν μπορεί να αναιρέσει αυτήν την ενέργεια. Είστε βέβαιοι;"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes mail from Exchange server"
+msgstr "Διαγράφει το email από τον διακομιστή Exchange"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected mail from your Exchange server. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Πρόκειται να διαγράψετε το επιλεγμένο email από τον διακομιστή Exchange σας. Το OSdatascanner δεν μπορεί να αναιρέσει αυτήν την ενέργεια. Είστε βέβαιοι;"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes calendar event from Exchange server"
+msgstr "Διαγράφει το συμβάν ημερολογίου από τον διακομιστή Exchange"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected calendar event from your Exchange "
+"server. OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Πρόκειται να διαγράψετε το επιλεγμένο συμβάν ημερολογίου από τον διακομιστή Exchange σας. Το OSdatascanner δεν μπορεί να αναιρέσει αυτήν την ενέργεια. Είστε βέβαιοι;"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes calendar event from Outlook"
+msgstr "Διαγράφει το συμβάν ημερολογίου από το Outlook"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected calendar event from Outlook. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Πρόκειται να διαγράψετε το επιλεγμένο συμβάν ημερολογίου από το Outlook. Το OSdatascanner δεν μπορεί να αναιρέσει αυτήν την ενέργεια. Είστε βέβαιοι;"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes mail from Gmail"
+msgstr "Διαγράφει το email από το Gmail"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected mail. OSdatascanner cannot reverse this "
+"action. Are you sure?"
+msgstr ""
+"Πρόκειται να διαγράψετε το επιλεγμένο email. Το OSdatascanner δεν μπορεί να αναιρέσει αυτήν την ενέργεια. Είστε βέβαιοι;"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes file from Google drive"
+msgstr "Διαγράφει το αρχείο από το Google Drive"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected file. OSdatascanner cannot reverse this "
+"action. Are you sure?"
+msgstr ""
+"Πρόκειται να διαγράψετε το επιλεγμένο αρχείο. Το OSdatascanner δεν μπορεί να αναιρέσει αυτήν την ενέργεια. Είστε βέβαιοι;"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Opened for"
+msgstr "Άνοιξε για"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "show more"
+msgstr "εμφάνιση περισσότερων"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "show less"
+msgstr "εμφάνιση λιγότερων"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Copy folder path"
+msgstr "Αντιγραφή διαδρομής φακέλου"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Copy path"
+msgstr "Αντιγραφή διαδρομής"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Copy link"
+msgstr "Αντιγραφή συνδέσμου"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Show/hide matches"
+msgstr "Εμφάνιση/απόκρυψη ευρημάτων"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Anonymized match"
+msgstr "Ανωνυμοποιημένο εύρημα"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Context"
+msgstr "Πλαίσιο"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Probability"
+msgstr "Πιθανότητα"
+
+#: reportapp/templates/components/report_table/row_matches_list.html
+msgid "Show more matches"
+msgstr "Εμφάνιση περισσότερων ευρημάτων"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "select case"
+msgstr "επιλογή υπόθεσης"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "untitled case"
+msgstr "υπόθεση χωρίς τίτλο"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+#, python-format
+msgid ""
+"\n"
+"              %(counter)s finding on this case\n"
+"            "
+msgid_plural ""
+"\n"
+"              %(counter)s findings on this case\n"
+"          "
+msgstr[0] ""
+"\n"
+"              %(counter)s εύρημα σε αυτήν την υπόθεση\n"
+"            "
+msgstr[1] ""
+"\n"
+"              %(counter)s ευρήματα σε αυτήν την υπόθεση\n"
+"            "
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Click here to open this case in SBSYS"
+msgstr "Κάντε κλικ εδώ για να ανοίξετε αυτήν την υπόθεση στο SBSYS"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "open case"
+msgstr "άνοιγμα υπόθεσης"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Click to copy the case number to the clipboard"
+msgstr "Κάντε κλικ για να αντιγράψετε τον αριθμό υπόθεσης στο πρόχειρο"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Click to copy to clipboard."
+msgstr "Κάντε κλικ για αντιγραφή στο πρόχειρο."
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "unknown"
+msgstr "άγνωστο"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Reverts this case to unhandled."
+msgstr "Επαναφέρει αυτήν την υπόθεση σε μη διεκπεραιωμένη."
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "undo handling"
+msgstr "αναίρεση διεκπεραίωσης"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Marks this case as handled."
+msgstr "Επισημαίνει αυτήν την υπόθεση ως διεκπεραιωμένη."
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "handle case"
+msgstr "διεκπεραίωση υπόθεσης"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Show/hide the individual results on this case"
+msgstr "Εμφάνιση/απόκρυψη των μεμονωμένων αποτελεσμάτων αυτής της υπόθεσης"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "findings"
+msgstr "ευρήματα"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+#: reportapp/templates/report_content--personal.html
+#: reportapp/templates/report_content--personal_sbsys.html
+#: reportapp/templates/report_content--remediator.html
+#: reportapp/templates/report_content--remediator_sbsys.html
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "results"
+msgstr "αποτελέσματα"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "Select all results."
+msgstr "Επιλογή όλων των αποτελεσμάτων."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "deviations"
+msgstr "αποκλίσεις"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "Sort the results by case number."
+msgstr "Ταξινόμηση αποτελεσμάτων κατά αριθμό υπόθεσης."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "Time when the source object was created."
+msgstr "Χρόνος δημιουργίας του αντικειμένου πηγής."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "creation date"
+msgstr "ημερομηνία δημιουργίας"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "Sort the results by when the source object was created."
+msgstr ""
+"Ταξινόμηση αποτελεσμάτων κατά τον χρόνο δημιουργίας του αντικειμένου πηγής."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "Time when the source object was last modified."
+msgstr "Χρόνος τελευταίας τροποποίησης του αντικειμένου πηγής."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "last modified"
+msgstr "τελευταία τροποποίηση"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by when the source object was last modified."
+msgstr ""
+"Ταξινόμηση αποτελεσμάτων κατά τον χρόνο τελευταίας τροποποίησης του αντικειμένου πηγής."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "actions"
+msgstr "ενέργειες"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "No results were found"
+msgstr "Δεν βρέθηκαν αποτελέσματα"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Show match probability"
+msgstr "Εμφάνιση πιθανότητας ευρήματος"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Show/hide all matches"
+msgstr "Εμφάνιση/απόκρυψη όλων των ευρημάτων"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "matches"
+msgstr "ευρήματα"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by number of matches."
+msgstr "Ταξινόμηση αποτελεσμάτων κατά αριθμό ευρημάτων."
+
+#: reportapp/templates/components/report_table/table.html
+msgid "source"
+msgstr "πηγή"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by path name."
+msgstr "Ταξινόμηση αποτελεσμάτων κατά διαδρομή."
+
+#: reportapp/templates/components/report_table/table.html
+msgid "status"
+msgstr "κατάσταση"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by resolution status."
+msgstr "Ταξινόμηση αποτελεσμάτων κατά κατάσταση διεκπεραίωσης."
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "edit handle status for selected results"
+msgstr "επεξεργασία κατάστασης διεκπεραίωσης για τα επιλεγμένα αποτελέσματα"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "edit selected"
+msgstr "επεξεργασία επιλεγμένων"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "handle selected results"
+msgstr "διεκπεραίωση επιλεγμένων αποτελεσμάτων"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "handle selected"
+msgstr "διεκπεραίωση επιλεγμένων"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid ""
+"You are about to handle the marked results. This action does not change the "
+"files, that the results are about. Please do not handle a result before "
+"action has been manually taken to the file."
+msgstr ""
+"Πρόκειται να διεκπεραιώσετε τα επισημασμένα αποτελέσματα. Η ενέργεια δεν αλλάζει τα αρχεία στα οποία αναφέρονται τα αποτελέσματα. Μη διεκπεραιώνετε ένα αποτέλεσμα πριν ενεργήσετε χειροκίνητα στο αρχείο."
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "revert handling of selected"
+msgstr "αναίρεση διεκπεραίωσης επιλεγμένων"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "emails"
+msgstr "μηνύματα email"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the mailbox"
+msgstr "το γραμματοκιβώτιο"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "files"
+msgstr "αρχεία"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the online drive"
+msgstr "τον διαδικτυακό χώρο αποθήκευσης"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the shared drive"
+msgstr "την κοινόχρηστη μονάδα δίσκου"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the Exchange server"
+msgstr "τον διακομιστή Exchange"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "calendar events"
+msgstr "συμβάντα ημερολογίου"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "Outlook"
+msgstr "Outlook"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "gmail"
+msgstr "Gmail"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the Google drive"
+msgstr "το Google Drive"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "selected"
+msgstr "επιλεγμένα"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "The user's false positive rate is unusually high:"
+msgstr "Το ποσοστό ψευδώς θετικών του χρήστη είναι ασυνήθιστα υψηλό:"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Send notification to"
+msgstr "Αποστολή υπενθύμισης σε"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Send notification"
+msgstr "Αποστολή υπενθύμισης"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Show/hide overview"
+msgstr "Εμφάνιση/απόκρυψη επισκόπησης"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/bar_new.html
+#: reportapp/templates/components/statistics/results_statistics/charts/line_unhandled.html
+#: reportapp/templates/user_statistics_template.html
+msgid "Development overview"
+msgstr "Επισκόπηση εξέλιξης"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/bar_new.html
+msgid "New results by month"
+msgstr "Νέα αποτελέσματα ανά μήνα"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "result handling"
+msgstr "διεκπεραίωση αποτελεσμάτων"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "the percentage of handled results for the selected filtering"
+msgstr "το ποσοστό διεκπεραιωμένων αποτελεσμάτων για το επιλεγμένο φιλτράρισμα"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "handled results"
+msgstr "διεκπεραιωμένα αποτελέσματα"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/line_unhandled.html
+msgid "Accumulated unhandled results by month"
+msgstr "Συσσωρευμένα μη διεκπεραιωμένα αποτελέσματα ανά μήνα"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "distribution of results"
+msgstr "κατανομή αποτελεσμάτων"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "the distribution of results based on data sources"
+msgstr "η κατανομή των αποτελεσμάτων με βάση τις πηγές δεδομένων"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "data source"
+msgstr "πηγή δεδομένων"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "the distribution of results based on resolution status"
+msgstr "η κατανομή των αποτελεσμάτων με βάση την κατάσταση διεκπεραίωσης"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "organizational unit"
+msgstr "οργανωτική μονάδα"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "all"
+msgstr "όλα"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "scanner job"
+msgstr "εργασία σάρωσης"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "all scanner jobs"
+msgstr "όλες οι εργασίες σάρωσης"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Reset selected filters in the overview"
+msgstr "Επαναφορά των επιλεγμένων φίλτρων στην επισκόπηση"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Remove selected filters and refresh the overview"
+msgstr "Αφαίρεση των επιλεγμένων φίλτρων και ανανέωση της επισκόπησης"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "reset"
+msgstr "επαναφορά"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Export CSV of the shown data"
+msgstr "Εξαγωγή CSV των εμφανιζόμενων δεδομένων"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Export the shown data as a CSV file"
+msgstr "Εξαγωγή των εμφανιζόμενων δεδομένων ως αρχείο CSV"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "Export CSV"
+msgstr "Εξαγωγή CSV"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Unhandled results from"
+msgstr "Μη διεκπεραιωμένα αποτελέσματα από"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Current total number of unhandled matches from"
+msgstr "Τρέχων συνολικός αριθμός μη διεκπεραιωμένων ευρημάτων από"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Total number of unhandled matches from"
+msgstr "Συνολικός αριθμός μη διεκπεραιωμένων ευρημάτων από"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid " the last 30 days"
+msgstr " τις τελευταίες 30 ημέρες"
+
+#: reportapp/templates/components/user/login.html
+msgid "report module"
+msgstr "μονάδα αναφορών"
+
+#: reportapp/templates/components/user/login.html reportapp/templates/user.html
+#: reportapp/views/statistics/leader.py
+msgid "Username"
+msgstr "Όνομα χρήστη"
+
+#: reportapp/templates/components/user/login.html reportapp/templates/user.html
+msgid "Password"
+msgstr "Κωδικός πρόσβασης"
+
+#: reportapp/templates/components/user/login.html
+msgid "Did you forget your password?"
+msgstr "Ξεχάσατε τον κωδικό πρόσβασης;"
+
+#: reportapp/templates/components/user/login.html
+msgid "Click here"
+msgstr "Κάντε κλικ εδώ"
+
+#: reportapp/templates/components/user/login.html
+msgid "Remember me"
+msgstr "Να με θυμάσαι"
+
+#: reportapp/templates/components/user/login.html
+msgid "Login"
+msgstr "Σύνδεση"
+
+#: reportapp/templates/components/user/login.html
+msgid "or"
+msgstr "ή"
+
+#: reportapp/templates/components/user/login.html
+msgid "Log in through your organization's identity provider"
+msgstr "Συνδεθείτε μέσω του παρόχου ταυτότητας του οργανισμού σας"
+
+#: reportapp/templates/components/user/login.html
+msgid "Use Single Sign-On (SSO)"
+msgstr "Χρήση ενιαίας σύνδεσης (SSO)"
+
+#: reportapp/templates/components/user/logout.html
+msgid "Thank you for using OSdatascanner."
+msgstr "Σας ευχαριστούμε που χρησιμοποιείτε το OSdatascanner."
+
+#: reportapp/templates/components/user/logout.html
+msgid "again"
+msgstr "ξανά"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Outlook Settings"
+msgstr "Ρυθμίσεις Outlook"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Match category colour"
+msgstr "Χρώμα κατηγορίας για ευρήματα"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "False positive category colour"
+msgstr "Χρώμα κατηγορίας για ψευδώς θετικά"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize all existing"
+msgstr "Κατηγοριοποίηση όλων των υπαρχόντων"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid ""
+"Categorizes your emails based on your existing results. Be aware that "
+"scannerjob runs will also do this for you, if you've enabled categorizing."
+msgstr ""
+"Κατηγοριοποιεί τα email σας με βάση τα υπάρχοντα αποτελέσματά σας. Σημειώστε ότι και οι εκτελέσεις εργασιών σάρωσης το κάνουν για εσάς, αν έχετε ενεργοποιήσει την κατηγοριοποίηση."
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid ""
+"This action will categorize your emails based on your existing results. Be "
+"aware that scannerjob runs will also do this for you, if you've enabled "
+"categorizing."
+msgstr ""
+"Αυτή η ενέργεια θα κατηγοριοποιήσει τα email σας με βάση τα υπάρχοντα αποτελέσματά σας. Σημειώστε ότι και οι εκτελέσεις εργασιών σάρωσης το κάνουν για εσάς, αν έχετε ενεργοποιήσει την κατηγοριοποίηση."
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize"
+msgstr "Κατηγοριοποίηση"
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid "Permission denied"
+msgstr "Δεν επιτρέπεται η πρόσβαση"
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid "Sorry, you are not allowed to access this app."
+msgstr "Λυπούμαστε, δεν επιτρέπεται να έχετε πρόσβαση σε αυτήν την εφαρμογή."
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid ""
+"If you believe you should have access to this app, please contact your "
+"system administrator."
+msgstr ""
+"Αν πιστεύετε ότι πρέπει να έχετε πρόσβαση σε αυτήν την εφαρμογή, επικοινωνήστε με τον διαχειριστή συστήματος."
+
+#: reportapp/templates/django_saml2_auth/error.html
+msgid "SSO login failed"
+msgstr "Η σύνδεση SSO απέτυχε"
+
+#: reportapp/templates/django_saml2_auth/error.html
+msgid ""
+"An unexpected error occurred while handling the login information received "
+"from the remote server."
+msgstr ""
+"Παρουσιάστηκε απρόσμενο σφάλμα κατά την επεξεργασία των στοιχείων σύνδεσης που ελήφθησαν από τον απομακρυσμένο διακομιστή."
+
+#: reportapp/templates/django_saml2_auth/error.html
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Contact your system administrator for more information."
+msgstr ""
+"Επικοινωνήστε με τον διαχειριστή συστήματος για περισσότερες πληροφορίες."
+
+#: reportapp/templates/django_saml2_auth/signout.html
+msgid "Signed out"
+msgstr "Αποσυνδεθήκατε"
+
+#: reportapp/templates/django_saml2_auth/signout.html
+msgid "You have signed out successfully."
+msgstr "Αποσυνδεθήκατε με επιτυχία."
+
+#: reportapp/templates/dpo_statistics_template.html
+msgid "DPO statistics"
+msgstr "Στατιστικά ΥΠΔ"
+
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "No organizational units associated with account"
+msgstr "Δεν υπάρχουν οργανωτικές μονάδες συνδεδεμένες με τον λογαριασμό"
+
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "There are no organizational units associated with"
+msgstr "Δεν υπάρχουν οργανωτικές μονάδες συνδεδεμένες με"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "OIDC login failed!"
+msgstr "Η σύνδεση OIDC απέτυχε!"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Your organisation's identity provider returned the following error:"
+msgstr "Ο πάροχος ταυτότητας του οργανισμού σας επέστρεψε το ακόλουθο σφάλμα:"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Copy"
+msgstr "Αντίγραφο"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Something went wrong when logging you in."
+msgstr "Κάτι πήγε στραβά κατά τη σύνδεσή σας."
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Click here to restart the login process."
+msgstr "Κάντε κλικ εδώ για να επανεκκινήσετε τη διαδικασία σύνδεσης."
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Technical information"
+msgstr "Τεχνικές πληροφορίες"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Request parameters"
+msgstr "Παράμετροι αιτήματος"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Session information"
+msgstr "Πληροφορίες περιόδου σύνδεσης"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Session identifier:"
+msgstr "Αναγνωριστικό περιόδου σύνδεσης:"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "OIDC claims"
+msgstr "Δηλώσεις OIDC"
+
+# used by Styrelsen for It og Læring
+#: reportapp/templates/error_pages/remediator-error-page.html
+msgid "You are not assigned as remediator!"
+msgstr "Δεν έχετε οριστεί υπεύθυνος αποκατάστασης!"
+
+#: reportapp/templates/error_pages/remediator-error-page.html
+msgid ""
+"\n"
+"              You have access to this page due to being superadmin.\n"
+"              If you wish to gain remediator privileges you must configure "
+"this in the admin module.\n"
+"        "
+msgstr ""
+"\n"
+"              Έχετε πρόσβαση σε αυτήν τη σελίδα επειδή είστε υπερδιαχειριστής. Αν θέλετε να αποκτήσετε δικαιώματα υπευθύνου αποκατάστασης, πρέπει να το ρυθμίσετε στη μονάδα διαχείρισης.\n"
+"        "
+
+#: reportapp/templates/leader_results_statistics_template.html
+msgid "Leader statistics"
+msgstr "Στατιστικά προϊσταμένων"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Leader overview for:"
+msgstr "Επισκόπηση προϊσταμένων για:"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "employees"
+msgstr "υπάλληλοι"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid "Data from %(age)s ago"
+msgstr "Δεδομένα πριν από %(age)s"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "All"
+msgstr "Όλα"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Reset the leader overview"
+msgstr "Επαναφορά της επισκόπησης προϊσταμένων"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Click here to reset the leader overview"
+msgstr "Κάντε κλικ εδώ για να επαναφέρετε την επισκόπηση προϊσταμένων"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Reset"
+msgstr "Επαναφορά"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Export leader data as a csv-file"
+msgstr "Εξαγωγή δεδομένων προϊσταμένων ως αρχείο CSV"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Click here to export leader data as a csv-file"
+msgstr "Κάντε κλικ εδώ για να εξαγάγετε τα δεδομένα προϊσταμένων ως αρχείο CSV"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Show only employees with results"
+msgstr "Εμφάνιση μόνο υπαλλήλων με αποτελέσματα"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Search for employee"
+msgstr "Αναζήτηση υπαλλήλου"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Employee"
+msgstr "Υπάλληλος"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid "Over %(retention_days)s days"
+msgstr "Πάνω από %(retention_days)s ημέρες"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid ""
+"The number of results stemming from a source, which is older than "
+"%(retention_days)s days. Your organization has defined, that results may be "
+"stored for a maximum of %(retention_days)s days. Results older than this "
+"should be handled as soon as possible."
+msgstr ""
+"Ο αριθμός των αποτελεσμάτων που προέρχονται από πηγή παλαιότερη των %(retention_days)s ημερών. Ο οργανισμός σας έχει ορίσει ότι τα αποτελέσματα μπορούν να διατηρούνται το πολύ %(retention_days)s ημέρες. Τα παλαιότερα αποτελέσματα πρέπει να διεκπεραιωθούν το συντομότερο δυνατό."
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Withheld"
+msgstr "Σε αναμονή"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid ""
+"Withheld results are results that aren't yet visible to the user, but can be "
+"delegated by a superuser. These results won't count in the development "
+"overview."
+msgstr ""
+"Τα αποτελέσματα σε αναμονή είναι αποτελέσματα που δεν είναι ακόμη ορατά στον χρήστη, αλλά μπορούν να αποδεσμευτούν από υπερχρήστη. Αυτά τα αποτελέσματα δεν υπολογίζονται στην επισκόπηση εξέλιξης."
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/manual.html reportapp/views/statistics/leader.py
+msgid "Status"
+msgstr "Κατάσταση"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid ""
+"The status of each user is determined by how many matches that user has, and "
+"how often they have handled their matches recently. A user with a "
+"“Completed” status has no matches. A user with a “Accepted” status has "
+"handled at least 75%% of their recent matches."
+msgstr ""
+"Η κατάσταση κάθε χρήστη καθορίζεται από το πόσα ευρήματα έχει και πόσο συχνά τα έχει διεκπεραιώσει πρόσφατα. Ένας χρήστης με κατάσταση «Ολοκληρώθηκε» δεν έχει ευρήματα. Ένας χρήστης με κατάσταση «Αποδεκτό» έχει διεκπεραιώσει τουλάχιστον το 75%% των πρόσφατων ευρημάτων του."
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Actions"
+msgstr "Ενέργειες"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "No employees found."
+msgstr "Δεν βρέθηκαν υπάλληλοι."
+
+#: reportapp/templates/manual.html
+msgid "User Interface Walkthrough"
+msgstr "Περιήγηση στη διεπαφή χρήστη"
+
+#: reportapp/templates/manual.html
+msgid "How to Sign in"
+msgstr "Πώς να συνδεθείτε"
+
+#: reportapp/templates/manual.html
+msgid "Handling Matches"
+msgstr "Διεκπεραίωση ευρημάτων"
+
+#: reportapp/templates/manual.html
+msgid "Leader Overview"
+msgstr "Επισκόπηση προϊσταμένων"
+
+#: reportapp/templates/manual.html
+msgid "Categorization in Outlook"
+msgstr "Κατηγοριοποίηση στο Outlook"
+
+#: reportapp/templates/manual.html
+msgid "Deletion of OneDrive files"
+msgstr "Διαγραφή αρχείων OneDrive"
+
+#: reportapp/templates/manual.html
+msgid "Frequently Asked Questions"
+msgstr "Συχνές ερωτήσεις"
+
+#: reportapp/templates/manual.html
+msgid "Figure 20: Functional overview 1 - Report module"
+msgstr "Εικόνα 20: Επισκόπηση λειτουργιών 1 - Μονάδα αναφορών"
+
+#: reportapp/templates/manual.html
+msgid "Figure 21: Functional overview 2 - Report module"
+msgstr "Εικόνα 21: Επισκόπηση λειτουργιών 2 - Μονάδα αναφορών"
+
+#: reportapp/templates/manual.html
+msgid "Open your browser (for instance Chrome, Edge, or Firefox) and go to:"
+msgstr ""
+"Ανοίξτε το πρόγραμμα περιήγησης (για παράδειγμα Chrome, Edge ή Firefox) και μεταβείτε στη διεύθυνση:"
+
+#: reportapp/templates/manual.html
+msgid "organizationname"
+msgstr "onomaorganismou"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Note that, instead of \"organizationname\" the part of the link to the "
+"organization's website that comes before \".dk\" should be input."
+msgstr ""
+"Σημειώστε ότι αντί για \"onomaorganismou\" πρέπει να εισαγάγετε το τμήμα της διεύθυνσης του ιστότοπου του οργανισμού που βρίσκεται πριν από το \".dk\"."
+
+#: reportapp/templates/manual.html
+msgid ""
+"From here, sign in using the username and password usually used for these "
+"systems."
+msgstr ""
+"Από εδώ, συνδεθείτε με το όνομα χρήστη και τον κωδικό πρόσβασης που χρησιμοποιείτε συνήθως για αυτά τα συστήματα."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If a different username and password has been provided, sign in using those "
+"instead."
+msgstr ""
+"Αν σας έχουν δοθεί διαφορετικό όνομα χρήστη και κωδικός πρόσβασης, συνδεθείτε με αυτά."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If questions arise refer to your nearest manager, co-worker, or superuser."
+msgstr ""
+"Για τυχόν ερωτήσεις, απευθυνθείτε στον άμεσο προϊστάμενό σας, σε συνάδελφο ή σε υπερχρήστη."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If different login information is provided for every program used in the "
+"organization, this screen will be displayed. If, like most other "
+"orgnizations, you're provided with one username and password for all "
+"programs, a different page will be displayed."
+msgstr ""
+"Αν στον οργανισμό χρησιμοποιούνται διαφορετικά στοιχεία σύνδεσης για κάθε πρόγραμμα, εμφανίζεται αυτή η οθόνη. Αν, όπως στους περισσότερους οργανισμούς, έχετε ένα όνομα χρήστη και έναν κωδικό πρόσβασης για όλα τα προγράμματα, θα εμφανιστεί διαφορετική σελίδα."
+
+#: reportapp/templates/manual.html
+msgid "Figure 22: Sign in - Report module"
+msgstr "Εικόνα 22: Σύνδεση - Μονάδα αναφορών"
+
+#: reportapp/templates/manual.html
+msgid ""
+"When signing in, all matches assigned to you will be displayed. From the "
+"report module, all relevant files can be opened and checked for matches. "
+"Note that, for this function to work on files from a network drive, some "
+"configurations have to be set."
+msgstr ""
+"Κατά τη σύνδεση εμφανίζονται όλα τα ευρήματα που σας έχουν ανατεθεί. Από τη μονάδα αναφορών μπορείτε να ανοίξετε και να ελέγξετε όλα τα σχετικά αρχεία. Σημειώστε ότι, για να λειτουργεί αυτό για αρχεία σε μονάδα δικτύου, απαιτούνται ορισμένες ρυθμίσεις."
+
+#: reportapp/templates/manual.html
+msgid "Figure 23: Office365 mailscan - Report module"
+msgstr "Εικόνα 23: Σάρωση email Office365 - Μονάδα αναφορών"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Matches generated from scanners like Web- or Office365-scans on cloud "
+"services, can be opened from the report module."
+msgstr ""
+"Τα ευρήματα από σαρώσεις υπηρεσιών cloud, όπως σαρώσεις ιστού ή Office365, μπορούν να ανοιχτούν από τη μονάδα αναφορών."
+
+#: reportapp/templates/manual.html
+msgid "Figure 27: Filescan - Report module"
+msgstr "Εικόνα 27: Σάρωση αρχείων - Μονάδα αναφορών"
+
+#: reportapp/templates/manual.html
+msgid ""
+"For matches generated from File- or Exchange-scans on an on-premise services "
+"to be opened, some configurations have to be set. If this isn't an option, "
+"the path to the file or folder where the match is found, can be copied from "
+"the report module."
+msgstr ""
+"Για να ανοίγουν ευρήματα από σαρώσεις αρχείων ή Exchange σε τοπικές υπηρεσίες, απαιτούνται ορισμένες ρυθμίσεις. Αν αυτό δεν είναι δυνατό, η διαδρομή του αρχείου ή του φακέλου όπου βρίσκεται το εύρημα μπορεί να αντιγραφεί από τη μονάδα αναφορών."
+
+#: reportapp/templates/manual.html
+msgid "Matches found be the scanners have to be manually removed."
+msgstr "Τα ευρήματα των σαρώσεων πρέπει να αφαιρεθούν χειροκίνητα."
+
+#: reportapp/templates/manual.html
+msgid ""
+"This can be done by, opening the file, mail, or website and delete or edit "
+"the part marked as a match by the scanner."
+msgstr ""
+"Για να το κάνετε, ανοίξτε το αρχείο, το email ή τον ιστότοπο και διαγράψτε ή επεξεργαστείτε το τμήμα που επισημάνθηκε ως εύρημα."
+
+#: reportapp/templates/manual.html
+msgid ""
+"When this has been done, mark the match as handled in the report module."
+msgstr ""
+"Μόλις γίνει αυτό, επισημάνετε το εύρημα ως διεκπεραιωμένο στη μονάδα αναφορών."
+
+#: reportapp/templates/manual.html
+msgid "Mass handling matches"
+msgstr "Μαζική διεκπεραίωση ευρημάτων"
+
+#: reportapp/templates/manual.html
+msgid "If you want to handle more than one match at a time, you have to: "
+msgstr ""
+"Αν θέλετε να διεκπεραιώσετε περισσότερα από ένα ευρήματα ταυτόχρονα, πρέπει να: "
+
+#: reportapp/templates/manual.html
+msgid ""
+"Check the checkbox on each individual match you have handled, or check the "
+"top checkbox to select all matches on that page."
+msgstr ""
+"Επιλέξτε το πλαίσιο ελέγχου κάθε ευρήματος που έχετε διεκπεραιώσει ή το επάνω πλαίσιο ελέγχου για να επιλέξετε όλα τα ευρήματα της σελίδας."
+
+#: reportapp/templates/manual.html
+msgid "Click mark as handled at the top of the list."
+msgstr ""
+"Κάντε κλικ στην επισήμανση ως διεκπεραιωμένων στο επάνω μέρος της λίστας."
+
+#: reportapp/templates/manual.html
+msgid "Figure 26: Homepage - Report module"
+msgstr "Εικόνα 26: Αρχική σελίδα - Μονάδα αναφορών"
+
+#: reportapp/templates/manual.html
+msgid ""
+"If a file or mail has been deleted but not marked as handled in the report "
+"module, it will be done automatically next time the same scannerjob is run."
+msgstr ""
+"Αν ένα αρχείο ή email έχει διαγραφεί αλλά δεν έχει επισημανθεί ως διεκπεραιωμένο στη μονάδα αναφορών, αυτό θα γίνει αυτόματα την επόμενη φορά που θα εκτελεστεί η ίδια εργασία σάρωσης."
+
+#: reportapp/templates/manual.html
+msgid ""
+"On the handled tab all already handled matches are displayed. It's possible "
+"to revert a match marked as handled, in case of a mistake."
+msgstr ""
+"Στην καρτέλα διεκπεραιωμένων εμφανίζονται όλα τα ευρήματα που έχουν ήδη διεκπεραιωθεί. Σε περίπτωση λάθους, μπορείτε να αναιρέσετε τη διεκπεραίωση ενός ευρήματος."
+
+#: reportapp/templates/manual.html
+msgid "Figure 24: Handled - Report module"
+msgstr "Εικόνα 24: Διεκπεραιωμένα - Μονάδα αναφορών"
+
+#: reportapp/templates/manual.html
+msgid "On my overview, the amount of unhandled matches per week is displayed."
+msgstr ""
+"Στην επισκόπησή μου εμφανίζεται ο αριθμός των μη διεκπεραιωμένων ευρημάτων ανά εβδομάδα."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The large number under each week indicates unhandled matches in total. The "
+"red number indicates the amount of matches found in that week, and the green "
+"indicates how many have been handled."
+msgstr ""
+"Ο μεγάλος αριθμός κάτω από κάθε εβδομάδα δείχνει το σύνολο των μη διεκπεραιωμένων ευρημάτων. Ο κόκκινος αριθμός δείχνει τα ευρήματα που βρέθηκαν εκείνη την εβδομάδα και ο πράσινος πόσα διεκπεραιώθηκαν."
+
+#: reportapp/templates/manual.html
+msgid "The graph showcases the development of matches during the past year."
+msgstr "Το γράφημα δείχνει την εξέλιξη των ευρημάτων κατά το τελευταίο έτος."
+
+#: reportapp/templates/manual.html
+msgid "Figure 25: My overview - Report module"
+msgstr "Εικόνα 25: Η επισκόπησή μου - Μονάδα αναφορών"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Note that, matches will be assigned to you over the course of a scan so keep "
+"an eye out for new matches to be handled."
+msgstr ""
+"Σημειώστε ότι τα ευρήματα σας ανατίθενται κατά τη διάρκεια μιας σάρωσης, οπότε να έχετε τον νου σας για νέα ευρήματα προς διεκπεραίωση."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The leader overview serves as a way for managers in OSdatascanner to gain an "
+"overview of the organizational units they manage. Here you can see a list of "
+"the users from each organizational unit and how many unhandled results are "
+"related to each user, as well as the calculated \"status\" of the user. Each "
+"table row, corresponding to a user, can be expanded to show that user's \"my "
+"overview\" page."
+msgstr ""
+"Η επισκόπηση προϊσταμένων δίνει στους προϊσταμένους στο OSdatascanner μια εικόνα των οργανωτικών μονάδων που διοικούν. Εδώ βλέπετε μια λίστα με τους χρήστες κάθε οργανωτικής μονάδας, πόσα μη διεκπεραιωμένα αποτελέσματα σχετίζονται με κάθε χρήστη, καθώς και την υπολογισμένη «κατάσταση» του χρήστη. Κάθε γραμμή του πίνακα, που αντιστοιχεί σε έναν χρήστη, μπορεί να αναπτυχθεί για να εμφανίσει τη σελίδα «Η επισκόπησή μου» του χρήστη."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The \"status\" of a user is calculated from the way they have been handling "
+"results in the past 3 weeks. The intention is to indicate if a user is "
+"taking a fair amount of action or no action at all."
+msgstr ""
+"Η «κατάσταση» ενός χρήστη υπολογίζεται από τον τρόπο με τον οποίο διεκπεραίωσε αποτελέσματα τις τελευταίες 3 εβδομάδες. Σκοπός είναι να δείχνει αν ο χρήστης ενεργεί επαρκώς ή καθόλου."
+
+#: reportapp/templates/manual.html
+msgid ""
+"A user can have one of three different statuses: \"Finished\", \"Accepted\", "
+"or \"Not accepted\"."
+msgstr ""
+"Ένας χρήστης μπορεί να έχει μία από τρεις καταστάσεις: «Ολοκληρώθηκε», «Αποδεκτό» ή «Μη αποδεκτό»."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The \"Finished\" status indicates that the user has no unhandled results."
+msgstr ""
+"Η κατάσταση «Ολοκληρώθηκε» δείχνει ότι ο χρήστης δεν έχει μη διεκπεραιωμένα αποτελέσματα."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"The \"Accepted\" status indicates that the user has handled at least 75%% of "
+"the results they have received in OSdatascanner during the last 3 weeks. The "
+"total amount of unhandled results is not considered, as long as the user "
+"have any unhandled results."
+msgstr ""
+"Η κατάσταση «Αποδεκτό» δείχνει ότι ο χρήστης έχει διεκπεραιώσει τουλάχιστον το 75%% των αποτελεσμάτων που έλαβε στο OSdatascanner τις τελευταίες 3 εβδομάδες. Ο συνολικός αριθμός μη διεκπεραιωμένων αποτελεσμάτων δεν λαμβάνεται υπόψη, εφόσον ο χρήστης έχει μη διεκπεραιωμένα αποτελέσματα."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"The \"Not accepted\" status indicates that the user has handled less than "
+"75%% of the results they received during the last 3 weeks."
+msgstr ""
+"Η κατάσταση «Μη αποδεκτό» δείχνει ότι ο χρήστης έχει διεκπεραιώσει λιγότερο από το 75%% των αποτελεσμάτων που έλαβε τις τελευταίες 3 εβδομάδες."
+
+#: reportapp/templates/manual.html
+msgid "Sending Notifications"
+msgstr "Αποστολή υπενθυμίσεων"
+
+#: reportapp/templates/manual.html
+msgid ""
+"It is possible to easily send notifications to users in your organizational "
+"units through the UI. Simply press the \"Send notification\"-button on the "
+"user's table row, and your preferred email client will open with the "
+"recipient's address pre-populated."
+msgstr ""
+"Μπορείτε εύκολα να στέλνετε υπενθυμίσεις σε χρήστες των οργανωτικών σας μονάδων μέσω της διεπαφής. Πατήστε το κουμπί «Αποστολή υπενθύμισης» στη γραμμή του χρήστη και θα ανοίξει το πρόγραμμα email που προτιμάτε με τη διεύθυνση του παραλήπτη ήδη συμπληρωμένη."
+
+#: reportapp/templates/manual.html
+msgid ""
+"It is generally recommended to send personalized notifications in this way, "
+"as users already receive automated notifications about their results in "
+"OSdatascanner."
+msgstr ""
+"Γενικά συνιστάται η αποστολή εξατομικευμένων υπενθυμίσεων με αυτόν τον τρόπο, καθώς οι χρήστες λαμβάνουν ήδη αυτόματες ειδοποιήσεις για τα αποτελέσματά τους στο OSdatascanner."
+
+#: reportapp/templates/manual.html
+msgid "Retention policy"
+msgstr "Πολιτική διατήρησης"
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"Your organization has a retention policy of %(retention_days)s days. This "
+"means that users are allowed to keep potential results for up to "
+"%(retention_days)s days, before they must be handled in an appropriate way."
+msgstr ""
+"Ο οργανισμός σας έχει πολιτική διατήρησης %(retention_days)s ημερών. Αυτό σημαίνει ότι οι χρήστες μπορούν να διατηρούν πιθανά αποτελέσματα έως %(retention_days)s ημέρες, προτού πρέπει να τα διεκπεραιώσουν κατάλληλα."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For this reason, you can see the number of unhandled \"old\" results related "
+"to each user in the leader overview. The number of old results indicate how "
+"many unhandled results related to each user are no longer covered by the "
+"retention policy."
+msgstr ""
+"Για αυτόν τον λόγο, στην επισκόπηση προϊσταμένων βλέπετε τον αριθμό των μη διεκπεραιωμένων «παλαιών» αποτελεσμάτων κάθε χρήστη. Ο αριθμός αυτός δείχνει πόσα μη διεκπεραιωμένα αποτελέσματα του χρήστη δεν καλύπτονται πλέον από την πολιτική διατήρησης."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"With OSdatascanner, it is possible to mark mails containing matches with a "
+"match-category in Outlook. To enable this feature, access your <a "
+"href=\"%(my-account)s\">profile page</a> and check the box called Categorize "
+"emails. Now when a scan is run, mails containing matchs will automatically "
+"be marked with a match category"
+msgstr ""
+"Με το OSdatascanner μπορείτε να επισημαίνετε στο Outlook τα email που περιέχουν ευρήματα με μια κατηγορία ευρήματος. Για να ενεργοποιήσετε τη λειτουργία, ανοίξτε τη <a href=\"%(my-account)s\">σελίδα προφίλ</a> σας και επιλέξτε το πλαίσιο Κατηγοριοποίηση email. Στο εξής, όταν εκτελείται μια σάρωση, τα email με ευρήματα θα επισημαίνονται αυτόματα με κατηγορία ευρήματος"
+
+#: reportapp/templates/manual.html
+msgid ""
+"When the feature has been enabled, mark mails with already found matches by "
+"clicking the button called Categorize."
+msgstr ""
+"Αφού ενεργοποιηθεί η λειτουργία, επισημάνετε τα email με ευρήματα που έχουν ήδη βρεθεί πατώντας το κουμπί Κατηγοριοποίηση."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Enabling this feature also adds a False positive category to Outlook. Mails "
+"marked with this category will no longer be seen as a match by OSdatascanner."
+msgstr ""
+"Η ενεργοποίηση αυτής της λειτουργίας προσθέτει επίσης στο Outlook μια κατηγορία για ψευδώς θετικά. Τα email που επισημαίνονται με αυτήν την κατηγορία δεν θα θεωρούνται πλέον ευρήματα από το OSdatascanner."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Pressing the \"delete\" button on a OneDrive result will move the given file "
+"to your recycling bin and mark the result as \"Deleted\" in OSdatascanner. "
+"Mass deletion is possible by first filtering by source type."
+msgstr ""
+"Πατώντας το κουμπί «διαγραφή» σε ένα αποτέλεσμα OneDrive, το αρχείο μετακινείται στον κάδο ανακύκλωσης και το αποτέλεσμα επισημαίνεται ως «Διαγράφηκε» στο OSdatascanner. Η μαζική διαγραφή είναι δυνατή φιλτράροντας πρώτα κατά τύπο πηγής."
+
+#: reportapp/templates/manual.html
+msgid "Disclaimer:"
+msgstr "Αποποίηση ευθύνης:"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Be aware that OSdatascanner does not back up your files or hold any "
+"responsibility in regard to potential loss of data. OSdatascanner cannot "
+"reverse your deletion."
+msgstr ""
+"Σημειώστε ότι το OSdatascanner δεν δημιουργεί αντίγραφα ασφαλείας των αρχείων σας και δεν φέρει καμία ευθύνη για πιθανή απώλεια δεδομένων. Το OSdatascanner δεν μπορεί να αναιρέσει τη διαγραφή."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Here you can find answers to questions frequently asked by other users of "
+"OSdatascanner."
+msgstr ""
+"Εδώ θα βρείτε απαντήσεις σε ερωτήσεις που κάνουν συχνά άλλοι χρήστες του OSdatascanner."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For security reasons, OSdatascanner cannot interact with your files or "
+"emails in any way. For this reason, you must manually delete or handle the "
+"matched file. Pressing the 'handle'-button in OSdatascanner only removes the "
+"match from the overview."
+msgstr ""
+"Για λόγους ασφαλείας, το OSdatascanner δεν μπορεί να αλληλεπιδράσει με κανέναν τρόπο με τα αρχεία ή τα email σας. Γι' αυτό πρέπει να διαγράψετε ή να διεκπεραιώσετε χειροκίνητα το αρχείο του ευρήματος. Το κουμπί «διεκπεραίωση» στο OSdatascanner απλώς αφαιρεί το εύρημα από την επισκόπηση."
+
+#: reportapp/templates/manual.html
+msgid ""
+"You can manually access the file or email by pressing the 'copy'- or 'open'-"
+"buttons below the name of the match."
+msgstr ""
+"Μπορείτε να μεταβείτε χειροκίνητα στο αρχείο ή στο email πατώντας τα κουμπιά «αντιγραφή» ή «άνοιγμα» κάτω από το όνομα του ευρήματος."
+
+#: reportapp/templates/manual.html
+msgid ""
+"OSdatascanner is not located on your computer, but on an external server. "
+"You are accessing that server through your browser."
+msgstr ""
+"Το OSdatascanner δεν βρίσκεται στον υπολογιστή σας, αλλά σε έναν εξωτερικό διακομιστή. Αποκτάτε πρόσβαση σε αυτόν τον διακομιστή μέσω του προγράμματος περιήγησης."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For security reasons, modern browsers are not allowed to open a file on your "
+"computer. This also prevents OSdatascanner from doing the same."
+msgstr ""
+"Για λόγους ασφαλείας, τα σύγχρονα προγράμματα περιήγησης δεν επιτρέπεται να ανοίγουν αρχεία στον υπολογιστή σας. Αυτό εμποδίζει και το OSdatascanner να το κάνει."
+
+#: reportapp/templates/manual.html
+msgid ""
+"To find the file, which a match has been found in, click the 'Copy Folder' "
+"button on the match, then open your pathfinder on your computer, and paste "
+"in the content of your clipboard."
+msgstr ""
+"Για να βρείτε το αρχείο στο οποίο εντοπίστηκε ένα εύρημα, πατήστε το κουμπί «Αντιγραφή φακέλου» στο εύρημα, ανοίξτε την Εξερεύνηση αρχείων στον υπολογιστή σας και επικολλήστε το περιεχόμενο του προχείρου."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"To categorize emails in your Outlook client, you must toggle the setting "
+"\"Categorize emails\" on your <a href=\"%(my-account)s\">profile page</a>. "
+"See more information in <a href=\"#categorize\">the manual</a>."
+msgstr ""
+"Για να κατηγοριοποιήσετε email στο πρόγραμμα Outlook, πρέπει να ενεργοποιήσετε τη ρύθμιση «Κατηγοριοποίηση email» στη <a href=\"%(my-account)s\">σελίδα προφίλ</a> σας. Περισσότερες πληροφορίες θα βρείτε στο <a href=\"#categorize\">εγχειρίδιο</a>."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"If the setting is already on, future matches will categorize the "
+"corresponding email in your Outlook client. To categorize the previously "
+"matched emails, you must use the \"Categorize\" function on your <a "
+"href=\"%(my-account)s\">profile page</a>."
+msgstr ""
+"Αν η ρύθμιση είναι ήδη ενεργοποιημένη, τα μελλοντικά ευρήματα θα κατηγοριοποιούν το αντίστοιχο email στο πρόγραμμα Outlook. Για να κατηγοριοποιήσετε email με προηγούμενα ευρήματα, χρησιμοποιήστε τη λειτουργία «Κατηγοριοποίηση» στη <a href=\"%(my-account)s\">σελίδα προφίλ</a> σας."
+
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "distribute results"
+msgstr "αποδέσμευση αποτελεσμάτων"
+
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "Close the window without releasing results."
+msgstr "Κλείσιμο του παραθύρου χωρίς αποδέσμευση αποτελεσμάτων."
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Scannerjobs"
+msgstr "Εργασίες σάρωσης"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+#: reportapp/templates/user.html
+msgid "Name"
+msgstr "Όνομα"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Source"
+msgstr "Πηγή"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "All results"
+msgstr "Όλα τα αποτελέσματα"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Handled results"
+msgstr "Διεκπεραιωμένα αποτελέσματα"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+#: reportapp/templates/user_statistics_template.html
+msgid "Unhandled results"
+msgstr "Μη διεκπεραιωμένα αποτελέσματα"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Do you really want to delete all reports from this scanner?"
+msgstr "Θέλετε σίγουρα να διαγράψετε όλα τα αποτελέσματα αυτού του σαρωτή;"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "The action cannot be reversed"
+msgstr "Η ενέργεια δεν μπορεί να αναιρεθεί"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Delete reports from scanner job"
+msgstr "Διαγραφή αποτελεσμάτων της εργασίας σάρωσης"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "No scanner jobs found."
+msgstr "Δεν βρέθηκαν εργασίες σάρωσης."
+
+#: reportapp/templates/user.html
+msgid "Account"
+msgstr "Λογαριασμός"
+
+#: reportapp/templates/user.html
+msgid "Account information"
+msgstr "Πληροφορίες λογαριασμού"
+
+#: reportapp/templates/user.html
+msgid "E-mail"
+msgstr "Email"
+
+#: reportapp/templates/user.html
+msgid "Manager"
+msgstr "Προϊστάμενος"
+
+#: reportapp/templates/user.html
+msgid "Manager for employees"
+msgstr "Προϊστάμενος για υπαλλήλους"
+
+#: reportapp/templates/user.html
+msgid "Manager for units"
+msgstr "Προϊστάμενος για μονάδες"
+
+#: reportapp/templates/user.html
+msgid "DPO for"
+msgstr "ΥΠΔ για"
+
+#: reportapp/templates/user.html
+msgid "Contact Person"
+msgstr "Υπεύθυνος επικοινωνίας"
+
+#: reportapp/templates/user.html
+msgid ""
+"By checking this box, users will be presented with your email address for "
+"DPO-related questions."
+msgstr ""
+"Αν επιλέξετε αυτό το πλαίσιο, η διεύθυνση email σας θα εμφανίζεται στους χρήστες για ερωτήσεις προς τον ΥΠΔ."
+
+#: reportapp/templates/user.html
+msgid "User Rights"
+msgstr "Δικαιώματα χρήστη"
+
+#: reportapp/templates/user.html
+msgid "Active"
+msgstr "Ενεργός"
+
+#: reportapp/templates/user.html
+msgid "Yes"
+msgstr "Ναι"
+
+#: reportapp/templates/user.html
+msgid "Staff"
+msgstr "Κατάσταση προσωπικού"
+
+#: reportapp/templates/user.html
+msgid "Superuser"
+msgstr "Υπερχρήστης"
+
+#: reportapp/templates/user.html
+msgid "Aliases"
+msgstr "Ψευδώνυμα"
+
+#: reportapp/templates/user.html
+msgid "Permissions"
+msgstr "Δικαιώματα"
+
+#: reportapp/templates/user.html
+msgid "Login Information"
+msgstr "Στοιχεία σύνδεσης"
+
+#: reportapp/templates/user.html
+msgid "Change"
+msgstr "Αλλαγή"
+
+#: reportapp/templates/user.html
+msgid "User since"
+msgstr "Χρήστης από"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Statistics for"
+msgstr "Στατιστικά για"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Number of matches per week"
+msgstr "Αριθμός ευρημάτων ανά εβδομάδα"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Week"
+msgstr "Εβδομάδα"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Unhandled matches at the end of week"
+msgstr "Μη διεκπεραιωμένα ευρήματα στο τέλος της εβδομάδας"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "New matches during week"
+msgstr "Νέα ευρήματα κατά την εβδομάδα"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Matches handled during week"
+msgstr "Ευρήματα που διεκπεραιώθηκαν κατά την εβδομάδα"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Number of unhandled results per scanner job"
+msgstr "Αριθμός μη διεκπεραιωμένων αποτελεσμάτων ανά εργασία σάρωσης"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Delete results from"
+msgstr "Διαγραφή αποτελεσμάτων από"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "You are about to delete all results from the scannerjob"
+msgstr "Πρόκειται να διαγράψετε όλα τα αποτελέσματα της εργασίας σάρωσης"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "associated with the user"
+msgstr "που συνδέονται με τον χρήστη"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Are you sure? This action cannot be reversed."
+msgstr "Είστε βέβαιοι; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί."
+
+#: reportapp/templates/user_statistics_template.html
+msgid "There are no unhandled results to show"
+msgstr "Δεν υπάρχουν μη διεκπεραιωμένα αποτελέσματα για εμφάνιση"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Accumulated matches over the past 52 weeks"
+msgstr "Συσσωρευμένα ευρήματα τις τελευταίες 52 εβδομάδες"
+
+#: reportapp/templates/user_statistics_template.html
+msgid ""
+"Chart of the change in the amount of the user's unhandled matches over the "
+"past year on a weekly basis."
+msgstr ""
+"Γράφημα της εβδομαδιαίας μεταβολής του αριθμού των μη διεκπεραιωμένων ευρημάτων του χρήστη κατά το τελευταίο έτος."
+
+#: reportapp/templates/user_statistics_template.html
+msgid "False positive percentage:"
+msgstr "Ποσοστό ψευδώς θετικών:"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "No rule"
+msgstr "Κανένας κανόνας"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "File"
+msgstr "Αρχείο"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 File"
+msgstr "Αρχείο Microsoft 365"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "MS Teams file"
+msgstr "Αρχείο MS Teams"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Exchange Mail"
+msgstr "Email Exchange"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Exchange Calendar"
+msgstr "Ημερολόγιο Exchange"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Gmail"
+msgstr "Gmail"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 Mail"
+msgstr "Email Microsoft 365"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Web"
+msgstr "Ιστός"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 Calendar"
+msgstr "Ημερολόγιο Microsoft 365"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "MS SharePoint List"
+msgstr "Λίστα MS SharePoint"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "SBSYS"
+msgstr "SBSYS"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Unrecognized scan type"
+msgstr "Μη αναγνωρισμένος τύπος σάρωσης"
+
+#: reportapp/utils.py
+msgid "%0D%0A%0D%0A--- Do not alter text below this line! ---%0D%0A"
+msgstr ""
+"%0D%0A%0D%0A--- Μην αλλάξετε το κείμενο κάτω από αυτήν τη γραμμή! ---%0D%0A"
+
+#: reportapp/utils.py
+msgid ""
+"It appears that the one-time authentication token issued by your "
+"organisation's identity provider has already been used. Please start the log-"
+"in process again."
+msgstr ""
+"Φαίνεται ότι το διακριτικό ελέγχου ταυτότητας μίας χρήσης που εξέδωσε ο πάροχος ταυτότητας του οργανισμού σας έχει ήδη χρησιμοποιηθεί. Ξεκινήστε ξανά τη διαδικασία σύνδεσης."
+
+#: reportapp/utils.py
+msgid ""
+"Your organisation's identity provider did not send a username for your "
+"account to OSdatascanner."
+msgstr ""
+"Ο πάροχος ταυτότητας του οργανισμού σας δεν έστειλε όνομα χρήστη για τον λογαριασμό σας στο OSdatascanner."
+
+#: reportapp/utils.py
+msgid ""
+"Several accounts match the username sent by your organisation's identity "
+"provider."
+msgstr ""
+"Πολλοί λογαριασμοί αντιστοιχούν στο όνομα χρήστη που έστειλε ο πάροχος ταυτότητας του οργανισμού σας."
+
+#: reportapp/utils.py
+msgid ""
+"No account could be found that matched the username sent by your "
+"organisation's identity provider."
+msgstr ""
+"Δεν βρέθηκε λογαριασμός που να αντιστοιχεί στο όνομα χρήστη που έστειλε ο πάροχος ταυτότητας του οργανισμού σας."
+
+#: reportapp/views/delete_views.py
+#, python-brace-format
+msgid "Failed to delete {pn}: {e}"
+msgstr "Δεν ήταν δυνατή η διαγραφή του {pn}: {e}"
+
+#: reportapp/views/report_views.py
+msgid "The page does not exist"
+msgstr "Η σελίδα δεν υπάρχει"
+
+#: reportapp/views/report_views.py
+msgid "No action required:"
+msgstr "Δεν απαιτείται ενέργεια:"
+
+#: reportapp/views/report_views.py
+msgid ""
+"A temporary error occurred during the latest check of this result. "
+"OSdatascanner will automatically check this result again as part of the next "
+"scan."
+msgstr ""
+"Παρουσιάστηκε προσωρινό σφάλμα κατά τον τελευταίο έλεγχο αυτού του αποτελέσματος. Το OSdatascanner θα ελέγξει αυτόματα ξανά αυτό το αποτέλεσμα στην επόμενη σάρωση."
+
+#: reportapp/views/report_views.py
+msgid "You do not have permission to release results."
+msgstr "Δεν έχετε δικαίωμα αποδέσμευσης αποτελεσμάτων."
+
+#: reportapp/views/report_views.py
+#, python-format
+msgid "%(count)d result has been released."
+msgid_plural "%(count)d results have been released."
+msgstr[0] "%(count)d αποτέλεσμα αποδεσμεύτηκε."
+msgstr[1] "%(count)d αποτελέσματα αποδεσμεύτηκαν."
+
+#: reportapp/views/report_views.py
+msgid ""
+"0 results have been released. They may already have been released or deleted."
+msgstr ""
+"Αποδεσμεύτηκαν 0 αποτελέσματα. Ίσως έχουν ήδη αποδεσμευτεί ή διαγραφεί."
+
+#: reportapp/views/report_views.py
+msgid ""
+"The result could not be passed on, as its scanner job has no remediator."
+msgstr ""
+"Το αποτέλεσμα δεν ήταν δυνατό να προωθηθεί, επειδή η εργασία σάρωσής του δεν έχει υπεύθυνο αποκατάστασης."
+
+#: reportapp/views/report_views.py
+msgid "The result has been passed on to a remediator."
+msgstr "Το αποτέλεσμα προωθήθηκε σε υπεύθυνο αποκατάστασης."
+
+#: reportapp/views/report_views.py
+msgid "The result could not be returned, as its owner was not found."
+msgstr ""
+"Το αποτέλεσμα δεν ήταν δυνατό να επιστραφεί, επειδή δεν βρέθηκε ο κάτοχός του."
+
+#: reportapp/views/report_views.py
+msgid "The result has been returned to its owner."
+msgstr "Το αποτέλεσμα επιστράφηκε στον κάτοχό του."
+
+#: reportapp/views/sbsys_report_views.py
+msgid ""
+"The SBSYS tab is enabled for your organization, but you do not have the "
+"required permission to view it."
+msgstr ""
+"Η καρτέλα SBSYS είναι ενεργοποιημένη για τον οργανισμό σας, αλλά δεν έχετε το απαιτούμενο δικαίωμα για να την προβάλετε."
+
+#: reportapp/views/sbsys_report_views.py
+msgid "The SBSYS tab is not enabled for your organization."
+msgstr "Η καρτέλα SBSYS δεν είναι ενεργοποιημένη για τον οργανισμό σας."
+
+#: reportapp/views/sbsys_report_views.py
+msgid ""
+"Unexpected error: The system is unable to verify your SBSYS tab access at "
+"this time."
+msgstr ""
+"Απρόσμενο σφάλμα: Το σύστημα δεν μπορεί να επαληθεύσει αυτήν τη στιγμή την πρόσβασή σας στην καρτέλα SBSYS."
+
+#: reportapp/views/statistics/leader.py
+msgid "First name"
+msgstr "Όνομα"
+
+#: reportapp/views/statistics/leader.py
+msgid "Last name"
+msgstr "Επώνυμο"
+
+#: reportapp/views/statistics/leader.py
+msgid "Matches"
+msgstr "Ευρήματα"
+
+#: reportapp/views/statistics/leader.py
+msgid "Withheld matches"
+msgstr "Ευρήματα σε αναμονή"
+
+#: reportapp/views/statistics/leader.py
+#, python-format
+msgid "Results older than %(days)s days"
+msgstr "Αποτελέσματα παλαιότερα των %(days)s ημερών"
+
+#: reportapp/views/statistics/user.py
+#, python-format
+msgid ""
+"You have deleted all results from %(scannerjob)s associated with %(account)s."
+msgstr ""
+"Διαγράψατε όλα τα αποτελέσματα από %(scannerjob)s που συνδέονται με %(account)s."
+
+#: reportapp/views/statistics/utils.py
+msgid "Jan"
+msgstr "Ιαν"
+
+#: reportapp/views/statistics/utils.py
+msgid "Feb"
+msgstr "Φεβ"
+
+#: reportapp/views/statistics/utils.py
+msgid "Mar"
+msgstr "Μαρ"
+
+#: reportapp/views/statistics/utils.py
+msgid "Apr"
+msgstr "Απρ"
+
+#: reportapp/views/statistics/utils.py
+msgid "May"
+msgstr "Μάιος"
+
+#: reportapp/views/statistics/utils.py
+msgid "Jun"
+msgstr "Ιουν"
+
+#: reportapp/views/statistics/utils.py
+msgid "Jul"
+msgstr "Ιουλ"
+
+#: reportapp/views/statistics/utils.py
+msgid "Aug"
+msgstr "Αυγ"
+
+#: reportapp/views/statistics/utils.py
+msgid "Sep"
+msgstr "Σεπ"
+
+#: reportapp/views/statistics/utils.py
+msgid "Oct"
+msgstr "Οκτ"
+
+#: reportapp/views/statistics/utils.py
+msgid "Nov"
+msgstr "Νοε"
+
+#: reportapp/views/statistics/utils.py
+msgid "Dec"
+msgstr "Δεκ"
+
+#: reportapp/views/statistics/utils.py
+msgid "handled"
+msgstr "διεκπεραιωμένο"
+
+#: reportapp/views/statistics/utils.py
+msgid "unhandled"
+msgstr "μη διεκπεραιωμένο"
+
+#: reportapp/views/statistics/utils.py
+msgid "other source"
+msgstr "Άλλη πηγή"
+
+#: reportapp/views/statistics/utils.py
+msgid "web scan"
+msgstr "σάρωση ιστού"
+
+#: reportapp/views/statistics/utils.py
+msgid "file scan"
+msgstr "σάρωση αρχείων"
+
+#: reportapp/views/statistics/utils.py
+msgid "mail scan"
+msgstr "Σάρωση email"
+
+#: reportapp/views/statistics/utils.py
+msgid "Teams scan"
+msgstr "Σάρωση Teams"
+
+#: reportapp/views/statistics/utils.py
+msgid "SBSYS scan"
+msgstr "σάρωση SBSYS"
+
+#: reportapp/views/statistics/utils.py
+msgid "calendar scan"
+msgstr "Σάρωση ημερολογίου"
+
+#: reportapp/views/statistics/utils.py
+msgid "The user does not have an account."
+msgstr "Ο χρήστης δεν έχει λογαριασμό."
+
+#: reportapp/views/statistics/utils.py
+#, python-brace-format
+msgid "An organizational unit with the UUID '{0}' was not found."
+msgstr "Δεν βρέθηκε οργανωτική μονάδα με UUID '{0}'."
+
+#: reportapp/views/statistics/utils.py
+msgid "Handled/Unhandled"
+msgstr "Διεκπεραιωμένο/Μη διεκπεραιωμένο"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Handled/Unhandled"
+msgstr "Ευρήματα κατά Διεκπεραιωμένο/Μη διεκπεραιωμένο"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Source Type"
+msgstr "Ευρήματα κατά τύπο πηγής"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Resolution Status"
+msgstr "Ευρήματα κατά κατάσταση διεκπεραίωσης"
+
+#: reportapp/views/statistics/utils.py
+msgid "Month"
+msgstr "Μήνας"
+
+#: reportapp/views/statistics/utils.py
+msgid "Unhandled Matches by Month"
+msgstr "Μη διεκπεραιωμένα ευρήματα ανά μήνα"
+
+#: reportapp/views/statistics/utils.py
+msgid "New Matches by Month"
+msgstr "Νέα ευρήματα ανά μήνα"
+
+#: reportapp/views/user_views.py
+msgid "match category colour"
+msgstr "χρώμα κατηγορίας για ευρήματα"
+
+#: reportapp/views/user_views.py
+msgid "false positive category colour"
+msgstr "χρώμα κατηγορίας για ψευδώς θετικά"
+
+#: reportapp/views/user_views.py
+msgid ""
+"Your organization has configured this setting for you, disallowing change."
+msgstr ""
+"Ο οργανισμός σας έχει ορίσει αυτήν τη ρύθμιση για εσάς και δεν επιτρέπει αλλαγές."
+
+#: reportapp/views/user_views.py
+msgid "Failed to update your Outlook category settings."
+msgstr "Δεν ήταν δυνατή η ενημέρωση των ρυθμίσεων κατηγοριών Outlook."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "%(count)d result could not be deleted: %(reason)s"
+msgid_plural "%(count)d results could not be deleted: %(reason)s"
+msgstr[0] "%(count)d αποτέλεσμα δεν ήταν δυνατό να διαγραφεί: %(reason)s"
+msgstr[1] "%(count)d αποτελέσματα δεν ήταν δυνατό να διαγραφούν: %(reason)s"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "%(count)d result could not be deleted"
+msgid_plural "%(count)d results could not be deleted"
+msgstr[0] "%(count)d αποτέλεσμα δεν ήταν δυνατό να διαγραφεί"
+msgstr[1] "%(count)d αποτελέσματα δεν ήταν δυνατό να διαγραφούν"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid ""
+"Status was changed to \"unhandled\" and the result has been moved to the "
+"\"Results\" tab."
+msgid_plural ""
+"%(count)d results had their status changed to \"unhandled\" and have been "
+"moved to the \"Results\" tab."
+msgstr[0] ""
+"Η κατάσταση άλλαξε σε «μη διεκπεραιωμένο» και το αποτέλεσμα μετακινήθηκε στην καρτέλα «Αποτελέσματα»."
+msgstr[1] ""
+"Σε %(count)d αποτελέσματα η κατάσταση άλλαξε σε «μη διεκπεραιωμένο» και μετακινήθηκαν στην καρτέλα «Αποτελέσματα»."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "Status was changed to \"unhandled\""
+msgid_plural "%(count)d results had their status changed to \"unhandled\""
+msgstr[0] "Η κατάσταση άλλαξε σε «μη διεκπεραιωμένο»"
+msgstr[1] "Σε %(count)d αποτελέσματα η κατάσταση άλλαξε σε «μη διεκπεραιωμένο»"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "Status was changed to \"%(label)s\""
+msgid_plural "%(count)d results had their status changed to \"%(label)s\""
+msgstr[0] "Η κατάσταση άλλαξε σε «%(label)s»"
+msgstr[1] "Σε %(count)d αποτελέσματα η κατάσταση άλλαξε σε «%(label)s»"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid ""
+"The result was marked as \"%(label)s\" and has been moved to the \"Handled\" "
+"tab."
+msgid_plural ""
+"%(count)d results were marked as \"%(label)s\" and have been moved to the "
+"\"Handled\" tab."
+msgstr[0] ""
+"Το αποτέλεσμα επισημάνθηκε ως «%(label)s» και μετακινήθηκε στην καρτέλα «Διεκπεραιωμένα»."
+msgstr[1] ""
+"%(count)d αποτελέσματα επισημάνθηκαν ως «%(label)s» και μετακινήθηκαν στην καρτέλα «Διεκπεραιωμένα»."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "The result was marked as \"%(label)s\""
+msgid_plural "%(count)d results were marked as \"%(label)s\""
+msgstr[0] "Το αποτέλεσμα επισημάνθηκε ως «%(label)s»"
+msgstr[1] "%(count)d αποτελέσματα επισημάνθηκαν ως «%(label)s»"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Too many credentials available"
+msgstr "Υπάρχουν πάρα πολλές διαθέσιμες εξουσιοδοτήσεις"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "No credentials available"
+msgstr "Δεν υπάρχει διαθέσιμη εξουσιοδότηση"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/msgraph_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Function not enabled"
+msgstr "Η λειτουργία δεν είναι ενεργοποιημένη"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Your organization is missing a valid MSGraph grant."
+msgstr "Από τον οργανισμό σας λείπει μια έγκυρη εξουσιοδότηση MSGraph."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid ""
+"Unexpected error: More than one MSGraph grant was found for your "
+"organization."
+msgstr ""
+"Απρόσμενο σφάλμα: Βρέθηκαν περισσότερες από μία εξουσιοδοτήσεις MSGraph για τον οργανισμό σας."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Your organization does not allow this operation."
+msgstr "Ο οργανισμός σας δεν επιτρέπει αυτήν τη λειτουργία."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete email! Code: {status_code}"
+msgstr "Δεν ήταν δυνατή η διαγραφή του email! Κωδικός: {status_code}"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Couldn't find a calendar event to delete!"
+msgstr "Δεν βρέθηκε συμβάν ημερολογίου για διαγραφή!"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete calendar event! Code: {status_code}"
+msgstr ""
+"Δεν ήταν δυνατή η διαγραφή του συμβάντος ημερολογίου! Κωδικός: {status_code}"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "You currently have no Outlook reports. Can't create categories!"
+msgstr ""
+"Δεν έχετε προς το παρόν αποτελέσματα Outlook. Δεν είναι δυνατή η δημιουργία κατηγοριών!"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete file! Code: {status_code}"
+msgstr "Δεν ήταν δυνατή η διαγραφή του αρχείου! Κωδικός: {status_code}"
+
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Target file is not on a Windows network drive"
+msgstr "Το αρχείο προορισμού δεν βρίσκεται σε μονάδα δικτύου Windows"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Theme"
+msgstr "Θέμα"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Automatic"
+msgstr "Αυτόματο"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Light"
+msgstr "Φωτεινό"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Dark"
+msgstr "Σκοτεινό"
+
+#: T34
+msgctxt "menu group"
+msgid "Results"
+msgstr "Αποτελέσματα"
+
+#: T34
+msgctxt "menu group"
+msgid "Overview"
+msgstr "Επισκόπηση"
+
+#: T34
+msgctxt "menu group"
+msgid "Help"
+msgstr "Βοήθεια"
+
+#: T34
+msgid "Guide"
+msgstr "Οδηγός"
+
+#: T34
+msgid "New in the last 7 days"
+msgstr "Νέα τις τελευταίες 7 ημέρες"
+
+#: T34
+msgid "Oldest result"
+msgstr "Παλαιότερο αποτέλεσμα"
+
+#: T34
+#, python-format
+msgid "found %(date)s"
+msgstr "βρέθηκε στις %(date)s"
+
+#: T34
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s ημέρα"
+msgstr[1] "%(days)s ημέρες"

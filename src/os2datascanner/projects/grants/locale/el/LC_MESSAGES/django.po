@@ -1,0 +1,133 @@
+# Greek translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Greek\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: admin.py
+msgid "(unchanged)"
+msgstr "(αμετάβλητο)"
+
+#: admin.py
+msgid "Invalid file format"
+msgstr "Μη έγκυρη μορφή αρχείου"
+
+#: admin.py
+msgid "This field is required."
+msgstr "Αυτό το πεδίο είναι υποχρεωτικό."
+
+#: admin.py
+msgid "Username"
+msgstr "Όνομα χρήστη"
+
+#: admin.py
+msgid "Password"
+msgstr "Κωδικός πρόσβασης"
+
+#: admin.py models/smbgrant.py
+msgid "Domain"
+msgstr "Τομέας"
+
+#: apps.py
+msgid "grants"
+msgstr "εξουσιοδοτήσεις"
+
+#: models/googleapigrant.py
+msgid "Service account json"
+msgstr "JSON λογαριασμού υπηρεσίας"
+
+#: models/googleapigrant.py
+msgid "Google Api Grant"
+msgstr "Εξουσιοδότηση Google API"
+
+#: models/googleapigrant.py
+msgid "(no service account)"
+msgstr "(χωρίς λογαριασμό υπηρεσίας)"
+
+#: models/googleapigrant.py
+msgid "A grant using this service account already exists."
+msgstr ""
+"Υπάρχει ήδη εξουσιοδότηση που χρησιμοποιεί αυτόν τον λογαριασμό υπηρεσίας."
+
+#: models/googleapigrant.py
+msgid "Service account is required"
+msgstr "Απαιτείται λογαριασμός υπηρεσίας"
+
+#: models/googleapigrant.py
+msgid "Invalid service account"
+msgstr "Μη έγκυρος λογαριασμός υπηρεσίας"
+
+#: models/googleapigrant.py
+msgid "Service account must be in JSON format"
+msgstr "Ο λογαριασμός υπηρεσίας πρέπει να είναι σε μορφή JSON"
+
+#: models/grant.py
+msgid "UUID"
+msgstr "UUID"
+
+#: models/grant.py
+msgid "Organization"
+msgstr "Οργανισμός"
+
+#: models/grant.py
+msgid "last updated"
+msgstr "τελευταία ενημέρωση"
+
+#: models/grant.py
+msgid "Not known"
+msgstr "Άγνωστο"
+
+#: models/grant.py
+msgid "username"
+msgstr "όνομα χρήστη"
+
+#: models/grant.py
+msgid "password (encrypted)"
+msgstr "κωδικός πρόσβασης (κρυπτογραφημένος)"
+
+#: models/grant.py
+msgid "A grant using this username already exists."
+msgstr "Υπάρχει ήδη εξουσιοδότηση με αυτό το όνομα χρήστη."
+
+#: models/graphgrant.py
+msgid "app ID"
+msgstr "αναγνωριστικό εφαρμογής"
+
+#: models/graphgrant.py
+msgid "tenant ID"
+msgstr "αναγνωριστικό μισθωτή"
+
+#: models/graphgrant.py
+msgid "expiry date"
+msgstr "ημερομηνία λήξης"
+
+#: models/graphgrant.py
+msgid "client secret"
+msgstr "μυστικό πελάτη"
+
+#: models/graphgrant.py
+msgid "contacts"
+msgstr "επαφές"
+
+#: models/graphgrant.py
+msgid "last email date"
+msgstr "ημερομηνία τελευταίου email"
+
+#: models/graphgrant.py
+msgid "A grant for this tenant already exists."
+msgstr "Υπάρχει ήδη εξουσιοδότηση για αυτόν τον μισθωτή."
+
+#: models/smbgrant.py
+msgid "A grant using this username and domain already exists."
+msgstr "Υπάρχει ήδη εξουσιοδότηση με αυτό το όνομα χρήστη και τον τομέα."

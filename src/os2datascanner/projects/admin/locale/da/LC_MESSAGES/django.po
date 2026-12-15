@@ -4107,7 +4107,7 @@ msgstr "brugernavn for servicekontoen til LDAP"
 
 #: import_services/models/ldap_configuration.py
 msgid "LDAP password (encrypted)"
-msgstr ""
+msgstr "LDAP-adgangskode (krypteret)"
 
 #: import_services/models/ldap_configuration.py
 #: import_services/templates/import_services/ldap_edit.html
@@ -4522,7 +4522,7 @@ msgstr "Slettede scanner {pk}"
 #: organizations/models/account.py
 msgid ""
 "Can grant and take away permissions to and from users in the report module"
-msgstr ""
+msgstr "Kan give og fjerne rettigheder for brugere i rapportmodulet"
 
 #: organizations/models/grant_extra.py
 msgid "Grant Extra"
@@ -5361,3 +5361,2497 @@ msgstr "Alle organisatoriske enheder blev markeret som \"synlige\""
 #: organizations/views/orgunit_views.py
 msgid "All organizational units were marked as \"hidden\""
 msgstr "Alle organisatoriske enheder blev markeret som \"skjulte\""
+
+#: audit
+msgid "from"
+msgstr "Fra"
+
+#: audit
+msgid "to"
+msgstr "Til"
+
+#: audit
+msgid "For example \"role.\" for all role changes"
+msgstr "For eksempel \"role.\" for alle rolleændringer"
+
+#: audit
+msgid "done by"
+msgstr "Udført af"
+
+#: audit
+msgid "changed object"
+msgstr "Ændret objekt"
+
+#: audit
+msgid "The start date is after the end date."
+msgstr "Startdatoen ligger efter slutdatoen."
+
+#: audit
+#, python-format
+msgid "The export would contain %(count)d events, but at most %(limit)d can be exported at once. Narrow down the filters."
+msgstr "Eksporten ville indeholde %(count)d hændelser, men der kan højst eksporteres %(limit)d ad gangen. Indsnævr filtrene."
+
+#: audit
+msgid "audit log"
+msgstr "Revisionslog"
+
+#: audit
+msgid "clear"
+msgstr "Nulstil"
+
+#: audit
+msgid "export as CSV"
+msgstr "Eksportér som CSV"
+
+#: audit
+msgid "export as JSON Lines"
+msgstr "Eksportér som JSON Lines"
+
+#: audit
+msgid "time"
+msgstr "Tidspunkt"
+
+#: audit
+msgid "No events match the filters."
+msgstr "Ingen hændelser matcher filtrene."
+
+#: audit
+#, python-format
+msgid "Page %(number)s of %(total)s"
+msgstr "Side %(number)s af %(total)s"
+
+#: audit
+msgid "audit event"
+msgstr "Revisionshændelse"
+
+#: audit
+msgid "audit events"
+msgstr "Revisionshændelser"
+
+#: audit
+msgid "back to the audit log"
+msgstr "Tilbage til revisionsloggen"
+
+#: audit
+msgid "import job"
+msgstr "Importjob"
+
+#: audit
+msgid "integrity"
+msgstr "Integritet"
+
+#: audit
+msgid "Unchanged since it was recorded, and linked to the event before it."
+msgstr "Uændret siden den blev registreret, og knyttet til hændelsen før den."
+
+#: audit
+msgid "This event has been changed, or the event before it is missing or has been changed."
+msgstr "Denne hændelse er blevet ændret, eller hændelsen før den mangler eller er blevet ændret."
+
+#: audit
+msgid "changes"
+msgstr "Ændringer"
+
+#: audit
+msgid "field"
+msgstr "Felt"
+
+#: audit
+msgid "before"
+msgstr "Før"
+
+#: audit
+msgid "after"
+msgstr "Efter"
+
+#: audit
+msgid "details"
+msgstr "Detaljer"
+
+#: audit
+msgid "system"
+msgstr "System"
+
+#: audit
+msgid "organization name"
+msgstr "Organisationsnavn"
+
+#: audit
+msgid "actor type"
+msgstr "Aktørtype"
+
+#: audit
+msgid "actor ID"
+msgstr "Aktør-ID"
+
+#: audit
+msgid "actor"
+msgstr "Aktør"
+
+#: audit
+msgid "IP address"
+msgstr "IP-adresse"
+
+#: audit
+msgid "target type"
+msgstr "Objekttype"
+
+#: audit
+msgid "target ID"
+msgstr "Objekt-ID"
+
+#: audit
+msgid "target"
+msgstr "Objekt"
+
+#: audit
+msgid "context"
+msgstr "Kontekst"
+
+#: audit
+msgid "audit chain head"
+msgstr "Revisionskædehoved"
+
+#: audit
+msgid "audit chain heads"
+msgstr "Revisionskædehoveder"
+
+#: audit
+msgid "audit key"
+msgstr "Revisionsnøgle"
+
+#: audit
+msgid "audit keys"
+msgstr "Revisionsnøgler"
+
+#: audit
+msgid "Can view and export audit log"
+msgstr "Kan se og eksportere revisionsloggen"
+
+#: audit
+msgid "keep the events for ever"
+msgstr "Gem hændelserne for altid"
+
+#: audit
+msgid "retention in days"
+msgstr "Opbevaringsperiode i dage"
+
+#: audit
+msgid "justification"
+msgstr "Begrundelse"
+
+#: audit
+msgid "Why the events are kept for this long, for example with reference to a policy or a legal requirement."
+msgstr "Hvorfor hændelserne gemmes så længe, f.eks. med henvisning til en politik eller et lovkrav."
+
+#: audit
+msgid "Enter a number of days, or choose to keep the events for ever."
+msgstr "Angiv et antal dage, eller vælg at gemme hændelserne for altid."
+
+#: audit
+msgid "decided by"
+msgstr "Besluttet af"
+
+#: audit
+msgid "decided at"
+msgstr "Besluttet"
+
+#: audit
+msgid "takes effect"
+msgstr "Træder i kraft"
+
+#: audit
+msgid "audit retention decision"
+msgstr "Beslutning om opbevaring af revisionslog"
+
+#: audit
+msgid "audit retention decisions"
+msgstr "Beslutninger om opbevaring af revisionslog"
+
+#: audit
+msgid "retention"
+msgstr "Opbevaringsperiode"
+
+#: audit
+msgid "Not decided"
+msgstr "Ikke besluttet"
+
+#: audit
+msgid "All events are kept until a retention is decided."
+msgstr "Alle hændelser gemmes, indtil der er besluttet en opbevaringsperiode."
+
+#: audit
+msgid "audit log retention"
+msgstr "Opbevaring af revisionslog"
+
+#: audit
+msgid "Events that belong to no organization"
+msgstr "Hændelser, der ikke hører til en organisation"
+
+#: audit
+msgid "back to retention"
+msgstr "Tilbage til opbevaring"
+
+#: audit
+msgid "pending change"
+msgstr "Afventende ændring"
+
+#: audit
+#, python-format
+msgid "takes effect on %(date)s (decided by %(name)s)"
+msgstr "Træder i kraft %(date)s (besluttet af %(name)s)"
+
+#: audit
+msgid "cancel the pending change"
+msgstr "Annullér den afventende ændring"
+
+#: audit
+msgid "cancel the change"
+msgstr "Annullér ændringen"
+
+#: audit
+msgid "change the retention"
+msgstr "Ændr opbevaringsperioden"
+
+#: audit
+#, python-format
+msgid "At least %(min)s days. A longer retention takes effect at once; a shorter one after %(delay)s days. The first decision takes effect at once if no event would be removed within those %(delay)s days."
+msgstr "Mindst %(min)s dage. En længere opbevaringsperiode træder i kraft med det samme; en kortere efter %(delay)s dage. Den første beslutning træder i kraft med det samme, hvis ingen hændelser ville blive slettet inden for de %(delay)s dage."
+
+#: audit
+msgid "history"
+msgstr "Historik"
+
+#: audit
+msgid "No retention has been decided yet."
+msgstr "Der er endnu ikke besluttet en opbevaringsperiode."
+
+#: audit
+#, python-format
+msgid "Audit events are kept until a retention has been decided for their organization, and are then removed once they are older than it. The retention must be at least %(min)s days. A shorter retention only takes effect after %(delay)s days, and can be cancelled until then. The first decision takes effect at once if no event would be removed within those %(delay)s days."
+msgstr "Revisionshændelser gemmes, indtil der er besluttet en opbevaringsperiode for deres organisation, og slettes derefter, når de er ældre end den. Opbevaringsperioden skal være mindst %(min)s dage. En kortere opbevaringsperiode træder først i kraft efter %(delay)s dage og kan annulleres indtil da. Den første beslutning træder i kraft med det samme, hvis ingen hændelser ville blive slettet inden for de %(delay)s dage."
+
+#: audit
+msgid "The organization has been deleted"
+msgstr "Organisationen er slettet"
+
+#: audit
+#, python-format
+msgid "from %(date)s"
+msgstr "Fra %(date)s"
+
+#: audit
+msgid "Kept for ever"
+msgstr "Gemmes for altid"
+
+#: audit
+msgid "That is already the retention."
+msgstr "Det er allerede opbevaringsperioden."
+
+#: audit
+msgid "The retention has been changed."
+msgstr "Opbevaringsperioden er ændret."
+
+#: audit
+#, python-format
+msgid "The retention is shorter, so the change takes effect on %(date)s. Until then it can be cancelled."
+msgstr "Opbevaringsperioden er kortere, så ændringen træder i kraft %(date)s. Indtil da kan den annulleres."
+
+#: audit
+msgid "There is no pending change to cancel."
+msgstr "Der er ingen afventende ændring at annullere."
+
+#: audit
+msgid "The pending change has been cancelled."
+msgstr "Den afventende ændring er annulleret."
+
+#: audit
+#, python-format
+msgid "No retention has been decided for %(n)s organization, so its events are kept for ever."
+msgid_plural "No retention has been decided for %(n)s organizations, so their events are kept for ever."
+msgstr[0] "Der er ikke besluttet en opbevaringsperiode for %(n)s organisation, så dens hændelser gemmes for altid."
+msgstr[1] "Der er ikke besluttet en opbevaringsperiode for %(n)s organisationer, så deres hændelser gemmes for altid."
+
+#: audit
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s dag"
+msgstr[1] "%(days)s dage"
+
+#: audit/apps.py
+msgctxt "Verbose name for audit app"
+msgid "Audit log"
+msgstr "Revisionslog"
+
+#: import_services/models/msgraph_configuration.py
+msgid "all groups"
+msgstr "Alle grupper"
+
+#: import_services/models/msgraph_configuration.py
+msgid "selected groups"
+msgstr "Udvalgte grupper"
+
+#: import_services/models/msgraph_configuration.py
+msgid "groups to import"
+msgstr "Grupper der importeres"
+
+#: import_services/models/msgraph_configuration.py
+msgid "universal DPO group"
+msgstr "Gruppe for universelle DPO'er"
+
+#: import_services/models/msgraph_configuration.py
+msgid "universal DPO group name"
+msgstr "Navn på gruppe for universelle DPO'er"
+
+#: import_services/models/msgraph_configuration.py
+msgid "notification email addresses"
+msgstr "E-mailadresser til underretning"
+
+#: import_services/models/msgraph_configuration.py
+msgid "Who is told about missing groups, stopped imports and role changes"
+msgstr "Hvem der får besked om manglende grupper, stoppede importer og ændrede roller"
+
+#: import_services/models/msgraph_configuration.py
+msgid "allow the next import to remove many accounts"
+msgstr "Tillad at næste import fjerner mange konti"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "group"
+msgstr "Gruppe"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "name rule"
+msgstr "Navneregel"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "any group"
+msgstr "Alle typer grupper"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "security group"
+msgstr "Sikkerhedsgruppe"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "Microsoft 365 group"
+msgstr "Microsoft 365-gruppe"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "members"
+msgstr "Medlemmer"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "owners"
+msgstr "Ejere"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "owners and members"
+msgstr "Ejere og medlemmer"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "kind"
+msgstr "Type"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "group name"
+msgstr "Gruppenavn"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "name starts with"
+msgstr "Navnet starter med"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "group type"
+msgstr "Gruppetype"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "include disabled users"
+msgstr "Medtag deaktiverede brugere"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "Disabled users can't sign in, but their mailboxes and files can still be scanned. They never get a role."
+msgstr "Deaktiverede brugere kan ikke logge ind, men deres postkasser og filer kan stadig scannes. De får aldrig en rolle."
+
+#: import_services/models/msgraph_group_scope.py
+msgid "import from Microsoft 365 groups"
+msgstr "Importér fra Microsoft 365-grupper"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "owners become leaders"
+msgstr "Ejere bliver ledere"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "Owners of a Microsoft 365 group become leaders of its unit, and can see the results of its members."
+msgstr "Ejere af en Microsoft 365-gruppe bliver ledere af dens enhed og kan se resultaterne for dens medlemmer."
+
+#: import_services/models/msgraph_group_scope.py
+msgid "leader group"
+msgstr "Ledergruppe"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "DPO group"
+msgstr "DPO-gruppe"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "Microsoft Graph import scope"
+msgstr "Omfang af Microsoft Graph-import"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "Microsoft Graph import scopes"
+msgstr "Omfang af Microsoft Graph-import"
+
+#: import_services/models/msgraph_group_scope.py
+msgid "Enter the start of the group names."
+msgstr "Angiv starten af gruppernes navne."
+
+#: import_services/models/msgraph_group_scope.py
+#, python-format
+msgid "At most %(n)d characters."
+msgstr "Højst %(n)d tegn."
+
+#: import_services/models/msgraph_group_scope.py
+msgid "The name can't contain control characters."
+msgstr "Navnet må ikke indeholde kontroltegn."
+
+#: import_services/msgraph_summary.py
+#, python-format
+msgid "OSdatascanner: Microsoft Graph import for %(organization)s"
+msgstr "OSdatascanner: Microsoft Graph-import for %(organization)s"
+
+#: import_services/msgraph_summary.py
+msgid "leader"
+msgstr "Leder"
+
+#: import_services/msgraph_summary.py
+msgid "data protection officer"
+msgstr "DPO"
+
+#: import_services/msgraph_summary.py
+msgid "universal data protection officer"
+msgstr "Universel DPO"
+
+#: import_services/msgraph_summary.py
+#, python-format
+msgid "%(account)s: %(role)s of %(unit)s"
+msgstr "%(account)s: %(role)s for %(unit)s"
+
+#: import_services/msgraph_summary.py
+#, python-format
+msgid "%(account)s: %(role)s"
+msgstr "%(account)s: %(role)s"
+
+#: import_services/msgraph_summary.py
+msgid "the whole organization (universal DPO)"
+msgstr "hele organisationen (universel DPO)"
+
+#: import_services/msgraph_summary.py
+#, python-format
+msgid "The group %(name)s (%(id)s) no longer exists. Its unit, and everyone in it, are kept as they are until the group is removed from the import or replaced."
+msgstr "Gruppen %(name)s (%(id)s) findes ikke længere. Dens enhed og alle i den bevares, som de er, indtil gruppen fjernes fra importen eller erstattes."
+
+#: import_services/msgraph_summary.py
+#, python-format
+msgid "The role group %(name)s (%(id)s) for %(unit)s no longer exists. The roles it gave are kept as they are until it is removed or replaced."
+msgstr "Rollegruppen %(name)s (%(id)s) for %(unit)s findes ikke længere. De roller, den gav, bevares, som de er, indtil den fjernes eller erstattes."
+
+#: import_services/msgraph_summary.py
+#, python-format
+msgid "The role group %(name)s (%(id)s) for %(unit)s has become public, so anyone can join it. The roles it gave are kept as they are, and it can't give roles until it is private again."
+msgstr "Rollegruppen %(name)s (%(id)s) for %(unit)s er blevet offentlig, så alle kan melde sig ind i den. De roller, den gav, bevares, som de er, og den kan ikke give roller, før den er privat igen."
+
+#: import_services/templates/mail/msgraph_import_summary.html
+msgid "Hello,"
+msgstr "Hej,"
+
+#: import_services/templates/mail/msgraph_import_summary.html
+#, python-format
+msgid "This is a summary of the latest Microsoft Graph import for %(organization)s."
+msgstr "Her er en opsummering af den seneste Microsoft Graph-import for %(organization)s."
+
+#: import_services/templates/mail/msgraph_import_summary.html
+msgid "Needs your attention:"
+msgstr "Kræver din opmærksomhed:"
+
+#: import_services/templates/mail/msgraph_import_summary.html
+msgid "Roles given:"
+msgstr "Roller givet:"
+
+#: import_services/templates/mail/msgraph_import_summary.html
+msgid "Roles removed:"
+msgstr "Roller fjernet:"
+
+#: import_services/templates/mail/msgraph_import_summary.html
+msgid "See the import configuration"
+msgstr "Se importkonfigurationen"
+
+#: import_services/templates/mail/msgraph_import_summary.html
+msgid "Kind regards,"
+msgstr "Med venlig hilsen,"
+
+#: import_services/templates/mail/msgraph_import_summary.html
+msgid "The OSdatascanner system"
+msgstr "OSdatascanner-systemet"
+
+#: import_services/templates/mail/msgraph_import_summary.html
+#, python-format
+msgid "on behalf of %(institution)s"
+msgstr "På vegne af %(institution)s"
+
+#: import_services/templates/mail/msgraph_import_summary.txt
+#, python-format
+msgid ""
+"Hello,\n"
+"\n"
+"This is a summary of the latest Microsoft Graph import for %(organization)s."
+msgstr ""
+"Hej,\n"
+"\n"
+"Her er en opsummering af den seneste Microsoft Graph-import for %(organization)s."
+
+#: import_services/templates/mail/msgraph_import_summary.txt
+msgid "See the import configuration:"
+msgstr "Se importkonfigurationen:"
+
+#: organizations/models/account.py
+msgid "universal DPO from import"
+msgstr "Universel DPO fra import"
+
+#: organizations/models/position.py
+msgid "member"
+msgstr "Medlem"
+
+#: organizations/models/position.py
+msgid "owner"
+msgstr "Ejer"
+
+#: organizations/models/position.py
+msgid "owner and member"
+msgstr "Ejer og medlem"
+
+#: organizations/models/position.py
+msgid "owner of the group"
+msgstr "Ejer af gruppen"
+
+#: organizations/models/position.py
+msgid "member of the leader group"
+msgstr "Medlem af ledergruppen"
+
+#: organizations/models/position.py
+msgid "owner of the group and member of the leader group"
+msgstr "Ejer af gruppen og medlem af ledergruppen"
+
+#: organizations/models/position.py
+msgid "member of the DPO group"
+msgstr "Medlem af DPO-gruppen"
+
+#: organizations/models/position.py
+msgid "relation to the group"
+msgstr "Forhold til gruppen"
+
+#: organizations/models/position.py
+msgid "role given because"
+msgstr "Rolle givet fordi"
+
+#: organizations/msgraph_import_actions.py
+#, python-brace-format
+msgid "The import was stopped, as it would remove {removed} of the organization's {total} imported accounts. Check the import's groups, and allow it once if this is intended."
+msgstr "Importen blev stoppet, da den ville fjerne {removed} af organisationens {total} importerede konti. Tjek importens grupper, og tillad den én gang, hvis det er meningen."
+
+#: import_services/models/msgraph_configuration.py
+msgid "stop if more than this share of the accounts would be removed (%)"
+msgstr "Stop, hvis mere end denne andel af kontiene ville blive fjernet (%)"
+
+#: import_services/models/msgraph_configuration.py
+msgid "... and at least this many accounts"
+msgstr "... og mindst så mange konti"
+
+#: import_services/models/msgraph_configuration.py
+msgid "Lets small changes through in small organizations."
+msgstr "Lader små ændringer komme igennem i små organisationer."
+
+#: import_services/models/msgraph_configuration.py
+msgid "stop if more than this many accounts would be removed"
+msgstr "Stop, hvis mere end så mange konti ville blive fjernet"
+
+#: import_services/models/msgraph_configuration.py
+msgid "Whatever their share. Leave empty for no limit."
+msgstr "Uanset deres andel. Lad feltet stå tomt for ingen grænse."
+
+#: import_services/templates/import_services/msgraph_edit.html
+msgid "choose groups, leaders and DPOs from Entra"
+msgstr "Vælg grupper, ledere og DPO'er fra Entra"
+
+#: import_services/templates/import_services/msgraph_group_picker.html
+msgid "none chosen"
+msgstr "Ingen valgt"
+
+#: import_services/templates/import_services/msgraph_group_picker.html
+#: import_services/templates/import_services/msgraph_scope_actions.html
+msgid "remove"
+msgstr "Fjern"
+
+#: import_services/templates/import_services/msgraph_group_picker.html
+msgid "Search for the start of the group's name"
+msgstr "Søg på starten af gruppens navn"
+
+#: import_services/templates/import_services/msgraph_group_search_results.html
+msgid "Entra couldn't be reached. Try again."
+msgstr "Entra kunne ikke nås. Prøv igen."
+
+#: import_services/templates/import_services/msgraph_group_search_results.html
+msgid "Type at least two characters."
+msgstr "Skriv mindst to tegn."
+
+#: import_services/templates/import_services/msgraph_group_search_results.html
+msgid "No groups start with that."
+msgstr "Ingen grupper starter med det."
+
+#: import_services/templates/import_services/msgraph_group_search_results.html
+msgid "A public group can't give a role: anyone can join it."
+msgstr "En offentlig gruppe kan ikke give en rolle: alle kan melde sig ind i den."
+
+#: import_services/templates/import_services/msgraph_group_search_results.html
+msgid "dynamic"
+msgstr "Dynamisk"
+
+#: import_services/templates/import_services/msgraph_group_search_results.html
+msgid "public"
+msgstr "Offentlig"
+
+#: import_services/templates/import_services/msgraph_group_search_results.html
+msgid "Showing the first 25. Type more of the name to narrow it down."
+msgstr "Viser de første 25. Skriv mere af navnet for at indsnævre søgningen."
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "preview of the next import"
+msgstr "Forhåndsvisning af næste import"
+
+#: import_services/templates/import_services/msgraph_preview.html
+#: import_services/templates/import_services/msgraph_scope_entry.html
+msgid "back to groups and roles"
+msgstr "Tilbage til grupper og roller"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "Entra couldn't be read, so there is no preview. Try again later."
+msgstr "Entra kunne ikke læses, så der er ingen forhåndsvisning. Prøv igen senere."
+
+#: import_services/templates/import_services/msgraph_preview.html
+#, python-format
+msgid "Read from Entra at %(date)s. Nothing has been changed. Managers from Entra's manager field and mailbox types aren't looked up here, so changes to them aren't shown."
+msgstr "Læst fra Entra %(date)s. Intet er blevet ændret. Ledere fra Entras lederfelt og postkassetyper slås ikke op her, så ændringer i dem vises ikke."
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "summary"
+msgstr "Oversigt"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "accounts after the import"
+msgstr "Konti efter importen"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "accounts added"
+msgstr "Konti tilføjet"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "accounts removed"
+msgstr "Konti fjernet"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "units added"
+msgstr "Enheder tilføjet"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "units removed"
+msgstr "Enheder fjernet"
+
+#: import_services/templates/import_services/msgraph_preview.html
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "safety guard"
+msgstr "Sikkerhedsstop"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "Would stop the import, but it is allowed once."
+msgstr "Ville stoppe importen, men den er tilladt én gang."
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "Would stop the import: it removes too many accounts."
+msgstr "Ville stoppe importen: den fjerner for mange konti."
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "Would let the import through."
+msgstr "Ville lade importen komme igennem."
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "problems"
+msgstr "Problemer"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "role changes"
+msgstr "Rolleændringer"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "given"
+msgstr "Givet"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "taken away"
+msgstr "Frataget"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "roles given by hand"
+msgstr "Roller givet manuelt"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "These roles were given by hand where the roles now come from Entra. The import leaves them alone, but they can't be removed by hand any more. Remove them here if they shouldn't be there."
+msgstr "Disse roller er givet manuelt, hvor rollerne nu kommer fra Entra. Importen rører dem ikke, men de kan ikke længere fjernes manuelt. Fjern dem her, hvis de ikke skal være der."
+
+#: import_services/templates/import_services/msgraph_preview.html
+#: import_services/templates/import_services/msgraph_preview_person.html
+msgid "DPO"
+msgstr "DPO"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "universal DPO"
+msgstr "Universel DPO"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "Remove all the roles listed? This can't be undone here, but it is in the audit log."
+msgstr "Fjern alle de viste roller? Det kan ikke fortrydes her, men det står i revisionsloggen."
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "remove the roles given by hand"
+msgstr "Fjern de manuelt givne roller"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "units"
+msgstr "Enheder"
+
+#: import_services/templates/import_services/msgraph_preview.html
+#, python-format
+msgid "%(n)s person"
+msgid_plural "%(n)s people"
+msgstr[0] "%(n)s person"
+msgstr[1] "%(n)s personer"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "user name"
+msgstr "Brugernavn"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "in the group as"
+msgstr "I gruppen som"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "roles"
+msgstr "Roller"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "notes"
+msgstr "Bemærkninger"
+
+#: import_services/templates/import_services/msgraph_preview.html
+msgid "No units would be imported."
+msgstr "Ingen enheder ville blive importeret."
+
+#: import_services/templates/import_services/msgraph_preview_person.html
+msgid "owner and leader group"
+msgstr "Ejer og ledergruppe"
+
+#: import_services/templates/import_services/msgraph_preview_person.html
+msgid "not imported: no user name"
+msgstr "Ikke importeret: intet brugernavn"
+
+#: import_services/templates/import_services/msgraph_preview_person.html
+msgid "not imported: guest"
+msgstr "Ikke importeret: gæst"
+
+#: import_services/templates/import_services/msgraph_preview_person.html
+msgid "not imported: disabled"
+msgstr "Ikke importeret: deaktiveret"
+
+#: import_services/templates/import_services/msgraph_preview_person.html
+msgid "disabled"
+msgstr "Deaktiveret"
+
+#: import_services/templates/import_services/msgraph_preview_person.html
+msgid "guest"
+msgstr "Gæst"
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "groups and roles from Entra"
+msgstr "Grupper og roller fra Entra"
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "back to the Microsoft Graph configuration"
+msgstr "Tilbage til Microsoft Graph-konfigurationen"
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "preview the next import"
+msgstr "Forhåndsvis næste import"
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "Everyone in this group becomes a universal DPO and can see the results of the whole organization. While a group is chosen, universal DPOs can't be added or removed by hand. Use a private security group that few people can change."
+msgstr "Alle i denne gruppe bliver universelle DPO'er og kan se hele organisationens resultater. Så længe der er valgt en gruppe, kan universelle DPO'er ikke tilføjes eller fjernes manuelt. Brug en privat sikkerhedsgruppe, som få kan ændre."
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "notifications"
+msgstr "Notifikationer"
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "An import that would remove too many accounts is stopped before it changes anything, and the notification addresses are told. Removing every account is always stopped."
+msgstr "En import, der ville fjerne for mange konti, stoppes, før den ændrer noget, og notifikationsadresserne får besked. Fjernelse af alle konti stoppes altid."
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "Only for the next import, after you have checked the preview. It's switched off again by that import."
+msgstr "Kun for næste import, efter du har tjekket forhåndsvisningen. Den slås fra igen af den import."
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "All groups are imported now; the groups and rules below are used once you choose selected groups."
+msgstr "Alle grupper importeres nu; grupperne og reglerne nedenfor bruges, når du vælger valgte grupper."
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "people"
+msgstr "Personer"
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "leaders"
+msgstr "Ledere"
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "the group's owners"
+msgstr "Gruppens ejere"
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "No groups have been chosen."
+msgstr "Der er ikke valgt nogen grupper."
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "add a group"
+msgstr "Tilføj en gruppe"
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "name rules"
+msgstr "Navneregler"
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "A rule imports every group whose name starts with the text. A group with its own entry above uses that instead; otherwise the longest matching rule wins. Rules can't give leaders or DPOs from role groups: give the group its own entry for that."
+msgstr "En regel importerer alle grupper, hvis navn starter med teksten. En gruppe med sin egen linje ovenfor bruger den i stedet; ellers vinder den længste regel, der passer. Regler kan ikke give ledere eller DPO'er fra rollegrupper: giv gruppen sin egen linje til det."
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "No rules have been made."
+msgstr "Der er ikke lavet nogen regler."
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "add a name rule"
+msgstr "Tilføj en navneregel"
+
+#: import_services/templates/import_services/msgraph_scope_actions.html
+msgid "Remove this from the import? Its units and people are removed by the next import."
+msgstr "Fjern dette fra importen? Dets enheder og personer fjernes ved næste import."
+
+#: import_services/templates/import_services/msgraph_scope_entry.html
+msgid "group in the import"
+msgstr "Gruppe i importen"
+
+#: import_services/templates/import_services/msgraph_scope_entry.html
+msgid "which groups"
+msgstr "Hvilke grupper"
+
+#: import_services/templates/import_services/msgraph_scope_entry.html
+msgid "Upper and lower case don't matter."
+msgstr "Store og små bogstaver er ligegyldige."
+
+#: import_services/templates/import_services/msgraph_scope_entry.html
+msgid "who is imported"
+msgstr "Hvem importeres"
+
+#: import_services/templates/import_services/msgraph_scope_entry.html
+msgid "Security groups always import their members, including members of groups within them."
+msgstr "Sikkerhedsgrupper importerer altid deres medlemmer, også medlemmer af grupper i dem."
+
+#: import_services/templates/import_services/msgraph_scope_entry.html
+msgid "leaders and DPOs"
+msgstr "Ledere og DPO'er"
+
+#: import_services/templates/import_services/msgraph_scope_entry.html
+msgid "Owners can add members to the group themselves, so they decide whose results they see."
+msgstr "Ejere kan selv tilføje medlemmer til gruppen, så de bestemmer, hvis resultater de ser."
+
+#: import_services/templates/import_services/msgraph_scope_entry.html
+msgid "Everyone in this group becomes a leader of the unit."
+msgstr "Alle i denne gruppe bliver ledere af enheden."
+
+#: import_services/templates/import_services/msgraph_scope_entry.html
+msgid "Everyone in this group becomes a DPO of the unit."
+msgstr "Alle i denne gruppe bliver DPO'er for enheden."
+
+#: import_services/templates/import_services/msgraph_scope_entry.html
+msgid "While leaders or DPOs come from Entra, they can't be added or removed by hand for this unit. Anyone who can change a role group's members can give the role: use private security groups that few people can change."
+msgstr "Så længe ledere eller DPO'er kommer fra Entra, kan de ikke tilføjes eller fjernes manuelt for denne enhed. Alle, der kan ændre en rollegruppes medlemmer, kan give rollen: brug private sikkerhedsgrupper, som få kan ændre."
+
+#: import_services/templates/import_services/msgraph_scope_people.html
+msgid "including disabled users"
+msgstr "Inklusive deaktiverede brugere"
+
+#: import_services/views/msgraph_scope_forms.py
+msgid "The configuration has no grant to read Entra with."
+msgstr "Konfigurationen har ingen tilladelse at læse Entra med."
+
+#: import_services/views/msgraph_scope_forms.py
+msgid "Entra couldn't be reached to check the group. Try again."
+msgstr "Entra kunne ikke nås for at tjekke gruppen. Prøv igen."
+
+#: import_services/views/msgraph_scope_forms.py
+msgid "The group doesn't exist in Entra."
+msgstr "Gruppen findes ikke i Entra."
+
+#: import_services/views/msgraph_scope_forms.py
+#, python-format
+msgid "%(name)s is a public Microsoft 365 group, so anyone can join it. A group that gives a role must be private."
+msgstr "%(name)s er en offentlig Microsoft 365-gruppe, så alle kan melde sig ind i den. En gruppe, der giver en rolle, skal være privat."
+
+#: import_services/views/msgraph_scope_forms.py
+#, python-format
+msgid "%(address)s isn't a valid email address."
+msgstr "%(address)s er ikke en gyldig e-mailadresse."
+
+#: import_services/views/msgraph_scope_forms.py
+#, python-format
+msgid "At most %(n)d addresses."
+msgstr "Højst %(n)d adresser."
+
+#: import_services/views/msgraph_scope_forms.py
+msgid "One per line. They're told about missing groups, stopped imports and role changes, with the names of the people concerned."
+msgstr "Én per linje. De får besked om manglende grupper, stoppede importer og rolleændringer, med navnene på de berørte personer."
+
+#: import_services/views/msgraph_scope_forms.py
+msgid "Choose a group."
+msgstr "Vælg en gruppe."
+
+#: import_services/views/msgraph_scope_forms.py
+msgid "That group is already in the import."
+msgstr "Den gruppe er allerede med i importen."
+
+#: import_services/views/msgraph_scope_forms.py
+msgid "Only Microsoft 365 groups have owners."
+msgstr "Kun Microsoft 365-grupper har ejere."
+
+#: import_services/views/msgraph_scope_forms.py
+msgid "There's already a rule for that prefix."
+msgstr "Der er allerede en regel for den start."
+
+#: import_services/views/msgraph_scope_views.py
+msgid "The import settings were saved."
+msgstr "Importindstillingerne er gemt."
+
+#: import_services/views/msgraph_scope_views.py
+msgid "Removed from the import. Its units and people stay until the next import."
+msgstr "Fjernet fra importen. Dets enheder og personer bliver til næste import."
+
+#: import_services/views/msgraph_scope_views.py
+msgid "There were no hand-made roles to remove."
+msgstr "Der var ingen manuelt givne roller at fjerne."
+
+#: import_services/views/msgraph_scope_views.py
+#, python-format
+msgid "%(count)d hand-made roles were removed."
+msgstr "%(count)d manuelt givne roller blev fjernet."
+
+#: organizations/templates/organizations/orgunit_list.html
+msgid "These roles come from a group in Entra ID and are changed there."
+msgstr "Disse roller kommer fra en gruppe i Entra ID og ændres der."
+
+#: organizations/templates/organizations/orgunit_list.html
+msgid "managed by Entra"
+msgstr "Styret af Entra"
+
+#: organizations/templates/organizations/components/entra_managed_label.html
+#, python-format
+msgid "Managed by Entra: %(source)s"
+msgstr "Styret af Entra: %(source)s"
+
+#: organizations/templates/organizations/components/entra_managed_label.html
+msgid "change"
+msgstr "Ændr"
+
+#: import_services/templates/mail/msgraph_import_summary.html
+msgid "Microsoft Graph import"
+msgstr "Microsoft Graph-import"
+
+#: import_services/templates/import_services/msgraph_scope.html
+#: import_services/templates/import_services/msgraph_scope_settings.html
+msgid "import settings"
+msgstr "Importindstillinger"
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "edit settings"
+msgstr "Redigér indstillinger"
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "imports"
+msgstr "Importerer"
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "No group: given by hand"
+msgstr "Ingen gruppe: gives manuelt"
+
+#: import_services/templates/import_services/msgraph_scope.html
+msgid "The next import may remove many accounts."
+msgstr "Næste import må fjerne mange konti."
+
+#: import_services/templates/import_services/msgraph_scope_settings.html
+msgid "Selected groups: only the chosen groups and name rules are imported. Leaders and DPOs can only come from groups when groups are selected."
+msgstr "Udvalgte grupper: Kun de valgte grupper og navneregler importeres. Ledere og DPO'er kan kun komme fra grupper, når der er valgt grupper."
+
+#: import_services/templates/import_services/msgraph_scope.html
+#, python-format
+msgid "Stops if more than %(percent)s percent and at least %(min)s accounts would be removed."
+msgstr "Stopper, hvis mere end %(percent)s procent og mindst %(min)s konti ville blive fjernet."
+
+#: import_services/templates/import_services/msgraph_scope.html
+#, python-format
+msgid "Stops if more than %(percent)s percent and at least %(min)s accounts, or more than %(max)s accounts, would be removed."
+msgstr "Stopper, hvis mere end %(percent)s procent og mindst %(min)s konti, eller mere end %(max)s konti, ville blive fjernet."
+
+#: import_services/templates/import_services/msgraph_group_picker.html
+msgid "remove the group"
+msgstr "Fjern gruppen"
+
+#: audit/retention_mail.py
+msgid "for ever"
+msgstr "for altid"
+
+#: audit/retention_mail.py
+#, python-format
+msgid "%(days)s days"
+msgstr "%(days)s dage"
+
+#: audit/retention_mail.py
+#, python-format
+msgid "OSdatascanner: shortening of the audit log retention for %(organization)s cancelled"
+msgstr "OSdatascanner: Afkortning af revisionsloggens opbevaringsperiode for %(organization)s er annulleret"
+
+#: audit/retention_mail.py
+#, python-format
+msgid "OSdatascanner: audit log retention for %(organization)s shortened"
+msgstr "OSdatascanner: Revisionsloggens opbevaringsperiode for %(organization)s er afkortet"
+
+#: audit/templates/mail/audit_retention_notice.txt
+#, python-format
+msgid "The shortening of the audit log retention for %(organization)s has been cancelled. The retention stays %(new)s."
+msgstr "Afkortningen af revisionsloggens opbevaringsperiode for %(organization)s er annulleret. Opbevaringsperioden forbliver %(new)s."
+
+#: audit/templates/mail/audit_retention_notice.txt
+#, python-format
+msgid "The audit log retention for %(organization)s has been shortened from %(old)s to %(new)s."
+msgstr "Revisionsloggens opbevaringsperiode for %(organization)s er afkortet fra %(old)s til %(new)s."
+
+#: audit/templates/mail/audit_retention_notice.txt
+#, python-format
+msgid "It takes effect on %(effective_from)s, and can be cancelled until then."
+msgstr "Den træder i kraft %(effective_from)s og kan annulleres indtil da."
+
+#: audit/templates/mail/audit_retention_notice.txt
+msgid "It takes effect now."
+msgstr "Den træder i kraft nu."
+
+#: audit/templates/mail/audit_retention_notice.txt
+msgid "Decided by"
+msgstr "Besluttet af"
+
+#: audit/templates/mail/audit_retention_notice.txt
+msgid "Justification"
+msgstr "Begrundelse"
+
+#: audit/templates/mail/audit_retention_notice.txt
+msgid "If you didn't expect this, check the audit log."
+msgstr "Hvis du ikke ventede dette, så tjek revisionsloggen."
+
+#: import_services/models/ldap_configuration.py
+msgid "last full synchronisation"
+msgstr "Seneste fulde synkronisering"
+
+#: admin/templates/components/navigation/navigation.html
+msgid "Theme"
+msgstr "Tema"
+
+#: admin/templates/components/navigation/navigation.html
+msgid "Automatic"
+msgstr "Automatisk"
+
+#: admin/templates/components/navigation/navigation.html
+msgid "Light"
+msgstr "Lys"
+
+#: admin/templates/components/navigation/navigation.html
+msgid "Dark"
+msgstr "Mørk"
+
+#: admin/organizations/views/org_views.py
+msgid "Logo"
+msgstr "Logo"
+
+#: admin/organizations/views/org_views.py
+msgid ""
+"PNG, JPEG or WebP, at most 1 MB. Shown in the top bar instead of the "
+"OSdatascanner logo."
+msgstr ""
+"PNG, JPEG eller WebP, højst 1 MB. Vises i topbjælken i stedet for "
+"OSdatascanner-logoet."
+
+#: admin/organizations/templates/organizations/org_update.html
+msgid "Current logo"
+msgstr "Nuværende logo"
+
+#: admin/organizations/templates/organizations/org_update.html
+msgid "Current logo for dark mode"
+msgstr "Nuværende logo til mørk tilstand"
+
+#: admin/organizations/views/org_views.py
+msgid "Logo for dark mode"
+msgstr "Logo til mørk tilstand"
+
+#: admin/organizations/views/org_views.py
+msgid ""
+"Optional. Shown instead of the logo above when the dark theme is used, for "
+"example a version with light text. PNG, JPEG or WebP, at most 1 MB."
+msgstr ""
+"Valgfrit. Vises i stedet for logoet ovenfor, når det mørke tema bruges, for "
+"eksempel en udgave med lys tekst. PNG, JPEG eller WebP, højst 1 MB."
+
+#: admin/organizations/views/org_views.py
+msgid ""
+"A logo for dark mode can only be used together with the logo. Upload the logo "
+"too, or remove the logo for dark mode."
+msgstr ""
+"Et logo til mørk tilstand kan kun bruges sammen med logoet. Upload også "
+"logoet, eller fjern logoet til mørk tilstand."
+
+# Admin sign-in with Microsoft and security groups (T14)
+#: admin/organizations
+msgid "Microsoft Entra ID"
+msgstr "Microsoft Entra ID"
+
+#: admin/organizations
+msgid "Active Directory (through Keycloak)"
+msgstr "Active Directory (via Keycloak)"
+
+#: admin/organizations
+msgid "sign-in through"
+msgstr "log ind via"
+
+#: admin/organizations
+msgid "enabled"
+msgstr "aktiveret"
+
+#: admin/organizations
+msgid "tenant ID"
+msgstr "tenant-id"
+
+#: admin/organizations
+msgid "client secret"
+msgstr "klienthemmelighed"
+
+#: admin/organizations
+msgid "Microsoft Graph grant"
+msgstr "Microsoft Graph-bevilling"
+
+#: admin/organizations
+msgid "admin sign-in provider"
+msgstr "log ind-udbyder til administrationsmodulet"
+
+#: admin/organizations
+msgid "admin sign-in providers"
+msgstr "log ind-udbydere til administrationsmodulet"
+
+#: admin/organizations
+msgid "A tenant ID is required."
+msgstr "Et tenant-id er påkrævet."
+
+#: admin/organizations
+msgid "The grant must be for the same tenant."
+msgstr "Bevillingen skal være til samme tenant."
+
+#: admin/organizations
+msgid ""
+"Signing in through Keycloak needs an LDAP configuration for Active "
+"Directory in this organisation."
+msgstr ""
+"Log ind via Keycloak kræver en LDAP-konfiguration til Active Directory i "
+"denne organisation."
+
+#: admin/organizations
+msgid "provider"
+msgstr "udbyder"
+
+#: admin/organizations
+msgid "group ID"
+msgstr "gruppe-id"
+
+#: admin/organizations
+msgid "permission groups"
+msgstr "rettighedsgrupper"
+
+#: admin/organizations
+msgid "include nested groups"
+msgstr "medtag indlejrede grupper"
+
+#: admin/organizations
+msgid "admin group mapping"
+msgstr "gruppe med administratorrettigheder"
+
+#: admin/organizations
+msgid "admin group mappings"
+msgstr "grupper med administratorrettigheder"
+
+#: admin/organizations
+msgid "subject"
+msgstr "subjekt"
+
+#: admin/organizations
+msgid "admin identity"
+msgstr "administratoridentitet"
+
+#: admin/organizations
+msgid "admin identities"
+msgstr "administratoridentiteter"
+
+#: admin/organizations
+msgid "Leave empty to keep the current secret."
+msgstr "Lad feltet stå tomt for at beholde den nuværende hemmelighed."
+
+#: admin/organizations
+msgid "Tenant ID"
+msgstr "Tenant-id"
+
+#: admin/organizations
+msgid "Application (client) ID"
+msgstr "Program-id (klient-id)"
+
+#: admin/organizations
+msgid ""
+"An app registration used only for signing in to the admin module, with the"
+" redirect URI shown below. It needs no Graph application permissions."
+msgstr ""
+"En appregistrering, der kun bruges til at logge ind i "
+"administrationsmodulet, med omdirigerings-URI'en nedenfor. Den skal ikke "
+"have nogen Graph-programtilladelser."
+
+#: admin/organizations
+msgid ""
+"Used to look up which security groups the user is in. It needs "
+"User.ReadBasic.All and GroupMember.Read.All."
+msgstr ""
+"Bruges til at slå op, hvilke sikkerhedsgrupper brugeren er medlem af. Den "
+"skal have User.ReadBasic.All og GroupMember.Read.All."
+
+#: admin/organizations
+msgid "A client secret is required."
+msgstr "En klienthemmelighed er påkrævet."
+
+#: admin/organizations
+msgid "A grant is required."
+msgstr "En bevilling er påkrævet."
+
+#: admin/organizations
+msgid "Security group (object ID)"
+msgstr "Sikkerhedsgruppe (objekt-id)"
+
+#: admin/organizations
+msgid "Gives these permission groups"
+msgstr "Giver disse rettighedsgrupper"
+
+#: admin/organizations
+msgid "Include members of nested groups"
+msgstr "Medtag medlemmer af indlejrede grupper"
+
+#: admin/organizations
+msgid "Enabled"
+msgstr "Aktiveret"
+
+#: admin/organizations
+msgid ""
+"The object ID of a security group in Entra ID. Microsoft 365 groups can't "
+"be used."
+msgstr ""
+"Objekt-id'et for en sikkerhedsgruppe i Entra ID. Microsoft 365-grupper kan"
+" ikke bruges."
+
+#: admin/organizations
+msgid ""
+"Users who are members through a group inside this group also get its "
+"permissions."
+msgstr ""
+"Brugere, der er medlemmer gennem en gruppe i denne gruppe, får også dens "
+"rettigheder."
+
+#: admin/organizations
+msgid "This is not a valid object ID."
+msgstr "Dette er ikke et gyldigt objekt-id."
+
+#: admin/organizations
+msgid "This group is already set up."
+msgstr "Denne gruppe er allerede sat op."
+
+#: admin/organizations
+msgid "No group with this object ID was found."
+msgstr "Der blev ikke fundet nogen gruppe med dette objekt-id."
+
+#: admin/organizations
+msgid ""
+"Only security groups can give permissions. This is a Microsoft 365 group "
+"or a distribution list."
+msgstr ""
+"Kun sikkerhedsgrupper kan give rettigheder. Dette er en Microsoft "
+"365-gruppe eller en distributionsliste."
+
+#: admin/organizations
+msgid "Choose a Microsoft Graph grant first."
+msgstr "Vælg først en Microsoft Graph-bevilling."
+
+#: admin/organizations
+msgid "Microsoft Graph could not be asked. Try again later."
+msgstr "Microsoft Graph kunne ikke kontaktes. Prøv igen senere."
+
+#: admin/organizations
+msgid "The group was added."
+msgstr "Gruppen blev tilføjet."
+
+#: admin/organizations
+msgid "Sign-in with Microsoft was saved."
+msgstr "Log ind med Microsoft blev gemt."
+
+#: admin/organizations
+msgid ""
+"Your Microsoft account isn't in a group that gives access to the admin "
+"module. Contact your administrator."
+msgstr ""
+"Din Microsoft-konto er ikke medlem af en gruppe, der giver adgang til "
+"administrationsmodulet. Kontakt din administrator."
+
+#: admin/organizations
+msgid ""
+"Signing in with Microsoft failed. Try again, or contact your "
+"administrator."
+msgstr ""
+"Log ind med Microsoft mislykkedes. Prøv igen, eller kontakt din "
+"administrator."
+
+#: admin/organizations
+msgid "Sign in with Microsoft"
+msgstr "Log ind med Microsoft"
+
+#: admin/organizations
+msgid "Redirect URI for the app registration:"
+msgstr "Omdirigerings-URI til appregistreringen:"
+
+#: admin/organizations
+msgid "Security groups that give permissions"
+msgstr "Sikkerhedsgrupper, der giver rettigheder"
+
+#: admin/organizations
+msgid ""
+"A user in several groups gets the permissions of all of them. Permissions "
+"are set each time the user signs in."
+msgstr ""
+"En bruger i flere grupper får rettighederne fra dem alle. Rettighederne "
+"sættes, hver gang brugeren logger ind."
+
+#: admin/organizations
+msgid "Security group"
+msgstr "Sikkerhedsgruppe"
+
+#: admin/organizations
+msgid "Permission groups"
+msgstr "Rettighedsgrupper"
+
+#: admin/organizations
+msgid "Nested groups"
+msgstr "Indlejrede grupper"
+
+#: admin/organizations
+msgid ""
+"No security groups yet. Nobody can sign in with Microsoft until one is "
+"added."
+msgstr ""
+"Ingen sikkerhedsgrupper endnu. Ingen kan logge ind med Microsoft, før der "
+"er tilføjet en."
+
+#: admin/organizations
+msgid "Add a security group"
+msgstr "Tilføj en sikkerhedsgruppe"
+
+#: admin/organizations
+msgid "Add group"
+msgstr "Tilføj gruppe"
+
+#: admin/organizations
+msgid "Cancel"
+msgstr "Annuller"
+
+#: admin/organizations
+msgid "Members of this group lose its permissions the next time they sign in."
+msgstr ""
+"Medlemmer af denne gruppe mister dens rettigheder, næste gang de logger "
+"ind."
+
+#: admin/organizations/entra_session.py
+msgid "You are no longer in a group that gives access to the admin module."
+msgstr ""
+"Du er ikke længere medlem af en gruppe, der giver adgang til "
+"administrationsmodulet."
+
+#: admin/organizations/entra_session.py
+msgid "Your sign-in with Microsoft has ended. Sign in again."
+msgstr "Dit log ind med Microsoft er udløbet. Log ind igen."
+
+#: admin/organizations/templates/organizations/admin_sign_in.html
+msgid ""
+"Only someone who holds all the permissions these groups give can change "
+"these settings."
+msgstr ""
+"Kun en, der selv har alle de rettigheder, disse grupper giver, kan ændre "
+"disse indstillinger."
+
+#: admin/organizations/templates/organizations/admin_sign_in.html
+msgid "You can only hand out permissions you have yourself."
+msgstr "Du kan kun give rettigheder, som du selv har."
+
+#: admin/organizations (T14, Active Directory through Keycloak)
+msgid "Sign in with Active Directory"
+msgstr "Log ind med Active Directory"
+
+#: admin/organizations (T14, Active Directory through Keycloak)
+msgid ""
+"Signing in with Active Directory needs an LDAP configuration for "
+"Active Directory in this organisation."
+msgstr ""
+"Log ind med Active Directory kræver en LDAP-konfiguration for Active "
+"Directory i denne organisation."
+
+#: admin/organizations (T14, Active Directory through Keycloak)
+msgid ""
+"Signing in with Active Directory needs the LDAP import to import users "
+"into groups: only then does Keycloak know the users' groups."
+msgstr ""
+"Log ind med Active Directory kræver, at LDAP-importen importerer "
+"brugere i grupper: kun da kender Keycloak brugernes grupper."
+
+#: admin/organizations (T14, Active Directory through Keycloak)
+msgid "Choose a security group from the list."
+msgstr "Vælg en sikkerhedsgruppe på listen."
+
+#: admin/organizations (T14, Active Directory through Keycloak)
+msgid "Keycloak could not be set up. Try again later."
+msgstr "Keycloak kunne ikke sættes op. Prøv igen senere."
+
+#: admin/organizations (T14, Active Directory through Keycloak)
+msgid "The sign-in settings were saved."
+msgstr "Indstillingerne for log ind blev gemt."
+
+#: admin/organizations (T14, Active Directory through Keycloak)
+msgid ""
+"Users sign in through the organisation's Keycloak realm, which checks "
+"their password against Active Directory. The client in Keycloak is set "
+"up automatically when this is saved. Only groups the LDAP import reads "
+"can be used, and only direct members count."
+msgstr ""
+"Brugerne logger ind gennem organisationens Keycloak-realm, som tjekker "
+"deres adgangskode mod Active Directory. Klienten i Keycloak sættes op "
+"automatisk, når der gemmes. Kun grupper, som LDAP-importen læser, kan "
+"bruges, og kun direkte medlemmer tæller."
+
+#: admin/organizations (T14, Active Directory through Keycloak)
+msgid ""
+"Your account isn't in a group that gives access to the admin module. "
+"Contact your administrator."
+msgstr ""
+"Din konto er ikke medlem af en gruppe, der giver adgang til "
+"administrationsmodulet. Kontakt din administrator."
+
+#: admin/organizations (T14, Active Directory through Keycloak)
+msgid ""
+"Signing in with Active Directory failed. Try again, or contact your "
+"administrator."
+msgstr ""
+"Log ind med Active Directory mislykkedes. Prøv igen, eller kontakt din "
+"administrator."
+
+#: admin/organizations (T14, Active Directory through Keycloak)
+msgid "Your sign-in has ended. Sign in again."
+msgstr "Dit log ind er udløbet. Log ind igen."
+
+#: T11 roles
+msgid "role"
+msgstr "Rolle"
+
+#: T11 roles
+msgid "add role"
+msgstr "Tilføj rolle"
+
+#: T11 roles
+msgid "shared roles"
+msgstr "Fælles roller"
+
+#: T11 roles
+msgid "Can manage roles"
+msgstr "Kan administrere roller"
+
+#: T11 roles
+msgid "Manage roles"
+msgstr "Administrere roller"
+
+#: T11 roles
+msgid "users"
+msgstr "Brugere"
+
+#: T11 roles
+msgid "permissions"
+msgstr "Rettigheder"
+
+#: T11 roles
+msgid "Scanner jobs"
+msgstr "Scannerjob"
+
+#: T11 roles
+msgid "Organizations"
+msgstr "Organisationer"
+
+#: T11 roles
+msgid "Error log"
+msgstr "Fejllog"
+
+#: T11 roles
+msgid "Create scanner jobs"
+msgstr "Oprette scannerjob"
+
+#: T11 roles
+msgid "Change scanner jobs"
+msgstr "Ændre scannerjob"
+
+#: T11 roles
+msgid "Delete scanner jobs"
+msgstr "Slette scannerjob"
+
+#: T11 roles
+msgid "Validate scanner jobs"
+msgstr "Godkende scannerjob"
+
+#: T11 roles
+msgid "Hide scanner jobs"
+msgstr "Skjule scannerjob"
+
+#: T11 roles
+msgid "See hidden scanner jobs"
+msgstr "Se skjulte scannerjob"
+
+#: T11 roles
+msgid "Restore hidden scanner jobs"
+msgstr "Gendanne skjulte scannerjob"
+
+#: T11 roles
+msgid "Cancel running scans"
+msgstr "Stoppe igangværende scanninger"
+
+#: T11 roles
+msgid "Resolve scan statuses"
+msgstr "Afslutte scanningsstatusser"
+
+#: T11 roles
+msgid "Delete scan statuses"
+msgstr "Slette scanningsstatusser"
+
+#: T11 roles
+msgid "Export completed scans"
+msgstr "Eksportere afsluttede scanninger"
+
+#: T11 roles
+msgid "See the error log"
+msgstr "Se fejlloggen"
+
+#: T11 roles
+msgid "Mark errors as seen"
+msgstr "Markere fejl som set"
+
+#: T11 roles
+msgid "Resolve errors"
+msgstr "Løse fejl"
+
+#: T11 roles
+msgid "Export the error log"
+msgstr "Eksportere fejlloggen"
+
+#: T11 roles
+msgid "Create organizations"
+msgstr "Oprette organisationer"
+
+#: T11 roles
+msgid "Change organizations"
+msgstr "Ændre organisationer"
+
+#: T11 roles
+msgid "Delete organizations"
+msgstr "Slette organisationer"
+
+#: T11 roles
+msgid "See organizational units"
+msgstr "Se organisatoriske enheder"
+
+#: T11 roles
+msgid "Hide and show organizational units"
+msgstr "Skjule og vise organisatoriske enheder"
+
+#: T11 roles
+msgid "Give and take permissions in the report module"
+msgstr "Give og fjerne rettigheder i rapportmodulet"
+
+#: T11 roles
+msgid "See the Microsoft import setup"
+msgstr "Se opsætningen af Microsoft-importen"
+
+#: T11 roles
+msgid "Change the Microsoft import setup"
+msgstr "Ændre opsætningen af Microsoft-importen"
+
+#: T11 roles
+msgid "Set up sign-in for administrators"
+msgstr "Opsætte log ind for administratorer"
+
+#: T11 roles
+msgid "See Microsoft Graph grants"
+msgstr "Se Microsoft Graph-tilladelser"
+
+#: T11 roles
+msgid "Create Microsoft Graph grants"
+msgstr "Oprette Microsoft Graph-tilladelser"
+
+#: T11 roles
+msgid "Change Microsoft Graph grants"
+msgstr "Ændre Microsoft Graph-tilladelser"
+
+#: T11 roles
+msgid "See Exchange grants"
+msgstr "Se Exchange-tilladelser"
+
+#: T11 roles
+msgid "Create Exchange grants"
+msgstr "Oprette Exchange-tilladelser"
+
+#: T11 roles
+msgid "Change Exchange grants"
+msgstr "Ændre Exchange-tilladelser"
+
+#: T11 roles
+msgid "See Google grants"
+msgstr "Se Google-tilladelser"
+
+#: T11 roles
+msgid "Create Google grants"
+msgstr "Oprette Google-tilladelser"
+
+#: T11 roles
+msgid "Change Google grants"
+msgstr "Ændre Google-tilladelser"
+
+#: T11 roles
+msgid "See file share grants"
+msgstr "Se tilladelser til filshares"
+
+#: T11 roles
+msgid "Create file share grants"
+msgstr "Oprette tilladelser til filshares"
+
+#: T11 roles
+msgid "Change file share grants"
+msgstr "Ændre tilladelser til filshares"
+
+#: T11 roles
+msgid "See the audit log"
+msgstr "Se revisionsloggen"
+
+#: T11 roles
+msgid "Export the audit log"
+msgstr "Eksportere revisionsloggen"
+
+#: T11 roles
+msgid "Change how long the audit log is kept"
+msgstr "Ændre hvor længe revisionsloggen gemmes"
+
+#: T11 roles
+msgid "Administrators who sign in with a password. Administrators who sign in with Microsoft or Active Directory get their roles from groups."
+msgstr "Administratorer, der logger ind med adgangskode. Administratorer, der logger ind med Microsoft eller Active Directory, får deres roller fra grupper."
+
+#: T11 roles
+msgid "You can only give permissions you have yourself."
+msgstr "Du kan kun give rettigheder, som du selv har."
+
+#: T11 roles
+msgid "A role with this name already exists."
+msgstr "Der findes allerede en rolle med dette navn."
+
+#: T11 roles
+msgid "The role was saved."
+msgstr "Rollen blev gemt."
+
+#: T11 roles
+msgid "The role was deleted."
+msgstr "Rollen blev slettet."
+
+#: T11 roles
+msgid "A role is a set of permissions. You can only put permissions you have yourself into a role, and only change or delete roles that give no more than you have."
+msgstr "En rolle er en samling rettigheder. Du kan kun give en rolle rettigheder, som du selv har, og kun ændre eller slette roller, der ikke giver mere, end du har."
+
+#: T11 roles
+msgid "Gives more than you have"
+msgstr "Giver mere, end du har"
+
+#: T11 roles
+msgid "No roles yet."
+msgstr "Der er ingen roller endnu."
+
+#: T11 roles
+msgid "These roles are shared by every client and can't be changed here. Updates of OSdatascanner add new permissions to them."
+msgstr "Disse roller deles af alle kunder og kan ikke ændres her. Opdateringer af OSdatascanner tilføjer nye rettigheder til dem."
+
+#: T11 roles
+msgid "Only the permissions you have yourself are shown."
+msgstr "Kun de rettigheder, du selv har, vises."
+
+#: T11 roles
+msgid "There are no administrators who sign in with a password."
+msgstr "Der er ingen administratorer, der logger ind med adgangskode."
+
+#: T11 roles
+msgid "Users can be added once the role has been saved."
+msgstr "Brugere kan tilføjes, når rollen er gemt."
+
+#: T11 roles
+#, python-format
+msgid "Delete the role %(name)s?"
+msgstr "Slet rollen %(name)s?"
+
+#: T11 roles
+msgid "These users lose the role's permissions:"
+msgstr "Disse brugere mister rollens rettigheder:"
+
+#: T11 roles
+msgid "Sign-in groups that give this role stop giving it."
+msgstr "Log ind-grupper, der giver denne rolle, holder op med at give den."
+
+#: T11 roles
+msgid "These permissions were given directly to the user in Django's own admin pages. Use roles instead."
+msgstr "Disse rettigheder er givet direkte til brugeren i Djangos egne administrationssider. Brug roller i stedet."
+
+#: T13
+msgid "Name of the scanner job"
+msgstr "Navn på scannerjob"
+
+#: T13
+msgid "(Unchanged)"
+msgstr "(Uændret)"
+
+#: T13
+msgid "Only choose the employees you want to add to the scanner job."
+msgstr "Vælg kun medarbejdere, som du ønsker at tilføje til scannerjobbet."
+
+#: T13
+msgid "Search"
+msgstr "Søg"
+
+#: T13
+msgid "The field has a value. Press OK if you still want to delete it."
+msgstr "Feltet indeholder en værdi. Tryk OK, hvis du stadig vil slette feltet."
+
+#: T20
+msgid "The user chooses; until then, the browser's language"
+msgstr "Brugeren vælger; indtil da browserens sprog"
+
+#: T20
+msgid "Start with the language below; the user can change it"
+msgstr "Start med sproget nedenfor; brugeren kan ændre det"
+
+#: T20
+msgid "Always the language below"
+msgstr "Altid sproget nedenfor"
+
+#: T20
+msgid "From the user's organizational units or groups"
+msgstr "Fra brugerens organisatoriske enheder eller grupper"
+
+#: T20
+msgid "From the user's language in Entra ID or LDAP"
+msgstr "Fra brugerens sprog i Entra ID eller LDAP"
+
+#: T20
+msgid "how the language is found"
+msgstr "Hvordan sproget findes"
+
+#: T20
+msgid "language"
+msgstr "Sprog"
+
+#: T20
+msgid "language by organizational unit"
+msgstr "Sprog efter organisatorisk enhed"
+
+#: T20
+msgid "language in Entra ID or LDAP"
+msgstr "Sprog i Entra ID eller LDAP"
+
+#: T20
+msgid "Language"
+msgstr "Sprog"
+
+#: T20
+msgid "The language to start with, or always use. With groups or the language in Entra ID or LDAP, the language used when they don't give one."
+msgstr "Sproget at starte med, eller altid bruge. Med grupper eller sproget i Entra ID eller LDAP: sproget, der bruges, når de ikke giver et."
+
+#: T20
+msgid "organizational unit or group"
+msgstr "Organisatorisk enhed eller gruppe"
+
+#: T20
+msgid "language for its members"
+msgstr "Sprog for dens medlemmer"
+
+#: T20
+msgid "Choose the language."
+msgstr "Vælg sproget."
+
+#: T20
+msgid "Choose both an organizational unit and a language."
+msgstr "Vælg både en organisatorisk enhed og et sprog."
+
+#: T20
+msgid "(no longer imported)"
+msgstr "(importeres ikke længere)"
+
+#: T20
+msgid "The language settings were saved."
+msgstr "Sprogindstillingerne blev gemt."
+
+#: T20
+msgid "Applies to the organisation's users in the report module, and to administrators who sign in to it with Microsoft or Active Directory."
+msgstr "Gælder organisationens brugere i rapportmodulet og administratorer, der logger ind på den med Microsoft eller Active Directory."
+
+#: T20
+msgid "Language by organizational unit or group"
+msgstr "Sprog efter organisatorisk enhed eller gruppe"
+
+#: T20
+msgid "Used when the language is found from the user's organizational units or groups. The rules are tried from the top; the first unit the user belongs to decides."
+msgstr "Bruges, når sproget findes fra brugerens organisatoriske enheder eller grupper. Reglerne prøves fra toppen; den første enhed, brugeren hører til, afgør det."
+
+#: T34
+msgctxt "menu group"
+msgid "Scanning"
+msgstr "Scanning"
+
+#: T34
+msgctxt "menu group"
+msgid "Control"
+msgstr "Kontrol"
+
+#: T34
+msgid "More"
+msgstr "Flere"
+
+#: T34
+msgid "Settings"
+msgstr "Indstillinger"
+
+#: T35
+msgid "given directly"
+msgstr "givet direkte"
+
+#: T35
+msgid "given by a group"
+msgstr "givet af en gruppe"
+
+#: T35
+msgid "source of an account permission"
+msgstr "kilde til en kontorettighed"
+
+#: T35
+msgid "sources of account permissions"
+msgstr "kilder til kontorettigheder"
+
+#: T35
+#, python-format
+msgid "from the group %(groups)s"
+msgstr "fra gruppen %(groups)s"
+
+#: T35
+msgid "This organization gets permissions from security groups. Give permissions through a role attached to a group."
+msgstr "Denne organisation får rettigheder fra sikkerhedsgrupper. Giv rettigheder gennem en rolle, der er knyttet til en gruppe."
+
+#: T35
+msgid "Permissions given directly"
+msgstr "Rettigheder givet direkte"
+
+#: T35
+msgid "Report module permissions given to people one by one, grouped by the permissions they have. Make a role with the same permissions, attach a security group to it, and remove the ones given directly."
+msgstr "Rettigheder i rapportmodulet, der er givet til personer én ad gangen, grupperet efter de rettigheder, de har. Opret en rolle med de samme rettigheder, knyt en sikkerhedsgruppe til den, og fjern dem, der er givet direkte."
+
+#: T35
+msgid "This organization gets permissions from security groups, so no new permissions can be given directly."
+msgstr "Denne organisation får rettigheder fra sikkerhedsgrupper, så der kan ikke gives nye rettigheder direkte."
+
+#: T35
+msgid "Create a role with these permissions"
+msgstr "Opret en rolle med disse rettigheder"
+
+#: T35
+msgid "Remove these permissions from everyone in this list? Permissions given by groups are kept."
+msgstr "Fjern disse rettigheder fra alle på listen? Rettigheder givet af grupper bevares."
+
+#: T35
+msgid "Remove from everyone"
+msgstr "Fjern fra alle"
+
+#: T35
+msgid "Nobody has permissions given directly."
+msgstr "Ingen har rettigheder givet direkte."
+
+#: T35
+msgid "The permissions were removed."
+msgstr "Rettighederne blev fjernet."
+
+#: T35
+msgid "Find a person"
+msgstr "Find en person"
+
+#: T35
+msgid "See which roles, permissions and settings a person gets, where each comes from, and what has been changed."
+msgstr "Se hvilke roller, rettigheder og indstillinger en person får, hvor hver af dem kommer fra, og hvad der er ændret."
+
+#: T35
+msgid "Name, username or e-mail"
+msgstr "Navn, brugernavn eller e-mail"
+
+#: T35
+msgid "Nobody found."
+msgstr "Ingen fundet."
+
+#: T35
+msgid "from the import"
+msgstr "fra importen"
+
+#: T35
+msgid "given by hand"
+msgstr "givet manuelt"
+
+#: T35
+msgid "Roles in the report module"
+msgstr "Roller i rapportmodulet"
+
+#: T35
+msgid "Why"
+msgstr "Hvorfor"
+
+#: T35
+msgid "Employee only: sees their own results."
+msgstr "Kun medarbejder: ser sine egne resultater."
+
+#: T35
+msgid "Permissions in the report module"
+msgstr "Rettigheder i rapportmodulet"
+
+#: T35
+#, python-format
+msgid "Signs in as %(name)s; roles are given from security groups at every sign-in. Last sign-in: %(when)s."
+msgstr "Logger ind som %(name)s; roller gives fra sikkerhedsgrupper ved hvert login. Seneste login: %(when)s."
+
+#: T35
+msgid "Doesn't sign in to the admin module."
+msgstr "Logger ikke ind i administrationsmodulet."
+
+#: T35
+msgid "By"
+msgstr "Af"
+
+#: T35
+msgid "What"
+msgstr "Hvad"
+
+#: T35
+msgid "Change"
+msgstr "Ændring"
+
+#: T35
+msgid "No changes recorded."
+msgstr "Ingen ændringer registreret."
+
+#: T35
+msgid "the browser's language"
+msgstr "browserens sprog"
+
+#: T35
+msgid "set for the organization"
+msgstr "valgt for organisationen"
+
+#: T35
+msgid "A role can also hold report module permissions: the members get those at every import."
+msgstr "En rolle kan også indeholde rettigheder i rapportmodulet: medlemmerne får dem ved hver import."
+
+#: T35
+#, python-format
+msgid "%(counter)s person"
+msgid_plural "%(counter)s people"
+msgstr[0] "%(counter)s person"
+msgstr[1] "%(counter)s personer"
+
+#: T34
+msgid "Scanner type"
+msgstr "Scannertype"
+
+#: T34
+msgid "Remove scanner job"
+msgstr "Fjern scannerjob"
+
+#: T34
+msgid "Delete scanner job"
+msgstr "Slet scannerjob"
+
+#: T34
+msgid "On this page"
+msgstr "På denne side"
+
+#: T34
+msgid "All scanner types"
+msgstr "Alle scannertyper"
+
+#: T34
+msgid "Signed in"
+msgstr "Logget ind"
+
+#: T34
+msgid "Signed out"
+msgstr "Logget ud"
+
+#: T34
+msgid "Sign-in failed"
+msgstr "Login mislykkedes"
+
+#: T34
+msgid "Sign-in blocked"
+msgstr "Login blokeret"
+
+#: T34
+msgid "Session ended"
+msgstr "Session afsluttet"
+
+#: T34
+msgid "Administrator created at sign-in"
+msgstr "Administrator oprettet ved login"
+
+#: T34
+msgid "Permissions changed at sign-in"
+msgstr "Rettigheder ændret ved login"
+
+#: T34
+msgid "Audit log started"
+msgstr "Revisionslog startet"
+
+#: T34
+msgid "Audit log verified"
+msgstr "Revisionslog kontrolleret"
+
+#: T34
+msgid "Audit log viewed"
+msgstr "Revisionslog vist"
+
+#: T34
+msgid "Audit log exported"
+msgstr "Revisionslog eksporteret"
+
+#: T34
+msgid "Old events deleted"
+msgstr "Gamle hændelser slettet"
+
+#: T34
+msgid "Deleting old events refused"
+msgstr "Sletning af gamle hændelser afvist"
+
+#: T34
+msgid "Signing key replaced"
+msgstr "Signeringsnøgle udskiftet"
+
+#: T34
+msgid "Retention changed"
+msgstr "Opbevaringstid ændret"
+
+#: T34
+msgid "Retention cancelled"
+msgstr "Opbevaringstid annulleret"
+
+#: T34
+msgid "Import started"
+msgstr "Import startet"
+
+#: T34
+msgid "Import applied"
+msgstr "Import gennemført"
+
+#: T34
+msgid "Import previewed"
+msgstr "Import vist som forhåndsvisning"
+
+#: T34
+msgid "Group missing in the directory"
+msgstr "Gruppe mangler i kataloget"
+
+#: T34
+msgid "Role group missing in the directory"
+msgstr "Rollegruppe mangler i kataloget"
+
+#: T34
+msgid "Role group is not a security group"
+msgstr "Rollegruppe er ikke en sikkerhedsgruppe"
+
+#: T34
+msgid "Roles given by hand removed by the import"
+msgstr "Manuelt tildelte roller fjernet af importen"
+
+#: T34
+msgid "Import stopped by the safety limit"
+msgstr "Import stoppet af sikkerhedsgrænsen"
+
+#: T34
+msgid "Role given"
+msgstr "Rolle givet"
+
+#: T34
+msgid "Role removed"
+msgstr "Rolle fjernet"
+
+#: T34
+msgid "Permission given"
+msgstr "Rettighed givet"
+
+#: T34
+msgid "Permission added to a role"
+msgstr "Rettighed tilføjet en rolle"
+
+#: T34
+msgid "Role added to a sign-in group"
+msgstr "Rolle tilføjet en login-gruppe"
+
+#: T34
+msgid "Password changed"
+msgstr "Adgangskode ændret"
+
+#: T34
+msgid "Language changed"
+msgstr "Sprog ændret"
+
+#: T34
+msgid "E-mail sent"
+msgstr "E-mail sendt"
+
+#: T34
+msgid "Alias"
+msgstr "Alias"
+
+#: T34
+msgid "Administrator"
+msgstr "Administrator"
+
+#: T34
+msgid "Import configuration"
+msgstr "Importkonfiguration"
+
+#: T34
+msgid "Import scope"
+msgstr "Importomfang"
+
+#: T34
+msgid "Organizational unit"
+msgstr "Organisatorisk enhed"
+
+#: T34
+msgid "Position"
+msgstr "Stilling"
+
+#: T34
+msgid "Role"
+msgstr "Rolle"
+
+#: T34
+msgid "User"
+msgstr "Bruger"
+
+#: T34
+msgid "Single sign-on"
+msgstr "Single sign-on"
+
+#: T34
+msgid "Single sign-on mapping"
+msgstr "Single sign-on-tilknytning"
+
+#: T34
+msgid "Sign-in setup"
+msgstr "Login-opsætning"
+
+#: T34
+msgid "Sign-in group"
+msgstr "Login-gruppe"
+
+#: T34
+msgid "Sign-in identity"
+msgstr "Login-identitet"
+
+#: T34
+msgid "Universal DPO"
+msgstr "Universel DPO"
+
+#: T34
+#, python-format
+msgid "%(subject)s created"
+msgstr "%(subject)s oprettet"
+
+#: T34
+#, python-format
+msgid "%(subject)s changed"
+msgstr "%(subject)s ændret"
+
+#: T34
+#, python-format
+msgid "%(subject)s deleted"
+msgstr "%(subject)s slettet"
+
+#: T34
+msgid "Export"
+msgstr "Eksportér"
+
+msgid "Taken from Entra ID or Active Directory at every import. Profile pictures are personal data: switching this off deletes the stored pictures at once."
+msgstr "Hentes fra Entra ID eller Active Directory ved hver import. Profilbilleder er personoplysninger: slår du dette fra, slettes de gemte billeder med det samme."
+
+msgid "Profile pictures can't be read: give the app registration of the Microsoft Graph import the application permission ProfilePhoto.Read.All. Until then, initials are shown."
+msgstr "Profilbillederne kan ikke læses: giv app-registreringen for Microsoft Graph-importen applikationstilladelsen ProfilePhoto.Read.All. Indtil da vises initialer."
+
+msgid "Language pack installed"
+msgstr "Sprogpakke installeret"
+
+msgid "Language pack replaced"
+msgstr "Sprogpakke erstattet"
+
+msgid "Language pack removed"
+msgstr "Sprogpakke fjernet"
+
+msgid "packages"
+msgstr "Pakker"
+
+msgid "Packages add to OSdatascanner without a new image. They are installed with a command in the admin module, and the admin and report modules must be restarted to use them."
+msgstr "Pakker føjer indhold til OSdatascanner uden et nyt image. De installeres med en kommando i admin-modulet, og admin- og rapportmodulet skal genstartes for at bruge dem."
+
+msgid "language packs"
+msgstr "Sprogpakker"
+
+msgid "Translations of the user interface into languages that don't come with OSdatascanner."
+msgstr "Oversættelser af brugerfladen til sprog, der ikke følger med OSdatascanner."
+
+msgid "Texts added to OSdatascanner since are shown in English."
+msgstr "Tekster, der er kommet til i OSdatascanner siden, vises på engelsk."
+
+#, python-format
+msgid "Turned off: %(setting)s is not set."
+msgstr "Slået fra: %(setting)s er ikke sat."
+
+#, python-format
+msgid "The folder %(directory)s doesn't exist."
+msgstr "Mappen %(directory)s findes ikke."
+
+#, python-format
+msgid "No signing keys are configured (%(setting)s), so no package can be installed."
+msgstr "Der er ikke sat nogen signeringsnøgler op (%(setting)s), så ingen pakke kan installeres."
+
+#, python-format
+msgid "Signing keys configured: %(count)s"
+msgstr "Signeringsnøgler sat op: %(count)s"
+
+msgid "Install with:"
+msgstr "Installér med:"
+
+msgid "code"
+msgstr "Kode"
+
+msgid "version"
+msgstr "Version"
+
+msgid "made for"
+msgstr "Lavet til"
+
+msgid "installed"
+msgstr "Installeret"
+
+msgid "No packages are installed."
+msgstr "Der er ikke installeret nogen pakker."
+
+#, python-format
+msgid "This is OSdatascanner %(version)s."
+msgstr "Dette er OSdatascanner %(version)s."
+
+msgid "scanning packs"
+msgstr "Scanningspakker"
+
+msgid "Detection rules, for example a country's national ID numbers. An installed pack's rules are offered only to organisations that switch it on."
+msgstr "Søgeregler, for eksempel et lands nationale ID-numre. En installeret pakkes regler tilbydes kun de organisationer, der slår den til."
+
+msgid "Scanning pack installed"
+msgstr "Scanningspakke installeret"
+
+msgid "Scanning pack replaced"
+msgstr "Scanningspakke erstattet"
+
+msgid "Scanning pack removed"
+msgstr "Scanningspakke fjernet"
+
+msgid "Scanning pack switched on"
+msgstr "Scanningspakke slået til"
+
+msgid "Scanning pack switched off"
+msgstr "Scanningspakke slået fra"
+
+msgid "Rule added by a scanning pack"
+msgstr "Regel tilføjet af en scanningspakke"
+
+msgid "Rule changed by a scanning pack"
+msgstr "Regel ændret af en scanningspakke"
+
+msgid "Rule removed by a scanning pack"
+msgstr "Regel fjernet af en scanningspakke"
+
+msgid "back to rules"
+msgstr "Tilbage til regler"
+
+msgid "show"
+msgstr "Vis"
+
+msgid "country"
+msgstr "Land"
+
+msgid "status"
+msgstr "Status"
+
+msgid "switched on"
+msgstr "Slået til"
+
+msgid "switched off"
+msgstr "Slået fra"
+
+msgid "switch on"
+msgstr "Slå til"
+
+msgid "switch off"
+msgstr "Slå fra"
+
+msgid "Choose which scanning packs this organization uses."
+msgstr "Vælg hvilke scanningspakker organisationen bruger."
+
+msgid "Scanning packs add system rules, for example for other countries' ID numbers. When a pack is switched on, its rules appear among the organization's system rules, where they can be chosen for scanner jobs. A pack can't be switched off while scanner jobs use its rules."
+msgstr "Scanningspakker tilføjer systemregler, for eksempel for andre landes personnumre. Når en pakke er slået til, vises dens regler blandt organisationens systemregler, hvor de kan vælges til scannerjob. En pakke kan ikke slås fra, mens scannerjob bruger dens regler."
+
+#, python-format
+msgid "Used by: %(jobs)s"
+msgstr "Bruges af: %(jobs)s"
+
+msgid "Scanner jobs use the pack's rules."
+msgstr "Scannerjob bruger pakkens regler."
+
+msgid "No scanning packs are installed."
+msgstr "Der er ikke installeret nogen scanningspakker."
+
+#, python-format
+msgid "The pack can't be switched off, because these scanner jobs use its rules: %(jobs)s"
+msgstr "Pakken kan ikke slås fra, fordi disse scannerjob bruger dens regler: %(jobs)s"
+
+#, python-format
+msgid "Nothing was changed: %(reason)s"
+msgstr "Intet blev ændret: %(reason)s"
+
+msgid "back to scanning packs"
+msgstr "Tilbage til scanningspakker"
+
+msgid "what the rule looks for"
+msgstr "Hvad reglen leder efter"
+
+msgid "pattern"
+msgstr "Mønster"
+
+msgid "sources"
+msgstr "Kilder"
+
+#, python-format
+msgid "Numbers that match the pattern below and pass the check for %(check)s (check digits and, where the number holds one, a real date)."
+msgstr "Numre, der passer til mønsteret nedenfor og består kontrollen for %(check)s (kontrolcifre og, hvis nummeret indeholder en, en gyldig dato)."
+
+#, python-format
+msgid "Only reported when one of these words is close by (within %(distance)s characters):"
+msgstr "Rapporteres kun, når et af disse ord står tæt på (inden for %(distance)s tegn):"
+
+msgid "Text that matches the pattern:"
+msgstr "Tekst, der passer til mønsteret:"
+
+msgid "Danish CPR numbers."
+msgstr "Danske CPR-numre."
+
+msgid "All of the following:"
+msgstr "Alle følgende:"
+
+msgid "One of the following:"
+msgstr "Et af følgende:"
+
+msgid "Not the following:"
+msgstr "Ikke følgende:"
+
+msgid "The pack has no rules."
+msgstr "Pakken har ingen regler."
+
+msgid "Where the pack's rules come from, as the pack itself states."
+msgstr "Hvor pakkens regler kommer fra, som pakken selv oplyser."
+
+msgid "See what the pack looks for."
+msgstr "Se hvad pakken leder efter."
+
+msgid "rules from scanning packs"
+msgstr "regler fra scanningspakker"
+
+msgid "whole scanning packs"
+msgstr "hele scanningspakker"
+
+msgid "Rules from scanning packs"
+msgstr "Regler fra scanningspakker"
+
+msgid "Scanned as well as the rule above. Choosing a whole pack includes the rules later versions of the pack add."
+msgstr "Scannes sammen med reglen ovenfor. Vælger du en hel pakke, kommer de regler med, som senere versioner af pakken tilføjer."
+
+msgid "the whole pack"
+msgstr "hele pakken"
+
+msgid "No scanning packs are switched on for this organization."
+msgstr "Ingen scanningspakker er slået til for denne organisation."
+
+msgid "Scanner job's rules from scanning packs changed"
+msgstr "Scannerjobbets regler fra scanningspakker ændret"
+
+#, python-format
+msgid "Switch off %(name)s"
+msgstr "Slå %(name)s fra"
+
+#, python-format
+msgid "Switch on %(name)s"
+msgstr "Slå %(name)s til"
+
+msgid "built in"
+msgstr "indbygget"
+
+msgid "Rule taken over by a built-in scanning pack"
+msgstr "Regel overtaget af en indbygget scanningspakke"
+
+msgid "back to packages"
+msgstr "tilbage til pakker"
+
+#, python-format
+msgid "Numbers that match the pattern below and have the form of a %(check)s. These numbers have no check digit, so the words close by matter."
+msgstr "Tal, der passer med mønsteret nedenfor og har samme form som et %(check)s. Disse numre har intet kontrolciffer, så ordene tæt på er afgørende."

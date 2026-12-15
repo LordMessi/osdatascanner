@@ -1,0 +1,133 @@
+# French translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: admin.py
+msgid "(unchanged)"
+msgstr "(inchangé)"
+
+#: admin.py
+msgid "Invalid file format"
+msgstr "Format de fichier non valide"
+
+#: admin.py
+msgid "This field is required."
+msgstr "Ce champ est obligatoire."
+
+#: admin.py
+msgid "Username"
+msgstr "Nom d'utilisateur"
+
+#: admin.py
+msgid "Password"
+msgstr "Mot de passe"
+
+#: admin.py models/smbgrant.py
+msgid "Domain"
+msgstr "Domaine"
+
+#: apps.py
+msgid "grants"
+msgstr "autorisations"
+
+#: models/googleapigrant.py
+msgid "Service account json"
+msgstr "JSON du compte de service"
+
+#: models/googleapigrant.py
+msgid "Google Api Grant"
+msgstr "Autorisation de l'API Google"
+
+#: models/googleapigrant.py
+msgid "(no service account)"
+msgstr "(aucun compte de service)"
+
+#: models/googleapigrant.py
+msgid "A grant using this service account already exists."
+msgstr "Une autorisation utilisant ce compte de service existe déjà."
+
+#: models/googleapigrant.py
+msgid "Service account is required"
+msgstr "Un compte de service est obligatoire"
+
+#: models/googleapigrant.py
+msgid "Invalid service account"
+msgstr "Compte de service non valide"
+
+#: models/googleapigrant.py
+msgid "Service account must be in JSON format"
+msgstr "Le compte de service doit être au format JSON"
+
+#: models/grant.py
+msgid "UUID"
+msgstr "UUID"
+
+#: models/grant.py
+msgid "Organization"
+msgstr "Organisation"
+
+#: models/grant.py
+msgid "last updated"
+msgstr "dernière mise à jour"
+
+#: models/grant.py
+msgid "Not known"
+msgstr "Inconnu"
+
+#: models/grant.py
+msgid "username"
+msgstr "nom d'utilisateur"
+
+#: models/grant.py
+msgid "password (encrypted)"
+msgstr "mot de passe (chiffré)"
+
+#: models/grant.py
+msgid "A grant using this username already exists."
+msgstr "Une autorisation utilisant ce nom d'utilisateur existe déjà."
+
+#: models/graphgrant.py
+msgid "app ID"
+msgstr "ID de l'application"
+
+#: models/graphgrant.py
+msgid "tenant ID"
+msgstr "ID du tenant"
+
+#: models/graphgrant.py
+msgid "expiry date"
+msgstr "date d'expiration"
+
+#: models/graphgrant.py
+msgid "client secret"
+msgstr "secret client"
+
+#: models/graphgrant.py
+msgid "contacts"
+msgstr "contacts"
+
+#: models/graphgrant.py
+msgid "last email date"
+msgstr "date du dernier e-mail"
+
+#: models/graphgrant.py
+msgid "A grant for this tenant already exists."
+msgstr "Une autorisation pour ce tenant existe déjà."
+
+#: models/smbgrant.py
+msgid "A grant using this username and domain already exists."
+msgstr ""
+"Une autorisation utilisant ce nom d'utilisateur et ce domaine existe déjà."

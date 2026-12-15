@@ -1,0 +1,2783 @@
+# Swedish translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: organizations/models/account.py
+msgid "Completed"
+msgstr "Slutförd"
+
+#: organizations/models/account.py
+msgid "Accepted"
+msgstr "Accepterad"
+
+#: organizations/models/account.py
+msgid "Not accepted"
+msgstr "Inte accepterad"
+
+#: organizations/models/account.py
+msgid "User"
+msgstr "Användare"
+
+#: organizations/models/account.py
+msgid "Last handle"
+msgstr "Senaste hantering"
+
+#: organizations/models/account.py
+msgid "image"
+msgstr "bild"
+
+#: organizations/models/account.py
+msgid "Contact person"
+msgstr "Kontaktperson"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Created {created_category_count} categories!"
+msgstr "{created_category_count} kategorier skapades!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Successfully categorized {categorized_count} emails!"
+msgstr "{categorized_count} e-postmeddelanden har kategoriserats!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Updated {updated_category_count} categories!"
+msgstr "{updated_category_count} kategorier uppdaterades!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Deleted {deleted_category_count} categories!"
+msgstr "{deleted_category_count} kategorier togs bort!"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize emails"
+msgstr "Kategorisera e-post"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Red"
+msgstr "Röd"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Orange"
+msgstr "Orange"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Brown"
+msgstr "Brun"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Yellow"
+msgstr "Gul"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Green"
+msgstr "Grön"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Teal"
+msgstr "Blågrön"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Olive"
+msgstr "Oliv"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Blue"
+msgstr "Blå"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Purple"
+msgstr "Lila"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Cranberry"
+msgstr "Tranbär"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Steel"
+msgstr "Stål"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Steel"
+msgstr "Mörkt stål"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Gray"
+msgstr "Grå"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Gray"
+msgstr "Mörkgrå"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Black"
+msgstr "Svart"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Red"
+msgstr "Mörkröd"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Orange"
+msgstr "Mörkorange"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Brown"
+msgstr "Mörkbrun"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Yellow"
+msgstr "Mörkgul"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Green"
+msgstr "Mörkgrön"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Teal"
+msgstr "Mörk blågrön"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Olive"
+msgstr "Mörk oliv"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Blue"
+msgstr "Mörkblå"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Purple"
+msgstr "Mörklila"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Cranberry"
+msgstr "Mörkt tranbär"
+
+#: organizations/models/account_outlook_setting.py
+msgid "account Outlook setting"
+msgstr "kontots Outlook-inställning"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category UUID"
+msgstr "kategori-UUID"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category name"
+msgstr "kategorinamn"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category colour"
+msgstr "kategorifärg"
+
+#: organizations/models/account_outlook_setting.py
+msgid "match"
+msgstr "träff"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "false positive"
+msgstr "falskt positiv"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/report_table/table.html
+msgid "name"
+msgstr "namn"
+
+#: organizations/models/aliases.py
+msgid "user"
+msgstr "användare"
+
+#: organizations/models/aliases.py
+msgid "account"
+msgstr "konto"
+
+#: organizations/models/organization.py
+msgid "Keycloak realm id"
+msgstr "Keycloak-realm-ID"
+
+#: organizations/models/organization.py
+msgid "single sign-on enabled"
+msgstr "enkel inloggning aktiverad"
+
+#: reportapp/admin.py
+#, python-brace-format
+msgid "{count} JSON messages imported."
+msgstr "{count} JSON-meddelanden importerades."
+
+#: reportapp/admin.py
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "case number"
+msgstr "ärendenummer"
+
+#: reportapp/admin.py
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "case title"
+msgstr "ärendetitel"
+
+#: reportapp/admin.py
+msgid "documents"
+msgstr "dokument"
+
+#: reportapp/admin.py
+msgid "Personal info"
+msgstr "Personlig information"
+
+#: reportapp/admin.py
+msgid "Important dates"
+msgstr "Viktiga datum"
+
+#: reportapp/models/documentreport.py
+msgid "Alias relation"
+msgstr "Aliasrelation"
+
+#: reportapp/models/documentreport.py
+msgid "scan time"
+msgstr "skanningstid"
+
+#: reportapp/models/documentreport.py
+msgid "created timestamp"
+msgstr "tidsstämpel för skapande"
+
+#: reportapp/models/documentreport.py
+msgid "time last opened"
+msgstr "tidpunkt för senaste öppning"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/report_table/table.html
+msgid "path"
+msgstr "sökväg"
+
+#: reportapp/models/documentreport.py
+msgid "sort key"
+msgstr "sorteringsnyckel"
+
+#: reportapp/models/documentreport.py
+msgid "source type"
+msgstr "källtyp"
+
+#: reportapp/models/documentreport.py
+msgid "probability"
+msgstr "sannolikhet"
+
+#: reportapp/models/documentreport.py
+msgid "No access (reported by owner)"
+msgstr "Ingen åtkomst (rapporterat av ägaren)"
+
+#: reportapp/models/documentreport.py
+msgid "No access (detected automatically)"
+msgstr "Ingen åtkomst (upptäckt automatiskt)"
+
+#: reportapp/models/documentreport.py
+msgid "Returned to owner"
+msgstr "Returnerad till ägaren"
+
+#: reportapp/models/documentreport.py
+msgid "owner status"
+msgstr "ägarstatus"
+
+#: reportapp/models/documentreport.py
+msgid "owner status time"
+msgstr "tidpunkt för ägarstatus"
+
+#: reportapp/models/documentreport.py
+msgid "Other"
+msgstr "Annat"
+
+#: reportapp/models/documentreport.py
+msgid "Edited"
+msgstr "Redigerad"
+
+#: reportapp/models/documentreport.py
+msgid "Journalized and deleted"
+msgstr "Diarieförd och borttagen"
+
+#: reportapp/models/documentreport.py
+msgid "Deleted"
+msgstr "Borttagen"
+
+#: reportapp/models/documentreport.py
+msgid "False positive"
+msgstr "Falskt positiv"
+
+#: reportapp/models/documentreport.py
+msgid "No longer relevant"
+msgstr "Inte längre relevant"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/manual.html
+msgid "Handled"
+msgstr "Hanterad"
+
+#: reportapp/models/documentreport.py
+msgid "number of matches"
+msgstr "antal träffar"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "resolution status"
+msgstr "hanteringsstatus"
+
+#: reportapp/models/documentreport.py
+msgid "resolution time"
+msgstr "hanteringstid"
+
+#: reportapp/models/documentreport.py
+msgid "justification"
+msgstr "Motivering"
+
+#: reportapp/models/documentreport.py
+msgid "document reports"
+msgstr "dokumentrapporter"
+
+#: reportapp/models/leader_statistic_snapshot.py
+msgid "organization"
+msgstr "organisation"
+
+#: reportapp/models/leader_statistic_snapshot.py
+msgid "created at"
+msgstr "skapad"
+
+#: reportapp/templates/400.html
+msgid "Bad Request"
+msgstr "Felaktig begäran"
+
+#: reportapp/templates/400.html
+msgid "Something went wrong!"
+msgstr "Något gick fel!"
+
+#: reportapp/templates/400.html
+msgid ""
+"Something went wrong while trying to access this page. Please click the "
+"button to refresh the page correctly."
+msgstr ""
+"Något gick fel när sidan skulle läsas in. Klicka på knappen för att läsa in sidan korrekt igen."
+
+#: reportapp/templates/400.html
+msgid "Refresh"
+msgstr "Läs in igen"
+
+#: reportapp/templates/403.html reportapp/templates/404.html
+msgid "Page not found"
+msgstr "Sidan hittades inte"
+
+#: reportapp/templates/403.html
+msgid "You need permission to perform this action"
+msgstr "Du behöver behörighet för att utföra denna åtgärd"
+
+#: reportapp/templates/403.html
+msgid ""
+"You lack the required permission to perform this action. Please contact us "
+"if you think this is an error."
+msgstr ""
+"Du saknar den behörighet som krävs för att utföra denna åtgärd. Kontakta oss om du tror att detta är ett fel."
+
+#: reportapp/templates/404.html
+msgid "The page could not be found"
+msgstr "Sidan kunde inte hittas"
+
+#: reportapp/templates/404.html
+msgid "Unfortunately, we could not find the page"
+msgstr "Tyvärr kunde vi inte hitta sidan"
+
+#: reportapp/templates/404.html
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "Go to the front page"
+msgstr "Gå till startsidan"
+
+#: reportapp/templates/500.html
+#: reportapp/templates/django_saml2_auth/error.html
+msgid "Server error"
+msgstr "Serverfel"
+
+#: reportapp/templates/500.html
+msgid "It looks like something went wrong"
+msgstr "Det verkar som att något gick fel"
+
+#: reportapp/templates/500.html
+msgid ""
+"Unfortunately, we can't process your request at the moment. If the problem "
+"persists, you're more than welcome to contact us."
+msgstr ""
+"Tyvärr kan vi inte behandla din begäran just nu. Om problemet kvarstår är du välkommen att kontakta oss."
+
+#: reportapp/templates/500.html
+msgid "In the meantime, you may attempt to refresh the page or"
+msgstr "Under tiden kan du försöka uppdatera sidan eller"
+
+#: reportapp/templates/500.html
+msgid "go to the front page"
+msgstr "gå till startsidan"
+
+#: reportapp/templates/admin/documentreport_import.html
+msgid "One or more JSON objects (or lists of JSON objects)"
+msgstr "Ett eller flera JSON-objekt (eller listor med JSON-objekt)"
+
+#: reportapp/templates/admin/documentreport_import.html
+#: reportapp/templates/user.html
+msgid "Organization"
+msgstr "Organisation"
+
+#: reportapp/templates/admin/documentreport_import.html
+msgid "Import"
+msgstr "Importera"
+
+#: reportapp/templates/components/common/base.html
+msgid ""
+"<strong>We're sorry but <em>OSDatascanner</em> doesn't work properly without "
+"JavaScript enabled. Please enable it to continue.</strong>"
+msgstr ""
+"<strong>Tyvärr fungerar <em>OSdatascanner</em> inte korrekt utan JavaScript. Aktivera det för att fortsätta.</strong>"
+
+#: reportapp/templates/components/common/base.html
+msgid "OSdatascanner version"
+msgstr "OSdatascanner-version"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Are you experiencing issues with OSdatascanner, and have no luck resolving "
+"it by consulting the manual or FAQ? You can contact Magenta ApS by clicking "
+"this button."
+msgstr ""
+"Har du problem med OSdatascanner och har inte lyckats lösa dem med hjälp av handboken eller vanliga frågor? Du kan kontakta Magenta ApS genom att klicka på knappen."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact Magenta"
+msgstr "Kontakta Magenta"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Do you have a question about some of your matches or which actions you "
+"should take to handle them? You can contact one of your DPOs by clicking "
+"this button."
+msgstr ""
+"Har du en fråga om några av dina träffar eller om vilka åtgärder du ska vidta för att hantera dem? Du kan kontakta ett av dina dataskyddsombud genom att klicka på knappen."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact DPO"
+msgstr "Kontakta dataskyddsombud"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Question about OSdatascanner"
+msgstr "Fråga om OSdatascanner"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact"
+msgstr "Kontakt"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Issue with OSdatascanner"
+msgstr "Problem med OSdatascanner"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Are you experiencing issues with OSdatascanner, and have no luck resolving "
+"it by consulting the manual or FAQ? You can contact your IT department by "
+"clicking this button."
+msgstr ""
+"Har du problem med OSdatascanner och har inte lyckats lösa dem med hjälp av handboken eller vanliga frågor? Du kan kontakta din IT-avdelning genom att klicka på knappen."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Consult the manual to find instructions for using OSdatascanner."
+msgstr ""
+"Läs handboken för att hitta instruktioner för hur du använder OSdatascanner."
+
+#: reportapp/templates/components/common/support_button.html
+#: reportapp/templates/manual.html
+msgid "Manual"
+msgstr "Handbok"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Consult the FAQ to read answers to the most frequently asked questions asked "
+"by other users."
+msgstr ""
+"Läs vanliga frågor för att se svar på de vanligaste frågorna från andra användare."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "FAQ"
+msgstr "Vanliga frågor"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why doesn't 'handle' delete my file or email?"
+msgstr "Varför tar inte ”Hantera” bort min fil eller e-post?"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why can't I open file scan matches?"
+msgstr "Varför kan jag inte öppna träffar från filskanning?"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why are my emails not categorized in Outlook?"
+msgstr "Varför kategoriseras inte min e-post i Outlook?"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "release results to users"
+msgstr "släpp resultat till användare"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid ""
+"Choose the scanner jobs from the list below to include in the release. The "
+"targeted results will be made available immediately for the users when you "
+"click on &quot;release&quot;. This action cannot be reversed."
+msgstr ""
+"Välj de skanningsjobb i listan nedan som ska ingå i släppet. Resultaten blir omedelbart tillgängliga för användarna när du klickar på &quot;Släpp&quot;. Åtgärden kan inte ångras."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "search"
+msgstr "sök"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "search for scannerjob"
+msgstr "sök efter skanningsjobb"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "Clear all selected scannerjobs."
+msgstr "Rensa alla valda skanningsjobb."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "clear selected"
+msgstr "rensa valda"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "scannerjobs to release"
+msgstr "skanningsjobb att släppa"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "Release results from the selected scannerjobs."
+msgstr "Släpp resultaten från de valda skanningsjobben."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid ""
+"Are you sure you want to release the selected results to the users? This "
+"action cannot be reversed."
+msgstr ""
+"Är du säker på att du vill släppa de valda resultaten till användarna? Åtgärden kan inte ångras."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "release"
+msgstr "släpp"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Personal"
+msgstr "Personlig"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Personal - SBSYS"
+msgstr "Personlig - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+#: reportapp/views/user_views.py
+msgid "Remediator"
+msgstr "Åtgärdsansvarig"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Remediator - SBSYS"
+msgstr "Åtgärdsansvarig - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Undistributed"
+msgstr "Kvarhållna"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Undistributed - SBSYS"
+msgstr "Kvarhållna - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Scannerjob"
+msgstr "Skanningsjobb"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+#: reportapp/views/statistics/leader.py
+msgid "Organizational units"
+msgstr "Organisationsenheter"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+msgid "Employees"
+msgstr "Medarbetare"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+msgid "Statistics"
+msgstr "Statistik"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/report_content--personal.html
+#: reportapp/templates/report_content--personal_sbsys.html
+#: reportapp/templates/report_content--remediator.html
+#: reportapp/templates/report_content--remediator_sbsys.html
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "Results"
+msgstr "Resultat"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "Leader overview"
+msgstr "Chefsöversikt"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "DPO Overview"
+msgstr "Översikt för dataskyddsombud"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/manual.html
+msgid "My Overview"
+msgstr "Min översikt"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "User profile"
+msgstr "Användarprofil"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "Logout"
+msgstr "Logga ut"
+
+#: reportapp/templates/components/pagination/load_results.html
+msgid "per page"
+msgstr "per sida"
+
+#: reportapp/templates/components/pagination/pagination.html
+#: reportapp/templates/components/report_table/toolbar.html
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "of"
+msgstr "av"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Previous"
+msgstr "Föregående"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Next"
+msgstr "Nästa"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Go to page"
+msgstr "Gå till sida"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Go"
+msgstr "Gå"
+
+#: reportapp/templates/components/password/password_change.html
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid "Change password"
+msgstr "Byt lösenord"
+
+#: reportapp/templates/components/password/password_change_done.html
+msgid "Your password was changed."
+msgstr "Ditt lösenord har ändrats."
+
+#: reportapp/templates/components/password/password_change_done.html
+#: reportapp/templates/components/password/password_reset_complete.html
+#: reportapp/templates/components/user/login.html
+#: reportapp/templates/components/user/logout.html
+msgid "Log in"
+msgstr "Logga in"
+
+#: reportapp/templates/components/password/password_reset_complete.html
+msgid "Your password has been set. You may go ahead and log in now."
+msgstr "Ditt lösenord har angetts. Du kan logga in nu."
+
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid ""
+"Please enter your new password twice so we can verify you typed it in "
+"correctly."
+msgstr ""
+"Ange ditt nya lösenord två gånger så att vi kan kontrollera att du har skrivit det rätt."
+
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used. Please request a new password reset."
+msgstr ""
+"Länken för återställning av lösenord är ogiltig, kanske för att den redan har använts. Begär en ny återställning av lösenordet."
+
+#: reportapp/templates/components/password/password_reset_done.html
+msgid ""
+"We've emailed you instructions for setting your password, if an account "
+"exists with the email you entered. You should receive them shortly."
+msgstr ""
+"Om det finns ett konto med den e-postadress du angav har vi skickat instruktioner för att ange ditt lösenord. Du bör få dem inom kort."
+
+#: reportapp/templates/components/password/password_reset_done.html
+msgid ""
+"If you don't receive an email, please make sure you've entered the address "
+"you registered with, and check your spam folder."
+msgstr ""
+"Om du inte får något e-postmeddelande, kontrollera att du har angett adressen du registrerade dig med och titta i skräppostmappen."
+
+#: reportapp/templates/components/password/password_reset_form.html
+msgid ""
+"Forgotten your password? Enter your email address below, and we'll email "
+"instructions for setting a new one."
+msgstr ""
+"Har du glömt ditt lösenord? Ange din e-postadress nedan så skickar vi instruktioner för att ange ett nytt."
+
+#: reportapp/templates/components/password/password_reset_form.html
+msgid "Reset my password"
+msgstr "Återställ mitt lösenord"
+
+#: reportapp/templates/components/report_table/actions_handled.html
+#: reportapp/templates/components/report_table/actions_unhandled.html
+#: reportapp/templates/components/report_table/toolbar.html
+msgid ""
+"OSdatascanner will not delete results from the system that was scanned. "
+"Marking a result as handled will only remove the result from OSdatascanner."
+msgstr ""
+"OSdatascanner tar inte bort resultat från systemet som skannades. Att markera ett resultat som hanterat tar bara bort resultatet från OSdatascanner."
+
+#: reportapp/templates/components/report_table/actions_handled.html
+msgid "edit"
+msgstr "redigera"
+
+#: reportapp/templates/components/report_table/actions_handled.html
+msgid ""
+"Revert the selected handling status for this result. This will remove the "
+"result from the handled tab and return it to the result overview."
+msgstr ""
+"Ångra den valda hanteringsstatusen för detta resultat. Resultatet tas bort från fliken Hanterade och återgår till resultatöversikten."
+
+#: reportapp/templates/components/report_table/actions_handled.html
+msgid "revert"
+msgstr "ångra"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "handle"
+msgstr "hantera"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid ""
+"You are about to handle this result. This action does not change the file, "
+"that the result is about. Please do not handle a result before action has "
+"been manually taken to the file."
+msgstr ""
+"Du håller på att hantera detta resultat. Åtgärden ändrar inte filen som resultatet gäller. Hantera inte ett resultat innan du manuellt har gjort något med filen."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Handle"
+msgstr "Hantera"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "More actions"
+msgstr "Fler åtgärder"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Handle this result by marking it as a false positive."
+msgstr "Hantera resultatet genom att markera det som falskt positivt."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid ""
+"Pass this result on to a remediator, if you can no longer open or edit the "
+"file."
+msgstr ""
+"Skicka resultatet vidare till en åtgärdsansvarig om du inte längre kan öppna eller redigera filen."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid ""
+"You are about to pass this result on to a remediator, because you do not "
+"have access to the file. It will no longer be shown to you. Are you sure?"
+msgstr ""
+"Du håller på att skicka resultatet vidare till en åtgärdsansvarig eftersom du inte har åtkomst till filen. Det kommer inte längre att visas för dig. Är du säker?"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "No access"
+msgstr "Ingen åtkomst"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Return this result to its owner."
+msgstr "Returnera resultatet till ägaren."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "You are about to return this result to its owner. Are you sure?"
+msgstr "Du håller på att returnera resultatet till ägaren. Är du säker?"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Return to owner"
+msgstr "Returnera till ägaren"
+
+#: reportapp/templates/components/report_table/filters.html
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/views/statistics/utils.py
+msgid "Source Type"
+msgstr "Källtyp"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "Clear"
+msgstr "Rensa"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All source types"
+msgstr "Alla källtyper"
+
+#: reportapp/templates/components/report_table/filters.html
+#: reportapp/views/statistics/utils.py
+msgid "Resolution Status"
+msgstr "Hanteringsstatus"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All resolution statuses"
+msgstr "Alla hanteringsstatusar"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "Scan"
+msgstr "Skanning"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All scannerjobs"
+msgstr "Alla skanningsjobb"
+
+#: reportapp/templates/components/report_table/filters.html
+#, python-format
+msgid " Include results, that are less than %(retention_days)s days old "
+msgstr " Ta med resultat som är mindre än %(retention_days)s dagar gamla "
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "Include results from shared mailboxes"
+msgstr "Ta med resultat från delade postlådor"
+
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid "Change status to"
+msgstr "Ändra status till"
+
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid "Set status to"
+msgstr "Sätt status till"
+
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid "revert handling"
+msgstr "ångra hantering"
+
+#: reportapp/templates/components/report_table/mass_delete.html
+#, python-format
+msgid "Deletes the selected %(source_type)s from %(source)s"
+msgstr "Tar bort valda %(source_type)s från %(source)s"
+
+#: reportapp/templates/components/report_table/mass_delete.html
+#, python-format
+msgid ""
+"You are about to delete the selected %(source_type)s from %(source)s. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Du håller på att ta bort valda %(source_type)s från %(source)s. OSdatascanner kan inte ångra åtgärden. Är du säker?"
+
+#: reportapp/templates/components/report_table/mass_delete.html
+msgid "delete selected"
+msgstr "ta bort valda"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Select result"
+msgstr "Välj resultat"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Open"
+msgstr "Öppna"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Open folder"
+msgstr "Öppna mapp"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes email from your mailbox"
+msgstr "Tar bort e-postmeddelandet från din postlåda"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete selected email from your mailbox. OSdatascanner "
+"cannot reverse this action. Are you sure?"
+msgstr ""
+"Du håller på att ta bort det valda e-postmeddelandet från din postlåda. OSdatascanner kan inte ångra åtgärden. Är du säker?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Delete"
+msgstr "Ta bort"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes file from your online drive"
+msgstr "Tar bort filen från din onlinelagring"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete selected file from your online drive. OSdatascanner "
+"cannot reverse this action. Are you sure?"
+msgstr ""
+"Du håller på att ta bort den valda filen från din onlinelagring. OSdatascanner kan inte ångra åtgärden. Är du säker?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes file from the shared drive"
+msgstr "Tar bort filen från den delade enheten"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected file from your shared drive. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Du håller på att ta bort den valda filen från din delade enhet. OSdatascanner kan inte ångra åtgärden. Är du säker?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes mail from Exchange server"
+msgstr "Tar bort e-postmeddelandet från Exchange-servern"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected mail from your Exchange server. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Du håller på att ta bort det valda e-postmeddelandet från din Exchange-server. OSdatascanner kan inte ångra åtgärden. Är du säker?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes calendar event from Exchange server"
+msgstr "Tar bort kalenderhändelsen från Exchange-servern"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected calendar event from your Exchange "
+"server. OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Du håller på att ta bort den valda kalenderhändelsen från din Exchange-server. OSdatascanner kan inte ångra åtgärden. Är du säker?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes calendar event from Outlook"
+msgstr "Tar bort kalenderhändelsen från Outlook"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected calendar event from Outlook. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Du håller på att ta bort den valda kalenderhändelsen från Outlook. OSdatascanner kan inte ångra åtgärden. Är du säker?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes mail from Gmail"
+msgstr "Tar bort e-postmeddelandet från Gmail"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected mail. OSdatascanner cannot reverse this "
+"action. Are you sure?"
+msgstr ""
+"Du håller på att ta bort det valda e-postmeddelandet. OSdatascanner kan inte ångra åtgärden. Är du säker?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes file from Google drive"
+msgstr "Tar bort filen från Google Drive"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected file. OSdatascanner cannot reverse this "
+"action. Are you sure?"
+msgstr ""
+"Du håller på att ta bort den valda filen. OSdatascanner kan inte ångra åtgärden. Är du säker?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Opened for"
+msgstr "Öppnad för"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "show more"
+msgstr "visa mer"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "show less"
+msgstr "visa mindre"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Copy folder path"
+msgstr "Kopiera sökväg till mapp"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Copy path"
+msgstr "Kopiera sökväg"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Copy link"
+msgstr "Kopiera länk"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Show/hide matches"
+msgstr "Visa/dölj träffar"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Anonymized match"
+msgstr "Anonymiserad träff"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Context"
+msgstr "Kontext"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Probability"
+msgstr "Sannolikhet"
+
+#: reportapp/templates/components/report_table/row_matches_list.html
+msgid "Show more matches"
+msgstr "Visa fler träffar"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "select case"
+msgstr "välj ärende"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "untitled case"
+msgstr "namnlöst ärende"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+#, python-format
+msgid ""
+"\n"
+"              %(counter)s finding on this case\n"
+"            "
+msgid_plural ""
+"\n"
+"              %(counter)s findings on this case\n"
+"          "
+msgstr[0] ""
+"\n"
+"              %(counter)s fynd i detta ärende\n"
+"            "
+msgstr[1] ""
+"\n"
+"              %(counter)s fynd i detta ärende\n"
+"            "
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Click here to open this case in SBSYS"
+msgstr "Klicka här för att öppna ärendet i SBSYS"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "open case"
+msgstr "öppna ärende"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Click to copy the case number to the clipboard"
+msgstr "Klicka för att kopiera ärendenumret till urklipp"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Click to copy to clipboard."
+msgstr "Klicka för att kopiera till urklipp."
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "unknown"
+msgstr "okänd"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Reverts this case to unhandled."
+msgstr "Återställer ärendet till ohanterat."
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "undo handling"
+msgstr "ångra hantering"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Marks this case as handled."
+msgstr "Markerar ärendet som hanterat."
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "handle case"
+msgstr "hantera ärende"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Show/hide the individual results on this case"
+msgstr "Visa/dölj de enskilda resultaten för detta ärende"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "findings"
+msgstr "fynd"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+#: reportapp/templates/report_content--personal.html
+#: reportapp/templates/report_content--personal_sbsys.html
+#: reportapp/templates/report_content--remediator.html
+#: reportapp/templates/report_content--remediator_sbsys.html
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "results"
+msgstr "resultat"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "Select all results."
+msgstr "Välj alla resultat."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "deviations"
+msgstr "avvikelser"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "Sort the results by case number."
+msgstr "Sortera resultaten efter ärendenummer."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "Time when the source object was created."
+msgstr "Tidpunkt då källobjektet skapades."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "creation date"
+msgstr "skapandedatum"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "Sort the results by when the source object was created."
+msgstr "Sortera resultaten efter när källobjektet skapades."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "Time when the source object was last modified."
+msgstr "Tidpunkt då källobjektet senast ändrades."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "last modified"
+msgstr "senast ändrad"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by when the source object was last modified."
+msgstr "Sortera resultaten efter när källobjektet senast ändrades."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "actions"
+msgstr "åtgärder"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "No results were found"
+msgstr "Inga resultat hittades"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Show match probability"
+msgstr "Visa träffsannolikhet"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Show/hide all matches"
+msgstr "Visa/dölj alla träffar"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "matches"
+msgstr "träffar"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by number of matches."
+msgstr "Sortera resultaten efter antal träffar."
+
+#: reportapp/templates/components/report_table/table.html
+msgid "source"
+msgstr "källa"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by path name."
+msgstr "Sortera resultaten efter sökväg."
+
+#: reportapp/templates/components/report_table/table.html
+msgid "status"
+msgstr "status"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by resolution status."
+msgstr "Sortera resultaten efter hanteringsstatus."
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "edit handle status for selected results"
+msgstr "redigera hanteringsstatus för valda resultat"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "edit selected"
+msgstr "redigera valda"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "handle selected results"
+msgstr "hantera valda resultat"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "handle selected"
+msgstr "hantera valda"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid ""
+"You are about to handle the marked results. This action does not change the "
+"files, that the results are about. Please do not handle a result before "
+"action has been manually taken to the file."
+msgstr ""
+"Du håller på att hantera de markerade resultaten. Åtgärden ändrar inte filerna som resultaten gäller. Hantera inte ett resultat innan du manuellt har gjort något med filen."
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "revert handling of selected"
+msgstr "ångra hantering av valda"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "emails"
+msgstr "e-postmeddelanden"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the mailbox"
+msgstr "postlådan"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "files"
+msgstr "filer"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the online drive"
+msgstr "onlinelagringen"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the shared drive"
+msgstr "den delade enheten"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the Exchange server"
+msgstr "Exchange-servern"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "calendar events"
+msgstr "kalenderhändelser"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "Outlook"
+msgstr "Outlook"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "gmail"
+msgstr "Gmail"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the Google drive"
+msgstr "Google Drive"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "selected"
+msgstr "valda"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "The user's false positive rate is unusually high:"
+msgstr "Användarens andel falskt positiva resultat är ovanligt hög:"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Send notification to"
+msgstr "Skicka påminnelse till"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Send notification"
+msgstr "Skicka påminnelse"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Show/hide overview"
+msgstr "Visa/dölj översikt"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/bar_new.html
+#: reportapp/templates/components/statistics/results_statistics/charts/line_unhandled.html
+#: reportapp/templates/user_statistics_template.html
+msgid "Development overview"
+msgstr "Utvecklingsöversikt"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/bar_new.html
+msgid "New results by month"
+msgstr "Nya resultat per månad"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "result handling"
+msgstr "resultathantering"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "the percentage of handled results for the selected filtering"
+msgstr "andelen hanterade resultat i procent för den valda filtreringen"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "handled results"
+msgstr "hanterade resultat"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/line_unhandled.html
+msgid "Accumulated unhandled results by month"
+msgstr "Ackumulerade ohanterade resultat per månad"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "distribution of results"
+msgstr "resultatfördelning"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "the distribution of results based on data sources"
+msgstr "resultatfördelningen baserat på datakällor"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "data source"
+msgstr "datakälla"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "the distribution of results based on resolution status"
+msgstr "resultatfördelningen baserat på hanteringsstatus"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "organizational unit"
+msgstr "organisationsenhet"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "all"
+msgstr "alla"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "scanner job"
+msgstr "skanningsjobb"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "all scanner jobs"
+msgstr "alla skanningsjobb"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Reset selected filters in the overview"
+msgstr "Återställ valda filter i översikten"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Remove selected filters and refresh the overview"
+msgstr "Ta bort valda filter och uppdatera översikten"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "reset"
+msgstr "återställ"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Export CSV of the shown data"
+msgstr "Exportera CSV med visade data"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Export the shown data as a CSV file"
+msgstr "Exportera visade data som en CSV-fil"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "Export CSV"
+msgstr "Exportera CSV"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Unhandled results from"
+msgstr "Ohanterade resultat från"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Current total number of unhandled matches from"
+msgstr "Aktuellt totalt antal ohanterade träffar från"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Total number of unhandled matches from"
+msgstr "Totalt antal ohanterade träffar från"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid " the last 30 days"
+msgstr " de senaste 30 dagarna"
+
+#: reportapp/templates/components/user/login.html
+msgid "report module"
+msgstr "rapportmodulen"
+
+#: reportapp/templates/components/user/login.html reportapp/templates/user.html
+#: reportapp/views/statistics/leader.py
+msgid "Username"
+msgstr "Användarnamn"
+
+#: reportapp/templates/components/user/login.html reportapp/templates/user.html
+msgid "Password"
+msgstr "Lösenord"
+
+#: reportapp/templates/components/user/login.html
+msgid "Did you forget your password?"
+msgstr "Har du glömt ditt lösenord?"
+
+#: reportapp/templates/components/user/login.html
+msgid "Click here"
+msgstr "Klicka här"
+
+#: reportapp/templates/components/user/login.html
+msgid "Remember me"
+msgstr "Kom ihåg mig"
+
+#: reportapp/templates/components/user/login.html
+msgid "Login"
+msgstr "Logga in"
+
+#: reportapp/templates/components/user/login.html
+msgid "or"
+msgstr "eller"
+
+#: reportapp/templates/components/user/login.html
+msgid "Log in through your organization's identity provider"
+msgstr "Logga in via din organisations identitetsleverantör"
+
+#: reportapp/templates/components/user/login.html
+msgid "Use Single Sign-On (SSO)"
+msgstr "Använd enkel inloggning (SSO)"
+
+#: reportapp/templates/components/user/logout.html
+msgid "Thank you for using OSdatascanner."
+msgstr "Tack för att du använder OSdatascanner."
+
+#: reportapp/templates/components/user/logout.html
+msgid "again"
+msgstr "igen"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Outlook Settings"
+msgstr "Outlook-inställningar"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Match category colour"
+msgstr "Kategorifärg för träffar"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "False positive category colour"
+msgstr "Kategorifärg för falskt positiva"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize all existing"
+msgstr "Kategorisera alla befintliga"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid ""
+"Categorizes your emails based on your existing results. Be aware that "
+"scannerjob runs will also do this for you, if you've enabled categorizing."
+msgstr ""
+"Kategoriserar din e-post utifrån dina befintliga resultat. Observera att körningar av skanningsjobb också gör detta åt dig om du har aktiverat kategorisering."
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid ""
+"This action will categorize your emails based on your existing results. Be "
+"aware that scannerjob runs will also do this for you, if you've enabled "
+"categorizing."
+msgstr ""
+"Åtgärden kategoriserar din e-post utifrån dina befintliga resultat. Observera att körningar av skanningsjobb också gör detta åt dig om du har aktiverat kategorisering."
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize"
+msgstr "Kategorisera"
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid "Permission denied"
+msgstr "Åtkomst nekad"
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid "Sorry, you are not allowed to access this app."
+msgstr "Tyvärr har du inte behörighet att komma åt denna app."
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid ""
+"If you believe you should have access to this app, please contact your "
+"system administrator."
+msgstr ""
+"Om du anser att du borde ha åtkomst till appen, kontakta din systemadministratör."
+
+#: reportapp/templates/django_saml2_auth/error.html
+msgid "SSO login failed"
+msgstr "SSO-inloggningen misslyckades"
+
+#: reportapp/templates/django_saml2_auth/error.html
+msgid ""
+"An unexpected error occurred while handling the login information received "
+"from the remote server."
+msgstr ""
+"Ett oväntat fel uppstod när inloggningsinformationen från fjärrservern hanterades."
+
+#: reportapp/templates/django_saml2_auth/error.html
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Contact your system administrator for more information."
+msgstr "Kontakta din systemadministratör för mer information."
+
+#: reportapp/templates/django_saml2_auth/signout.html
+msgid "Signed out"
+msgstr "Utloggad"
+
+#: reportapp/templates/django_saml2_auth/signout.html
+msgid "You have signed out successfully."
+msgstr "Du har loggats ut."
+
+#: reportapp/templates/dpo_statistics_template.html
+msgid "DPO statistics"
+msgstr "Statistik för dataskyddsombud"
+
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "No organizational units associated with account"
+msgstr "Inga organisationsenheter är kopplade till kontot"
+
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "There are no organizational units associated with"
+msgstr "Det finns inga organisationsenheter kopplade till"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "OIDC login failed!"
+msgstr "OIDC-inloggningen misslyckades!"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Your organisation's identity provider returned the following error:"
+msgstr "Din organisations identitetsleverantör returnerade följande fel:"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Copy"
+msgstr "Kopia"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Something went wrong when logging you in."
+msgstr "Något gick fel när du skulle loggas in."
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Click here to restart the login process."
+msgstr "Klicka här för att starta om inloggningen."
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Technical information"
+msgstr "Teknisk information"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Request parameters"
+msgstr "Parametrar för begäran"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Session information"
+msgstr "Sessionsinformation"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Session identifier:"
+msgstr "Sessions-ID:"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "OIDC claims"
+msgstr "OIDC-anspråk"
+
+# used by Styrelsen for It og Læring
+#: reportapp/templates/error_pages/remediator-error-page.html
+msgid "You are not assigned as remediator!"
+msgstr "Du är inte tilldelad som åtgärdsansvarig!"
+
+#: reportapp/templates/error_pages/remediator-error-page.html
+msgid ""
+"\n"
+"              You have access to this page due to being superadmin.\n"
+"              If you wish to gain remediator privileges you must configure "
+"this in the admin module.\n"
+"        "
+msgstr ""
+"\n"
+"              Du har åtkomst till denna sida eftersom du är superadministratör. Om du vill få behörighet som åtgärdsansvarig måste du konfigurera det i administrationsmodulen.\n"
+"        "
+
+#: reportapp/templates/leader_results_statistics_template.html
+msgid "Leader statistics"
+msgstr "Chefsstatistik"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Leader overview for:"
+msgstr "Chefsöversikt för:"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "employees"
+msgstr "medarbetare"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid "Data from %(age)s ago"
+msgstr "Data uppdaterade för %(age)s sedan"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "All"
+msgstr "Alla"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Reset the leader overview"
+msgstr "Återställ chefsöversikten"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Click here to reset the leader overview"
+msgstr "Klicka här för att återställa chefsöversikten"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Reset"
+msgstr "Återställ"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Export leader data as a csv-file"
+msgstr "Exportera chefsdata som en CSV-fil"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Click here to export leader data as a csv-file"
+msgstr "Klicka här för att exportera chefsdata som en CSV-fil"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Show only employees with results"
+msgstr "Visa endast medarbetare med resultat"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Search for employee"
+msgstr "Sök efter medarbetare"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Employee"
+msgstr "Medarbetare"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid "Over %(retention_days)s days"
+msgstr "Över %(retention_days)s dagar"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid ""
+"The number of results stemming from a source, which is older than "
+"%(retention_days)s days. Your organization has defined, that results may be "
+"stored for a maximum of %(retention_days)s days. Results older than this "
+"should be handled as soon as possible."
+msgstr ""
+"Antalet resultat från en källa som är äldre än %(retention_days)s dagar. Din organisation har bestämt att resultat får sparas i högst %(retention_days)s dagar. Äldre resultat bör hanteras så snart som möjligt."
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Withheld"
+msgstr "Kvarhållna"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid ""
+"Withheld results are results that aren't yet visible to the user, but can be "
+"delegated by a superuser. These results won't count in the development "
+"overview."
+msgstr ""
+"Kvarhållna resultat är resultat som ännu inte är synliga för användaren men som kan släppas av en superanvändare. Dessa resultat räknas inte med i utvecklingsöversikten."
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/manual.html reportapp/views/statistics/leader.py
+msgid "Status"
+msgstr "Status"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid ""
+"The status of each user is determined by how many matches that user has, and "
+"how often they have handled their matches recently. A user with a "
+"“Completed” status has no matches. A user with a “Accepted” status has "
+"handled at least 75%% of their recent matches."
+msgstr ""
+"Varje användares status avgörs av hur många träffar användaren har och hur ofta användaren har hanterat sina träffar på senare tid. En användare med statusen ”Slutförd” har inga träffar. En användare med statusen ”Accepterad” har hanterat minst 75%% av sina senaste träffar."
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Actions"
+msgstr "Åtgärder"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "No employees found."
+msgstr "Inga medarbetare hittades."
+
+#: reportapp/templates/manual.html
+msgid "User Interface Walkthrough"
+msgstr "Genomgång av användargränssnittet"
+
+#: reportapp/templates/manual.html
+msgid "How to Sign in"
+msgstr "Så loggar du in"
+
+#: reportapp/templates/manual.html
+msgid "Handling Matches"
+msgstr "Hantera träffar"
+
+#: reportapp/templates/manual.html
+msgid "Leader Overview"
+msgstr "Chefsöversikt"
+
+#: reportapp/templates/manual.html
+msgid "Categorization in Outlook"
+msgstr "Kategorisering i Outlook"
+
+#: reportapp/templates/manual.html
+msgid "Deletion of OneDrive files"
+msgstr "Borttagning av OneDrive-filer"
+
+#: reportapp/templates/manual.html
+msgid "Frequently Asked Questions"
+msgstr "Vanliga frågor"
+
+#: reportapp/templates/manual.html
+msgid "Figure 20: Functional overview 1 - Report module"
+msgstr "Figur 20: Funktionsöversikt 1 - Rapportmodul"
+
+#: reportapp/templates/manual.html
+msgid "Figure 21: Functional overview 2 - Report module"
+msgstr "Figur 21: Funktionsöversikt 2 - Rapportmodul"
+
+#: reportapp/templates/manual.html
+msgid "Open your browser (for instance Chrome, Edge, or Firefox) and go to:"
+msgstr ""
+"Öppna webbläsaren (till exempel Chrome, Edge eller Firefox) och gå till:"
+
+#: reportapp/templates/manual.html
+msgid "organizationname"
+msgstr "organisationsnamn"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Note that, instead of \"organizationname\" the part of the link to the "
+"organization's website that comes before \".dk\" should be input."
+msgstr ""
+"Observera att i stället för \"organisationsnamn\" ska du ange den del av länken till organisationens webbplats som står före \".dk\"."
+
+#: reportapp/templates/manual.html
+msgid ""
+"From here, sign in using the username and password usually used for these "
+"systems."
+msgstr ""
+"Logga in här med det användarnamn och lösenord som du vanligtvis använder för dessa system."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If a different username and password has been provided, sign in using those "
+"instead."
+msgstr ""
+"Om du har fått ett annat användarnamn och lösenord loggar du in med dem i stället."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If questions arise refer to your nearest manager, co-worker, or superuser."
+msgstr ""
+"Vänd dig till närmaste chef, en kollega eller en superanvändare om du har frågor."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If different login information is provided for every program used in the "
+"organization, this screen will be displayed. If, like most other "
+"orgnizations, you're provided with one username and password for all "
+"programs, a different page will be displayed."
+msgstr ""
+"Om organisationen har olika inloggningsuppgifter för varje program visas denna sida. Om du, som i de flesta organisationer, har ett användarnamn och lösenord för alla program visas en annan sida."
+
+#: reportapp/templates/manual.html
+msgid "Figure 22: Sign in - Report module"
+msgstr "Figur 22: Inloggning - Rapportmodul"
+
+#: reportapp/templates/manual.html
+msgid ""
+"When signing in, all matches assigned to you will be displayed. From the "
+"report module, all relevant files can be opened and checked for matches. "
+"Note that, for this function to work on files from a network drive, some "
+"configurations have to be set."
+msgstr ""
+"När du loggar in visas alla träffar som du har tilldelats. Från rapportmodulen kan alla berörda filer öppnas och kontrolleras. Observera att viss konfiguration krävs för att funktionen ska fungera för filer på en nätverksenhet."
+
+#: reportapp/templates/manual.html
+msgid "Figure 23: Office365 mailscan - Report module"
+msgstr "Figur 23: Office365-e-postskanning - Rapportmodul"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Matches generated from scanners like Web- or Office365-scans on cloud "
+"services, can be opened from the report module."
+msgstr ""
+"Träffar från skanningar av molntjänster, till exempel webb- eller Office365-skanningar, kan öppnas från rapportmodulen."
+
+#: reportapp/templates/manual.html
+msgid "Figure 27: Filescan - Report module"
+msgstr "Figur 27: Filskanning - Rapportmodul"
+
+#: reportapp/templates/manual.html
+msgid ""
+"For matches generated from File- or Exchange-scans on an on-premise services "
+"to be opened, some configurations have to be set. If this isn't an option, "
+"the path to the file or folder where the match is found, can be copied from "
+"the report module."
+msgstr ""
+"För att träffar från fil- eller Exchange-skanningar av lokala tjänster ska kunna öppnas krävs viss konfiguration. Om det inte är möjligt kan sökvägen till filen eller mappen där träffen finns kopieras från rapportmodulen."
+
+#: reportapp/templates/manual.html
+msgid "Matches found be the scanners have to be manually removed."
+msgstr "Träffar som skannrarna hittar måste tas bort manuellt."
+
+#: reportapp/templates/manual.html
+msgid ""
+"This can be done by, opening the file, mail, or website and delete or edit "
+"the part marked as a match by the scanner."
+msgstr ""
+"Det gör du genom att öppna filen, e-postmeddelandet eller webbplatsen och ta bort eller redigera den del som skannern markerat som träff."
+
+#: reportapp/templates/manual.html
+msgid ""
+"When this has been done, mark the match as handled in the report module."
+msgstr "När det är gjort markerar du träffen som hanterad i rapportmodulen."
+
+#: reportapp/templates/manual.html
+msgid "Mass handling matches"
+msgstr "Hantera flera träffar samtidigt"
+
+#: reportapp/templates/manual.html
+msgid "If you want to handle more than one match at a time, you have to: "
+msgstr "Om du vill hantera flera träffar samtidigt gör du så här: "
+
+#: reportapp/templates/manual.html
+msgid ""
+"Check the checkbox on each individual match you have handled, or check the "
+"top checkbox to select all matches on that page."
+msgstr ""
+"Markera kryssrutan för varje träff du har hanterat, eller markera den översta kryssrutan för att välja alla träffar på sidan."
+
+#: reportapp/templates/manual.html
+msgid "Click mark as handled at the top of the list."
+msgstr "Klicka på markera som hanterade högst upp i listan."
+
+#: reportapp/templates/manual.html
+msgid "Figure 26: Homepage - Report module"
+msgstr "Figur 26: Startsida - Rapportmodul"
+
+#: reportapp/templates/manual.html
+msgid ""
+"If a file or mail has been deleted but not marked as handled in the report "
+"module, it will be done automatically next time the same scannerjob is run."
+msgstr ""
+"Om en fil eller ett e-postmeddelande har tagits bort men inte markerats som hanterat i rapportmodulen sker det automatiskt nästa gång samma skanningsjobb körs."
+
+#: reportapp/templates/manual.html
+msgid ""
+"On the handled tab all already handled matches are displayed. It's possible "
+"to revert a match marked as handled, in case of a mistake."
+msgstr ""
+"På fliken Hanterade visas alla redan hanterade träffar. Om något blivit fel kan du ångra hanteringen av en träff."
+
+#: reportapp/templates/manual.html
+msgid "Figure 24: Handled - Report module"
+msgstr "Figur 24: Hanterade - Rapportmodul"
+
+#: reportapp/templates/manual.html
+msgid "On my overview, the amount of unhandled matches per week is displayed."
+msgstr "Under Min översikt visas antalet ohanterade träffar per vecka."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The large number under each week indicates unhandled matches in total. The "
+"red number indicates the amount of matches found in that week, and the green "
+"indicates how many have been handled."
+msgstr ""
+"Den stora siffran under varje vecka anger det totala antalet ohanterade träffar. Den röda siffran anger antalet träffar som hittades den veckan och den gröna hur många som har hanterats."
+
+#: reportapp/templates/manual.html
+msgid "The graph showcases the development of matches during the past year."
+msgstr "Diagrammet visar utvecklingen av träffar under det senaste året."
+
+#: reportapp/templates/manual.html
+msgid "Figure 25: My overview - Report module"
+msgstr "Figur 25: Min översikt - Rapportmodul"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Note that, matches will be assigned to you over the course of a scan so keep "
+"an eye out for new matches to be handled."
+msgstr ""
+"Observera att träffar tilldelas dig medan skanningen pågår, så håll utkik efter nya träffar som ska hanteras."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The leader overview serves as a way for managers in OSdatascanner to gain an "
+"overview of the organizational units they manage. Here you can see a list of "
+"the users from each organizational unit and how many unhandled results are "
+"related to each user, as well as the calculated \"status\" of the user. Each "
+"table row, corresponding to a user, can be expanded to show that user's \"my "
+"overview\" page."
+msgstr ""
+"Chefsöversikten ger chefer i OSdatascanner en överblick över de organisationsenheter de leder. Här ser du en lista över användarna i varje organisationsenhet, hur många ohanterade resultat varje användare har samt användarens beräknade ”status”. Varje tabellrad, som motsvarar en användare, kan fällas ut för att visa användarens sida ”Min översikt”."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The \"status\" of a user is calculated from the way they have been handling "
+"results in the past 3 weeks. The intention is to indicate if a user is "
+"taking a fair amount of action or no action at all."
+msgstr ""
+"En användares ”status” beräknas utifrån hur användaren har hanterat resultat under de senaste 3 veckorna. Syftet är att visa om användaren agerar i rimlig utsträckning eller inte alls."
+
+#: reportapp/templates/manual.html
+msgid ""
+"A user can have one of three different statuses: \"Finished\", \"Accepted\", "
+"or \"Not accepted\"."
+msgstr ""
+"En användare kan ha en av tre statusar: ”Slutförd”, ”Accepterad” eller ”Inte accepterad”."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The \"Finished\" status indicates that the user has no unhandled results."
+msgstr ""
+"Statusen ”Slutförd” innebär att användaren inte har några ohanterade resultat."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"The \"Accepted\" status indicates that the user has handled at least 75%% of "
+"the results they have received in OSdatascanner during the last 3 weeks. The "
+"total amount of unhandled results is not considered, as long as the user "
+"have any unhandled results."
+msgstr ""
+"Statusen ”Accepterad” innebär att användaren har hanterat minst 75%% av de resultat som användaren har fått i OSdatascanner under de senaste 3 veckorna. Det totala antalet ohanterade resultat räknas inte, så länge användaren har några ohanterade resultat."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"The \"Not accepted\" status indicates that the user has handled less than "
+"75%% of the results they received during the last 3 weeks."
+msgstr ""
+"Statusen ”Inte accepterad” innebär att användaren har hanterat mindre än 75%% av de resultat som användaren har fått under de senaste 3 veckorna."
+
+#: reportapp/templates/manual.html
+msgid "Sending Notifications"
+msgstr "Skicka påminnelser"
+
+#: reportapp/templates/manual.html
+msgid ""
+"It is possible to easily send notifications to users in your organizational "
+"units through the UI. Simply press the \"Send notification\"-button on the "
+"user's table row, and your preferred email client will open with the "
+"recipient's address pre-populated."
+msgstr ""
+"Du kan enkelt skicka påminnelser till användare i dina organisationsenheter via gränssnittet. Klicka på knappen ”Skicka påminnelse” på användarens tabellrad så öppnas ditt e-postprogram med mottagarens adress redan ifylld."
+
+#: reportapp/templates/manual.html
+msgid ""
+"It is generally recommended to send personalized notifications in this way, "
+"as users already receive automated notifications about their results in "
+"OSdatascanner."
+msgstr ""
+"Det rekommenderas i regel att skicka personliga påminnelser på detta sätt, eftersom användarna redan får automatiska aviseringar om sina resultat i OSdatascanner."
+
+#: reportapp/templates/manual.html
+msgid "Retention policy"
+msgstr "Lagringspolicy"
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"Your organization has a retention policy of %(retention_days)s days. This "
+"means that users are allowed to keep potential results for up to "
+"%(retention_days)s days, before they must be handled in an appropriate way."
+msgstr ""
+"Din organisation har en lagringspolicy på %(retention_days)s dagar. Det innebär att användare får behålla potentiella resultat i upp till %(retention_days)s dagar innan de måste hanteras på lämpligt sätt."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For this reason, you can see the number of unhandled \"old\" results related "
+"to each user in the leader overview. The number of old results indicate how "
+"many unhandled results related to each user are no longer covered by the "
+"retention policy."
+msgstr ""
+"Därför kan du i chefsöversikten se antalet ohanterade ”gamla” resultat för varje användare. Antalet gamla resultat visar hur många av användarens ohanterade resultat som inte längre omfattas av lagringspolicyn."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"With OSdatascanner, it is possible to mark mails containing matches with a "
+"match-category in Outlook. To enable this feature, access your <a "
+"href=\"%(my-account)s\">profile page</a> and check the box called Categorize "
+"emails. Now when a scan is run, mails containing matchs will automatically "
+"be marked with a match category"
+msgstr ""
+"Med OSdatascanner kan e-postmeddelanden med träffar markeras med en träffkategori i Outlook. Aktivera funktionen genom att öppna din <a href=\"%(my-account)s\">profilsida</a> och markera kryssrutan Kategorisera e-post. När en skanning körs markeras e-postmeddelanden med träffar sedan automatiskt med en träffkategori"
+
+#: reportapp/templates/manual.html
+msgid ""
+"When the feature has been enabled, mark mails with already found matches by "
+"clicking the button called Categorize."
+msgstr ""
+"När funktionen är aktiverad kan du markera e-postmeddelanden med redan hittade träffar genom att klicka på knappen Kategorisera."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Enabling this feature also adds a False positive category to Outlook. Mails "
+"marked with this category will no longer be seen as a match by OSdatascanner."
+msgstr ""
+"När funktionen aktiveras läggs även en kategori för falskt positiva till i Outlook. E-postmeddelanden som markeras med den kategorin betraktas inte längre som träffar av OSdatascanner."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Pressing the \"delete\" button on a OneDrive result will move the given file "
+"to your recycling bin and mark the result as \"Deleted\" in OSdatascanner. "
+"Mass deletion is possible by first filtering by source type."
+msgstr ""
+"Om du klickar på knappen ”ta bort” för ett OneDrive-resultat flyttas filen till papperskorgen och resultatet markeras som ”Borttaget” i OSdatascanner. Du kan ta bort flera filer samtidigt genom att först filtrera på källtyp."
+
+#: reportapp/templates/manual.html
+msgid "Disclaimer:"
+msgstr "Observera:"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Be aware that OSdatascanner does not back up your files or hold any "
+"responsibility in regard to potential loss of data. OSdatascanner cannot "
+"reverse your deletion."
+msgstr ""
+"Observera att OSdatascanner inte säkerhetskopierar dina filer och inte ansvarar för eventuell dataförlust. OSdatascanner kan inte ångra borttagningen."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Here you can find answers to questions frequently asked by other users of "
+"OSdatascanner."
+msgstr ""
+"Här hittar du svar på frågor som andra användare av OSdatascanner ofta ställer."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For security reasons, OSdatascanner cannot interact with your files or "
+"emails in any way. For this reason, you must manually delete or handle the "
+"matched file. Pressing the 'handle'-button in OSdatascanner only removes the "
+"match from the overview."
+msgstr ""
+"Av säkerhetsskäl kan OSdatascanner inte på något sätt interagera med dina filer eller e-postmeddelanden. Därför måste du själv ta bort eller hantera filen med träffen. Knappen ”hantera” i OSdatascanner tar bara bort träffen från översikten."
+
+#: reportapp/templates/manual.html
+msgid ""
+"You can manually access the file or email by pressing the 'copy'- or 'open'-"
+"buttons below the name of the match."
+msgstr ""
+"Du kan själv komma åt filen eller e-postmeddelandet genom att klicka på knapparna ”kopiera” eller ”öppna” under träffens namn."
+
+#: reportapp/templates/manual.html
+msgid ""
+"OSdatascanner is not located on your computer, but on an external server. "
+"You are accessing that server through your browser."
+msgstr ""
+"OSdatascanner finns inte på din dator utan på en extern server. Du kommer åt servern via din webbläsare."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For security reasons, modern browsers are not allowed to open a file on your "
+"computer. This also prevents OSdatascanner from doing the same."
+msgstr ""
+"Av säkerhetsskäl får moderna webbläsare inte öppna filer på din dator. Det hindrar också OSdatascanner från att göra det."
+
+#: reportapp/templates/manual.html
+msgid ""
+"To find the file, which a match has been found in, click the 'Copy Folder' "
+"button on the match, then open your pathfinder on your computer, and paste "
+"in the content of your clipboard."
+msgstr ""
+"För att hitta filen där en träff har hittats klickar du på knappen ”Kopiera mapp” vid träffen, öppnar sedan Utforskaren på din dator och klistrar in innehållet i urklipp."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"To categorize emails in your Outlook client, you must toggle the setting "
+"\"Categorize emails\" on your <a href=\"%(my-account)s\">profile page</a>. "
+"See more information in <a href=\"#categorize\">the manual</a>."
+msgstr ""
+"För att kategorisera e-post i din Outlook-klient måste du aktivera inställningen ”Kategorisera e-post” på din <a href=\"%(my-account)s\">profilsida</a>. Mer information finns i <a href=\"#categorize\">handboken</a>."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"If the setting is already on, future matches will categorize the "
+"corresponding email in your Outlook client. To categorize the previously "
+"matched emails, you must use the \"Categorize\" function on your <a "
+"href=\"%(my-account)s\">profile page</a>."
+msgstr ""
+"Om inställningen redan är aktiverad kommer framtida träffar att kategorisera motsvarande e-postmeddelande i din Outlook-klient. För att kategorisera e-postmeddelanden med tidigare träffar använder du funktionen ”Kategorisera” på din <a href=\"%(my-account)s\">profilsida</a>."
+
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "distribute results"
+msgstr "släpp resultat"
+
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "Close the window without releasing results."
+msgstr "Stäng fönstret utan att släppa resultat."
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Scannerjobs"
+msgstr "Skanningsjobb"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+#: reportapp/templates/user.html
+msgid "Name"
+msgstr "Namn"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Source"
+msgstr "Källa"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "All results"
+msgstr "Alla resultat"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Handled results"
+msgstr "Hanterade resultat"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+#: reportapp/templates/user_statistics_template.html
+msgid "Unhandled results"
+msgstr "Ohanterade resultat"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Do you really want to delete all reports from this scanner?"
+msgstr "Vill du verkligen ta bort alla resultat från denna skanner?"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "The action cannot be reversed"
+msgstr "Åtgärden kan inte ångras"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Delete reports from scanner job"
+msgstr "Ta bort resultat från skanningsjobb"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "No scanner jobs found."
+msgstr "Inga skanningsjobb hittades."
+
+#: reportapp/templates/user.html
+msgid "Account"
+msgstr "Konto"
+
+#: reportapp/templates/user.html
+msgid "Account information"
+msgstr "Kontoinformation"
+
+#: reportapp/templates/user.html
+msgid "E-mail"
+msgstr "E-post"
+
+#: reportapp/templates/user.html
+msgid "Manager"
+msgstr "Chef"
+
+#: reportapp/templates/user.html
+msgid "Manager for employees"
+msgstr "Chef för medarbetare"
+
+#: reportapp/templates/user.html
+msgid "Manager for units"
+msgstr "Chef för enheter"
+
+#: reportapp/templates/user.html
+msgid "DPO for"
+msgstr "Dataskyddsombud för"
+
+#: reportapp/templates/user.html
+msgid "Contact Person"
+msgstr "Kontaktperson"
+
+#: reportapp/templates/user.html
+msgid ""
+"By checking this box, users will be presented with your email address for "
+"DPO-related questions."
+msgstr ""
+"Om du markerar denna kryssruta visas din e-postadress för användarna vid frågor till dataskyddsombudet."
+
+#: reportapp/templates/user.html
+msgid "User Rights"
+msgstr "Användarrättigheter"
+
+#: reportapp/templates/user.html
+msgid "Active"
+msgstr "Aktiv"
+
+#: reportapp/templates/user.html
+msgid "Yes"
+msgstr "Ja"
+
+#: reportapp/templates/user.html
+msgid "Staff"
+msgstr "Personalstatus"
+
+#: reportapp/templates/user.html
+msgid "Superuser"
+msgstr "Superanvändare"
+
+#: reportapp/templates/user.html
+msgid "Aliases"
+msgstr "Alias"
+
+#: reportapp/templates/user.html
+msgid "Permissions"
+msgstr "Rättigheter"
+
+#: reportapp/templates/user.html
+msgid "Login Information"
+msgstr "Inloggningsinformation"
+
+#: reportapp/templates/user.html
+msgid "Change"
+msgstr "Ändra"
+
+#: reportapp/templates/user.html
+msgid "User since"
+msgstr "Användare sedan"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Statistics for"
+msgstr "Statistik för"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Number of matches per week"
+msgstr "Antal träffar per vecka"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Week"
+msgstr "Vecka"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Unhandled matches at the end of week"
+msgstr "Ohanterade träffar i slutet av veckan"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "New matches during week"
+msgstr "Nya träffar under veckan"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Matches handled during week"
+msgstr "Träffar hanterade under veckan"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Number of unhandled results per scanner job"
+msgstr "Antal ohanterade resultat per skanningsjobb"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Delete results from"
+msgstr "Ta bort resultat från"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "You are about to delete all results from the scannerjob"
+msgstr "Du håller på att ta bort alla resultat från skanningsjobbet"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "associated with the user"
+msgstr "som är kopplade till användaren"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Are you sure? This action cannot be reversed."
+msgstr "Är du säker? Åtgärden kan inte ångras."
+
+#: reportapp/templates/user_statistics_template.html
+msgid "There are no unhandled results to show"
+msgstr "Det finns inga ohanterade resultat att visa"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Accumulated matches over the past 52 weeks"
+msgstr "Ackumulerade träffar under de senaste 52 veckorna"
+
+#: reportapp/templates/user_statistics_template.html
+msgid ""
+"Chart of the change in the amount of the user's unhandled matches over the "
+"past year on a weekly basis."
+msgstr ""
+"Diagram över hur antalet ohanterade träffar för användaren har förändrats vecka för vecka under det senaste året."
+
+#: reportapp/templates/user_statistics_template.html
+msgid "False positive percentage:"
+msgstr "Andel falskt positiva:"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "No rule"
+msgstr "Ingen regel"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "File"
+msgstr "Fil"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 File"
+msgstr "Microsoft 365-fil"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "MS Teams file"
+msgstr "MS Teams-fil"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Exchange Mail"
+msgstr "Exchange-e-post"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Exchange Calendar"
+msgstr "Exchange-kalender"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Gmail"
+msgstr "Gmail"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 Mail"
+msgstr "Microsoft 365-e-post"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Web"
+msgstr "Webb"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 Calendar"
+msgstr "Microsoft 365-kalender"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "MS SharePoint List"
+msgstr "MS SharePoint-lista"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "SBSYS"
+msgstr "SBSYS"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Unrecognized scan type"
+msgstr "Okänd skanningstyp"
+
+#: reportapp/utils.py
+msgid "%0D%0A%0D%0A--- Do not alter text below this line! ---%0D%0A"
+msgstr "%0D%0A%0D%0A--- Ändra inte texten under denna rad! ---%0D%0A"
+
+#: reportapp/utils.py
+msgid ""
+"It appears that the one-time authentication token issued by your "
+"organisation's identity provider has already been used. Please start the log-"
+"in process again."
+msgstr ""
+"Det verkar som att den engångstoken för autentisering som utfärdats av din organisations identitetsleverantör redan har använts. Starta inloggningen igen."
+
+#: reportapp/utils.py
+msgid ""
+"Your organisation's identity provider did not send a username for your "
+"account to OSdatascanner."
+msgstr ""
+"Din organisations identitetsleverantör skickade inget användarnamn för ditt konto till OSdatascanner."
+
+#: reportapp/utils.py
+msgid ""
+"Several accounts match the username sent by your organisation's identity "
+"provider."
+msgstr ""
+"Flera konton matchar användarnamnet som skickades av din organisations identitetsleverantör."
+
+#: reportapp/utils.py
+msgid ""
+"No account could be found that matched the username sent by your "
+"organisation's identity provider."
+msgstr ""
+"Inget konto hittades som matchar användarnamnet som skickades av din organisations identitetsleverantör."
+
+#: reportapp/views/delete_views.py
+#, python-brace-format
+msgid "Failed to delete {pn}: {e}"
+msgstr "Det gick inte att ta bort {pn}: {e}"
+
+#: reportapp/views/report_views.py
+msgid "The page does not exist"
+msgstr "Sidan finns inte"
+
+#: reportapp/views/report_views.py
+msgid "No action required:"
+msgstr "Ingen åtgärd krävs:"
+
+#: reportapp/views/report_views.py
+msgid ""
+"A temporary error occurred during the latest check of this result. "
+"OSdatascanner will automatically check this result again as part of the next "
+"scan."
+msgstr ""
+"Ett tillfälligt fel uppstod vid den senaste kontrollen av detta resultat. OSdatascanner kontrollerar automatiskt resultatet igen vid nästa skanning."
+
+#: reportapp/views/report_views.py
+msgid "You do not have permission to release results."
+msgstr "Du har inte behörighet att släppa resultat."
+
+#: reportapp/views/report_views.py
+#, python-format
+msgid "%(count)d result has been released."
+msgid_plural "%(count)d results have been released."
+msgstr[0] "%(count)d resultat har släppts."
+msgstr[1] "%(count)d resultat har släppts."
+
+#: reportapp/views/report_views.py
+msgid ""
+"0 results have been released. They may already have been released or deleted."
+msgstr "0 resultat har släppts. De kan redan ha släppts eller tagits bort."
+
+#: reportapp/views/report_views.py
+msgid ""
+"The result could not be passed on, as its scanner job has no remediator."
+msgstr ""
+"Resultatet kunde inte skickas vidare eftersom dess skanningsjobb saknar åtgärdsansvarig."
+
+#: reportapp/views/report_views.py
+msgid "The result has been passed on to a remediator."
+msgstr "Resultatet har skickats vidare till en åtgärdsansvarig."
+
+#: reportapp/views/report_views.py
+msgid "The result could not be returned, as its owner was not found."
+msgstr "Resultatet kunde inte returneras eftersom ägaren inte hittades."
+
+#: reportapp/views/report_views.py
+msgid "The result has been returned to its owner."
+msgstr "Resultatet har returnerats till ägaren."
+
+#: reportapp/views/sbsys_report_views.py
+msgid ""
+"The SBSYS tab is enabled for your organization, but you do not have the "
+"required permission to view it."
+msgstr ""
+"SBSYS-fliken är aktiverad för din organisation, men du har inte den behörighet som krävs för att visa den."
+
+#: reportapp/views/sbsys_report_views.py
+msgid "The SBSYS tab is not enabled for your organization."
+msgstr "SBSYS-fliken är inte aktiverad för din organisation."
+
+#: reportapp/views/sbsys_report_views.py
+msgid ""
+"Unexpected error: The system is unable to verify your SBSYS tab access at "
+"this time."
+msgstr ""
+"Oväntat fel: Systemet kan för närvarande inte verifiera din åtkomst till SBSYS-fliken."
+
+#: reportapp/views/statistics/leader.py
+msgid "First name"
+msgstr "Förnamn"
+
+#: reportapp/views/statistics/leader.py
+msgid "Last name"
+msgstr "Efternamn"
+
+#: reportapp/views/statistics/leader.py
+msgid "Matches"
+msgstr "Träffar"
+
+#: reportapp/views/statistics/leader.py
+msgid "Withheld matches"
+msgstr "Kvarhållna träffar"
+
+#: reportapp/views/statistics/leader.py
+#, python-format
+msgid "Results older than %(days)s days"
+msgstr "Resultat äldre än %(days)s dagar"
+
+#: reportapp/views/statistics/user.py
+#, python-format
+msgid ""
+"You have deleted all results from %(scannerjob)s associated with %(account)s."
+msgstr ""
+"Du har tagit bort alla resultat från %(scannerjob)s som är kopplade till %(account)s."
+
+#: reportapp/views/statistics/utils.py
+msgid "Jan"
+msgstr "jan"
+
+#: reportapp/views/statistics/utils.py
+msgid "Feb"
+msgstr "feb"
+
+#: reportapp/views/statistics/utils.py
+msgid "Mar"
+msgstr "mar"
+
+#: reportapp/views/statistics/utils.py
+msgid "Apr"
+msgstr "apr"
+
+#: reportapp/views/statistics/utils.py
+msgid "May"
+msgstr "maj"
+
+#: reportapp/views/statistics/utils.py
+msgid "Jun"
+msgstr "jun"
+
+#: reportapp/views/statistics/utils.py
+msgid "Jul"
+msgstr "jul"
+
+#: reportapp/views/statistics/utils.py
+msgid "Aug"
+msgstr "aug"
+
+#: reportapp/views/statistics/utils.py
+msgid "Sep"
+msgstr "sep"
+
+#: reportapp/views/statistics/utils.py
+msgid "Oct"
+msgstr "okt"
+
+#: reportapp/views/statistics/utils.py
+msgid "Nov"
+msgstr "nov"
+
+#: reportapp/views/statistics/utils.py
+msgid "Dec"
+msgstr "dec"
+
+#: reportapp/views/statistics/utils.py
+msgid "handled"
+msgstr "hanterad"
+
+#: reportapp/views/statistics/utils.py
+msgid "unhandled"
+msgstr "ohanterad"
+
+#: reportapp/views/statistics/utils.py
+msgid "other source"
+msgstr "Annan källa"
+
+#: reportapp/views/statistics/utils.py
+msgid "web scan"
+msgstr "webbskanning"
+
+#: reportapp/views/statistics/utils.py
+msgid "file scan"
+msgstr "filskanning"
+
+#: reportapp/views/statistics/utils.py
+msgid "mail scan"
+msgstr "E-postskanning"
+
+#: reportapp/views/statistics/utils.py
+msgid "Teams scan"
+msgstr "Teams-skanning"
+
+#: reportapp/views/statistics/utils.py
+msgid "SBSYS scan"
+msgstr "SBSYS-skanning"
+
+#: reportapp/views/statistics/utils.py
+msgid "calendar scan"
+msgstr "Kalenderskanning"
+
+#: reportapp/views/statistics/utils.py
+msgid "The user does not have an account."
+msgstr "Användaren har inget konto."
+
+#: reportapp/views/statistics/utils.py
+#, python-brace-format
+msgid "An organizational unit with the UUID '{0}' was not found."
+msgstr "Ingen organisationsenhet med UUID '{0}' hittades."
+
+#: reportapp/views/statistics/utils.py
+msgid "Handled/Unhandled"
+msgstr "Hanterad/Ohanterad"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Handled/Unhandled"
+msgstr "Träffar efter Hanterad/Ohanterad"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Source Type"
+msgstr "Träffar efter källtyp"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Resolution Status"
+msgstr "Träffar efter hanteringsstatus"
+
+#: reportapp/views/statistics/utils.py
+msgid "Month"
+msgstr "Månad"
+
+#: reportapp/views/statistics/utils.py
+msgid "Unhandled Matches by Month"
+msgstr "Ohanterade träffar per månad"
+
+#: reportapp/views/statistics/utils.py
+msgid "New Matches by Month"
+msgstr "Nya träffar per månad"
+
+#: reportapp/views/user_views.py
+msgid "match category colour"
+msgstr "kategorifärg för träffar"
+
+#: reportapp/views/user_views.py
+msgid "false positive category colour"
+msgstr "kategorifärg för falskt positiva"
+
+#: reportapp/views/user_views.py
+msgid ""
+"Your organization has configured this setting for you, disallowing change."
+msgstr ""
+"Din organisation har konfigurerat denna inställning åt dig. Ändringar är inte tillåtna."
+
+#: reportapp/views/user_views.py
+msgid "Failed to update your Outlook category settings."
+msgstr "Det gick inte att uppdatera dina inställningar för Outlook-kategorier."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "%(count)d result could not be deleted: %(reason)s"
+msgid_plural "%(count)d results could not be deleted: %(reason)s"
+msgstr[0] "%(count)d resultat kunde inte tas bort: %(reason)s"
+msgstr[1] "%(count)d resultat kunde inte tas bort: %(reason)s"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "%(count)d result could not be deleted"
+msgid_plural "%(count)d results could not be deleted"
+msgstr[0] "%(count)d resultat kunde inte tas bort"
+msgstr[1] "%(count)d resultat kunde inte tas bort"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid ""
+"Status was changed to \"unhandled\" and the result has been moved to the "
+"\"Results\" tab."
+msgid_plural ""
+"%(count)d results had their status changed to \"unhandled\" and have been "
+"moved to the \"Results\" tab."
+msgstr[0] ""
+"Statusen ändrades till ”ohanterad” och resultatet har flyttats till fliken ”Resultat”."
+msgstr[1] ""
+"%(count)d resultat har fått statusen ändrad till ”ohanterad” och har flyttats till fliken ”Resultat”."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "Status was changed to \"unhandled\""
+msgid_plural "%(count)d results had their status changed to \"unhandled\""
+msgstr[0] "Statusen ändrades till ”ohanterad”"
+msgstr[1] "%(count)d resultat har fått statusen ändrad till ”ohanterad”"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "Status was changed to \"%(label)s\""
+msgid_plural "%(count)d results had their status changed to \"%(label)s\""
+msgstr[0] "Statusen ändrades till ”%(label)s”"
+msgstr[1] "%(count)d resultat har fått statusen ändrad till ”%(label)s”"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid ""
+"The result was marked as \"%(label)s\" and has been moved to the \"Handled\" "
+"tab."
+msgid_plural ""
+"%(count)d results were marked as \"%(label)s\" and have been moved to the "
+"\"Handled\" tab."
+msgstr[0] ""
+"Resultatet markerades som ”%(label)s” och har flyttats till fliken ”Hanterade”."
+msgstr[1] ""
+"%(count)d resultat markerades som ”%(label)s” och har flyttats till fliken ”Hanterade”."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "The result was marked as \"%(label)s\""
+msgid_plural "%(count)d results were marked as \"%(label)s\""
+msgstr[0] "Resultatet markerades som ”%(label)s”"
+msgstr[1] "%(count)d resultat markerades som ”%(label)s”"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Too many credentials available"
+msgstr "För många behörigheter tillgängliga"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "No credentials available"
+msgstr "Ingen behörighet tillgänglig"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/msgraph_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Function not enabled"
+msgstr "Funktionen är inte aktiverad"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Your organization is missing a valid MSGraph grant."
+msgstr "Din organisation saknar en giltig MSGraph-behörighet."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid ""
+"Unexpected error: More than one MSGraph grant was found for your "
+"organization."
+msgstr ""
+"Oväntat fel: Mer än en MSGraph-behörighet hittades för din organisation."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Your organization does not allow this operation."
+msgstr "Din organisation tillåter inte denna åtgärd."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete email! Code: {status_code}"
+msgstr "Det gick inte att ta bort e-postmeddelandet! Kod: {status_code}"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Couldn't find a calendar event to delete!"
+msgstr "Det gick inte att hitta någon kalenderhändelse att ta bort!"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete calendar event! Code: {status_code}"
+msgstr "Det gick inte att ta bort kalenderhändelsen! Kod: {status_code}"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "You currently have no Outlook reports. Can't create categories!"
+msgstr ""
+"Du har för närvarande inga Outlook-resultat. Kategorier kan inte skapas!"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete file! Code: {status_code}"
+msgstr "Det gick inte att ta bort filen! Kod: {status_code}"
+
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Target file is not on a Windows network drive"
+msgstr "Målfilen finns inte på en Windows-nätverksenhet"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Theme"
+msgstr "Tema"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Automatic"
+msgstr "Automatiskt"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Light"
+msgstr "Ljust"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Dark"
+msgstr "Mörkt"
+
+#: T34
+msgctxt "menu group"
+msgid "Results"
+msgstr "Resultat"
+
+#: T34
+msgctxt "menu group"
+msgid "Overview"
+msgstr "Översikt"
+
+#: T34
+msgctxt "menu group"
+msgid "Help"
+msgstr "Hjälp"
+
+#: T34
+msgid "Guide"
+msgstr "Handbok"
+
+#: T34
+msgid "New in the last 7 days"
+msgstr "Nya de senaste 7 dagarna"
+
+#: T34
+msgid "Oldest result"
+msgstr "Äldsta resultat"
+
+#: T34
+#, python-format
+msgid "found %(date)s"
+msgstr "hittat %(date)s"
+
+#: T34
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s dag"
+msgstr[1] "%(days)s dagar"

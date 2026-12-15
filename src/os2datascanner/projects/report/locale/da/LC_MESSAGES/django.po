@@ -2883,3 +2883,58 @@ msgstr "Kunne ikke slette fil! Fejlkode: {status_code}"
 #: reportapp/views/utilities/smb_utilities.py
 msgid "Target file is not on a Windows network drive"
 msgstr "Den valgte fil er ikke fra et Windows netværksdrev"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Theme"
+msgstr "Tema"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Automatic"
+msgstr "Automatisk"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Light"
+msgstr "Lys"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Dark"
+msgstr "Mørk"
+
+#: T34
+msgctxt "menu group"
+msgid "Results"
+msgstr "Resultater"
+
+#: T34
+msgctxt "menu group"
+msgid "Overview"
+msgstr "Overblik"
+
+#: T34
+msgctxt "menu group"
+msgid "Help"
+msgstr "Hjælp"
+
+#: T34
+msgid "Guide"
+msgstr "Vejledning"
+
+#: T34
+msgid "New in the last 7 days"
+msgstr "Nye de seneste 7 dage"
+
+#: T34
+msgid "Oldest result"
+msgstr "Ældste resultat"
+
+#: T34
+#, python-format
+msgid "found %(date)s"
+msgstr "fundet %(date)s"
+
+#: T34
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s dag"
+msgstr[1] "%(days)s dage"

@@ -1,0 +1,2794 @@
+# Croatian translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Croatian\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
+
+#: organizations/models/account.py
+msgid "Completed"
+msgstr "Dovršeno"
+
+#: organizations/models/account.py
+msgid "Accepted"
+msgstr "Prihvaćeno"
+
+#: organizations/models/account.py
+msgid "Not accepted"
+msgstr "Nije prihvaćeno"
+
+#: organizations/models/account.py
+msgid "User"
+msgstr "Korisnik"
+
+#: organizations/models/account.py
+msgid "Last handle"
+msgstr "Posljednja obrada"
+
+#: organizations/models/account.py
+msgid "image"
+msgstr "slika"
+
+#: organizations/models/account.py
+msgid "Contact person"
+msgstr "Osoba za kontakt"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Created {created_category_count} categories!"
+msgstr "Stvoreno je kategorija: {created_category_count}!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Successfully categorized {categorized_count} emails!"
+msgstr "Uspješno kategorizirano poruka e-pošte: {categorized_count}!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Updated {updated_category_count} categories!"
+msgstr "Ažurirano je kategorija: {updated_category_count}!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Deleted {deleted_category_count} categories!"
+msgstr "Izbrisano je kategorija: {deleted_category_count}!"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize emails"
+msgstr "Kategoriziraj poruke e-pošte"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Red"
+msgstr "Crvena"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Orange"
+msgstr "Narančasta"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Brown"
+msgstr "Smeđa"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Yellow"
+msgstr "Žuta"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Green"
+msgstr "Zelena"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Teal"
+msgstr "Plavozelena"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Olive"
+msgstr "Maslinasta"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Blue"
+msgstr "Plava"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Purple"
+msgstr "Ljubičasta"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Cranberry"
+msgstr "Brusnica"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Steel"
+msgstr "Čelična"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Steel"
+msgstr "Tamna čelična"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Gray"
+msgstr "Siva"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Gray"
+msgstr "Tamnosiva"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Black"
+msgstr "Crna"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Red"
+msgstr "Tamnocrvena"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Orange"
+msgstr "Tamnonarančasta"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Brown"
+msgstr "Tamnosmeđa"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Yellow"
+msgstr "Tamnožuta"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Green"
+msgstr "Tamnozelena"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Teal"
+msgstr "Tamna plavozelena"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Olive"
+msgstr "Tamna maslinasta"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Blue"
+msgstr "Tamnoplava"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Purple"
+msgstr "Tamnoljubičasta"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Cranberry"
+msgstr "Tamna brusnica"
+
+#: organizations/models/account_outlook_setting.py
+msgid "account Outlook setting"
+msgstr "postavka Outlooka za račun"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category UUID"
+msgstr "UUID kategorije"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category name"
+msgstr "naziv kategorije"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category colour"
+msgstr "boja kategorije"
+
+#: organizations/models/account_outlook_setting.py
+msgid "match"
+msgstr "pogodak"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "false positive"
+msgstr "lažno pozitivan"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/report_table/table.html
+msgid "name"
+msgstr "naziv"
+
+#: organizations/models/aliases.py
+msgid "user"
+msgstr "korisnik"
+
+#: organizations/models/aliases.py
+msgid "account"
+msgstr "račun"
+
+#: organizations/models/organization.py
+msgid "Keycloak realm id"
+msgstr "ID Keycloak realma"
+
+#: organizations/models/organization.py
+msgid "single sign-on enabled"
+msgstr "jedinstvena prijava omogućena"
+
+#: reportapp/admin.py
+#, python-brace-format
+msgid "{count} JSON messages imported."
+msgstr "Uvezeno je JSON poruka: {count}."
+
+#: reportapp/admin.py
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "case number"
+msgstr "broj predmeta"
+
+#: reportapp/admin.py
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "case title"
+msgstr "naslov predmeta"
+
+#: reportapp/admin.py
+msgid "documents"
+msgstr "dokumenti"
+
+#: reportapp/admin.py
+msgid "Personal info"
+msgstr "Osobni podaci"
+
+#: reportapp/admin.py
+msgid "Important dates"
+msgstr "Važni datumi"
+
+#: reportapp/models/documentreport.py
+msgid "Alias relation"
+msgstr "Odnos aliasa"
+
+#: reportapp/models/documentreport.py
+msgid "scan time"
+msgstr "vrijeme skeniranja"
+
+#: reportapp/models/documentreport.py
+msgid "created timestamp"
+msgstr "vremenska oznaka stvaranja"
+
+#: reportapp/models/documentreport.py
+msgid "time last opened"
+msgstr "vrijeme posljednjeg otvaranja"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/report_table/table.html
+msgid "path"
+msgstr "putanja"
+
+#: reportapp/models/documentreport.py
+msgid "sort key"
+msgstr "ključ sortiranja"
+
+#: reportapp/models/documentreport.py
+msgid "source type"
+msgstr "vrsta izvora"
+
+#: reportapp/models/documentreport.py
+msgid "probability"
+msgstr "vjerojatnost"
+
+#: reportapp/models/documentreport.py
+msgid "No access (reported by owner)"
+msgstr "Nema pristupa (prijavio vlasnik)"
+
+#: reportapp/models/documentreport.py
+msgid "No access (detected automatically)"
+msgstr "Nema pristupa (automatski otkriveno)"
+
+#: reportapp/models/documentreport.py
+msgid "Returned to owner"
+msgstr "Vraćeno vlasniku"
+
+#: reportapp/models/documentreport.py
+msgid "owner status"
+msgstr "status vlasnika"
+
+#: reportapp/models/documentreport.py
+msgid "owner status time"
+msgstr "vrijeme statusa vlasnika"
+
+#: reportapp/models/documentreport.py
+msgid "Other"
+msgstr "Ostalo"
+
+#: reportapp/models/documentreport.py
+msgid "Edited"
+msgstr "Uređeno"
+
+#: reportapp/models/documentreport.py
+msgid "Journalized and deleted"
+msgstr "Urudžbirano i izbrisano"
+
+#: reportapp/models/documentreport.py
+msgid "Deleted"
+msgstr "Izbrisano"
+
+#: reportapp/models/documentreport.py
+msgid "False positive"
+msgstr "Lažno pozitivan"
+
+#: reportapp/models/documentreport.py
+msgid "No longer relevant"
+msgstr "Više nije relevantno"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/manual.html
+msgid "Handled"
+msgstr "Obrađeno"
+
+#: reportapp/models/documentreport.py
+msgid "number of matches"
+msgstr "broj pogodaka"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "resolution status"
+msgstr "status obrade"
+
+#: reportapp/models/documentreport.py
+msgid "resolution time"
+msgstr "vrijeme obrade"
+
+#: reportapp/models/documentreport.py
+msgid "justification"
+msgstr "Obrazloženje"
+
+#: reportapp/models/documentreport.py
+msgid "document reports"
+msgstr "izvješća o dokumentima"
+
+#: reportapp/models/leader_statistic_snapshot.py
+msgid "organization"
+msgstr "organizacija"
+
+#: reportapp/models/leader_statistic_snapshot.py
+msgid "created at"
+msgstr "stvoreno"
+
+#: reportapp/templates/400.html
+msgid "Bad Request"
+msgstr "Neispravan zahtjev"
+
+#: reportapp/templates/400.html
+msgid "Something went wrong!"
+msgstr "Nešto nije u redu!"
+
+#: reportapp/templates/400.html
+msgid ""
+"Something went wrong while trying to access this page. Please click the "
+"button to refresh the page correctly."
+msgstr ""
+"Nešto nije u redu pri pristupu ovoj stranici. Kliknite gumb da biste ispravno osvježili stranicu."
+
+#: reportapp/templates/400.html
+msgid "Refresh"
+msgstr "Osvježi"
+
+#: reportapp/templates/403.html reportapp/templates/404.html
+msgid "Page not found"
+msgstr "Stranica nije pronađena"
+
+#: reportapp/templates/403.html
+msgid "You need permission to perform this action"
+msgstr "Za ovu radnju potrebno vam je dopuštenje"
+
+#: reportapp/templates/403.html
+msgid ""
+"You lack the required permission to perform this action. Please contact us "
+"if you think this is an error."
+msgstr ""
+"Nemate potrebno dopuštenje za ovu radnju. Obratite nam se ako mislite da je riječ o pogrešci."
+
+#: reportapp/templates/404.html
+msgid "The page could not be found"
+msgstr "Stranicu nije moguće pronaći"
+
+#: reportapp/templates/404.html
+msgid "Unfortunately, we could not find the page"
+msgstr "Nažalost, nismo pronašli stranicu"
+
+#: reportapp/templates/404.html
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "Go to the front page"
+msgstr "Idi na početnu stranicu"
+
+#: reportapp/templates/500.html
+#: reportapp/templates/django_saml2_auth/error.html
+msgid "Server error"
+msgstr "Pogreška poslužitelja"
+
+#: reportapp/templates/500.html
+msgid "It looks like something went wrong"
+msgstr "Čini se da je nešto pošlo po zlu"
+
+#: reportapp/templates/500.html
+msgid ""
+"Unfortunately, we can't process your request at the moment. If the problem "
+"persists, you're more than welcome to contact us."
+msgstr ""
+"Nažalost, trenutačno ne možemo obraditi vaš zahtjev. Ako se problem nastavi, slobodno nam se obratite."
+
+#: reportapp/templates/500.html
+msgid "In the meantime, you may attempt to refresh the page or"
+msgstr "U međuvremenu možete pokušati osvježiti stranicu ili"
+
+#: reportapp/templates/500.html
+msgid "go to the front page"
+msgstr "otići na početnu stranicu"
+
+#: reportapp/templates/admin/documentreport_import.html
+msgid "One or more JSON objects (or lists of JSON objects)"
+msgstr "Jedan ili više JSON objekata (ili popisa JSON objekata)"
+
+#: reportapp/templates/admin/documentreport_import.html
+#: reportapp/templates/user.html
+msgid "Organization"
+msgstr "Organizacija"
+
+#: reportapp/templates/admin/documentreport_import.html
+msgid "Import"
+msgstr "Uvezi"
+
+#: reportapp/templates/components/common/base.html
+msgid ""
+"<strong>We're sorry but <em>OSDatascanner</em> doesn't work properly without "
+"JavaScript enabled. Please enable it to continue.</strong>"
+msgstr ""
+"<strong>Nažalost, <em>OSdatascanner</em> ne radi ispravno bez omogućenog JavaScripta. Omogućite ga da biste nastavili.</strong>"
+
+#: reportapp/templates/components/common/base.html
+msgid "OSdatascanner version"
+msgstr "Verzija OSdatascannera"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Are you experiencing issues with OSdatascanner, and have no luck resolving "
+"it by consulting the manual or FAQ? You can contact Magenta ApS by clicking "
+"this button."
+msgstr ""
+"Imate li problema s OSdatascannerom koje niste uspjeli riješiti uz pomoć priručnika ili čestih pitanja? Magenta ApS možete kontaktirati klikom na ovaj gumb."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact Magenta"
+msgstr "Kontaktiraj Magentu"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Do you have a question about some of your matches or which actions you "
+"should take to handle them? You can contact one of your DPOs by clicking "
+"this button."
+msgstr ""
+"Imate li pitanje o nekim svojim pogocima ili o tome koje radnje trebate poduzeti da biste ih obradili? Klikom na ovaj gumb možete kontaktirati jednog od svojih službenika za zaštitu podataka."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact DPO"
+msgstr "Kontaktiraj službenika za zaštitu podataka"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Question about OSdatascanner"
+msgstr "Pitanje o OSdatascanneru"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact"
+msgstr "Kontakt"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Issue with OSdatascanner"
+msgstr "Problem s OSdatascannerom"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Are you experiencing issues with OSdatascanner, and have no luck resolving "
+"it by consulting the manual or FAQ? You can contact your IT department by "
+"clicking this button."
+msgstr ""
+"Imate li problema s OSdatascannerom koje niste uspjeli riješiti uz pomoć priručnika ili čestih pitanja? Svoj IT odjel možete kontaktirati klikom na ovaj gumb."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Consult the manual to find instructions for using OSdatascanner."
+msgstr "Upute za korištenje OSdatascannera potražite u priručniku."
+
+#: reportapp/templates/components/common/support_button.html
+#: reportapp/templates/manual.html
+msgid "Manual"
+msgstr "Priručnik"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Consult the FAQ to read answers to the most frequently asked questions asked "
+"by other users."
+msgstr ""
+"U čestim pitanjima pročitajte odgovore na pitanja koja drugi korisnici najčešće postavljaju."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "FAQ"
+msgstr "Česta pitanja"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why doesn't 'handle' delete my file or email?"
+msgstr "Zašto „Obradi” ne briše moju datoteku ili e-poštu?"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why can't I open file scan matches?"
+msgstr "Zašto ne mogu otvoriti pogotke iz skeniranja datoteka?"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why are my emails not categorized in Outlook?"
+msgstr "Zašto moje poruke e-pošte nisu kategorizirane u Outlooku?"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "release results to users"
+msgstr "oslobodi rezultate korisnicima"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid ""
+"Choose the scanner jobs from the list below to include in the release. The "
+"targeted results will be made available immediately for the users when you "
+"click on &quot;release&quot;. This action cannot be reversed."
+msgstr ""
+"S popisa u nastavku odaberite zadatke skeniranja koje treba uključiti u oslobađanje. Odgovarajući rezultati odmah će postati dostupni korisnicima kad kliknete &quot;oslobodi&quot;. Ova se radnja ne može poništiti."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "search"
+msgstr "traži"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "search for scannerjob"
+msgstr "traži zadatak skeniranja"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "Clear all selected scannerjobs."
+msgstr "Očisti sve odabrane zadatke skeniranja."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "clear selected"
+msgstr "očisti odabrano"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "scannerjobs to release"
+msgstr "zadaci skeniranja za oslobađanje"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "Release results from the selected scannerjobs."
+msgstr "Oslobodi rezultate odabranih zadataka skeniranja."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid ""
+"Are you sure you want to release the selected results to the users? This "
+"action cannot be reversed."
+msgstr ""
+"Jeste li sigurni da želite osloboditi odabrane rezultate korisnicima? Ova se radnja ne može poništiti."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "release"
+msgstr "oslobodi"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Personal"
+msgstr "Osobno"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Personal - SBSYS"
+msgstr "Osobno - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+#: reportapp/views/user_views.py
+msgid "Remediator"
+msgstr "Odgovorna osoba za uklanjanje"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Remediator - SBSYS"
+msgstr "Odgovorna osoba za uklanjanje - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Undistributed"
+msgstr "Zadržani"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Undistributed - SBSYS"
+msgstr "Zadržani - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Scannerjob"
+msgstr "Zadatak skeniranja"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+#: reportapp/views/statistics/leader.py
+msgid "Organizational units"
+msgstr "Organizacijske jedinice"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+msgid "Employees"
+msgstr "Zaposlenici"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+msgid "Statistics"
+msgstr "Statistika"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/report_content--personal.html
+#: reportapp/templates/report_content--personal_sbsys.html
+#: reportapp/templates/report_content--remediator.html
+#: reportapp/templates/report_content--remediator_sbsys.html
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "Results"
+msgstr "Rezultati"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "Leader overview"
+msgstr "Pregled za voditelje"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "DPO Overview"
+msgstr "Pregled za službenika za zaštitu podataka"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/manual.html
+msgid "My Overview"
+msgstr "Moj pregled"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "User profile"
+msgstr "Korisnički profil"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "Logout"
+msgstr "Odjava"
+
+#: reportapp/templates/components/pagination/load_results.html
+msgid "per page"
+msgstr "po stranici"
+
+#: reportapp/templates/components/pagination/pagination.html
+#: reportapp/templates/components/report_table/toolbar.html
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "of"
+msgstr "od"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Previous"
+msgstr "Prethodno"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Next"
+msgstr "Sljedeće"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Go to page"
+msgstr "Idi na stranicu"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Go"
+msgstr "Idi"
+
+#: reportapp/templates/components/password/password_change.html
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid "Change password"
+msgstr "Promijeni lozinku"
+
+#: reportapp/templates/components/password/password_change_done.html
+msgid "Your password was changed."
+msgstr "Vaša je lozinka promijenjena."
+
+#: reportapp/templates/components/password/password_change_done.html
+#: reportapp/templates/components/password/password_reset_complete.html
+#: reportapp/templates/components/user/login.html
+#: reportapp/templates/components/user/logout.html
+msgid "Log in"
+msgstr "Prijava"
+
+#: reportapp/templates/components/password/password_reset_complete.html
+msgid "Your password has been set. You may go ahead and log in now."
+msgstr "Vaša je lozinka postavljena. Sada se možete prijaviti."
+
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid ""
+"Please enter your new password twice so we can verify you typed it in "
+"correctly."
+msgstr ""
+"Unesite novu lozinku dvaput kako bismo provjerili jeste li je ispravno upisali."
+
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used. Please request a new password reset."
+msgstr ""
+"Poveznica za ponovno postavljanje lozinke nije valjana, vjerojatno zato što je već iskorištena. Zatražite novo ponovno postavljanje lozinke."
+
+#: reportapp/templates/components/password/password_reset_done.html
+msgid ""
+"We've emailed you instructions for setting your password, if an account "
+"exists with the email you entered. You should receive them shortly."
+msgstr ""
+"Ako postoji račun s unesenom adresom e-pošte, poslali smo vam upute za postavljanje lozinke. Trebali biste ih uskoro primiti."
+
+#: reportapp/templates/components/password/password_reset_done.html
+msgid ""
+"If you don't receive an email, please make sure you've entered the address "
+"you registered with, and check your spam folder."
+msgstr ""
+"Ako ne primite e-poruku, provjerite jeste li unijeli adresu s kojom ste se registrirali i pogledajte mapu neželjene pošte."
+
+#: reportapp/templates/components/password/password_reset_form.html
+msgid ""
+"Forgotten your password? Enter your email address below, and we'll email "
+"instructions for setting a new one."
+msgstr ""
+"Zaboravili ste lozinku? Unesite svoju adresu e-pošte u nastavku i poslat ćemo vam upute za postavljanje nove."
+
+#: reportapp/templates/components/password/password_reset_form.html
+msgid "Reset my password"
+msgstr "Ponovno postavi moju lozinku"
+
+#: reportapp/templates/components/report_table/actions_handled.html
+#: reportapp/templates/components/report_table/actions_unhandled.html
+#: reportapp/templates/components/report_table/toolbar.html
+msgid ""
+"OSdatascanner will not delete results from the system that was scanned. "
+"Marking a result as handled will only remove the result from OSdatascanner."
+msgstr ""
+"OSdatascanner ne briše rezultate iz skeniranog sustava. Označavanjem rezultata kao obrađenog on se uklanja samo iz OSdatascannera."
+
+#: reportapp/templates/components/report_table/actions_handled.html
+msgid "edit"
+msgstr "uredi"
+
+#: reportapp/templates/components/report_table/actions_handled.html
+msgid ""
+"Revert the selected handling status for this result. This will remove the "
+"result from the handled tab and return it to the result overview."
+msgstr ""
+"Poništite odabrani status obrade za ovaj rezultat. Rezultat će se ukloniti s kartice obrađenih i vratiti u pregled rezultata."
+
+#: reportapp/templates/components/report_table/actions_handled.html
+msgid "revert"
+msgstr "poništi"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "handle"
+msgstr "obradi"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid ""
+"You are about to handle this result. This action does not change the file, "
+"that the result is about. Please do not handle a result before action has "
+"been manually taken to the file."
+msgstr ""
+"Upravo ćete obraditi ovaj rezultat. Ova radnja ne mijenja datoteku na koju se rezultat odnosi. Nemojte obraditi rezultat prije nego što ručno poduzmete nešto s datotekom."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Handle"
+msgstr "Obradi"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "More actions"
+msgstr "Više radnji"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Handle this result by marking it as a false positive."
+msgstr "Obradite ovaj rezultat tako da ga označite kao lažno pozitivan."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid ""
+"Pass this result on to a remediator, if you can no longer open or edit the "
+"file."
+msgstr ""
+"Proslijedite ovaj rezultat odgovornoj osobi za uklanjanje ako datoteku više ne možete otvoriti ni uređivati."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid ""
+"You are about to pass this result on to a remediator, because you do not "
+"have access to the file. It will no longer be shown to you. Are you sure?"
+msgstr ""
+"Upravo ćete proslijediti ovaj rezultat odgovornoj osobi za uklanjanje jer nemate pristup datoteci. Više vam se neće prikazivati. Jeste li sigurni?"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "No access"
+msgstr "Nema pristupa"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Return this result to its owner."
+msgstr "Vratite ovaj rezultat vlasniku."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "You are about to return this result to its owner. Are you sure?"
+msgstr "Upravo ćete vratiti ovaj rezultat vlasniku. Jeste li sigurni?"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Return to owner"
+msgstr "Vrati vlasniku"
+
+#: reportapp/templates/components/report_table/filters.html
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/views/statistics/utils.py
+msgid "Source Type"
+msgstr "Vrsta izvora"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "Clear"
+msgstr "Očisti"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All source types"
+msgstr "Sve vrste izvora"
+
+#: reportapp/templates/components/report_table/filters.html
+#: reportapp/views/statistics/utils.py
+msgid "Resolution Status"
+msgstr "Status obrade"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All resolution statuses"
+msgstr "Svi statusi obrade"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "Scan"
+msgstr "Skeniranje"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All scannerjobs"
+msgstr "Svi zadaci skeniranja"
+
+#: reportapp/templates/components/report_table/filters.html
+#, python-format
+msgid " Include results, that are less than %(retention_days)s days old "
+msgstr " Uključi rezultate mlađe od %(retention_days)s dana "
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "Include results from shared mailboxes"
+msgstr "Uključi rezultate iz dijeljenih poštanskih sandučića"
+
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid "Change status to"
+msgstr "Promijeni status u"
+
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid "Set status to"
+msgstr "Postavi status na"
+
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid "revert handling"
+msgstr "poništi obradu"
+
+#: reportapp/templates/components/report_table/mass_delete.html
+#, python-format
+msgid "Deletes the selected %(source_type)s from %(source)s"
+msgstr "Briše odabrane %(source_type)s iz %(source)s"
+
+#: reportapp/templates/components/report_table/mass_delete.html
+#, python-format
+msgid ""
+"You are about to delete the selected %(source_type)s from %(source)s. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Upravo ćete izbrisati odabrane %(source_type)s iz %(source)s. OSdatascanner ne može poništiti ovu radnju. Jeste li sigurni?"
+
+#: reportapp/templates/components/report_table/mass_delete.html
+msgid "delete selected"
+msgstr "izbriši odabrano"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Select result"
+msgstr "Odaberi rezultat"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Open"
+msgstr "Otvori"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Open folder"
+msgstr "Otvori mapu"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes email from your mailbox"
+msgstr "Briše poruku e-pošte iz vašeg poštanskog sandučića"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete selected email from your mailbox. OSdatascanner "
+"cannot reverse this action. Are you sure?"
+msgstr ""
+"Upravo ćete izbrisati odabranu poruku e-pošte iz svojeg poštanskog sandučića. OSdatascanner ne može poništiti ovu radnju. Jeste li sigurni?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Delete"
+msgstr "Izbriši"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes file from your online drive"
+msgstr "Briše datoteku s vašeg mrežnog diska"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete selected file from your online drive. OSdatascanner "
+"cannot reverse this action. Are you sure?"
+msgstr ""
+"Upravo ćete izbrisati odabranu datoteku sa svojeg mrežnog diska. OSdatascanner ne može poništiti ovu radnju. Jeste li sigurni?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes file from the shared drive"
+msgstr "Briše datoteku sa zajedničkog diska"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected file from your shared drive. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Upravo ćete izbrisati odabranu datoteku sa svojeg zajedničkog diska. OSdatascanner ne može poništiti ovu radnju. Jeste li sigurni?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes mail from Exchange server"
+msgstr "Briše poruku e-pošte s poslužitelja Exchange"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected mail from your Exchange server. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Upravo ćete izbrisati odabranu poruku e-pošte sa svojeg poslužitelja Exchange. OSdatascanner ne može poništiti ovu radnju. Jeste li sigurni?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes calendar event from Exchange server"
+msgstr "Briše događaj u kalendaru s poslužitelja Exchange"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected calendar event from your Exchange "
+"server. OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Upravo ćete izbrisati odabrani događaj u kalendaru sa svojeg poslužitelja Exchange. OSdatascanner ne može poništiti ovu radnju. Jeste li sigurni?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes calendar event from Outlook"
+msgstr "Briše događaj u kalendaru iz Outlooka"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected calendar event from Outlook. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Upravo ćete izbrisati odabrani događaj u kalendaru iz Outlooka. OSdatascanner ne može poništiti ovu radnju. Jeste li sigurni?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes mail from Gmail"
+msgstr "Briše poruku e-pošte iz Gmaila"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected mail. OSdatascanner cannot reverse this "
+"action. Are you sure?"
+msgstr ""
+"Upravo ćete izbrisati odabranu poruku e-pošte. OSdatascanner ne može poništiti ovu radnju. Jeste li sigurni?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes file from Google drive"
+msgstr "Briše datoteku s Google Drivea"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected file. OSdatascanner cannot reverse this "
+"action. Are you sure?"
+msgstr ""
+"Upravo ćete izbrisati odabranu datoteku. OSdatascanner ne može poništiti ovu radnju. Jeste li sigurni?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Opened for"
+msgstr "Otvoreno za"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "show more"
+msgstr "prikaži više"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "show less"
+msgstr "prikaži manje"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Copy folder path"
+msgstr "Kopiraj putanju mape"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Copy path"
+msgstr "Kopiraj putanju"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Copy link"
+msgstr "Kopiraj poveznicu"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Show/hide matches"
+msgstr "Prikaži/sakrij pogotke"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Anonymized match"
+msgstr "Anonimizirani pogodak"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Context"
+msgstr "Kontekst"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Probability"
+msgstr "Vjerojatnost"
+
+#: reportapp/templates/components/report_table/row_matches_list.html
+msgid "Show more matches"
+msgstr "Prikaži više pogodaka"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "select case"
+msgstr "odaberi predmet"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "untitled case"
+msgstr "predmet bez naziva"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+#, python-format
+msgid ""
+"\n"
+"              %(counter)s finding on this case\n"
+"            "
+msgid_plural ""
+"\n"
+"              %(counter)s findings on this case\n"
+"          "
+msgstr[0] ""
+"\n"
+"              %(counter)s nalaz u ovom predmetu\n"
+"            "
+msgstr[1] ""
+"\n"
+"              %(counter)s nalaza u ovom predmetu\n"
+"            "
+msgstr[2] ""
+"\n"
+"              %(counter)s nalaza u ovom predmetu\n"
+"            "
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Click here to open this case in SBSYS"
+msgstr "Kliknite ovdje da biste otvorili ovaj predmet u SBSYS-u"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "open case"
+msgstr "otvori predmet"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Click to copy the case number to the clipboard"
+msgstr "Kliknite da biste kopirali broj predmeta u međuspremnik"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Click to copy to clipboard."
+msgstr "Kliknite za kopiranje u međuspremnik."
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "unknown"
+msgstr "nepoznato"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Reverts this case to unhandled."
+msgstr "Vraća ovaj predmet u neobrađeno stanje."
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "undo handling"
+msgstr "poništi obradu"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Marks this case as handled."
+msgstr "Označava ovaj predmet kao obrađen."
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "handle case"
+msgstr "obradi predmet"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Show/hide the individual results on this case"
+msgstr "Prikaži/sakrij pojedinačne rezultate ovog predmeta"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "findings"
+msgstr "nalazi"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+#: reportapp/templates/report_content--personal.html
+#: reportapp/templates/report_content--personal_sbsys.html
+#: reportapp/templates/report_content--remediator.html
+#: reportapp/templates/report_content--remediator_sbsys.html
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "results"
+msgstr "rezultati"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "Select all results."
+msgstr "Odaberi sve rezultate."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "deviations"
+msgstr "odstupanja"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "Sort the results by case number."
+msgstr "Razvrstaj rezultate po broju predmeta."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "Time when the source object was created."
+msgstr "Vrijeme kad je izvorni objekt stvoren."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "creation date"
+msgstr "datum stvaranja"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "Sort the results by when the source object was created."
+msgstr "Razvrstaj rezultate prema vremenu stvaranja izvornog objekta."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "Time when the source object was last modified."
+msgstr "Vrijeme kad je izvorni objekt posljednji put promijenjen."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "last modified"
+msgstr "zadnja izmjena"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by when the source object was last modified."
+msgstr ""
+"Razvrstaj rezultate prema vremenu posljednje promjene izvornog objekta."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "actions"
+msgstr "radnje"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "No results were found"
+msgstr "Nije pronađen nijedan rezultat"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Show match probability"
+msgstr "Prikaži vjerojatnost pogotka"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Show/hide all matches"
+msgstr "Prikaži/sakrij sve pogotke"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "matches"
+msgstr "pogoci"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by number of matches."
+msgstr "Razvrstaj rezultate po broju pogodaka."
+
+#: reportapp/templates/components/report_table/table.html
+msgid "source"
+msgstr "izvor"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by path name."
+msgstr "Razvrstaj rezultate po nazivu putanje."
+
+#: reportapp/templates/components/report_table/table.html
+msgid "status"
+msgstr "status"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by resolution status."
+msgstr "Razvrstaj rezultate po statusu obrade."
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "edit handle status for selected results"
+msgstr "uredi status obrade za odabrane rezultate"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "edit selected"
+msgstr "uredi odabrano"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "handle selected results"
+msgstr "obradi odabrane rezultate"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "handle selected"
+msgstr "obradi odabrano"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid ""
+"You are about to handle the marked results. This action does not change the "
+"files, that the results are about. Please do not handle a result before "
+"action has been manually taken to the file."
+msgstr ""
+"Upravo ćete obraditi označene rezultate. Ova radnja ne mijenja datoteke na koje se rezultati odnose. Nemojte obraditi rezultat prije nego što ručno poduzmete nešto s datotekom."
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "revert handling of selected"
+msgstr "poništi obradu odabranog"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "emails"
+msgstr "poruke e-pošte"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the mailbox"
+msgstr "poštanskog sandučića"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "files"
+msgstr "datoteke"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the online drive"
+msgstr "mrežnog diska"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the shared drive"
+msgstr "zajedničkog diska"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the Exchange server"
+msgstr "poslužitelja Exchange"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "calendar events"
+msgstr "događaje u kalendaru"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "Outlook"
+msgstr "Outlooka"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "gmail"
+msgstr "Gmaila"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the Google drive"
+msgstr "Google Drivea"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "selected"
+msgstr "odabrano"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "The user's false positive rate is unusually high:"
+msgstr "Udio lažno pozitivnih rezultata korisnika neuobičajeno je visok:"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Send notification to"
+msgstr "Pošalji podsjetnik za"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Send notification"
+msgstr "Pošalji podsjetnik"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Show/hide overview"
+msgstr "Prikaži/sakrij pregled"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/bar_new.html
+#: reportapp/templates/components/statistics/results_statistics/charts/line_unhandled.html
+#: reportapp/templates/user_statistics_template.html
+msgid "Development overview"
+msgstr "Pregled razvoja"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/bar_new.html
+msgid "New results by month"
+msgstr "Novi rezultati po mjesecu"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "result handling"
+msgstr "obrada rezultata"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "the percentage of handled results for the selected filtering"
+msgstr "postotak obrađenih rezultata za odabrano filtriranje"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "handled results"
+msgstr "obrađeni rezultati"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/line_unhandled.html
+msgid "Accumulated unhandled results by month"
+msgstr "Kumulativni neobrađeni rezultati po mjesecu"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "distribution of results"
+msgstr "raspodjela rezultata"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "the distribution of results based on data sources"
+msgstr "raspodjela rezultata prema izvorima podataka"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "data source"
+msgstr "izvor podataka"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "the distribution of results based on resolution status"
+msgstr "raspodjela rezultata prema statusu obrade"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "organizational unit"
+msgstr "organizacijska jedinica"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "all"
+msgstr "sve"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "scanner job"
+msgstr "zadatak skeniranja"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "all scanner jobs"
+msgstr "svi zadaci skeniranja"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Reset selected filters in the overview"
+msgstr "Poništi odabrane filtre u pregledu"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Remove selected filters and refresh the overview"
+msgstr "Ukloni odabrane filtre i osvježi pregled"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "reset"
+msgstr "poništi"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Export CSV of the shown data"
+msgstr "Izvezi CSV prikazanih podataka"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Export the shown data as a CSV file"
+msgstr "Izvezi prikazane podatke kao CSV datoteku"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "Export CSV"
+msgstr "Izvezi CSV"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Unhandled results from"
+msgstr "Neobrađeni rezultati iz"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Current total number of unhandled matches from"
+msgstr "Trenutačni ukupan broj neobrađenih pogodaka iz"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Total number of unhandled matches from"
+msgstr "Ukupan broj neobrađenih pogodaka iz"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid " the last 30 days"
+msgstr " posljednjih 30 dana"
+
+#: reportapp/templates/components/user/login.html
+msgid "report module"
+msgstr "modul izvješća"
+
+#: reportapp/templates/components/user/login.html reportapp/templates/user.html
+#: reportapp/views/statistics/leader.py
+msgid "Username"
+msgstr "Korisničko ime"
+
+#: reportapp/templates/components/user/login.html reportapp/templates/user.html
+msgid "Password"
+msgstr "Lozinka"
+
+#: reportapp/templates/components/user/login.html
+msgid "Did you forget your password?"
+msgstr "Zaboravili ste lozinku?"
+
+#: reportapp/templates/components/user/login.html
+msgid "Click here"
+msgstr "Kliknite ovdje"
+
+#: reportapp/templates/components/user/login.html
+msgid "Remember me"
+msgstr "Zapamti me"
+
+#: reportapp/templates/components/user/login.html
+msgid "Login"
+msgstr "Prijava"
+
+#: reportapp/templates/components/user/login.html
+msgid "or"
+msgstr "ili"
+
+#: reportapp/templates/components/user/login.html
+msgid "Log in through your organization's identity provider"
+msgstr "Prijavite se putem davatelja identiteta svoje organizacije"
+
+#: reportapp/templates/components/user/login.html
+msgid "Use Single Sign-On (SSO)"
+msgstr "Upotrijebi jedinstvenu prijavu (SSO)"
+
+#: reportapp/templates/components/user/logout.html
+msgid "Thank you for using OSdatascanner."
+msgstr "Hvala što koristite OSdatascanner."
+
+#: reportapp/templates/components/user/logout.html
+msgid "again"
+msgstr "ponovno"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Outlook Settings"
+msgstr "Postavke Outlooka"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Match category colour"
+msgstr "Boja kategorije za pogotke"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "False positive category colour"
+msgstr "Boja kategorije za lažno pozitivne"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize all existing"
+msgstr "Kategoriziraj sve postojeće"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid ""
+"Categorizes your emails based on your existing results. Be aware that "
+"scannerjob runs will also do this for you, if you've enabled categorizing."
+msgstr ""
+"Kategorizira vašu e-poštu na temelju postojećih rezultata. Imajte na umu da to za vas čine i pokretanja zadataka skeniranja ako ste omogućili kategorizaciju."
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid ""
+"This action will categorize your emails based on your existing results. Be "
+"aware that scannerjob runs will also do this for you, if you've enabled "
+"categorizing."
+msgstr ""
+"Ova će radnja kategorizirati vašu e-poštu na temelju postojećih rezultata. Imajte na umu da to za vas čine i pokretanja zadataka skeniranja ako ste omogućili kategorizaciju."
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize"
+msgstr "Kategoriziraj"
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid "Permission denied"
+msgstr "Pristup odbijen"
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid "Sorry, you are not allowed to access this app."
+msgstr "Nažalost, nemate dopuštenje za pristup ovoj aplikaciji."
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid ""
+"If you believe you should have access to this app, please contact your "
+"system administrator."
+msgstr ""
+"Ako smatrate da biste trebali imati pristup ovoj aplikaciji, obratite se administratoru sustava."
+
+#: reportapp/templates/django_saml2_auth/error.html
+msgid "SSO login failed"
+msgstr "Prijava SSO-om nije uspjela"
+
+#: reportapp/templates/django_saml2_auth/error.html
+msgid ""
+"An unexpected error occurred while handling the login information received "
+"from the remote server."
+msgstr ""
+"Došlo je do neočekivane pogreške pri obradi podataka za prijavu primljenih s udaljenog poslužitelja."
+
+#: reportapp/templates/django_saml2_auth/error.html
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Contact your system administrator for more information."
+msgstr "Za više informacija obratite se administratoru sustava."
+
+#: reportapp/templates/django_saml2_auth/signout.html
+msgid "Signed out"
+msgstr "Odjavljeni ste"
+
+#: reportapp/templates/django_saml2_auth/signout.html
+msgid "You have signed out successfully."
+msgstr "Uspješno ste se odjavili."
+
+#: reportapp/templates/dpo_statistics_template.html
+msgid "DPO statistics"
+msgstr "Statistika za službenika za zaštitu podataka"
+
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "No organizational units associated with account"
+msgstr "S računom nije povezana nijedna organizacijska jedinica"
+
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "There are no organizational units associated with"
+msgstr "Nema organizacijskih jedinica povezanih s"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "OIDC login failed!"
+msgstr "Prijava OIDC-om nije uspjela!"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Your organisation's identity provider returned the following error:"
+msgstr "Davatelj identiteta vaše organizacije vratio je sljedeću pogrešku:"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Copy"
+msgstr "Kopija"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Something went wrong when logging you in."
+msgstr "Nešto nije u redu pri prijavi."
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Click here to restart the login process."
+msgstr "Kliknite ovdje da biste ponovno pokrenuli prijavu."
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Technical information"
+msgstr "Tehnički podaci"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Request parameters"
+msgstr "Parametri zahtjeva"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Session information"
+msgstr "Podaci o sesiji"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Session identifier:"
+msgstr "Identifikator sesije:"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "OIDC claims"
+msgstr "OIDC zahtjevi"
+
+# used by Styrelsen for It og Læring
+#: reportapp/templates/error_pages/remediator-error-page.html
+msgid "You are not assigned as remediator!"
+msgstr "Niste dodijeljeni kao odgovorna osoba za uklanjanje!"
+
+#: reportapp/templates/error_pages/remediator-error-page.html
+msgid ""
+"\n"
+"              You have access to this page due to being superadmin.\n"
+"              If you wish to gain remediator privileges you must configure "
+"this in the admin module.\n"
+"        "
+msgstr ""
+"\n"
+"              Imate pristup ovoj stranici jer ste superadministrator. Ako želite ovlasti odgovorne osobe za uklanjanje, morate to konfigurirati u administracijskom modulu.\n"
+"        "
+
+#: reportapp/templates/leader_results_statistics_template.html
+msgid "Leader statistics"
+msgstr "Statistika za voditelje"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Leader overview for:"
+msgstr "Pregled za voditelje za:"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "employees"
+msgstr "zaposlenici"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid "Data from %(age)s ago"
+msgstr "Podaci od prije %(age)s"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "All"
+msgstr "Sve"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Reset the leader overview"
+msgstr "Poništi pregled za voditelje"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Click here to reset the leader overview"
+msgstr "Kliknite ovdje da biste poništili pregled za voditelje"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Reset"
+msgstr "Poništi"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Export leader data as a csv-file"
+msgstr "Izvezi podatke za voditelje kao CSV datoteku"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Click here to export leader data as a csv-file"
+msgstr "Kliknite ovdje da biste izvezli podatke za voditelje kao CSV datoteku"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Show only employees with results"
+msgstr "Prikaži samo zaposlenike s rezultatima"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Search for employee"
+msgstr "Traži zaposlenika"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Employee"
+msgstr "Zaposlenik"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid "Over %(retention_days)s days"
+msgstr "Više od %(retention_days)s dana"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid ""
+"The number of results stemming from a source, which is older than "
+"%(retention_days)s days. Your organization has defined, that results may be "
+"stored for a maximum of %(retention_days)s days. Results older than this "
+"should be handled as soon as possible."
+msgstr ""
+"Broj rezultata koji potječu iz izvora starijeg od %(retention_days)s dana. Vaša je organizacija odredila da se rezultati smiju čuvati najviše %(retention_days)s dana. Starije rezultate treba obraditi što prije."
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Withheld"
+msgstr "Zadržani"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid ""
+"Withheld results are results that aren't yet visible to the user, but can be "
+"delegated by a superuser. These results won't count in the development "
+"overview."
+msgstr ""
+"Zadržani rezultati su rezultati koji korisniku još nisu vidljivi, ali ih superkorisnik može osloboditi. Ti se rezultati ne ubrajaju u pregled razvoja."
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/manual.html reportapp/views/statistics/leader.py
+msgid "Status"
+msgstr "Status"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid ""
+"The status of each user is determined by how many matches that user has, and "
+"how often they have handled their matches recently. A user with a "
+"“Completed” status has no matches. A user with a “Accepted” status has "
+"handled at least 75%% of their recent matches."
+msgstr ""
+"Status svakog korisnika određuje se prema broju njegovih pogodaka i tome koliko je često nedavno obrađivao svoje pogotke. Korisnik sa statusom „Dovršeno” nema pogodaka. Korisnik sa statusom „Prihvaćeno” obradio je najmanje 75%% svojih nedavnih pogodaka."
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Actions"
+msgstr "Radnje"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "No employees found."
+msgstr "Nije pronađen nijedan zaposlenik."
+
+#: reportapp/templates/manual.html
+msgid "User Interface Walkthrough"
+msgstr "Pregled korisničkog sučelja"
+
+#: reportapp/templates/manual.html
+msgid "How to Sign in"
+msgstr "Kako se prijaviti"
+
+#: reportapp/templates/manual.html
+msgid "Handling Matches"
+msgstr "Obrada pogodaka"
+
+#: reportapp/templates/manual.html
+msgid "Leader Overview"
+msgstr "Pregled za voditelje"
+
+#: reportapp/templates/manual.html
+msgid "Categorization in Outlook"
+msgstr "Kategorizacija u Outlooku"
+
+#: reportapp/templates/manual.html
+msgid "Deletion of OneDrive files"
+msgstr "Brisanje datoteka na OneDriveu"
+
+#: reportapp/templates/manual.html
+msgid "Frequently Asked Questions"
+msgstr "Česta pitanja"
+
+#: reportapp/templates/manual.html
+msgid "Figure 20: Functional overview 1 - Report module"
+msgstr "Slika 20: Pregled funkcija 1 - Modul izvješća"
+
+#: reportapp/templates/manual.html
+msgid "Figure 21: Functional overview 2 - Report module"
+msgstr "Slika 21: Pregled funkcija 2 - Modul izvješća"
+
+#: reportapp/templates/manual.html
+msgid "Open your browser (for instance Chrome, Edge, or Firefox) and go to:"
+msgstr "Otvorite preglednik (na primjer Chrome, Edge ili Firefox) i idite na:"
+
+#: reportapp/templates/manual.html
+msgid "organizationname"
+msgstr "nazivorganizacije"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Note that, instead of \"organizationname\" the part of the link to the "
+"organization's website that comes before \".dk\" should be input."
+msgstr ""
+"Imajte na umu da umjesto \"nazivorganizacije\" treba upisati dio poveznice na web-mjesto organizacije koji se nalazi ispred \".dk\"."
+
+#: reportapp/templates/manual.html
+msgid ""
+"From here, sign in using the username and password usually used for these "
+"systems."
+msgstr ""
+"Ovdje se prijavite korisničkim imenom i lozinkom koje inače upotrebljavate za te sustave."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If a different username and password has been provided, sign in using those "
+"instead."
+msgstr "Ako ste dobili drugo korisničko ime i lozinku, prijavite se njima."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If questions arise refer to your nearest manager, co-worker, or superuser."
+msgstr ""
+"Ako imate pitanja, obratite se najbližem voditelju, kolegi ili superkorisniku."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If different login information is provided for every program used in the "
+"organization, this screen will be displayed. If, like most other "
+"orgnizations, you're provided with one username and password for all "
+"programs, a different page will be displayed."
+msgstr ""
+"Ako se u organizaciji za svaki program upotrebljavaju drugi podaci za prijavu, prikazat će se ovaj zaslon. Ako, kao u većini organizacija, imate jedno korisničko ime i lozinku za sve programe, prikazat će se druga stranica."
+
+#: reportapp/templates/manual.html
+msgid "Figure 22: Sign in - Report module"
+msgstr "Slika 22: Prijava - Modul izvješća"
+
+#: reportapp/templates/manual.html
+msgid ""
+"When signing in, all matches assigned to you will be displayed. From the "
+"report module, all relevant files can be opened and checked for matches. "
+"Note that, for this function to work on files from a network drive, some "
+"configurations have to be set."
+msgstr ""
+"Nakon prijave prikazat će se svi pogoci koji su vam dodijeljeni. U modulu izvješća mogu se otvoriti i provjeriti sve relevantne datoteke. Imajte na umu da je za datoteke na mrežnom disku potrebna dodatna konfiguracija kako bi ta funkcija radila."
+
+#: reportapp/templates/manual.html
+msgid "Figure 23: Office365 mailscan - Report module"
+msgstr "Slika 23: Skeniranje e-pošte u Office365 - Modul izvješća"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Matches generated from scanners like Web- or Office365-scans on cloud "
+"services, can be opened from the report module."
+msgstr ""
+"Pogoci iz skeniranja usluga u oblaku, poput web-skeniranja ili skeniranja sustava Office365, mogu se otvoriti iz modula izvješća."
+
+#: reportapp/templates/manual.html
+msgid "Figure 27: Filescan - Report module"
+msgstr "Slika 27: Skeniranje datoteka - Modul izvješća"
+
+#: reportapp/templates/manual.html
+msgid ""
+"For matches generated from File- or Exchange-scans on an on-premise services "
+"to be opened, some configurations have to be set. If this isn't an option, "
+"the path to the file or folder where the match is found, can be copied from "
+"the report module."
+msgstr ""
+"Da bi se mogli otvoriti pogoci iz skeniranja datoteka ili sustava Exchange na lokalnim uslugama, potrebna je dodatna konfiguracija. Ako to nije moguće, putanja do datoteke ili mape u kojoj je pogodak pronađen može se kopirati iz modula izvješća."
+
+#: reportapp/templates/manual.html
+msgid "Matches found be the scanners have to be manually removed."
+msgstr "Pogotke koje pronađu skeneri potrebno je ručno ukloniti."
+
+#: reportapp/templates/manual.html
+msgid ""
+"This can be done by, opening the file, mail, or website and delete or edit "
+"the part marked as a match by the scanner."
+msgstr ""
+"To možete učiniti tako da otvorite datoteku, poruku e-pošte ili web-mjesto i izbrišete ili uredite dio koji je skener označio kao pogodak."
+
+#: reportapp/templates/manual.html
+msgid ""
+"When this has been done, mark the match as handled in the report module."
+msgstr "Kada to učinite, označite pogodak kao obrađen u modulu izvješća."
+
+#: reportapp/templates/manual.html
+msgid "Mass handling matches"
+msgstr "Skupna obrada pogodaka"
+
+#: reportapp/templates/manual.html
+msgid "If you want to handle more than one match at a time, you have to: "
+msgstr "Ako želite obraditi više pogodaka odjednom, učinite sljedeće: "
+
+#: reportapp/templates/manual.html
+msgid ""
+"Check the checkbox on each individual match you have handled, or check the "
+"top checkbox to select all matches on that page."
+msgstr ""
+"Označite potvrdni okvir svakog pogotka koji ste obradili ili označite gornji potvrdni okvir za odabir svih pogodaka na stranici."
+
+#: reportapp/templates/manual.html
+msgid "Click mark as handled at the top of the list."
+msgstr "Kliknite označi kao obrađeno na vrhu popisa."
+
+#: reportapp/templates/manual.html
+msgid "Figure 26: Homepage - Report module"
+msgstr "Slika 26: Početna stranica - Modul izvješća"
+
+#: reportapp/templates/manual.html
+msgid ""
+"If a file or mail has been deleted but not marked as handled in the report "
+"module, it will be done automatically next time the same scannerjob is run."
+msgstr ""
+"Ako je datoteka ili poruka e-pošte izbrisana, ali nije označena kao obrađena u modulu izvješća, to će se automatski učiniti pri sljedećem pokretanju istog zadatka skeniranja."
+
+#: reportapp/templates/manual.html
+msgid ""
+"On the handled tab all already handled matches are displayed. It's possible "
+"to revert a match marked as handled, in case of a mistake."
+msgstr ""
+"Na kartici obrađenih prikazuju se svi već obrađeni pogoci. U slučaju pogreške obrada pogotka može se poništiti."
+
+#: reportapp/templates/manual.html
+msgid "Figure 24: Handled - Report module"
+msgstr "Slika 24: Obrađeno - Modul izvješća"
+
+#: reportapp/templates/manual.html
+msgid "On my overview, the amount of unhandled matches per week is displayed."
+msgstr "U Mojem pregledu prikazuje se broj neobrađenih pogodaka po tjednu."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The large number under each week indicates unhandled matches in total. The "
+"red number indicates the amount of matches found in that week, and the green "
+"indicates how many have been handled."
+msgstr ""
+"Veliki broj ispod svakog tjedna označava ukupan broj neobrađenih pogodaka. Crveni broj označava broj pogodaka pronađenih tog tjedna, a zeleni koliko ih je obrađeno."
+
+#: reportapp/templates/manual.html
+msgid "The graph showcases the development of matches during the past year."
+msgstr "Grafikon prikazuje razvoj pogodaka tijekom protekle godine."
+
+#: reportapp/templates/manual.html
+msgid "Figure 25: My overview - Report module"
+msgstr "Slika 25: Moj pregled - Modul izvješća"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Note that, matches will be assigned to you over the course of a scan so keep "
+"an eye out for new matches to be handled."
+msgstr ""
+"Imajte na umu da vam se pogoci dodjeljuju tijekom skeniranja, pa pratite nove pogotke koje treba obraditi."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The leader overview serves as a way for managers in OSdatascanner to gain an "
+"overview of the organizational units they manage. Here you can see a list of "
+"the users from each organizational unit and how many unhandled results are "
+"related to each user, as well as the calculated \"status\" of the user. Each "
+"table row, corresponding to a user, can be expanded to show that user's \"my "
+"overview\" page."
+msgstr ""
+"Pregled za voditelje omogućuje voditeljima u OSdatascanneru pregled organizacijskih jedinica kojima upravljaju. Ovdje možete vidjeti popis korisnika iz svake organizacijske jedinice, koliko je neobrađenih rezultata povezano sa svakim korisnikom te izračunati „status” korisnika. Svaki redak tablice, koji odgovara jednom korisniku, može se proširiti kako bi se prikazala stranica „Moj pregled” tog korisnika."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The \"status\" of a user is calculated from the way they have been handling "
+"results in the past 3 weeks. The intention is to indicate if a user is "
+"taking a fair amount of action or no action at all."
+msgstr ""
+"„Status” korisnika izračunava se iz načina na koji je obrađivao rezultate u posljednja 3 tjedna. Svrha je pokazati poduzima li korisnik dovoljno radnji ili nijednu."
+
+#: reportapp/templates/manual.html
+msgid ""
+"A user can have one of three different statuses: \"Finished\", \"Accepted\", "
+"or \"Not accepted\"."
+msgstr ""
+"Korisnik može imati jedan od tri statusa: „Dovršeno”, „Prihvaćeno” ili „Nije prihvaćeno”."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The \"Finished\" status indicates that the user has no unhandled results."
+msgstr "Status „Dovršeno” znači da korisnik nema neobrađenih rezultata."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"The \"Accepted\" status indicates that the user has handled at least 75%% of "
+"the results they have received in OSdatascanner during the last 3 weeks. The "
+"total amount of unhandled results is not considered, as long as the user "
+"have any unhandled results."
+msgstr ""
+"Status „Prihvaćeno” znači da je korisnik obradio najmanje 75%% rezultata koje je primio u OSdatascanneru tijekom posljednja 3 tjedna. Ukupan broj neobrađenih rezultata ne uzima se u obzir sve dok korisnik ima neobrađenih rezultata."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"The \"Not accepted\" status indicates that the user has handled less than "
+"75%% of the results they received during the last 3 weeks."
+msgstr ""
+"Status „Nije prihvaćeno” znači da je korisnik obradio manje od 75%% rezultata koje je primio tijekom posljednja 3 tjedna."
+
+#: reportapp/templates/manual.html
+msgid "Sending Notifications"
+msgstr "Slanje podsjetnika"
+
+#: reportapp/templates/manual.html
+msgid ""
+"It is possible to easily send notifications to users in your organizational "
+"units through the UI. Simply press the \"Send notification\"-button on the "
+"user's table row, and your preferred email client will open with the "
+"recipient's address pre-populated."
+msgstr ""
+"Korisnicima u svojim organizacijskim jedinicama možete jednostavno slati podsjetnike putem sučelja. Pritisnite gumb „Pošalji podsjetnik” u retku korisnika i otvorit će se vaš omiljeni klijent e-pošte s već upisanom adresom primatelja."
+
+#: reportapp/templates/manual.html
+msgid ""
+"It is generally recommended to send personalized notifications in this way, "
+"as users already receive automated notifications about their results in "
+"OSdatascanner."
+msgstr ""
+"Općenito se preporučuje slati osobne podsjetnike na ovaj način jer korisnici već primaju automatske obavijesti o svojim rezultatima u OSdatascanneru."
+
+#: reportapp/templates/manual.html
+msgid "Retention policy"
+msgstr "Pravila čuvanja"
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"Your organization has a retention policy of %(retention_days)s days. This "
+"means that users are allowed to keep potential results for up to "
+"%(retention_days)s days, before they must be handled in an appropriate way."
+msgstr ""
+"Vaša organizacija ima pravilo čuvanja od %(retention_days)s dana. To znači da korisnici smiju zadržati potencijalne rezultate do %(retention_days)s dana prije nego što ih moraju na odgovarajući način obraditi."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For this reason, you can see the number of unhandled \"old\" results related "
+"to each user in the leader overview. The number of old results indicate how "
+"many unhandled results related to each user are no longer covered by the "
+"retention policy."
+msgstr ""
+"Zbog toga u pregledu za voditelje možete vidjeti broj neobrađenih „starih” rezultata za svakog korisnika. Taj broj pokazuje koliko neobrađenih rezultata korisnika više nije obuhvaćeno pravilom čuvanja."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"With OSdatascanner, it is possible to mark mails containing matches with a "
+"match-category in Outlook. To enable this feature, access your <a "
+"href=\"%(my-account)s\">profile page</a> and check the box called Categorize "
+"emails. Now when a scan is run, mails containing matchs will automatically "
+"be marked with a match category"
+msgstr ""
+"Uz OSdatascanner poruke e-pošte s pogocima mogu se u Outlooku označiti kategorijom pogotka. Da biste omogućili tu značajku, otvorite svoju <a href=\"%(my-account)s\">stranicu profila</a> i označite okvir Kategoriziraj e-poštu. Pri pokretanju skeniranja poruke e-pošte s pogocima tada će se automatski označiti kategorijom pogotka"
+
+#: reportapp/templates/manual.html
+msgid ""
+"When the feature has been enabled, mark mails with already found matches by "
+"clicking the button called Categorize."
+msgstr ""
+"Kada je značajka omogućena, poruke e-pošte s već pronađenim pogocima označite klikom na gumb Kategoriziraj."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Enabling this feature also adds a False positive category to Outlook. Mails "
+"marked with this category will no longer be seen as a match by OSdatascanner."
+msgstr ""
+"Omogućavanjem ove značajke u Outlook se dodaje i kategorija za lažno pozitivne. Poruke e-pošte označene tom kategorijom OSdatascanner više neće smatrati pogocima."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Pressing the \"delete\" button on a OneDrive result will move the given file "
+"to your recycling bin and mark the result as \"Deleted\" in OSdatascanner. "
+"Mass deletion is possible by first filtering by source type."
+msgstr ""
+"Pritiskom gumba „izbriši” na rezultatu iz OneDrivea datoteka se premješta u koš za smeće, a rezultat se u OSdatascanneru označava kao „Izbrisano”. Skupno brisanje moguće je ako najprije filtrirate po vrsti izvora."
+
+#: reportapp/templates/manual.html
+msgid "Disclaimer:"
+msgstr "Napomena:"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Be aware that OSdatascanner does not back up your files or hold any "
+"responsibility in regard to potential loss of data. OSdatascanner cannot "
+"reverse your deletion."
+msgstr ""
+"Imajte na umu da OSdatascanner ne izrađuje sigurnosne kopije vaših datoteka i ne snosi odgovornost za mogući gubitak podataka. OSdatascanner ne može poništiti brisanje."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Here you can find answers to questions frequently asked by other users of "
+"OSdatascanner."
+msgstr ""
+"Ovdje možete pronaći odgovore na pitanja koja drugi korisnici OSdatascannera često postavljaju."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For security reasons, OSdatascanner cannot interact with your files or "
+"emails in any way. For this reason, you must manually delete or handle the "
+"matched file. Pressing the 'handle'-button in OSdatascanner only removes the "
+"match from the overview."
+msgstr ""
+"Iz sigurnosnih razloga OSdatascanner ni na koji način ne može djelovati na vaše datoteke ili poruke e-pošte. Zato datoteku s pogotkom morate ručno izbrisati ili obraditi. Gumb „obradi” u OSdatascanneru samo uklanja pogodak iz pregleda."
+
+#: reportapp/templates/manual.html
+msgid ""
+"You can manually access the file or email by pressing the 'copy'- or 'open'-"
+"buttons below the name of the match."
+msgstr ""
+"Datoteci ili poruci e-pošte možete ručno pristupiti pritiskom na gumbe „kopiraj” ili „otvori” ispod naziva pogotka."
+
+#: reportapp/templates/manual.html
+msgid ""
+"OSdatascanner is not located on your computer, but on an external server. "
+"You are accessing that server through your browser."
+msgstr ""
+"OSdatascanner se ne nalazi na vašem računalu, nego na vanjskom poslužitelju. Tom poslužitelju pristupate putem preglednika."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For security reasons, modern browsers are not allowed to open a file on your "
+"computer. This also prevents OSdatascanner from doing the same."
+msgstr ""
+"Iz sigurnosnih razloga moderni preglednici ne smiju otvarati datoteke na vašem računalu. To sprječava i OSdatascanner da to učini."
+
+#: reportapp/templates/manual.html
+msgid ""
+"To find the file, which a match has been found in, click the 'Copy Folder' "
+"button on the match, then open your pathfinder on your computer, and paste "
+"in the content of your clipboard."
+msgstr ""
+"Da biste pronašli datoteku u kojoj je pronađen pogodak, kliknite gumb „Kopiraj mapu” uz pogodak, zatim otvorite preglednik datoteka na računalu i zalijepite sadržaj međuspremnika."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"To categorize emails in your Outlook client, you must toggle the setting "
+"\"Categorize emails\" on your <a href=\"%(my-account)s\">profile page</a>. "
+"See more information in <a href=\"#categorize\">the manual</a>."
+msgstr ""
+"Da biste kategorizirali poruke e-pošte u klijentu Outlook, morate uključiti postavku „Kategoriziraj e-poštu” na svojoj <a href=\"%(my-account)s\">stranici profila</a>. Više informacija potražite u <a href=\"#categorize\">priručniku</a>."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"If the setting is already on, future matches will categorize the "
+"corresponding email in your Outlook client. To categorize the previously "
+"matched emails, you must use the \"Categorize\" function on your <a "
+"href=\"%(my-account)s\">profile page</a>."
+msgstr ""
+"Ako je postavka već uključena, budući pogoci kategorizirat će odgovarajuću poruku e-pošte u klijentu Outlook. Da biste kategorizirali poruke s ranijim pogocima, upotrijebite funkciju „Kategoriziraj” na svojoj <a href=\"%(my-account)s\">stranici profila</a>."
+
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "distribute results"
+msgstr "oslobodi rezultate"
+
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "Close the window without releasing results."
+msgstr "Zatvori prozor bez oslobađanja rezultata."
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Scannerjobs"
+msgstr "Zadaci skeniranja"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+#: reportapp/templates/user.html
+msgid "Name"
+msgstr "Naziv"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Source"
+msgstr "Izvor"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "All results"
+msgstr "Svi rezultati"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Handled results"
+msgstr "Obrađeni rezultati"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+#: reportapp/templates/user_statistics_template.html
+msgid "Unhandled results"
+msgstr "Neobrađeni rezultati"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Do you really want to delete all reports from this scanner?"
+msgstr "Želite li zaista izbrisati sve rezultate ovog skenera?"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "The action cannot be reversed"
+msgstr "Radnja se ne može poništiti"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Delete reports from scanner job"
+msgstr "Izbriši rezultate zadatka skeniranja"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "No scanner jobs found."
+msgstr "Nije pronađen nijedan zadatak skeniranja."
+
+#: reportapp/templates/user.html
+msgid "Account"
+msgstr "Račun"
+
+#: reportapp/templates/user.html
+msgid "Account information"
+msgstr "Podaci o računu"
+
+#: reportapp/templates/user.html
+msgid "E-mail"
+msgstr "E-pošta"
+
+#: reportapp/templates/user.html
+msgid "Manager"
+msgstr "Voditelj"
+
+#: reportapp/templates/user.html
+msgid "Manager for employees"
+msgstr "Voditelj za zaposlenike"
+
+#: reportapp/templates/user.html
+msgid "Manager for units"
+msgstr "Voditelj za jedinice"
+
+#: reportapp/templates/user.html
+msgid "DPO for"
+msgstr "Službenik za zaštitu podataka za"
+
+#: reportapp/templates/user.html
+msgid "Contact Person"
+msgstr "Osoba za kontakt"
+
+#: reportapp/templates/user.html
+msgid ""
+"By checking this box, users will be presented with your email address for "
+"DPO-related questions."
+msgstr ""
+"Ako označite ovaj okvir, korisnicima će se za pitanja službeniku za zaštitu podataka prikazivati vaša adresa e-pošte."
+
+#: reportapp/templates/user.html
+msgid "User Rights"
+msgstr "Korisnička prava"
+
+#: reportapp/templates/user.html
+msgid "Active"
+msgstr "Aktivan"
+
+#: reportapp/templates/user.html
+msgid "Yes"
+msgstr "Da"
+
+#: reportapp/templates/user.html
+msgid "Staff"
+msgstr "Status osoblja"
+
+#: reportapp/templates/user.html
+msgid "Superuser"
+msgstr "Superkorisnik"
+
+#: reportapp/templates/user.html
+msgid "Aliases"
+msgstr "Aliasi"
+
+#: reportapp/templates/user.html
+msgid "Permissions"
+msgstr "Dopuštenja"
+
+#: reportapp/templates/user.html
+msgid "Login Information"
+msgstr "Podaci za prijavu"
+
+#: reportapp/templates/user.html
+msgid "Change"
+msgstr "Promijeni"
+
+#: reportapp/templates/user.html
+msgid "User since"
+msgstr "Korisnik od"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Statistics for"
+msgstr "Statistika za"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Number of matches per week"
+msgstr "Broj pogodaka po tjednu"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Week"
+msgstr "Tjedan"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Unhandled matches at the end of week"
+msgstr "Neobrađeni pogoci na kraju tjedna"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "New matches during week"
+msgstr "Novi pogoci tijekom tjedna"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Matches handled during week"
+msgstr "Pogoci obrađeni tijekom tjedna"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Number of unhandled results per scanner job"
+msgstr "Broj neobrađenih rezultata po zadatku skeniranja"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Delete results from"
+msgstr "Izbriši rezultate iz"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "You are about to delete all results from the scannerjob"
+msgstr "Upravo ćete izbrisati sve rezultate zadatka skeniranja"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "associated with the user"
+msgstr "povezane s korisnikom"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Are you sure? This action cannot be reversed."
+msgstr "Jeste li sigurni? Ova se radnja ne može poništiti."
+
+#: reportapp/templates/user_statistics_template.html
+msgid "There are no unhandled results to show"
+msgstr "Nema neobrađenih rezultata za prikaz"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Accumulated matches over the past 52 weeks"
+msgstr "Kumulativni pogoci u posljednja 52 tjedna"
+
+#: reportapp/templates/user_statistics_template.html
+msgid ""
+"Chart of the change in the amount of the user's unhandled matches over the "
+"past year on a weekly basis."
+msgstr ""
+"Grafikon tjedne promjene broja neobrađenih pogodaka korisnika tijekom protekle godine."
+
+#: reportapp/templates/user_statistics_template.html
+msgid "False positive percentage:"
+msgstr "Postotak lažno pozitivnih:"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "No rule"
+msgstr "Nema pravila"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "File"
+msgstr "Datoteka"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 File"
+msgstr "Datoteka u sustavu Microsoft 365"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "MS Teams file"
+msgstr "Datoteka u MS Teamsu"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Exchange Mail"
+msgstr "Pošta u sustavu Exchange"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Exchange Calendar"
+msgstr "Kalendar u sustavu Exchange"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Gmail"
+msgstr "Gmail"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 Mail"
+msgstr "Pošta u sustavu Microsoft 365"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Web"
+msgstr "Web"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 Calendar"
+msgstr "Kalendar u sustavu Microsoft 365"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "MS SharePoint List"
+msgstr "Popis u MS SharePointu"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "SBSYS"
+msgstr "SBSYS"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Unrecognized scan type"
+msgstr "Neprepoznata vrsta skeniranja"
+
+#: reportapp/utils.py
+msgid "%0D%0A%0D%0A--- Do not alter text below this line! ---%0D%0A"
+msgstr "%0D%0A%0D%0A--- Ne mijenjajte tekst ispod ove crte! ---%0D%0A"
+
+#: reportapp/utils.py
+msgid ""
+"It appears that the one-time authentication token issued by your "
+"organisation's identity provider has already been used. Please start the log-"
+"in process again."
+msgstr ""
+"Čini se da je jednokratni token za autentifikaciju koji je izdao davatelj identiteta vaše organizacije već upotrijebljen. Ponovno pokrenite prijavu."
+
+#: reportapp/utils.py
+msgid ""
+"Your organisation's identity provider did not send a username for your "
+"account to OSdatascanner."
+msgstr ""
+"Davatelj identiteta vaše organizacije nije poslao korisničko ime za vaš račun OSdatascanneru."
+
+#: reportapp/utils.py
+msgid ""
+"Several accounts match the username sent by your organisation's identity "
+"provider."
+msgstr ""
+"Više računa odgovara korisničkom imenu koje je poslao davatelj identiteta vaše organizacije."
+
+#: reportapp/utils.py
+msgid ""
+"No account could be found that matched the username sent by your "
+"organisation's identity provider."
+msgstr ""
+"Nije pronađen nijedan račun koji odgovara korisničkom imenu koje je poslao davatelj identiteta vaše organizacije."
+
+#: reportapp/views/delete_views.py
+#, python-brace-format
+msgid "Failed to delete {pn}: {e}"
+msgstr "Brisanje stavke {pn} nije uspjelo: {e}"
+
+#: reportapp/views/report_views.py
+msgid "The page does not exist"
+msgstr "Stranica ne postoji"
+
+#: reportapp/views/report_views.py
+msgid "No action required:"
+msgstr "Nije potrebna nikakva radnja:"
+
+#: reportapp/views/report_views.py
+msgid ""
+"A temporary error occurred during the latest check of this result. "
+"OSdatascanner will automatically check this result again as part of the next "
+"scan."
+msgstr ""
+"Pri posljednjoj provjeri ovog rezultata došlo je do privremene pogreške. OSdatascanner će automatski ponovno provjeriti ovaj rezultat pri sljedećem skeniranju."
+
+#: reportapp/views/report_views.py
+msgid "You do not have permission to release results."
+msgstr "Nemate dopuštenje za oslobađanje rezultata."
+
+#: reportapp/views/report_views.py
+#, python-format
+msgid "%(count)d result has been released."
+msgid_plural "%(count)d results have been released."
+msgstr[0] "%(count)d rezultat je oslobođen."
+msgstr[1] "%(count)d rezultata su oslobođena."
+msgstr[2] "%(count)d rezultata je oslobođeno."
+
+#: reportapp/views/report_views.py
+msgid ""
+"0 results have been released. They may already have been released or deleted."
+msgstr "Oslobođeno je 0 rezultata. Možda su već oslobođeni ili izbrisani."
+
+#: reportapp/views/report_views.py
+msgid ""
+"The result could not be passed on, as its scanner job has no remediator."
+msgstr ""
+"Rezultat nije moguće proslijediti jer njegov zadatak skeniranja nema odgovornu osobu za uklanjanje."
+
+#: reportapp/views/report_views.py
+msgid "The result has been passed on to a remediator."
+msgstr "Rezultat je proslijeđen odgovornoj osobi za uklanjanje."
+
+#: reportapp/views/report_views.py
+msgid "The result could not be returned, as its owner was not found."
+msgstr "Rezultat nije moguće vratiti jer vlasnik nije pronađen."
+
+#: reportapp/views/report_views.py
+msgid "The result has been returned to its owner."
+msgstr "Rezultat je vraćen vlasniku."
+
+#: reportapp/views/sbsys_report_views.py
+msgid ""
+"The SBSYS tab is enabled for your organization, but you do not have the "
+"required permission to view it."
+msgstr ""
+"Kartica SBSYS omogućena je za vašu organizaciju, ali nemate potrebno dopuštenje za njezin prikaz."
+
+#: reportapp/views/sbsys_report_views.py
+msgid "The SBSYS tab is not enabled for your organization."
+msgstr "Kartica SBSYS nije omogućena za vašu organizaciju."
+
+#: reportapp/views/sbsys_report_views.py
+msgid ""
+"Unexpected error: The system is unable to verify your SBSYS tab access at "
+"this time."
+msgstr ""
+"Neočekivana pogreška: sustav trenutačno ne može provjeriti vaš pristup kartici SBSYS."
+
+#: reportapp/views/statistics/leader.py
+msgid "First name"
+msgstr "Ime"
+
+#: reportapp/views/statistics/leader.py
+msgid "Last name"
+msgstr "Prezime"
+
+#: reportapp/views/statistics/leader.py
+msgid "Matches"
+msgstr "Pogoci"
+
+#: reportapp/views/statistics/leader.py
+msgid "Withheld matches"
+msgstr "Zadržani pogoci"
+
+#: reportapp/views/statistics/leader.py
+#, python-format
+msgid "Results older than %(days)s days"
+msgstr "Rezultati stariji od %(days)s dana"
+
+#: reportapp/views/statistics/user.py
+#, python-format
+msgid ""
+"You have deleted all results from %(scannerjob)s associated with %(account)s."
+msgstr "Izbrisali ste sve rezultate iz %(scannerjob)s povezane s %(account)s."
+
+#: reportapp/views/statistics/utils.py
+msgid "Jan"
+msgstr "sij"
+
+#: reportapp/views/statistics/utils.py
+msgid "Feb"
+msgstr "velj"
+
+#: reportapp/views/statistics/utils.py
+msgid "Mar"
+msgstr "ožu"
+
+#: reportapp/views/statistics/utils.py
+msgid "Apr"
+msgstr "tra"
+
+#: reportapp/views/statistics/utils.py
+msgid "May"
+msgstr "svibanj"
+
+#: reportapp/views/statistics/utils.py
+msgid "Jun"
+msgstr "lip"
+
+#: reportapp/views/statistics/utils.py
+msgid "Jul"
+msgstr "srp"
+
+#: reportapp/views/statistics/utils.py
+msgid "Aug"
+msgstr "kol"
+
+#: reportapp/views/statistics/utils.py
+msgid "Sep"
+msgstr "ruj"
+
+#: reportapp/views/statistics/utils.py
+msgid "Oct"
+msgstr "lis"
+
+#: reportapp/views/statistics/utils.py
+msgid "Nov"
+msgstr "stu"
+
+#: reportapp/views/statistics/utils.py
+msgid "Dec"
+msgstr "pro"
+
+#: reportapp/views/statistics/utils.py
+msgid "handled"
+msgstr "obrađeno"
+
+#: reportapp/views/statistics/utils.py
+msgid "unhandled"
+msgstr "neobrađeno"
+
+#: reportapp/views/statistics/utils.py
+msgid "other source"
+msgstr "Drugi izvor"
+
+#: reportapp/views/statistics/utils.py
+msgid "web scan"
+msgstr "web-skeniranje"
+
+#: reportapp/views/statistics/utils.py
+msgid "file scan"
+msgstr "skeniranje datoteka"
+
+#: reportapp/views/statistics/utils.py
+msgid "mail scan"
+msgstr "Skeniranje e-pošte"
+
+#: reportapp/views/statistics/utils.py
+msgid "Teams scan"
+msgstr "Skeniranje Teamsa"
+
+#: reportapp/views/statistics/utils.py
+msgid "SBSYS scan"
+msgstr "skeniranje SBSYS-a"
+
+#: reportapp/views/statistics/utils.py
+msgid "calendar scan"
+msgstr "Skeniranje kalendara"
+
+#: reportapp/views/statistics/utils.py
+msgid "The user does not have an account."
+msgstr "Korisnik nema račun."
+
+#: reportapp/views/statistics/utils.py
+#, python-brace-format
+msgid "An organizational unit with the UUID '{0}' was not found."
+msgstr "Organizacijska jedinica s UUID-om '{0}' nije pronađena."
+
+#: reportapp/views/statistics/utils.py
+msgid "Handled/Unhandled"
+msgstr "Obrađeno/Neobrađeno"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Handled/Unhandled"
+msgstr "Pogoci prema Obrađeno/Neobrađeno"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Source Type"
+msgstr "Pogoci prema vrsti izvora"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Resolution Status"
+msgstr "Pogoci prema statusu obrade"
+
+#: reportapp/views/statistics/utils.py
+msgid "Month"
+msgstr "Mjesec"
+
+#: reportapp/views/statistics/utils.py
+msgid "Unhandled Matches by Month"
+msgstr "Neobrađeni pogoci po mjesecu"
+
+#: reportapp/views/statistics/utils.py
+msgid "New Matches by Month"
+msgstr "Novi pogoci po mjesecu"
+
+#: reportapp/views/user_views.py
+msgid "match category colour"
+msgstr "boja kategorije za pogotke"
+
+#: reportapp/views/user_views.py
+msgid "false positive category colour"
+msgstr "boja kategorije za lažno pozitivne"
+
+#: reportapp/views/user_views.py
+msgid ""
+"Your organization has configured this setting for you, disallowing change."
+msgstr ""
+"Vaša je organizacija konfigurirala ovu postavku za vas i ne dopušta promjene."
+
+#: reportapp/views/user_views.py
+msgid "Failed to update your Outlook category settings."
+msgstr "Ažuriranje postavki kategorija u Outlooku nije uspjelo."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "%(count)d result could not be deleted: %(reason)s"
+msgid_plural "%(count)d results could not be deleted: %(reason)s"
+msgstr[0] "%(count)d rezultat nije moguće izbrisati: %(reason)s"
+msgstr[1] "%(count)d rezultata nije moguće izbrisati: %(reason)s"
+msgstr[2] "%(count)d rezultata nije moguće izbrisati: %(reason)s"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "%(count)d result could not be deleted"
+msgid_plural "%(count)d results could not be deleted"
+msgstr[0] "%(count)d rezultat nije moguće izbrisati"
+msgstr[1] "%(count)d rezultata nije moguće izbrisati"
+msgstr[2] "%(count)d rezultata nije moguće izbrisati"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid ""
+"Status was changed to \"unhandled\" and the result has been moved to the "
+"\"Results\" tab."
+msgid_plural ""
+"%(count)d results had their status changed to \"unhandled\" and have been "
+"moved to the \"Results\" tab."
+msgstr[0] ""
+"Status %(count)d rezultata promijenjen je u „neobrađeno” i premješten je na karticu „Rezultati”."
+msgstr[1] ""
+"Status %(count)d rezultata promijenjen je u „neobrađeno” i premješteni su na karticu „Rezultati”."
+msgstr[2] ""
+"Status %(count)d rezultata promijenjen je u „neobrađeno” i premješteni su na karticu „Rezultati”."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "Status was changed to \"unhandled\""
+msgid_plural "%(count)d results had their status changed to \"unhandled\""
+msgstr[0] "Status %(count)d rezultata promijenjen je u „neobrađeno”"
+msgstr[1] "Status %(count)d rezultata promijenjen je u „neobrađeno”"
+msgstr[2] "Status %(count)d rezultata promijenjen je u „neobrađeno”"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "Status was changed to \"%(label)s\""
+msgid_plural "%(count)d results had their status changed to \"%(label)s\""
+msgstr[0] "Status %(count)d rezultata promijenjen je u „%(label)s”"
+msgstr[1] "Status %(count)d rezultata promijenjen je u „%(label)s”"
+msgstr[2] "Status %(count)d rezultata promijenjen je u „%(label)s”"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid ""
+"The result was marked as \"%(label)s\" and has been moved to the \"Handled\" "
+"tab."
+msgid_plural ""
+"%(count)d results were marked as \"%(label)s\" and have been moved to the "
+"\"Handled\" tab."
+msgstr[0] ""
+"%(count)d rezultat označen je kao „%(label)s” i premješten je na karticu „Obrađeno”."
+msgstr[1] ""
+"%(count)d rezultata označena su kao „%(label)s” i premještena su na karticu „Obrađeno”."
+msgstr[2] ""
+"%(count)d rezultata označeno je kao „%(label)s” i premješteno je na karticu „Obrađeno”."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "The result was marked as \"%(label)s\""
+msgid_plural "%(count)d results were marked as \"%(label)s\""
+msgstr[0] "%(count)d rezultat označen je kao „%(label)s”"
+msgstr[1] "%(count)d rezultata označena su kao „%(label)s”"
+msgstr[2] "%(count)d rezultata označeno je kao „%(label)s”"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Too many credentials available"
+msgstr "Dostupno je previše ovlaštenja"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "No credentials available"
+msgstr "Nema dostupnog ovlaštenja"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/msgraph_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Function not enabled"
+msgstr "Funkcija nije omogućena"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Your organization is missing a valid MSGraph grant."
+msgstr "Vašoj organizaciji nedostaje valjano ovlaštenje za MSGraph."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid ""
+"Unexpected error: More than one MSGraph grant was found for your "
+"organization."
+msgstr ""
+"Neočekivana pogreška: za vašu je organizaciju pronađeno više od jednog ovlaštenja za MSGraph."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Your organization does not allow this operation."
+msgstr "Vaša organizacija ne dopušta ovu radnju."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete email! Code: {status_code}"
+msgstr "Poruku e-pošte nije moguće izbrisati! Kod: {status_code}"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Couldn't find a calendar event to delete!"
+msgstr "Nije pronađen događaj u kalendaru za brisanje!"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete calendar event! Code: {status_code}"
+msgstr "Događaj u kalendaru nije moguće izbrisati! Kod: {status_code}"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "You currently have no Outlook reports. Can't create categories!"
+msgstr ""
+"Trenutačno nemate rezultata iz Outlooka. Nije moguće stvoriti kategorije!"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete file! Code: {status_code}"
+msgstr "Datoteku nije moguće izbrisati! Kod: {status_code}"
+
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Target file is not on a Windows network drive"
+msgstr "Ciljna datoteka nije na mrežnom disku sustava Windows"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Theme"
+msgstr "Tema"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Automatic"
+msgstr "Automatski"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Light"
+msgstr "Svijetla"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Dark"
+msgstr "Tamna"
+
+#: T34
+msgctxt "menu group"
+msgid "Results"
+msgstr "Rezultati"
+
+#: T34
+msgctxt "menu group"
+msgid "Overview"
+msgstr "Pregled"
+
+#: T34
+msgctxt "menu group"
+msgid "Help"
+msgstr "Pomoć"
+
+#: T34
+msgid "Guide"
+msgstr "Priručnik"
+
+#: T34
+msgid "New in the last 7 days"
+msgstr "Novo u posljednjih 7 dana"
+
+#: T34
+msgid "Oldest result"
+msgstr "Najstariji rezultat"
+
+#: T34
+#, python-format
+msgid "found %(date)s"
+msgstr "pronađeno %(date)s"
+
+#: T34
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s dan"
+msgstr[1] "%(days)s dana"
+msgstr[2] "%(days)s dana"

@@ -1,0 +1,132 @@
+# Romanian translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Romanian\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : (n == 0 || (n % 100 > 0 && n % 100 < 20)) ? 1 : 2);\n"
+
+#: admin.py
+msgid "(unchanged)"
+msgstr "(nemodificat)"
+
+#: admin.py
+msgid "Invalid file format"
+msgstr "Format de fișier nevalid"
+
+#: admin.py
+msgid "This field is required."
+msgstr "Acest câmp este obligatoriu."
+
+#: admin.py
+msgid "Username"
+msgstr "Nume de utilizator"
+
+#: admin.py
+msgid "Password"
+msgstr "Parolă"
+
+#: admin.py models/smbgrant.py
+msgid "Domain"
+msgstr "Domeniu"
+
+#: apps.py
+msgid "grants"
+msgstr "autorizări"
+
+#: models/googleapigrant.py
+msgid "Service account json"
+msgstr "JSON-ul contului de serviciu"
+
+#: models/googleapigrant.py
+msgid "Google Api Grant"
+msgstr "Autorizare API Google"
+
+#: models/googleapigrant.py
+msgid "(no service account)"
+msgstr "(fără cont de serviciu)"
+
+#: models/googleapigrant.py
+msgid "A grant using this service account already exists."
+msgstr "Există deja o autorizare care folosește acest cont de serviciu."
+
+#: models/googleapigrant.py
+msgid "Service account is required"
+msgstr "Este necesar un cont de serviciu"
+
+#: models/googleapigrant.py
+msgid "Invalid service account"
+msgstr "Cont de serviciu nevalid"
+
+#: models/googleapigrant.py
+msgid "Service account must be in JSON format"
+msgstr "Contul de serviciu trebuie să fie în format JSON"
+
+#: models/grant.py
+msgid "UUID"
+msgstr "UUID"
+
+#: models/grant.py
+msgid "Organization"
+msgstr "Organizație"
+
+#: models/grant.py
+msgid "last updated"
+msgstr "ultima actualizare"
+
+#: models/grant.py
+msgid "Not known"
+msgstr "Necunoscut"
+
+#: models/grant.py
+msgid "username"
+msgstr "nume de utilizator"
+
+#: models/grant.py
+msgid "password (encrypted)"
+msgstr "parolă (criptată)"
+
+#: models/grant.py
+msgid "A grant using this username already exists."
+msgstr "Există deja o autorizare cu acest nume de utilizator."
+
+#: models/graphgrant.py
+msgid "app ID"
+msgstr "ID aplicație"
+
+#: models/graphgrant.py
+msgid "tenant ID"
+msgstr "ID tenant"
+
+#: models/graphgrant.py
+msgid "expiry date"
+msgstr "data expirării"
+
+#: models/graphgrant.py
+msgid "client secret"
+msgstr "secret client"
+
+#: models/graphgrant.py
+msgid "contacts"
+msgstr "contacte"
+
+#: models/graphgrant.py
+msgid "last email date"
+msgstr "data ultimului e-mail"
+
+#: models/graphgrant.py
+msgid "A grant for this tenant already exists."
+msgstr "Există deja o autorizare pentru acest tenant."
+
+#: models/smbgrant.py
+msgid "A grant using this username and domain already exists."
+msgstr "Există deja o autorizare cu acest nume de utilizator și acest domeniu."

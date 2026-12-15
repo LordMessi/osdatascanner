@@ -1,0 +1,2785 @@
+# Turkish translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: organizations/models/account.py
+msgid "Completed"
+msgstr "Tamamlandı"
+
+#: organizations/models/account.py
+msgid "Accepted"
+msgstr "Kabul edildi"
+
+#: organizations/models/account.py
+msgid "Not accepted"
+msgstr "Kabul edilmedi"
+
+#: organizations/models/account.py
+msgid "User"
+msgstr "Kullanıcı"
+
+#: organizations/models/account.py
+msgid "Last handle"
+msgstr "Son işlem"
+
+#: organizations/models/account.py
+msgid "image"
+msgstr "görsel"
+
+#: organizations/models/account.py
+msgid "Contact person"
+msgstr "İrtibat kişisi"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Created {created_category_count} categories!"
+msgstr "{created_category_count} kategori oluşturuldu!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Successfully categorized {categorized_count} emails!"
+msgstr "{categorized_count} e-posta başarıyla kategorilendirildi!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Updated {updated_category_count} categories!"
+msgstr "{updated_category_count} kategori güncellendi!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Deleted {deleted_category_count} categories!"
+msgstr "{deleted_category_count} kategori silindi!"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize emails"
+msgstr "E-postaları kategorilere ayır"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Red"
+msgstr "Kırmızı"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Orange"
+msgstr "Turuncu"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Brown"
+msgstr "Kahverengi"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Yellow"
+msgstr "Sarı"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Green"
+msgstr "Yeşil"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Teal"
+msgstr "Camgöbeği"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Olive"
+msgstr "Zeytin"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Blue"
+msgstr "Mavi"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Purple"
+msgstr "Mor"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Cranberry"
+msgstr "Kızılcık"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Steel"
+msgstr "Çelik"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Steel"
+msgstr "Koyu çelik"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Gray"
+msgstr "Gri"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Gray"
+msgstr "Koyu gri"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Black"
+msgstr "Siyah"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Red"
+msgstr "Koyu kırmızı"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Orange"
+msgstr "Koyu turuncu"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Brown"
+msgstr "Koyu kahverengi"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Yellow"
+msgstr "Koyu sarı"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Green"
+msgstr "Koyu yeşil"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Teal"
+msgstr "Koyu camgöbeği"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Olive"
+msgstr "Koyu zeytin"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Blue"
+msgstr "Koyu mavi"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Purple"
+msgstr "Koyu mor"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Cranberry"
+msgstr "Koyu kızılcık"
+
+#: organizations/models/account_outlook_setting.py
+msgid "account Outlook setting"
+msgstr "hesap Outlook ayarı"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category UUID"
+msgstr "kategori UUID'si"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category name"
+msgstr "kategori adı"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category colour"
+msgstr "kategori rengi"
+
+#: organizations/models/account_outlook_setting.py
+msgid "match"
+msgstr "eşleşme"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "false positive"
+msgstr "yanlış pozitif"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/report_table/table.html
+msgid "name"
+msgstr "ad"
+
+#: organizations/models/aliases.py
+msgid "user"
+msgstr "kullanıcı"
+
+#: organizations/models/aliases.py
+msgid "account"
+msgstr "hesap"
+
+#: organizations/models/organization.py
+msgid "Keycloak realm id"
+msgstr "Keycloak realm kimliği"
+
+#: organizations/models/organization.py
+msgid "single sign-on enabled"
+msgstr "çoklu oturum açma etkin"
+
+#: reportapp/admin.py
+#, python-brace-format
+msgid "{count} JSON messages imported."
+msgstr "{count} JSON iletisi içe aktarıldı."
+
+#: reportapp/admin.py
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "case number"
+msgstr "dosya numarası"
+
+#: reportapp/admin.py
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "case title"
+msgstr "dosya başlığı"
+
+#: reportapp/admin.py
+msgid "documents"
+msgstr "belgeler"
+
+#: reportapp/admin.py
+msgid "Personal info"
+msgstr "Kişisel bilgiler"
+
+#: reportapp/admin.py
+msgid "Important dates"
+msgstr "Önemli tarihler"
+
+#: reportapp/models/documentreport.py
+msgid "Alias relation"
+msgstr "Takma ad ilişkisi"
+
+#: reportapp/models/documentreport.py
+msgid "scan time"
+msgstr "tarama zamanı"
+
+#: reportapp/models/documentreport.py
+msgid "created timestamp"
+msgstr "oluşturma zaman damgası"
+
+#: reportapp/models/documentreport.py
+msgid "time last opened"
+msgstr "son açılma zamanı"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/report_table/table.html
+msgid "path"
+msgstr "yol"
+
+#: reportapp/models/documentreport.py
+msgid "sort key"
+msgstr "sıralama anahtarı"
+
+#: reportapp/models/documentreport.py
+msgid "source type"
+msgstr "kaynak türü"
+
+#: reportapp/models/documentreport.py
+msgid "probability"
+msgstr "olasılık"
+
+#: reportapp/models/documentreport.py
+msgid "No access (reported by owner)"
+msgstr "Erişim yok (sahibi tarafından bildirildi)"
+
+#: reportapp/models/documentreport.py
+msgid "No access (detected automatically)"
+msgstr "Erişim yok (otomatik olarak algılandı)"
+
+#: reportapp/models/documentreport.py
+msgid "Returned to owner"
+msgstr "Sahibine iade edildi"
+
+#: reportapp/models/documentreport.py
+msgid "owner status"
+msgstr "sahip durumu"
+
+#: reportapp/models/documentreport.py
+msgid "owner status time"
+msgstr "sahip durumu zamanı"
+
+#: reportapp/models/documentreport.py
+msgid "Other"
+msgstr "Diğer"
+
+#: reportapp/models/documentreport.py
+msgid "Edited"
+msgstr "Düzenlendi"
+
+#: reportapp/models/documentreport.py
+msgid "Journalized and deleted"
+msgstr "Dosyalandı ve silindi"
+
+#: reportapp/models/documentreport.py
+msgid "Deleted"
+msgstr "Silindi"
+
+#: reportapp/models/documentreport.py
+msgid "False positive"
+msgstr "Yanlış pozitif"
+
+#: reportapp/models/documentreport.py
+msgid "No longer relevant"
+msgstr "Artık ilgili değil"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/manual.html
+msgid "Handled"
+msgstr "İşlendi"
+
+#: reportapp/models/documentreport.py
+msgid "number of matches"
+msgstr "eşleşme sayısı"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "resolution status"
+msgstr "işlem durumu"
+
+#: reportapp/models/documentreport.py
+msgid "resolution time"
+msgstr "işlem zamanı"
+
+#: reportapp/models/documentreport.py
+msgid "justification"
+msgstr "Gerekçe"
+
+#: reportapp/models/documentreport.py
+msgid "document reports"
+msgstr "belge raporları"
+
+#: reportapp/models/leader_statistic_snapshot.py
+msgid "organization"
+msgstr "kuruluş"
+
+#: reportapp/models/leader_statistic_snapshot.py
+msgid "created at"
+msgstr "oluşturulma tarihi"
+
+#: reportapp/templates/400.html
+msgid "Bad Request"
+msgstr "Hatalı istek"
+
+#: reportapp/templates/400.html
+msgid "Something went wrong!"
+msgstr "Bir şeyler ters gitti!"
+
+#: reportapp/templates/400.html
+msgid ""
+"Something went wrong while trying to access this page. Please click the "
+"button to refresh the page correctly."
+msgstr ""
+"Bu sayfaya erişilmeye çalışılırken bir şeyler ters gitti. Sayfayı doğru şekilde yenilemek için lütfen düğmeye tıklayın."
+
+#: reportapp/templates/400.html
+msgid "Refresh"
+msgstr "Yenile"
+
+#: reportapp/templates/403.html reportapp/templates/404.html
+msgid "Page not found"
+msgstr "Sayfa bulunamadı"
+
+#: reportapp/templates/403.html
+msgid "You need permission to perform this action"
+msgstr "Bu işlemi gerçekleştirmek için izniniz olmalıdır"
+
+#: reportapp/templates/403.html
+msgid ""
+"You lack the required permission to perform this action. Please contact us "
+"if you think this is an error."
+msgstr ""
+"Bu işlemi gerçekleştirmek için gerekli izne sahip değilsiniz. Bunun bir hata olduğunu düşünüyorsanız lütfen bizimle iletişime geçin."
+
+#: reportapp/templates/404.html
+msgid "The page could not be found"
+msgstr "Sayfa bulunamadı"
+
+#: reportapp/templates/404.html
+msgid "Unfortunately, we could not find the page"
+msgstr "Ne yazık ki sayfayı bulamadık"
+
+#: reportapp/templates/404.html
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "Go to the front page"
+msgstr "Ana sayfaya git"
+
+#: reportapp/templates/500.html
+#: reportapp/templates/django_saml2_auth/error.html
+msgid "Server error"
+msgstr "Sunucu hatası"
+
+#: reportapp/templates/500.html
+msgid "It looks like something went wrong"
+msgstr "Bir şeyler ters gitmiş gibi görünüyor"
+
+#: reportapp/templates/500.html
+msgid ""
+"Unfortunately, we can't process your request at the moment. If the problem "
+"persists, you're more than welcome to contact us."
+msgstr ""
+"Ne yazık ki isteğinizi şu anda işleyemiyoruz. Sorun devam ederse bizimle iletişime geçebilirsiniz."
+
+#: reportapp/templates/500.html
+msgid "In the meantime, you may attempt to refresh the page or"
+msgstr "Bu arada sayfayı yenilemeyi deneyebilir veya"
+
+#: reportapp/templates/500.html
+msgid "go to the front page"
+msgstr "ana sayfaya gidebilirsiniz"
+
+#: reportapp/templates/admin/documentreport_import.html
+msgid "One or more JSON objects (or lists of JSON objects)"
+msgstr "Bir veya daha fazla JSON nesnesi (veya JSON nesneleri listesi)"
+
+#: reportapp/templates/admin/documentreport_import.html
+#: reportapp/templates/user.html
+msgid "Organization"
+msgstr "Kuruluş"
+
+#: reportapp/templates/admin/documentreport_import.html
+msgid "Import"
+msgstr "İçe aktar"
+
+#: reportapp/templates/components/common/base.html
+msgid ""
+"<strong>We're sorry but <em>OSDatascanner</em> doesn't work properly without "
+"JavaScript enabled. Please enable it to continue.</strong>"
+msgstr ""
+"<strong>Üzgünüz, <em>OSdatascanner</em> JavaScript etkinleştirilmeden düzgün çalışmaz. Devam etmek için lütfen etkinleştirin.</strong>"
+
+#: reportapp/templates/components/common/base.html
+msgid "OSdatascanner version"
+msgstr "OSdatascanner sürümü"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Are you experiencing issues with OSdatascanner, and have no luck resolving "
+"it by consulting the manual or FAQ? You can contact Magenta ApS by clicking "
+"this button."
+msgstr ""
+"OSdatascanner ile ilgili sorun mu yaşıyorsunuz ve kılavuza ya da SSS'ye başvurarak çözemediniz mi? Bu düğmeye tıklayarak Magenta ApS ile iletişime geçebilirsiniz."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact Magenta"
+msgstr "Magenta ile iletişime geç"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Do you have a question about some of your matches or which actions you "
+"should take to handle them? You can contact one of your DPOs by clicking "
+"this button."
+msgstr ""
+"Bazı eşleşmeleriniz veya bunları işlemek için hangi adımları atmanız gerektiği hakkında bir sorunuz mu var? Bu düğmeye tıklayarak DPO'larınızdan biriyle iletişime geçebilirsiniz."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact DPO"
+msgstr "DPO ile iletişime geç"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Question about OSdatascanner"
+msgstr "OSdatascanner hakkında soru"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact"
+msgstr "İletişim"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Issue with OSdatascanner"
+msgstr "OSdatascanner ile ilgili sorun"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Are you experiencing issues with OSdatascanner, and have no luck resolving "
+"it by consulting the manual or FAQ? You can contact your IT department by "
+"clicking this button."
+msgstr ""
+"OSdatascanner ile ilgili sorun mu yaşıyorsunuz ve kılavuza ya da SSS'ye başvurarak çözemediniz mi? Bu düğmeye tıklayarak BT departmanınızla iletişime geçebilirsiniz."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Consult the manual to find instructions for using OSdatascanner."
+msgstr "OSdatascanner'ı kullanma talimatları için kılavuza başvurun."
+
+#: reportapp/templates/components/common/support_button.html
+#: reportapp/templates/manual.html
+msgid "Manual"
+msgstr "Kılavuz"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Consult the FAQ to read answers to the most frequently asked questions asked "
+"by other users."
+msgstr ""
+"Diğer kullanıcıların en sık sorduğu soruların yanıtlarını okumak için SSS'ye başvurun."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "FAQ"
+msgstr "SSS"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why doesn't 'handle' delete my file or email?"
+msgstr "'İşle' neden dosyamı veya e-postamı silmiyor?"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why can't I open file scan matches?"
+msgstr "Dosya taraması eşleşmelerini neden açamıyorum?"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why are my emails not categorized in Outlook?"
+msgstr "E-postalarım neden Outlook'ta kategorilere ayrılmıyor?"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "release results to users"
+msgstr "sonuçları kullanıcılara serbest bırak"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid ""
+"Choose the scanner jobs from the list below to include in the release. The "
+"targeted results will be made available immediately for the users when you "
+"click on &quot;release&quot;. This action cannot be reversed."
+msgstr ""
+"Serbest bırakmaya dahil edilecek tarama işlerini aşağıdaki listeden seçin. &quot;Serbest bırak&quot; düğmesine tıkladığınızda ilgili sonuçlar kullanıcılara hemen sunulur. Bu işlem geri alınamaz."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "search"
+msgstr "ara"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "search for scannerjob"
+msgstr "tarama işi ara"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "Clear all selected scannerjobs."
+msgstr "Seçili tüm tarama işlerini temizle."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "clear selected"
+msgstr "seçimi temizle"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "scannerjobs to release"
+msgstr "serbest bırakılacak tarama işleri"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "Release results from the selected scannerjobs."
+msgstr "Seçili tarama işlerinin sonuçlarını serbest bırak."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid ""
+"Are you sure you want to release the selected results to the users? This "
+"action cannot be reversed."
+msgstr ""
+"Seçili sonuçları kullanıcılara serbest bırakmak istediğinizden emin misiniz? Bu işlem geri alınamaz."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "release"
+msgstr "serbest bırak"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Personal"
+msgstr "Kişisel"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Personal - SBSYS"
+msgstr "Kişisel - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+#: reportapp/views/user_views.py
+msgid "Remediator"
+msgstr "Düzeltme sorumlusu"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Remediator - SBSYS"
+msgstr "Düzeltme sorumlusu - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Undistributed"
+msgstr "Bekletilen"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Undistributed - SBSYS"
+msgstr "Bekletilen - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Scannerjob"
+msgstr "Tarama işi"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+#: reportapp/views/statistics/leader.py
+msgid "Organizational units"
+msgstr "Organizasyon birimleri"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+msgid "Employees"
+msgstr "Çalışanlar"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+msgid "Statistics"
+msgstr "İstatistikler"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/report_content--personal.html
+#: reportapp/templates/report_content--personal_sbsys.html
+#: reportapp/templates/report_content--remediator.html
+#: reportapp/templates/report_content--remediator_sbsys.html
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "Results"
+msgstr "Sonuçlar"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "Leader overview"
+msgstr "Yönetici genel bakışı"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "DPO Overview"
+msgstr "DPO genel bakışı"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/manual.html
+msgid "My Overview"
+msgstr "Genel bakışım"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "User profile"
+msgstr "Kullanıcı profili"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "Logout"
+msgstr "Oturumu kapat"
+
+#: reportapp/templates/components/pagination/load_results.html
+msgid "per page"
+msgstr "sayfa başına"
+
+#: reportapp/templates/components/pagination/pagination.html
+#: reportapp/templates/components/report_table/toolbar.html
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "of"
+msgstr "/"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Previous"
+msgstr "Önceki"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Next"
+msgstr "Sonraki"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Go to page"
+msgstr "Sayfaya git"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Go"
+msgstr "Git"
+
+#: reportapp/templates/components/password/password_change.html
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid "Change password"
+msgstr "Parolayı değiştir"
+
+#: reportapp/templates/components/password/password_change_done.html
+msgid "Your password was changed."
+msgstr "Parolanız değiştirildi."
+
+#: reportapp/templates/components/password/password_change_done.html
+#: reportapp/templates/components/password/password_reset_complete.html
+#: reportapp/templates/components/user/login.html
+#: reportapp/templates/components/user/logout.html
+msgid "Log in"
+msgstr "Oturum aç"
+
+#: reportapp/templates/components/password/password_reset_complete.html
+msgid "Your password has been set. You may go ahead and log in now."
+msgstr "Parolanız ayarlandı. Şimdi oturum açabilirsiniz."
+
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid ""
+"Please enter your new password twice so we can verify you typed it in "
+"correctly."
+msgstr ""
+"Doğru yazdığınızı doğrulayabilmemiz için lütfen yeni parolanızı iki kez girin."
+
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used. Please request a new password reset."
+msgstr ""
+"Parola sıfırlama bağlantısı geçersiz; büyük olasılıkla daha önce kullanılmış. Lütfen yeni bir parola sıfırlama isteyin."
+
+#: reportapp/templates/components/password/password_reset_done.html
+msgid ""
+"We've emailed you instructions for setting your password, if an account "
+"exists with the email you entered. You should receive them shortly."
+msgstr ""
+"Girdiğiniz e-posta adresiyle bir hesap varsa parolanızı belirleme talimatlarını size e-postayla gönderdik. Kısa süre içinde ulaşacaktır."
+
+#: reportapp/templates/components/password/password_reset_done.html
+msgid ""
+"If you don't receive an email, please make sure you've entered the address "
+"you registered with, and check your spam folder."
+msgstr ""
+"E-posta almazsanız kayıt olduğunuz adresi girdiğinizden emin olun ve istenmeyen e-posta klasörünüzü kontrol edin."
+
+#: reportapp/templates/components/password/password_reset_form.html
+msgid ""
+"Forgotten your password? Enter your email address below, and we'll email "
+"instructions for setting a new one."
+msgstr ""
+"Parolanızı mı unuttunuz? Aşağıya e-posta adresinizi girin, yeni bir parola belirleme talimatlarını size gönderelim."
+
+#: reportapp/templates/components/password/password_reset_form.html
+msgid "Reset my password"
+msgstr "Parolamı sıfırla"
+
+#: reportapp/templates/components/report_table/actions_handled.html
+#: reportapp/templates/components/report_table/actions_unhandled.html
+#: reportapp/templates/components/report_table/toolbar.html
+msgid ""
+"OSdatascanner will not delete results from the system that was scanned. "
+"Marking a result as handled will only remove the result from OSdatascanner."
+msgstr ""
+"OSdatascanner, taranan sistemden sonuç silmez. Bir sonucu işlendi olarak işaretlemek, sonucu yalnızca OSdatascanner'dan kaldırır."
+
+#: reportapp/templates/components/report_table/actions_handled.html
+msgid "edit"
+msgstr "düzenle"
+
+#: reportapp/templates/components/report_table/actions_handled.html
+msgid ""
+"Revert the selected handling status for this result. This will remove the "
+"result from the handled tab and return it to the result overview."
+msgstr ""
+"Bu sonuç için seçilen işlem durumunu geri al. Sonuç, işlenenler sekmesinden kaldırılır ve sonuç genel bakışına geri döner."
+
+#: reportapp/templates/components/report_table/actions_handled.html
+msgid "revert"
+msgstr "geri al"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "handle"
+msgstr "işle"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid ""
+"You are about to handle this result. This action does not change the file, "
+"that the result is about. Please do not handle a result before action has "
+"been manually taken to the file."
+msgstr ""
+"Bu sonucu işlemek üzeresiniz. Bu işlem, sonucun ilgili olduğu dosyayı değiştirmez. Lütfen dosya üzerinde elle işlem yapmadan bir sonucu işlemeyin."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Handle"
+msgstr "İşle"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "More actions"
+msgstr "Diğer işlemler"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Handle this result by marking it as a false positive."
+msgstr "Bu sonucu yanlış pozitif olarak işaretleyerek işleyin."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid ""
+"Pass this result on to a remediator, if you can no longer open or edit the "
+"file."
+msgstr ""
+"Dosyayı artık açamıyor veya düzenleyemiyorsanız bu sonucu bir düzeltme sorumlusuna iletin."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid ""
+"You are about to pass this result on to a remediator, because you do not "
+"have access to the file. It will no longer be shown to you. Are you sure?"
+msgstr ""
+"Dosyaya erişiminiz olmadığı için bu sonucu bir düzeltme sorumlusuna iletmek üzeresiniz. Sonuç artık size gösterilmeyecek. Emin misiniz?"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "No access"
+msgstr "Erişim yok"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Return this result to its owner."
+msgstr "Bu sonucu sahibine iade edin."
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "You are about to return this result to its owner. Are you sure?"
+msgstr "Bu sonucu sahibine iade etmek üzeresiniz. Emin misiniz?"
+
+#: reportapp/templates/components/report_table/actions_unhandled.html
+msgid "Return to owner"
+msgstr "Sahibine iade et"
+
+#: reportapp/templates/components/report_table/filters.html
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/views/statistics/utils.py
+msgid "Source Type"
+msgstr "Kaynak türü"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "Clear"
+msgstr "Temizle"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All source types"
+msgstr "Tüm kaynak türleri"
+
+#: reportapp/templates/components/report_table/filters.html
+#: reportapp/views/statistics/utils.py
+msgid "Resolution Status"
+msgstr "İşlem durumu"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All resolution statuses"
+msgstr "Tüm işlem durumları"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "Scan"
+msgstr "Tarama"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All scannerjobs"
+msgstr "Tüm tarama işleri"
+
+#: reportapp/templates/components/report_table/filters.html
+#, python-format
+msgid " Include results, that are less than %(retention_days)s days old "
+msgstr " %(retention_days)s günden yeni sonuçları dahil et "
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "Include results from shared mailboxes"
+msgstr "Paylaşılan posta kutularındaki sonuçları dahil et"
+
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid "Change status to"
+msgstr "Durumu şu şekilde değiştir:"
+
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid "Set status to"
+msgstr "Durumu şu olarak ayarla:"
+
+#: reportapp/templates/components/report_table/handle_dropdown.html
+msgid "revert handling"
+msgstr "işlemi geri al"
+
+#: reportapp/templates/components/report_table/mass_delete.html
+#, python-format
+msgid "Deletes the selected %(source_type)s from %(source)s"
+msgstr "Seçili %(source_type)s öğelerini %(source)s kaynağından siler"
+
+#: reportapp/templates/components/report_table/mass_delete.html
+#, python-format
+msgid ""
+"You are about to delete the selected %(source_type)s from %(source)s. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Seçili %(source_type)s öğelerini %(source)s kaynağından silmek üzeresiniz. OSdatascanner bu işlemi geri alamaz. Emin misiniz?"
+
+#: reportapp/templates/components/report_table/mass_delete.html
+msgid "delete selected"
+msgstr "seçilenleri sil"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Select result"
+msgstr "Sonuç seç"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Open"
+msgstr "Aç"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Open folder"
+msgstr "Klasörü aç"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes email from your mailbox"
+msgstr "E-postayı posta kutunuzdan siler"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete selected email from your mailbox. OSdatascanner "
+"cannot reverse this action. Are you sure?"
+msgstr ""
+"Seçili e-postayı posta kutunuzdan silmek üzeresiniz. OSdatascanner bu işlemi geri alamaz. Emin misiniz?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Delete"
+msgstr "Sil"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes file from your online drive"
+msgstr "Dosyayı çevrimiçi sürücünüzden siler"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete selected file from your online drive. OSdatascanner "
+"cannot reverse this action. Are you sure?"
+msgstr ""
+"Seçili dosyayı çevrimiçi sürücünüzden silmek üzeresiniz. OSdatascanner bu işlemi geri alamaz. Emin misiniz?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes file from the shared drive"
+msgstr "Dosyayı paylaşılan sürücüden siler"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected file from your shared drive. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Seçili dosyayı paylaşılan sürücünüzden silmek üzeresiniz. OSdatascanner bu işlemi geri alamaz. Emin misiniz?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes mail from Exchange server"
+msgstr "E-postayı Exchange sunucusundan siler"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected mail from your Exchange server. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Seçili e-postayı Exchange sunucunuzdan silmek üzeresiniz. OSdatascanner bu işlemi geri alamaz. Emin misiniz?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes calendar event from Exchange server"
+msgstr "Takvim etkinliğini Exchange sunucusundan siler"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected calendar event from your Exchange "
+"server. OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Seçili takvim etkinliğini Exchange sunucunuzdan silmek üzeresiniz. OSdatascanner bu işlemi geri alamaz. Emin misiniz?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes calendar event from Outlook"
+msgstr "Takvim etkinliğini Outlook'tan siler"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected calendar event from Outlook. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Seçili takvim etkinliğini Outlook'tan silmek üzeresiniz. OSdatascanner bu işlemi geri alamaz. Emin misiniz?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes mail from Gmail"
+msgstr "E-postayı Gmail'den siler"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected mail. OSdatascanner cannot reverse this "
+"action. Are you sure?"
+msgstr ""
+"Seçili e-postayı silmek üzeresiniz. OSdatascanner bu işlemi geri alamaz. Emin misiniz?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Deletes file from Google drive"
+msgstr "Dosyayı Google Drive'dan siler"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid ""
+"You are about to delete the selected file. OSdatascanner cannot reverse this "
+"action. Are you sure?"
+msgstr ""
+"Seçili dosyayı silmek üzeresiniz. OSdatascanner bu işlemi geri alamaz. Emin misiniz?"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Opened for"
+msgstr "Şunun için açıldı:"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "show more"
+msgstr "daha fazla göster"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "show less"
+msgstr "daha az göster"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Copy folder path"
+msgstr "Klasör yolunu kopyala"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Copy path"
+msgstr "Yolu kopyala"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Copy link"
+msgstr "Bağlantıyı kopyala"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Show/hide matches"
+msgstr "Eşleşmeleri göster/gizle"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Anonymized match"
+msgstr "Anonimleştirilmiş eşleşme"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Context"
+msgstr "Bağlam"
+
+#: reportapp/templates/components/report_table/row_base.html
+msgid "Probability"
+msgstr "Olasılık"
+
+#: reportapp/templates/components/report_table/row_matches_list.html
+msgid "Show more matches"
+msgstr "Daha fazla eşleşme göster"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "select case"
+msgstr "dosya seç"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "untitled case"
+msgstr "başlıksız dosya"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+#, python-format
+msgid ""
+"\n"
+"              %(counter)s finding on this case\n"
+"            "
+msgid_plural ""
+"\n"
+"              %(counter)s findings on this case\n"
+"          "
+msgstr[0] ""
+"\n"
+"              Bu dosyada %(counter)s bulgu\n"
+"            "
+msgstr[1] ""
+"\n"
+"              Bu dosyada %(counter)s bulgu\n"
+"            "
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Click here to open this case in SBSYS"
+msgstr "Bu dosyayı SBSYS'de açmak için buraya tıklayın"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "open case"
+msgstr "dosyayı aç"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Click to copy the case number to the clipboard"
+msgstr "Dosya numarasını panoya kopyalamak için tıklayın"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Click to copy to clipboard."
+msgstr "Panoya kopyalamak için tıklayın."
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "unknown"
+msgstr "bilinmiyor"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Reverts this case to unhandled."
+msgstr "Bu dosyayı işlenmedi durumuna geri döndürür."
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "undo handling"
+msgstr "işlemi geri al"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Marks this case as handled."
+msgstr "Bu dosyayı işlendi olarak işaretler."
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "handle case"
+msgstr "dosyayı işle"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "Show/hide the individual results on this case"
+msgstr "Bu dosyadaki tek tek sonuçları göster/gizle"
+
+#: reportapp/templates/components/report_table/sbsys/row_group.html
+msgid "findings"
+msgstr "bulgular"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+#: reportapp/templates/report_content--personal.html
+#: reportapp/templates/report_content--personal_sbsys.html
+#: reportapp/templates/report_content--remediator.html
+#: reportapp/templates/report_content--remediator_sbsys.html
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "results"
+msgstr "sonuç"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "Select all results."
+msgstr "Tüm sonuçları seç."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "deviations"
+msgstr "sapmalar"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "Sort the results by case number."
+msgstr "Sonuçları dosya numarasına göre sırala."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "Time when the source object was created."
+msgstr "Kaynak nesnenin oluşturulduğu zaman."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "creation date"
+msgstr "oluşturma tarihi"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+msgid "Sort the results by when the source object was created."
+msgstr "Sonuçları kaynak nesnenin oluşturulma zamanına göre sırala."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "Time when the source object was last modified."
+msgstr "Kaynak nesnenin en son değiştirildiği zaman."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "last modified"
+msgstr "son değiştirilme"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by when the source object was last modified."
+msgstr "Sonuçları kaynak nesnenin en son değiştirilme zamanına göre sırala."
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "actions"
+msgstr "işlemler"
+
+#: reportapp/templates/components/report_table/sbsys/table.html
+#: reportapp/templates/components/report_table/table.html
+msgid "No results were found"
+msgstr "Sonuç bulunamadı"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Show match probability"
+msgstr "Eşleşme olasılığını göster"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Show/hide all matches"
+msgstr "Tüm eşleşmeleri göster/gizle"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "matches"
+msgstr "eşleşmeler"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by number of matches."
+msgstr "Sonuçları eşleşme sayısına göre sırala."
+
+#: reportapp/templates/components/report_table/table.html
+msgid "source"
+msgstr "kaynak"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by path name."
+msgstr "Sonuçları yol adına göre sırala."
+
+#: reportapp/templates/components/report_table/table.html
+msgid "status"
+msgstr "durum"
+
+#: reportapp/templates/components/report_table/table.html
+msgid "Sort the results by resolution status."
+msgstr "Sonuçları işlem durumuna göre sırala."
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "edit handle status for selected results"
+msgstr "seçili sonuçların işlem durumunu düzenle"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "edit selected"
+msgstr "seçilenleri düzenle"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "handle selected results"
+msgstr "seçili sonuçları işle"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "handle selected"
+msgstr "seçilenleri işle"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid ""
+"You are about to handle the marked results. This action does not change the "
+"files, that the results are about. Please do not handle a result before "
+"action has been manually taken to the file."
+msgstr ""
+"İşaretli sonuçları işlemek üzeresiniz. Bu işlem, sonuçların ilgili olduğu dosyaları değiştirmez. Lütfen dosya üzerinde elle işlem yapmadan bir sonucu işlemeyin."
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "revert handling of selected"
+msgstr "seçilenlerin işlemini geri al"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "emails"
+msgstr "e-postalar"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the mailbox"
+msgstr "posta kutusu"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "files"
+msgstr "dosyalar"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the online drive"
+msgstr "çevrimiçi sürücü"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the shared drive"
+msgstr "paylaşılan sürücü"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the Exchange server"
+msgstr "Exchange sunucusu"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "calendar events"
+msgstr "takvim etkinlikleri"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "Outlook"
+msgstr "Outlook"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "gmail"
+msgstr "Gmail"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "the Google drive"
+msgstr "Google Drive"
+
+#: reportapp/templates/components/report_table/toolbar.html
+msgid "selected"
+msgstr "seçildi"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "The user's false positive rate is unusually high:"
+msgstr "Kullanıcının yanlış pozitif oranı alışılmadık derecede yüksek:"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Send notification to"
+msgstr "Şu kişiye hatırlatma gönder:"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Send notification"
+msgstr "Hatırlatma gönder"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Show/hide overview"
+msgstr "Genel bakışı göster/gizle"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/bar_new.html
+#: reportapp/templates/components/statistics/results_statistics/charts/line_unhandled.html
+#: reportapp/templates/user_statistics_template.html
+msgid "Development overview"
+msgstr "Gelişim genel bakışı"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/bar_new.html
+msgid "New results by month"
+msgstr "Aylık yeni sonuçlar"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "result handling"
+msgstr "sonuç işleme"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "the percentage of handled results for the selected filtering"
+msgstr "seçilen filtreleme için işlenen sonuçların yüzdesi"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "handled results"
+msgstr "işlenen sonuçlar"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/line_unhandled.html
+msgid "Accumulated unhandled results by month"
+msgstr "Aylık birikmiş işlenmemiş sonuçlar"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "distribution of results"
+msgstr "sonuç dağılımı"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "the distribution of results based on data sources"
+msgstr "veri kaynaklarına göre sonuç dağılımı"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "data source"
+msgstr "veri kaynağı"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "the distribution of results based on resolution status"
+msgstr "işlem durumuna göre sonuç dağılımı"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "organizational unit"
+msgstr "organizasyon birimi"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "all"
+msgstr "tümü"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "scanner job"
+msgstr "tarama işi"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "all scanner jobs"
+msgstr "tüm tarama işleri"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Reset selected filters in the overview"
+msgstr "Genel bakıştaki seçili filtreleri sıfırla"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Remove selected filters and refresh the overview"
+msgstr "Seçili filtreleri kaldır ve genel bakışı yenile"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "reset"
+msgstr "sıfırla"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Export CSV of the shown data"
+msgstr "Gösterilen verilerin CSV'sini dışa aktar"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Export the shown data as a CSV file"
+msgstr "Gösterilen verileri CSV dosyası olarak dışa aktar"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "Export CSV"
+msgstr "CSV dışa aktar"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Unhandled results from"
+msgstr "Şuradan işlenmemiş sonuçlar:"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Current total number of unhandled matches from"
+msgstr "Şuradan güncel toplam işlenmemiş eşleşme sayısı:"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Total number of unhandled matches from"
+msgstr "Şuradan toplam işlenmemiş eşleşme sayısı:"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid " the last 30 days"
+msgstr " son 30 gün"
+
+#: reportapp/templates/components/user/login.html
+msgid "report module"
+msgstr "rapor modülü"
+
+#: reportapp/templates/components/user/login.html reportapp/templates/user.html
+#: reportapp/views/statistics/leader.py
+msgid "Username"
+msgstr "Kullanıcı adı"
+
+#: reportapp/templates/components/user/login.html reportapp/templates/user.html
+msgid "Password"
+msgstr "Parola"
+
+#: reportapp/templates/components/user/login.html
+msgid "Did you forget your password?"
+msgstr "Parolanızı mı unuttunuz?"
+
+#: reportapp/templates/components/user/login.html
+msgid "Click here"
+msgstr "Buraya tıklayın"
+
+#: reportapp/templates/components/user/login.html
+msgid "Remember me"
+msgstr "Beni hatırla"
+
+#: reportapp/templates/components/user/login.html
+msgid "Login"
+msgstr "Oturum aç"
+
+#: reportapp/templates/components/user/login.html
+msgid "or"
+msgstr "veya"
+
+#: reportapp/templates/components/user/login.html
+msgid "Log in through your organization's identity provider"
+msgstr "Kuruluşunuzun kimlik sağlayıcısı üzerinden oturum açın"
+
+#: reportapp/templates/components/user/login.html
+msgid "Use Single Sign-On (SSO)"
+msgstr "Çoklu oturum açmayı (SSO) kullan"
+
+#: reportapp/templates/components/user/logout.html
+msgid "Thank you for using OSdatascanner."
+msgstr "OSdatascanner'ı kullandığınız için teşekkür ederiz."
+
+#: reportapp/templates/components/user/logout.html
+msgid "again"
+msgstr "tekrar"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Outlook Settings"
+msgstr "Outlook ayarları"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Match category colour"
+msgstr "Eşleşme kategori rengi"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "False positive category colour"
+msgstr "Yanlış pozitif kategori rengi"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize all existing"
+msgstr "Mevcut tümünü kategorilere ayır"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid ""
+"Categorizes your emails based on your existing results. Be aware that "
+"scannerjob runs will also do this for you, if you've enabled categorizing."
+msgstr ""
+"E-postalarınızı mevcut sonuçlarınıza göre kategorilere ayırır. Kategorilendirmeyi etkinleştirdiyseniz tarama işi çalıştırmalarının da bunu sizin için yapacağını unutmayın."
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid ""
+"This action will categorize your emails based on your existing results. Be "
+"aware that scannerjob runs will also do this for you, if you've enabled "
+"categorizing."
+msgstr ""
+"Bu işlem, e-postalarınızı mevcut sonuçlarınıza göre kategorilere ayırır. Kategorilendirmeyi etkinleştirdiyseniz tarama işi çalıştırmalarının da bunu sizin için yapacağını unutmayın."
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize"
+msgstr "Kategorilere ayır"
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid "Permission denied"
+msgstr "Erişim reddedildi"
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid "Sorry, you are not allowed to access this app."
+msgstr "Üzgünüz, bu uygulamaya erişim izniniz yok."
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid ""
+"If you believe you should have access to this app, please contact your "
+"system administrator."
+msgstr ""
+"Bu uygulamaya erişiminiz olması gerektiğini düşünüyorsanız lütfen sistem yöneticinize başvurun."
+
+#: reportapp/templates/django_saml2_auth/error.html
+msgid "SSO login failed"
+msgstr "SSO ile oturum açılamadı"
+
+#: reportapp/templates/django_saml2_auth/error.html
+msgid ""
+"An unexpected error occurred while handling the login information received "
+"from the remote server."
+msgstr ""
+"Uzak sunucudan alınan oturum açma bilgileri işlenirken beklenmeyen bir hata oluştu."
+
+#: reportapp/templates/django_saml2_auth/error.html
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Contact your system administrator for more information."
+msgstr "Daha fazla bilgi için sistem yöneticinize başvurun."
+
+#: reportapp/templates/django_saml2_auth/signout.html
+msgid "Signed out"
+msgstr "Oturum kapatıldı"
+
+#: reportapp/templates/django_saml2_auth/signout.html
+msgid "You have signed out successfully."
+msgstr "Oturumunuz başarıyla kapatıldı."
+
+#: reportapp/templates/dpo_statistics_template.html
+msgid "DPO statistics"
+msgstr "DPO istatistikleri"
+
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "No organizational units associated with account"
+msgstr "Hesapla ilişkili organizasyon birimi yok"
+
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "There are no organizational units associated with"
+msgstr "Şununla ilişkili organizasyon birimi yok:"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "OIDC login failed!"
+msgstr "OIDC ile oturum açılamadı!"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Your organisation's identity provider returned the following error:"
+msgstr "Kuruluşunuzun kimlik sağlayıcısı şu hatayı döndürdü:"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Copy"
+msgstr "Kopya"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Something went wrong when logging you in."
+msgstr "Oturum açılırken bir şeyler ters gitti."
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Click here to restart the login process."
+msgstr "Oturum açma işlemini yeniden başlatmak için buraya tıklayın."
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Technical information"
+msgstr "Teknik bilgiler"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Request parameters"
+msgstr "İstek parametreleri"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Session information"
+msgstr "Oturum bilgileri"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Session identifier:"
+msgstr "Oturum kimliği:"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "OIDC claims"
+msgstr "OIDC talepleri"
+
+# used by Styrelsen for It og Læring
+#: reportapp/templates/error_pages/remediator-error-page.html
+msgid "You are not assigned as remediator!"
+msgstr "Düzeltme sorumlusu olarak atanmadınız!"
+
+#: reportapp/templates/error_pages/remediator-error-page.html
+msgid ""
+"\n"
+"              You have access to this page due to being superadmin.\n"
+"              If you wish to gain remediator privileges you must configure "
+"this in the admin module.\n"
+"        "
+msgstr ""
+"\n"
+"              Süper yönetici olduğunuz için bu sayfaya erişiminiz var. Düzeltme sorumlusu yetkileri almak istiyorsanız bunu yönetim modülünde yapılandırmanız gerekir.\n"
+"        "
+
+#: reportapp/templates/leader_results_statistics_template.html
+msgid "Leader statistics"
+msgstr "Yönetici istatistikleri"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Leader overview for:"
+msgstr "Şunun için yönetici genel bakışı:"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "employees"
+msgstr "çalışanlar"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid "Data from %(age)s ago"
+msgstr "%(age)s önceki veriler"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "All"
+msgstr "Tümü"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Reset the leader overview"
+msgstr "Yönetici genel bakışını sıfırla"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Click here to reset the leader overview"
+msgstr "Yönetici genel bakışını sıfırlamak için buraya tıklayın"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Reset"
+msgstr "Sıfırla"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Export leader data as a csv-file"
+msgstr "Yönetici verilerini CSV dosyası olarak dışa aktar"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Click here to export leader data as a csv-file"
+msgstr ""
+"Yönetici verilerini CSV dosyası olarak dışa aktarmak için buraya tıklayın"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Show only employees with results"
+msgstr "Yalnızca sonucu olan çalışanları göster"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Search for employee"
+msgstr "Çalışan ara"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Employee"
+msgstr "Çalışan"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid "Over %(retention_days)s days"
+msgstr "%(retention_days)s günden fazla"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid ""
+"The number of results stemming from a source, which is older than "
+"%(retention_days)s days. Your organization has defined, that results may be "
+"stored for a maximum of %(retention_days)s days. Results older than this "
+"should be handled as soon as possible."
+msgstr ""
+"%(retention_days)s günden eski bir kaynaktan gelen sonuçların sayısı. Kuruluşunuz, sonuçların en fazla %(retention_days)s gün saklanabileceğini belirlemiştir. Bundan eski sonuçlar en kısa sürede işlenmelidir."
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Withheld"
+msgstr "Bekletilen"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid ""
+"Withheld results are results that aren't yet visible to the user, but can be "
+"delegated by a superuser. These results won't count in the development "
+"overview."
+msgstr ""
+"Bekletilen sonuçlar, kullanıcı tarafından henüz görülemeyen ancak bir süper kullanıcı tarafından serbest bırakılabilen sonuçlardır. Bu sonuçlar gelişim genel bakışında sayılmaz."
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/manual.html reportapp/views/statistics/leader.py
+msgid "Status"
+msgstr "Durum"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid ""
+"The status of each user is determined by how many matches that user has, and "
+"how often they have handled their matches recently. A user with a "
+"“Completed” status has no matches. A user with a “Accepted” status has "
+"handled at least 75%% of their recent matches."
+msgstr ""
+"Her kullanıcının durumu, sahip olduğu eşleşme sayısına ve son zamanlarda eşleşmelerini ne sıklıkla işlediğine göre belirlenir. \"Tamamlandı\" durumundaki bir kullanıcının eşleşmesi yoktur. \"Kabul edildi\" durumundaki bir kullanıcı son eşleşmelerinin en az %%75'ini işlemiştir."
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Actions"
+msgstr "İşlemler"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "No employees found."
+msgstr "Çalışan bulunamadı."
+
+#: reportapp/templates/manual.html
+msgid "User Interface Walkthrough"
+msgstr "Kullanıcı arayüzü turu"
+
+#: reportapp/templates/manual.html
+msgid "How to Sign in"
+msgstr "Oturum açma"
+
+#: reportapp/templates/manual.html
+msgid "Handling Matches"
+msgstr "Eşleşmeleri işleme"
+
+#: reportapp/templates/manual.html
+msgid "Leader Overview"
+msgstr "Yönetici genel bakışı"
+
+#: reportapp/templates/manual.html
+msgid "Categorization in Outlook"
+msgstr "Outlook'ta kategorilendirme"
+
+#: reportapp/templates/manual.html
+msgid "Deletion of OneDrive files"
+msgstr "OneDrive dosyalarını silme"
+
+#: reportapp/templates/manual.html
+msgid "Frequently Asked Questions"
+msgstr "Sık sorulan sorular"
+
+#: reportapp/templates/manual.html
+msgid "Figure 20: Functional overview 1 - Report module"
+msgstr "Şekil 20: İşlev genel bakışı 1 - Rapor modülü"
+
+#: reportapp/templates/manual.html
+msgid "Figure 21: Functional overview 2 - Report module"
+msgstr "Şekil 21: İşlev genel bakışı 2 - Rapor modülü"
+
+#: reportapp/templates/manual.html
+msgid "Open your browser (for instance Chrome, Edge, or Firefox) and go to:"
+msgstr ""
+"Tarayıcınızı açın (örneğin Chrome, Edge veya Firefox) ve şu adrese gidin:"
+
+#: reportapp/templates/manual.html
+msgid "organizationname"
+msgstr "kurulusadi"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Note that, instead of \"organizationname\" the part of the link to the "
+"organization's website that comes before \".dk\" should be input."
+msgstr ""
+"\"kurulusadi\" yerine kuruluşun web sitesi bağlantısında \".dk\" öncesinde yer alan kısmın girilmesi gerektiğini unutmayın."
+
+#: reportapp/templates/manual.html
+msgid ""
+"From here, sign in using the username and password usually used for these "
+"systems."
+msgstr ""
+"Buradan, bu sistemler için normalde kullandığınız kullanıcı adı ve parolayla oturum açın."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If a different username and password has been provided, sign in using those "
+"instead."
+msgstr ""
+"Size farklı bir kullanıcı adı ve parola verildiyse bunun yerine onlarla oturum açın."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If questions arise refer to your nearest manager, co-worker, or superuser."
+msgstr ""
+"Sorularınız olursa en yakın yöneticinize, bir iş arkadaşınıza veya bir süper kullanıcıya başvurun."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If different login information is provided for every program used in the "
+"organization, this screen will be displayed. If, like most other "
+"orgnizations, you're provided with one username and password for all "
+"programs, a different page will be displayed."
+msgstr ""
+"Kuruluşta her program için farklı oturum açma bilgileri kullanılıyorsa bu ekran gösterilir. Çoğu kuruluşta olduğu gibi tüm programlar için tek bir kullanıcı adı ve parolanız varsa farklı bir sayfa gösterilir."
+
+#: reportapp/templates/manual.html
+msgid "Figure 22: Sign in - Report module"
+msgstr "Şekil 22: Oturum açma - Rapor modülü"
+
+#: reportapp/templates/manual.html
+msgid ""
+"When signing in, all matches assigned to you will be displayed. From the "
+"report module, all relevant files can be opened and checked for matches. "
+"Note that, for this function to work on files from a network drive, some "
+"configurations have to be set."
+msgstr ""
+"Oturum açtığınızda size atanan tüm eşleşmeler gösterilir. Rapor modülünden ilgili tüm dosyalar açılıp kontrol edilebilir. Bu işlevin ağ sürücüsündeki dosyalarda çalışması için bazı yapılandırmaların yapılması gerektiğini unutmayın."
+
+#: reportapp/templates/manual.html
+msgid "Figure 23: Office365 mailscan - Report module"
+msgstr "Şekil 23: Office365 e-posta taraması - Rapor modülü"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Matches generated from scanners like Web- or Office365-scans on cloud "
+"services, can be opened from the report module."
+msgstr ""
+"Web veya Office365 taramaları gibi bulut hizmetlerinin taramalarından gelen eşleşmeler rapor modülünden açılabilir."
+
+#: reportapp/templates/manual.html
+msgid "Figure 27: Filescan - Report module"
+msgstr "Şekil 27: Dosya taraması - Rapor modülü"
+
+#: reportapp/templates/manual.html
+msgid ""
+"For matches generated from File- or Exchange-scans on an on-premise services "
+"to be opened, some configurations have to be set. If this isn't an option, "
+"the path to the file or folder where the match is found, can be copied from "
+"the report module."
+msgstr ""
+"Şirket içi hizmetlerdeki Dosya veya Exchange taramalarından gelen eşleşmelerin açılabilmesi için bazı yapılandırmalar gerekir. Bu mümkün değilse eşleşmenin bulunduğu dosyanın veya klasörün yolu rapor modülünden kopyalanabilir."
+
+#: reportapp/templates/manual.html
+msgid "Matches found be the scanners have to be manually removed."
+msgstr "Tarayıcıların bulduğu eşleşmeler elle kaldırılmalıdır."
+
+#: reportapp/templates/manual.html
+msgid ""
+"This can be done by, opening the file, mail, or website and delete or edit "
+"the part marked as a match by the scanner."
+msgstr ""
+"Bunun için dosyayı, e-postayı veya web sitesini açın ve tarayıcının eşleşme olarak işaretlediği kısmı silin veya düzenleyin."
+
+#: reportapp/templates/manual.html
+msgid ""
+"When this has been done, mark the match as handled in the report module."
+msgstr ""
+"Bu yapıldıktan sonra eşleşmeyi rapor modülünde işlendi olarak işaretleyin."
+
+#: reportapp/templates/manual.html
+msgid "Mass handling matches"
+msgstr "Toplu eşleşme işleme"
+
+#: reportapp/templates/manual.html
+msgid "If you want to handle more than one match at a time, you have to: "
+msgstr ""
+"Birden fazla eşleşmeyi aynı anda işlemek istiyorsanız şunları yapmanız gerekir: "
+
+#: reportapp/templates/manual.html
+msgid ""
+"Check the checkbox on each individual match you have handled, or check the "
+"top checkbox to select all matches on that page."
+msgstr ""
+"İşlediğiniz her eşleşmenin onay kutusunu işaretleyin veya sayfadaki tüm eşleşmeleri seçmek için en üstteki onay kutusunu işaretleyin."
+
+#: reportapp/templates/manual.html
+msgid "Click mark as handled at the top of the list."
+msgstr "Listenin üstündeki işlendi olarak işaretle seçeneğine tıklayın."
+
+#: reportapp/templates/manual.html
+msgid "Figure 26: Homepage - Report module"
+msgstr "Şekil 26: Ana sayfa - Rapor modülü"
+
+#: reportapp/templates/manual.html
+msgid ""
+"If a file or mail has been deleted but not marked as handled in the report "
+"module, it will be done automatically next time the same scannerjob is run."
+msgstr ""
+"Bir dosya veya e-posta silinmiş ancak rapor modülünde işlendi olarak işaretlenmemişse bu, aynı tarama işi bir sonraki çalıştırıldığında otomatik olarak yapılır."
+
+#: reportapp/templates/manual.html
+msgid ""
+"On the handled tab all already handled matches are displayed. It's possible "
+"to revert a match marked as handled, in case of a mistake."
+msgstr ""
+"İşlenenler sekmesinde daha önce işlenmiş tüm eşleşmeler gösterilir. Bir hata durumunda bir eşleşmenin işlenmesi geri alınabilir."
+
+#: reportapp/templates/manual.html
+msgid "Figure 24: Handled - Report module"
+msgstr "Şekil 24: İşlenenler - Rapor modülü"
+
+#: reportapp/templates/manual.html
+msgid "On my overview, the amount of unhandled matches per week is displayed."
+msgstr ""
+"Genel bakışım sayfasında haftalık işlenmemiş eşleşme sayısı gösterilir."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The large number under each week indicates unhandled matches in total. The "
+"red number indicates the amount of matches found in that week, and the green "
+"indicates how many have been handled."
+msgstr ""
+"Her haftanın altındaki büyük sayı toplam işlenmemiş eşleşme sayısını gösterir. Kırmızı sayı o hafta bulunan eşleşme sayısını, yeşil sayı ise kaç tanesinin işlendiğini gösterir."
+
+#: reportapp/templates/manual.html
+msgid "The graph showcases the development of matches during the past year."
+msgstr "Grafik, geçen yıl boyunca eşleşmelerin gelişimini gösterir."
+
+#: reportapp/templates/manual.html
+msgid "Figure 25: My overview - Report module"
+msgstr "Şekil 25: Genel bakışım - Rapor modülü"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Note that, matches will be assigned to you over the course of a scan so keep "
+"an eye out for new matches to be handled."
+msgstr ""
+"Bir tarama sırasında size eşleşmeler atanacağını unutmayın; bu nedenle işlenmesi gereken yeni eşleşmeleri takip edin."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The leader overview serves as a way for managers in OSdatascanner to gain an "
+"overview of the organizational units they manage. Here you can see a list of "
+"the users from each organizational unit and how many unhandled results are "
+"related to each user, as well as the calculated \"status\" of the user. Each "
+"table row, corresponding to a user, can be expanded to show that user's \"my "
+"overview\" page."
+msgstr ""
+"Yönetici genel bakışı, OSdatascanner'daki yöneticilerin yönettikleri organizasyon birimlerine genel bir bakış elde etmelerini sağlar. Burada her organizasyon biriminin kullanıcılarının listesini, her kullanıcıyla ilgili kaç işlenmemiş sonuç olduğunu ve kullanıcının hesaplanan \"durumunu\" görebilirsiniz. Bir kullanıcıya karşılık gelen her tablo satırı, o kullanıcının \"Genel bakışım\" sayfasını göstermek için genişletilebilir."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The \"status\" of a user is calculated from the way they have been handling "
+"results in the past 3 weeks. The intention is to indicate if a user is "
+"taking a fair amount of action or no action at all."
+msgstr ""
+"Bir kullanıcının \"durumu\", son 3 haftada sonuçları nasıl işlediğine göre hesaplanır. Amaç, kullanıcının yeterince işlem yapıp yapmadığını veya hiç işlem yapmadığını göstermektir."
+
+#: reportapp/templates/manual.html
+msgid ""
+"A user can have one of three different statuses: \"Finished\", \"Accepted\", "
+"or \"Not accepted\"."
+msgstr ""
+"Bir kullanıcı üç durumdan birine sahip olabilir: \"Tamamlandı\", \"Kabul edildi\" veya \"Kabul edilmedi\"."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The \"Finished\" status indicates that the user has no unhandled results."
+msgstr ""
+"\"Tamamlandı\" durumu, kullanıcının işlenmemiş sonucu olmadığını gösterir."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"The \"Accepted\" status indicates that the user has handled at least 75%% of "
+"the results they have received in OSdatascanner during the last 3 weeks. The "
+"total amount of unhandled results is not considered, as long as the user "
+"have any unhandled results."
+msgstr ""
+"\"Kabul edildi\" durumu, kullanıcının son 3 haftada OSdatascanner'da aldığı sonuçların en az %%75'ini işlediğini gösterir. Kullanıcının işlenmemiş sonucu olduğu sürece toplam işlenmemiş sonuç sayısı dikkate alınmaz."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"The \"Not accepted\" status indicates that the user has handled less than "
+"75%% of the results they received during the last 3 weeks."
+msgstr ""
+"\"Kabul edilmedi\" durumu, kullanıcının son 3 haftada aldığı sonuçların %%75'inden azını işlediğini gösterir."
+
+#: reportapp/templates/manual.html
+msgid "Sending Notifications"
+msgstr "Hatırlatma gönderme"
+
+#: reportapp/templates/manual.html
+msgid ""
+"It is possible to easily send notifications to users in your organizational "
+"units through the UI. Simply press the \"Send notification\"-button on the "
+"user's table row, and your preferred email client will open with the "
+"recipient's address pre-populated."
+msgstr ""
+"Arayüz üzerinden organizasyon birimlerinizdeki kullanıcılara kolayca hatırlatma gönderebilirsiniz. Kullanıcının tablo satırındaki \"Hatırlatma gönder\" düğmesine basmanız yeterlidir; tercih ettiğiniz e-posta istemcisi alıcının adresi önceden doldurulmuş olarak açılır."
+
+#: reportapp/templates/manual.html
+msgid ""
+"It is generally recommended to send personalized notifications in this way, "
+"as users already receive automated notifications about their results in "
+"OSdatascanner."
+msgstr ""
+"Kullanıcılar OSdatascanner'daki sonuçları hakkında zaten otomatik bildirimler aldığından, kişiselleştirilmiş hatırlatmaları bu şekilde göndermeniz genellikle önerilir."
+
+#: reportapp/templates/manual.html
+msgid "Retention policy"
+msgstr "Saklama politikası"
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"Your organization has a retention policy of %(retention_days)s days. This "
+"means that users are allowed to keep potential results for up to "
+"%(retention_days)s days, before they must be handled in an appropriate way."
+msgstr ""
+"Kuruluşunuzun saklama politikası %(retention_days)s gündür. Bu, kullanıcıların olası sonuçları uygun şekilde işlemeden önce %(retention_days)s güne kadar saklayabileceği anlamına gelir."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For this reason, you can see the number of unhandled \"old\" results related "
+"to each user in the leader overview. The number of old results indicate how "
+"many unhandled results related to each user are no longer covered by the "
+"retention policy."
+msgstr ""
+"Bu nedenle yönetici genel bakışında her kullanıcının işlenmemiş \"eski\" sonuç sayısını görebilirsiniz. Bu sayı, kullanıcının işlenmemiş sonuçlarından kaçının artık saklama politikası kapsamında olmadığını gösterir."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"With OSdatascanner, it is possible to mark mails containing matches with a "
+"match-category in Outlook. To enable this feature, access your <a "
+"href=\"%(my-account)s\">profile page</a> and check the box called Categorize "
+"emails. Now when a scan is run, mails containing matchs will automatically "
+"be marked with a match category"
+msgstr ""
+"OSdatascanner ile eşleşme içeren e-postalar Outlook'ta bir eşleşme kategorisiyle işaretlenebilir. Bu özelliği etkinleştirmek için <a href=\"%(my-account)s\">profil sayfanızı</a> açın ve E-postaları kategorilere ayır kutusunu işaretleyin. Bundan sonra bir tarama çalıştırıldığında eşleşme içeren e-postalar otomatik olarak bir eşleşme kategorisiyle işaretlenir"
+
+#: reportapp/templates/manual.html
+msgid ""
+"When the feature has been enabled, mark mails with already found matches by "
+"clicking the button called Categorize."
+msgstr ""
+"Özellik etkinleştirildiğinde, zaten bulunmuş eşleşmeleri içeren e-postaları Kategorilere ayır düğmesine tıklayarak işaretleyin."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Enabling this feature also adds a False positive category to Outlook. Mails "
+"marked with this category will no longer be seen as a match by OSdatascanner."
+msgstr ""
+"Bu özelliğin etkinleştirilmesi Outlook'a bir Yanlış pozitif kategorisi de ekler. Bu kategoriyle işaretlenen e-postalar OSdatascanner tarafından artık eşleşme olarak görülmez."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Pressing the \"delete\" button on a OneDrive result will move the given file "
+"to your recycling bin and mark the result as \"Deleted\" in OSdatascanner. "
+"Mass deletion is possible by first filtering by source type."
+msgstr ""
+"Bir OneDrive sonucunda \"sil\" düğmesine basmak ilgili dosyayı geri dönüşüm kutunuza taşır ve sonucu OSdatascanner'da \"Silindi\" olarak işaretler. Önce kaynak türüne göre filtreleyerek toplu silme yapılabilir."
+
+#: reportapp/templates/manual.html
+msgid "Disclaimer:"
+msgstr "Uyarı:"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Be aware that OSdatascanner does not back up your files or hold any "
+"responsibility in regard to potential loss of data. OSdatascanner cannot "
+"reverse your deletion."
+msgstr ""
+"OSdatascanner'ın dosyalarınızı yedeklemediğini ve olası veri kaybından sorumlu olmadığını unutmayın. OSdatascanner silme işleminizi geri alamaz."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Here you can find answers to questions frequently asked by other users of "
+"OSdatascanner."
+msgstr ""
+"Burada OSdatascanner'ın diğer kullanıcılarının sık sorduğu soruların yanıtlarını bulabilirsiniz."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For security reasons, OSdatascanner cannot interact with your files or "
+"emails in any way. For this reason, you must manually delete or handle the "
+"matched file. Pressing the 'handle'-button in OSdatascanner only removes the "
+"match from the overview."
+msgstr ""
+"Güvenlik nedeniyle OSdatascanner dosyalarınız veya e-postalarınızla hiçbir şekilde etkileşime giremez. Bu nedenle eşleşen dosyayı elle silmeniz veya işlemeniz gerekir. OSdatascanner'daki \"işle\" düğmesi yalnızca eşleşmeyi genel bakıştan kaldırır."
+
+#: reportapp/templates/manual.html
+msgid ""
+"You can manually access the file or email by pressing the 'copy'- or 'open'-"
+"buttons below the name of the match."
+msgstr ""
+"Eşleşmenin adının altındaki \"kopyala\" veya \"aç\" düğmelerine basarak dosyaya veya e-postaya elle erişebilirsiniz."
+
+#: reportapp/templates/manual.html
+msgid ""
+"OSdatascanner is not located on your computer, but on an external server. "
+"You are accessing that server through your browser."
+msgstr ""
+"OSdatascanner bilgisayarınızda değil, harici bir sunucuda bulunur. Bu sunucuya tarayıcınız üzerinden erişirsiniz."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For security reasons, modern browsers are not allowed to open a file on your "
+"computer. This also prevents OSdatascanner from doing the same."
+msgstr ""
+"Güvenlik nedeniyle modern tarayıcıların bilgisayarınızdaki bir dosyayı açmasına izin verilmez. Bu, OSdatascanner'ın da aynısını yapmasını engeller."
+
+#: reportapp/templates/manual.html
+msgid ""
+"To find the file, which a match has been found in, click the 'Copy Folder' "
+"button on the match, then open your pathfinder on your computer, and paste "
+"in the content of your clipboard."
+msgstr ""
+"Eşleşmenin bulunduğu dosyayı bulmak için eşleşmedeki \"Klasörü kopyala\" düğmesine tıklayın, ardından bilgisayarınızda dosya gezginini açın ve panonuzun içeriğini yapıştırın."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"To categorize emails in your Outlook client, you must toggle the setting "
+"\"Categorize emails\" on your <a href=\"%(my-account)s\">profile page</a>. "
+"See more information in <a href=\"#categorize\">the manual</a>."
+msgstr ""
+"Outlook istemcinizdeki e-postaları kategorilere ayırmak için <a href=\"%(my-account)s\">profil sayfanızdaki</a> \"E-postaları kategorilere ayır\" ayarını açmanız gerekir. Daha fazla bilgiyi <a href=\"#categorize\">kılavuzda</a> bulabilirsiniz."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"If the setting is already on, future matches will categorize the "
+"corresponding email in your Outlook client. To categorize the previously "
+"matched emails, you must use the \"Categorize\" function on your <a "
+"href=\"%(my-account)s\">profile page</a>."
+msgstr ""
+"Ayar zaten açıksa gelecekteki eşleşmeler Outlook istemcinizdeki ilgili e-postayı kategorilere ayırır. Daha önce eşleşen e-postaları kategorilere ayırmak için <a href=\"%(my-account)s\">profil sayfanızdaki</a> \"Kategorilere ayır\" işlevini kullanmanız gerekir."
+
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "distribute results"
+msgstr "sonuçları serbest bırak"
+
+#: reportapp/templates/report_content--undistributed.html
+#: reportapp/templates/report_content--undistributed_sbsys.html
+msgid "Close the window without releasing results."
+msgstr "Sonuçları serbest bırakmadan pencereyi kapat."
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Scannerjobs"
+msgstr "Tarama işleri"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+#: reportapp/templates/user.html
+msgid "Name"
+msgstr "Ad"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Source"
+msgstr "Kaynak"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "All results"
+msgstr "Tüm sonuçlar"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Handled results"
+msgstr "İşlenen sonuçlar"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+#: reportapp/templates/user_statistics_template.html
+msgid "Unhandled results"
+msgstr "İşlenmemiş sonuçlar"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Do you really want to delete all reports from this scanner?"
+msgstr "Bu tarayıcıdaki tüm sonuçları gerçekten silmek istiyor musunuz?"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "The action cannot be reversed"
+msgstr "İşlem geri alınamaz"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Delete reports from scanner job"
+msgstr "Tarama işinin sonuçlarını sil"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "No scanner jobs found."
+msgstr "Tarama işi bulunamadı."
+
+#: reportapp/templates/user.html
+msgid "Account"
+msgstr "Hesap"
+
+#: reportapp/templates/user.html
+msgid "Account information"
+msgstr "Hesap bilgileri"
+
+#: reportapp/templates/user.html
+msgid "E-mail"
+msgstr "E-posta"
+
+#: reportapp/templates/user.html
+msgid "Manager"
+msgstr "Yönetici"
+
+#: reportapp/templates/user.html
+msgid "Manager for employees"
+msgstr "Çalışanların yöneticisi"
+
+#: reportapp/templates/user.html
+msgid "Manager for units"
+msgstr "Birimlerin yöneticisi"
+
+#: reportapp/templates/user.html
+msgid "DPO for"
+msgstr "Şunun DPO'su:"
+
+#: reportapp/templates/user.html
+msgid "Contact Person"
+msgstr "İletişim kişisi"
+
+#: reportapp/templates/user.html
+msgid ""
+"By checking this box, users will be presented with your email address for "
+"DPO-related questions."
+msgstr ""
+"Bu kutuyu işaretlerseniz kullanıcılara DPO ile ilgili sorular için e-posta adresiniz gösterilir."
+
+#: reportapp/templates/user.html
+msgid "User Rights"
+msgstr "Kullanıcı hakları"
+
+#: reportapp/templates/user.html
+msgid "Active"
+msgstr "Etkin"
+
+#: reportapp/templates/user.html
+msgid "Yes"
+msgstr "Evet"
+
+#: reportapp/templates/user.html
+msgid "Staff"
+msgstr "Personel durumu"
+
+#: reportapp/templates/user.html
+msgid "Superuser"
+msgstr "Süper kullanıcı"
+
+#: reportapp/templates/user.html
+msgid "Aliases"
+msgstr "Takma adlar"
+
+#: reportapp/templates/user.html
+msgid "Permissions"
+msgstr "İzinler"
+
+#: reportapp/templates/user.html
+msgid "Login Information"
+msgstr "Oturum açma bilgileri"
+
+#: reportapp/templates/user.html
+msgid "Change"
+msgstr "Değiştir"
+
+#: reportapp/templates/user.html
+msgid "User since"
+msgstr "Kullanıcı olma tarihi"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Statistics for"
+msgstr "Şunun için istatistikler:"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Number of matches per week"
+msgstr "Haftalık eşleşme sayısı"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Week"
+msgstr "Hafta"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Unhandled matches at the end of week"
+msgstr "Hafta sonunda işlenmemiş eşleşmeler"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "New matches during week"
+msgstr "Hafta içindeki yeni eşleşmeler"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Matches handled during week"
+msgstr "Hafta içinde işlenen eşleşmeler"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Number of unhandled results per scanner job"
+msgstr "Tarama işi başına işlenmemiş sonuç sayısı"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Delete results from"
+msgstr "Şuradan sonuçları sil:"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "You are about to delete all results from the scannerjob"
+msgstr "Şu tarama işinin tüm sonuçlarını silmek üzeresiniz:"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "associated with the user"
+msgstr "kullanıcıyla ilişkili"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Are you sure? This action cannot be reversed."
+msgstr "Emin misiniz? Bu işlem geri alınamaz."
+
+#: reportapp/templates/user_statistics_template.html
+msgid "There are no unhandled results to show"
+msgstr "Gösterilecek işlenmemiş sonuç yok"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Accumulated matches over the past 52 weeks"
+msgstr "Son 52 haftada birikmiş eşleşmeler"
+
+#: reportapp/templates/user_statistics_template.html
+msgid ""
+"Chart of the change in the amount of the user's unhandled matches over the "
+"past year on a weekly basis."
+msgstr ""
+"Kullanıcının işlenmemiş eşleşme sayısının geçen yıl boyunca haftalık değişiminin grafiği."
+
+#: reportapp/templates/user_statistics_template.html
+msgid "False positive percentage:"
+msgstr "Yanlış pozitif yüzdesi:"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "No rule"
+msgstr "Kural yok"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "File"
+msgstr "Dosya"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 File"
+msgstr "Microsoft 365 dosyası"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "MS Teams file"
+msgstr "MS Teams dosyası"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Exchange Mail"
+msgstr "Exchange e-postası"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Exchange Calendar"
+msgstr "Exchange takvimi"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Gmail"
+msgstr "Gmail"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 Mail"
+msgstr "Microsoft 365 e-postası"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Web"
+msgstr "Web"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 Calendar"
+msgstr "Microsoft 365 takvimi"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "MS SharePoint List"
+msgstr "MS SharePoint listesi"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "SBSYS"
+msgstr "SBSYS"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Unrecognized scan type"
+msgstr "Tanınmayan tarama türü"
+
+#: reportapp/utils.py
+msgid "%0D%0A%0D%0A--- Do not alter text below this line! ---%0D%0A"
+msgstr "%0D%0A%0D%0A--- Bu satırın altındaki metni değiştirmeyin! ---%0D%0A"
+
+#: reportapp/utils.py
+msgid ""
+"It appears that the one-time authentication token issued by your "
+"organisation's identity provider has already been used. Please start the log-"
+"in process again."
+msgstr ""
+"Kuruluşunuzun kimlik sağlayıcısı tarafından verilen tek kullanımlık kimlik doğrulama belirteci zaten kullanılmış görünüyor. Lütfen oturum açma işlemini yeniden başlatın."
+
+#: reportapp/utils.py
+msgid ""
+"Your organisation's identity provider did not send a username for your "
+"account to OSdatascanner."
+msgstr ""
+"Kuruluşunuzun kimlik sağlayıcısı hesabınız için OSdatascanner'a bir kullanıcı adı göndermedi."
+
+#: reportapp/utils.py
+msgid ""
+"Several accounts match the username sent by your organisation's identity "
+"provider."
+msgstr ""
+"Kuruluşunuzun kimlik sağlayıcısının gönderdiği kullanıcı adıyla birden fazla hesap eşleşiyor."
+
+#: reportapp/utils.py
+msgid ""
+"No account could be found that matched the username sent by your "
+"organisation's identity provider."
+msgstr ""
+"Kuruluşunuzun kimlik sağlayıcısının gönderdiği kullanıcı adıyla eşleşen hesap bulunamadı."
+
+#: reportapp/views/delete_views.py
+#, python-brace-format
+msgid "Failed to delete {pn}: {e}"
+msgstr "{pn} silinemedi: {e}"
+
+#: reportapp/views/report_views.py
+msgid "The page does not exist"
+msgstr "Sayfa mevcut değil"
+
+#: reportapp/views/report_views.py
+msgid "No action required:"
+msgstr "İşlem gerekmiyor:"
+
+#: reportapp/views/report_views.py
+msgid ""
+"A temporary error occurred during the latest check of this result. "
+"OSdatascanner will automatically check this result again as part of the next "
+"scan."
+msgstr ""
+"Bu sonucun son kontrolü sırasında geçici bir hata oluştu. OSdatascanner bu sonucu bir sonraki taramada otomatik olarak yeniden kontrol edecek."
+
+#: reportapp/views/report_views.py
+msgid "You do not have permission to release results."
+msgstr "Sonuçları serbest bırakma izniniz yok."
+
+#: reportapp/views/report_views.py
+#, python-format
+msgid "%(count)d result has been released."
+msgid_plural "%(count)d results have been released."
+msgstr[0] "%(count)d sonuç serbest bırakıldı."
+msgstr[1] "%(count)d sonuç serbest bırakıldı."
+
+#: reportapp/views/report_views.py
+msgid ""
+"0 results have been released. They may already have been released or deleted."
+msgstr ""
+"0 sonuç serbest bırakıldı. Sonuçlar zaten serbest bırakılmış veya silinmiş olabilir."
+
+#: reportapp/views/report_views.py
+msgid ""
+"The result could not be passed on, as its scanner job has no remediator."
+msgstr "Tarama işinin düzeltme sorumlusu olmadığı için sonuç iletilemedi."
+
+#: reportapp/views/report_views.py
+msgid "The result has been passed on to a remediator."
+msgstr "Sonuç bir düzeltme sorumlusuna iletildi."
+
+#: reportapp/views/report_views.py
+msgid "The result could not be returned, as its owner was not found."
+msgstr "Sahibi bulunamadığı için sonuç iade edilemedi."
+
+#: reportapp/views/report_views.py
+msgid "The result has been returned to its owner."
+msgstr "Sonuç sahibine iade edildi."
+
+#: reportapp/views/sbsys_report_views.py
+msgid ""
+"The SBSYS tab is enabled for your organization, but you do not have the "
+"required permission to view it."
+msgstr ""
+"SBSYS sekmesi kuruluşunuz için etkin, ancak bu sekmeyi görüntülemek için gerekli izne sahip değilsiniz."
+
+#: reportapp/views/sbsys_report_views.py
+msgid "The SBSYS tab is not enabled for your organization."
+msgstr "SBSYS sekmesi kuruluşunuz için etkin değil."
+
+#: reportapp/views/sbsys_report_views.py
+msgid ""
+"Unexpected error: The system is unable to verify your SBSYS tab access at "
+"this time."
+msgstr ""
+"Beklenmeyen hata: Sistem şu anda SBSYS sekmesine erişiminizi doğrulayamıyor."
+
+#: reportapp/views/statistics/leader.py
+msgid "First name"
+msgstr "Ad"
+
+#: reportapp/views/statistics/leader.py
+msgid "Last name"
+msgstr "Soyad"
+
+#: reportapp/views/statistics/leader.py
+msgid "Matches"
+msgstr "Eşleşmeler"
+
+#: reportapp/views/statistics/leader.py
+msgid "Withheld matches"
+msgstr "Bekletilen eşleşmeler"
+
+#: reportapp/views/statistics/leader.py
+#, python-format
+msgid "Results older than %(days)s days"
+msgstr "%(days)s günden eski sonuçlar"
+
+#: reportapp/views/statistics/user.py
+#, python-format
+msgid ""
+"You have deleted all results from %(scannerjob)s associated with %(account)s."
+msgstr ""
+"%(scannerjob)s içindeki %(account)s ile ilişkili tüm sonuçları sildiniz."
+
+#: reportapp/views/statistics/utils.py
+msgid "Jan"
+msgstr "Oca"
+
+#: reportapp/views/statistics/utils.py
+msgid "Feb"
+msgstr "Şub"
+
+#: reportapp/views/statistics/utils.py
+msgid "Mar"
+msgstr "Mar"
+
+#: reportapp/views/statistics/utils.py
+msgid "Apr"
+msgstr "Nis"
+
+#: reportapp/views/statistics/utils.py
+msgid "May"
+msgstr "Mayıs"
+
+#: reportapp/views/statistics/utils.py
+msgid "Jun"
+msgstr "Haz"
+
+#: reportapp/views/statistics/utils.py
+msgid "Jul"
+msgstr "Tem"
+
+#: reportapp/views/statistics/utils.py
+msgid "Aug"
+msgstr "Ağu"
+
+#: reportapp/views/statistics/utils.py
+msgid "Sep"
+msgstr "Eyl"
+
+#: reportapp/views/statistics/utils.py
+msgid "Oct"
+msgstr "Eki"
+
+#: reportapp/views/statistics/utils.py
+msgid "Nov"
+msgstr "Kas"
+
+#: reportapp/views/statistics/utils.py
+msgid "Dec"
+msgstr "Ara"
+
+#: reportapp/views/statistics/utils.py
+msgid "handled"
+msgstr "işlendi"
+
+#: reportapp/views/statistics/utils.py
+msgid "unhandled"
+msgstr "işlenmedi"
+
+#: reportapp/views/statistics/utils.py
+msgid "other source"
+msgstr "Diğer kaynak"
+
+#: reportapp/views/statistics/utils.py
+msgid "web scan"
+msgstr "web taraması"
+
+#: reportapp/views/statistics/utils.py
+msgid "file scan"
+msgstr "dosya taraması"
+
+#: reportapp/views/statistics/utils.py
+msgid "mail scan"
+msgstr "E-posta taraması"
+
+#: reportapp/views/statistics/utils.py
+msgid "Teams scan"
+msgstr "Teams taraması"
+
+#: reportapp/views/statistics/utils.py
+msgid "SBSYS scan"
+msgstr "SBSYS taraması"
+
+#: reportapp/views/statistics/utils.py
+msgid "calendar scan"
+msgstr "Takvim taraması"
+
+#: reportapp/views/statistics/utils.py
+msgid "The user does not have an account."
+msgstr "Kullanıcının hesabı yok."
+
+#: reportapp/views/statistics/utils.py
+#, python-brace-format
+msgid "An organizational unit with the UUID '{0}' was not found."
+msgstr "'{0}' UUID'sine sahip organizasyon birimi bulunamadı."
+
+#: reportapp/views/statistics/utils.py
+msgid "Handled/Unhandled"
+msgstr "İşlendi/İşlenmedi"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Handled/Unhandled"
+msgstr "İşlendi/İşlenmedi durumuna göre eşleşmeler"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Source Type"
+msgstr "Kaynak türüne göre eşleşmeler"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Resolution Status"
+msgstr "İşlem durumuna göre eşleşmeler"
+
+#: reportapp/views/statistics/utils.py
+msgid "Month"
+msgstr "Ay"
+
+#: reportapp/views/statistics/utils.py
+msgid "Unhandled Matches by Month"
+msgstr "Aylık işlenmemiş eşleşmeler"
+
+#: reportapp/views/statistics/utils.py
+msgid "New Matches by Month"
+msgstr "Aylık yeni eşleşmeler"
+
+#: reportapp/views/user_views.py
+msgid "match category colour"
+msgstr "eşleşme kategori rengi"
+
+#: reportapp/views/user_views.py
+msgid "false positive category colour"
+msgstr "yanlış pozitif kategori rengi"
+
+#: reportapp/views/user_views.py
+msgid ""
+"Your organization has configured this setting for you, disallowing change."
+msgstr ""
+"Kuruluşunuz bu ayarı sizin için yapılandırmıştır ve değiştirilmesine izin vermez."
+
+#: reportapp/views/user_views.py
+msgid "Failed to update your Outlook category settings."
+msgstr "Outlook kategori ayarlarınız güncellenemedi."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "%(count)d result could not be deleted: %(reason)s"
+msgid_plural "%(count)d results could not be deleted: %(reason)s"
+msgstr[0] "%(count)d sonuç silinemedi: %(reason)s"
+msgstr[1] "%(count)d sonuç silinemedi: %(reason)s"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "%(count)d result could not be deleted"
+msgid_plural "%(count)d results could not be deleted"
+msgstr[0] "%(count)d sonuç silinemedi"
+msgstr[1] "%(count)d sonuç silinemedi"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid ""
+"Status was changed to \"unhandled\" and the result has been moved to the "
+"\"Results\" tab."
+msgid_plural ""
+"%(count)d results had their status changed to \"unhandled\" and have been "
+"moved to the \"Results\" tab."
+msgstr[0] ""
+"Durum \"işlenmedi\" olarak değiştirildi ve sonuç \"Sonuçlar\" sekmesine taşındı."
+msgstr[1] ""
+"%(count)d sonucun durumu \"işlenmedi\" olarak değiştirildi ve sonuçlar \"Sonuçlar\" sekmesine taşındı."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "Status was changed to \"unhandled\""
+msgid_plural "%(count)d results had their status changed to \"unhandled\""
+msgstr[0] "Durum \"işlenmedi\" olarak değiştirildi"
+msgstr[1] "%(count)d sonucun durumu \"işlenmedi\" olarak değiştirildi"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "Status was changed to \"%(label)s\""
+msgid_plural "%(count)d results had their status changed to \"%(label)s\""
+msgstr[0] "Durum \"%(label)s\" olarak değiştirildi"
+msgstr[1] "%(count)d sonucun durumu \"%(label)s\" olarak değiştirildi"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid ""
+"The result was marked as \"%(label)s\" and has been moved to the \"Handled\" "
+"tab."
+msgid_plural ""
+"%(count)d results were marked as \"%(label)s\" and have been moved to the "
+"\"Handled\" tab."
+msgstr[0] ""
+"Sonuç \"%(label)s\" olarak işaretlendi ve \"İşlenenler\" sekmesine taşındı."
+msgstr[1] ""
+"%(count)d sonuç \"%(label)s\" olarak işaretlendi ve \"İşlenenler\" sekmesine taşındı."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "The result was marked as \"%(label)s\""
+msgid_plural "%(count)d results were marked as \"%(label)s\""
+msgstr[0] "Sonuç \"%(label)s\" olarak işaretlendi"
+msgstr[1] "%(count)d sonuç \"%(label)s\" olarak işaretlendi"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Too many credentials available"
+msgstr "Çok fazla yetki mevcut"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "No credentials available"
+msgstr "Kullanılabilir yetki yok"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/msgraph_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Function not enabled"
+msgstr "İşlev etkin değil"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Your organization is missing a valid MSGraph grant."
+msgstr "Kuruluşunuzun geçerli bir MSGraph yetkisi yok."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid ""
+"Unexpected error: More than one MSGraph grant was found for your "
+"organization."
+msgstr ""
+"Beklenmeyen hata: Kuruluşunuz için birden fazla MSGraph yetkisi bulundu."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Your organization does not allow this operation."
+msgstr "Kuruluşunuz bu işleme izin vermiyor."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete email! Code: {status_code}"
+msgstr "E-posta silinemedi! Kod: {status_code}"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Couldn't find a calendar event to delete!"
+msgstr "Silinecek takvim etkinliği bulunamadı!"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete calendar event! Code: {status_code}"
+msgstr "Takvim etkinliği silinemedi! Kod: {status_code}"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "You currently have no Outlook reports. Can't create categories!"
+msgstr "Şu anda Outlook sonucunuz yok. Kategori oluşturulamıyor!"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete file! Code: {status_code}"
+msgstr "Dosya silinemedi! Kod: {status_code}"
+
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Target file is not on a Windows network drive"
+msgstr "Hedef dosya bir Windows ağ sürücüsünde değil"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Theme"
+msgstr "Tema"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Automatic"
+msgstr "Otomatik"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Light"
+msgstr "Açık"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Dark"
+msgstr "Koyu"
+
+#: T34
+msgctxt "menu group"
+msgid "Results"
+msgstr "Sonuçlar"
+
+#: T34
+msgctxt "menu group"
+msgid "Overview"
+msgstr "Genel bakış"
+
+#: T34
+msgctxt "menu group"
+msgid "Help"
+msgstr "Yardım"
+
+#: T34
+msgid "Guide"
+msgstr "Kılavuz"
+
+#: T34
+msgid "New in the last 7 days"
+msgstr "Son 7 gündeki yeniler"
+
+#: T34
+msgid "Oldest result"
+msgstr "En eski sonuç"
+
+#: T34
+#, python-format
+msgid "found %(date)s"
+msgstr "%(date)s tarihinde bulundu"
+
+#: T34
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s gün"
+msgstr[1] "%(days)s gün"

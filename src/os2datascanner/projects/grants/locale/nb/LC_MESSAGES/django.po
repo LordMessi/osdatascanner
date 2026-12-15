@@ -1,0 +1,132 @@
+# Norwegian Bokmål translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Norwegian Bokmål\n"
+"Language: nb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: admin.py
+msgid "(unchanged)"
+msgstr "(uendret)"
+
+#: admin.py
+msgid "Invalid file format"
+msgstr "Ugyldig filformat"
+
+#: admin.py
+msgid "This field is required."
+msgstr "Dette feltet er påkrevd."
+
+#: admin.py
+msgid "Username"
+msgstr "Brukernavn"
+
+#: admin.py
+msgid "Password"
+msgstr "Passord"
+
+#: admin.py models/smbgrant.py
+msgid "Domain"
+msgstr "Domene"
+
+#: apps.py
+msgid "grants"
+msgstr "tilganger"
+
+#: models/googleapigrant.py
+msgid "Service account json"
+msgstr "JSON for tjenestekontoen"
+
+#: models/googleapigrant.py
+msgid "Google Api Grant"
+msgstr "Google API-tilgang"
+
+#: models/googleapigrant.py
+msgid "(no service account)"
+msgstr "(ingen tjenestekonto)"
+
+#: models/googleapigrant.py
+msgid "A grant using this service account already exists."
+msgstr "Det finnes allerede en tilgang som bruker denne tjenestekontoen."
+
+#: models/googleapigrant.py
+msgid "Service account is required"
+msgstr "En tjenestekonto er påkrevd"
+
+#: models/googleapigrant.py
+msgid "Invalid service account"
+msgstr "Ugyldig tjenestekonto"
+
+#: models/googleapigrant.py
+msgid "Service account must be in JSON format"
+msgstr "Tjenestekontoen må være i JSON-format"
+
+#: models/grant.py
+msgid "UUID"
+msgstr "UUID"
+
+#: models/grant.py
+msgid "Organization"
+msgstr "Organisasjon"
+
+#: models/grant.py
+msgid "last updated"
+msgstr "sist oppdatert"
+
+#: models/grant.py
+msgid "Not known"
+msgstr "Ukjent"
+
+#: models/grant.py
+msgid "username"
+msgstr "brukernavn"
+
+#: models/grant.py
+msgid "password (encrypted)"
+msgstr "passord (kryptert)"
+
+#: models/grant.py
+msgid "A grant using this username already exists."
+msgstr "Det finnes allerede en tilgang med dette brukernavnet."
+
+#: models/graphgrant.py
+msgid "app ID"
+msgstr "app-ID"
+
+#: models/graphgrant.py
+msgid "tenant ID"
+msgstr "tenant-ID"
+
+#: models/graphgrant.py
+msgid "expiry date"
+msgstr "utløpsdato"
+
+#: models/graphgrant.py
+msgid "client secret"
+msgstr "klienthemmelighet"
+
+#: models/graphgrant.py
+msgid "contacts"
+msgstr "kontakter"
+
+#: models/graphgrant.py
+msgid "last email date"
+msgstr "dato for siste e-post"
+
+#: models/graphgrant.py
+msgid "A grant for this tenant already exists."
+msgstr "Det finnes allerede en tilgang for denne tenanten."
+
+#: models/smbgrant.py
+msgid "A grant using this username and domain already exists."
+msgstr "Det finnes allerede en tilgang med dette brukernavnet og domenet."
