@@ -1,0 +1,176 @@
+{% extends 'organizations/base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}
+  {% trans "groups and roles from Entra"|capfirst %}
+{% endblock %}
+
+{% block content %}
+  <div class="content-header">
+    {% include "import_services/fields/breadcrumb.html" %}
+    <div class="aside">
+      <h1 class="page-title">{% trans "groups and roles from Entra"|capfirst %}</h1>
+      <a class="button button--outline-button"
+         href="{% url 'msgraph-preview' config.pk %}">{% trans "preview the next import"|capfirst %}</a>
+    </div>
+  </div>
+
+  <section class="data-form">
+    <div class="aside">
+      <h3>{% trans "import settings"|capfirst %}</h3>
+      <a class="button button--outline-button"
+         href="{% url 'msgraph-scope-settings' config.pk %}">{% trans "edit settings"|capfirst %}</a>
+    </div>
+    <dl class="msgraph-summary">
+      <dt>{% trans "imports"|capfirst %}</dt>
+      <dd>
+        {{ config.get_scope_mode_display|capfirst }}
+      </dd>
+      <dt>{% trans "universal DPOs"|capfirst %}</dt>
+      <dd>
+        {% if config.universal_dpo_group_id %}
+          {{ config.universal_dpo_group_name|default:config.universal_dpo_group_id }}
+        {% else %}
+          {% trans "No group: given by hand" %}
+        {% endif %}
+      </dd>
+      <dt>{% trans "notifications"|capfirst %}</dt>
+      <dd>
+        {{ config.notification_emails|join:", "|default:"—" }}
+      </dd>
+      <dt>{% trans "safety guard"|capfirst %}</dt>
+      <dd>
+        {% if config.removal_guard_max_accounts %}
+          {% blocktrans with percent=config.removal_guard_percent min=config.removal_guard_min_accounts max=config.removal_guard_max_accounts %}Stops if more than {{ percent }} percent and at least {{ min }} accounts, or more than {{ max }} accounts, would be removed.{% endblocktrans %}
+        {% else %}
+          {% blocktrans with percent=config.removal_guard_percent min=config.removal_guard_min_accounts %}Stops if more than {{ percent }} percent and at least {{ min }} accounts would be removed.{% endblocktrans %}
+        {% endif %}
+        {% if config.allow_large_removal_once %}
+          <strong>{% trans "The next import may remove many accounts." %}</strong>
+        {% endif %}
+      </dd>
+    </dl>
+  </section>
+
+
+  <section class="section">
+    <div class="section__header">
+      <div class="aside">
+        <h2 class="page-title">{% trans "groups"|capfirst %}</h2>
+        <a class="button button--cta-button button--icon-text-button"
+           href="{% url 'msgraph-scope-add' config.pk 'group' %}">
+          <svg class="icon button__plus-icon">
+            <use xlink:href="{% static 'svg/symbol-defs.svg' %}#icon-plus"></use>
+          </svg>
+          <span>{% trans "add a group"|capfirst %}</span>
+        </a>
+      </div>
+      {% if not selected %}
+        <p class="description">
+          {% trans "All groups are imported now; the groups and rules below are used once you choose selected groups." %}
+        </p>
+      {% endif %}
+    </div>
+    <div class="section__body">
+      <div class="datatablex__card-container">
+        <div class="datatablex__wrapper">
+          <table class="datatablex">
+            <thead>
+              <tr class="datatablex__row table-topbar">
+                <th class="column">{% trans "group"|capfirst %}</th>
+                <th class="column">{% trans "people"|capfirst %}</th>
+                <th class="column">{% trans "leaders"|capfirst %}</th>
+                <th class="column">{% trans "DPOs" %}</th>
+                <th class="column column--actions">{% trans "action"|capfirst %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for entry in groups %}
+                <tr class="datatablex__row">
+                  <td class="column">
+                    <a href="{% url 'msgraph-scope-edit' config.pk entry.pk %}">{{ entry.display_name|default:entry.group_id }}</a>
+                  </td>
+                  <td class="column">{% include "import_services/msgraph_scope_people.html" %}</td>
+                  <td class="column">
+                    {% if entry.leader_group_id %}{{ entry.leader_group_name|default:entry.leader_group_id }}{% endif %}
+                    {% if entry.owners_are_managers %}
+                      {% if entry.leader_group_id %}+{% endif %}
+                      {% trans "the group's owners" %}
+                    {% endif %}
+                    {% if not entry.leader_group_id and not entry.owners_are_managers %}—{% endif %}
+                  </td>
+                  <td class="column">{{ entry.dpo_group_name|default:"—" }}</td>
+                  <td class="column column--actions">{% include "import_services/msgraph_scope_actions.html" %}</td>
+                </tr>
+              {% empty %}
+                <tr class="datatablex__row">
+                  <td class="nothing_found_row" colspan="5">{% trans "No groups have been chosen." %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__header">
+      <div class="aside">
+        <h2 class="page-title">{% trans "name rules"|capfirst %}</h2>
+        <a class="button button--cta-button button--icon-text-button"
+           href="{% url 'msgraph-scope-add' config.pk 'rule' %}">
+          <svg class="icon button__plus-icon">
+            <use xlink:href="{% static 'svg/symbol-defs.svg' %}#icon-plus"></use>
+          </svg>
+          <span>{% trans "add a name rule"|capfirst %}</span>
+        </a>
+      </div>
+      <p class="description">
+        {% trans "A rule imports every group whose name starts with the text. A group with its own entry above uses that instead; otherwise the longest matching rule wins. Rules can't give leaders or DPOs from role groups: give the group its own entry for that." %}
+      </p>
+    </div>
+    <div class="section__body">
+      <div class="datatablex__card-container">
+        <div class="datatablex__wrapper">
+          <table class="datatablex">
+            <thead>
+              <tr class="datatablex__row table-topbar">
+                <th class="column">{% trans "name starts with"|capfirst %}</th>
+                <th class="column">{% trans "group type"|capfirst %}</th>
+                <th class="column">{% trans "people"|capfirst %}</th>
+                <th class="column">{% trans "leaders"|capfirst %}</th>
+                <th class="column column--actions">{% trans "action"|capfirst %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for entry in rules %}
+                <tr class="datatablex__row">
+                  <td class="column">
+                    <a href="{% url 'msgraph-scope-edit' config.pk entry.pk %}">{{ entry.name_prefix }}</a>
+                  </td>
+                  <td class="column">{{ entry.get_group_type_display|capfirst }}</td>
+                  <td class="column">{% include "import_services/msgraph_scope_people.html" %}</td>
+                  <td class="column">
+                    {% if entry.owners_are_managers %}
+                      {% trans "the group's owners" %}
+                    {% else %}
+                      —
+                    {% endif %}
+                  </td>
+                  <td class="column column--actions">{% include "import_services/msgraph_scope_actions.html" %}</td>
+                </tr>
+              {% empty %}
+                <tr class="datatablex__row">
+                  <td class="nothing_found_row" colspan="5">{% trans "No rules have been made." %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="{% static 'js/forms/groupPicker.js' %}"></script>
+{% endblock %}

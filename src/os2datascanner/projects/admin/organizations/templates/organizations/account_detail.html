@@ -218,7 +218,35 @@
             <tr>
               <td>{% trans "Permissions" %}</td>
               <td>
-                {% include "components/containers/permission_list.html" with permissions=account.permissions.all can_remove=perms.organizations.change_permissions_account can_add=perms.organizations.change_permissions_account available_permissions=permissions %}
+                {% if permission_groups_in_use %}
+                  {# Permissions come from security groups through roles (T35): shown with where each comes from, and given only through roles #}
+                  <ul class="permission-sources">
+                    {% for row in permission_rows %}
+                      <li>
+                        <span class="list_box">{% translate row.permission.name %}</span>
+                        <span class="text-grey">
+                          {% if row.groups %}
+                            {% blocktranslate with groups=row.groups|join:", " %}from the group {{ groups }}{% endblocktranslate %}
+                            {% if row.direct %}·{% endif %}
+                          {% endif %}
+                          {% if row.direct %}
+                            {% translate "given directly" %}
+                          {% endif %}
+                        </span>
+                      </li>
+                    {% empty %}
+                      <li class="text-grey">{% translate "None" %}</li>
+                    {% endfor %}
+                  </ul>
+                  <p class="form__help-text">
+                    {% translate "This organization gets permissions from security groups. Give permissions through a role attached to a group." %}
+                    {% if perms.organizations.change_permissions_account %}
+                      <a href="{% url 'direct-permissions' account.organization.slug %}">{% translate "Permissions given directly" %}</a>
+                    {% endif %}
+                  </p>
+                {% else %}
+                  {% include "components/containers/permission_list.html" with permissions=account.permissions.all can_remove=perms.organizations.change_permissions_account can_add=perms.organizations.change_permissions_account available_permissions=permissions %}
+                {% endif %}
               </td>
             </tr>
           </tbody>

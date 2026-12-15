@@ -5,6 +5,8 @@
 
 import datetime
 import pytest
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from copy import deepcopy
 from unittest.mock import MagicMock
 from requests import HTTPError
@@ -478,6 +480,28 @@ class TestMSGraphImport:
         assert Account.objects.get(
             imported_id="93f2f74e-3811-476f-ac56-e7f0d3007fcc").is_shared is expected
 
+    def test_preferred_language(self, TEST_CORP, test_org):
+        """The user's language in Entra ID is kept for organisations that use it (T20); an
+        import from a source that doesn't read it leaves it alone."""
+        uid = "93f2f74e-3811-476f-ac56-e7f0d3007fcc"
+        corp = deepcopy(TEST_CORP)
+        for ou in corp:
+            for member in ou["members"]:
+                if member["uuid"] == uid:
+                    member["preferredLanguage"] = "en-GB"
+        msgraph_import_actions.perform_msgraph_import(corp, test_org)
+        assert Account.objects.get(imported_id=uid).preferred_language == "en-GB"
+
+        msgraph_import_actions.perform_msgraph_import(deepcopy(TEST_CORP), test_org)
+        assert Account.objects.get(imported_id=uid).preferred_language == "en-GB"
+
+        for ou in corp:
+            for member in ou["members"]:
+                if member["uuid"] == uid:
+                    member["preferredLanguage"] = ""
+        msgraph_import_actions.perform_msgraph_import(corp, test_org)
+        assert Account.objects.get(imported_id=uid).preferred_language == ""
+
 
 class TestFillUserPurposes:
 
@@ -527,3 +551,44 @@ class TestFillUserPurposes:
         # Assert
         assert all(pending[f"user{i}"] == [{}] for i in range(20))
         assert pending["user20"] == [{"userPurpose": "user"}]
+
+
+def graph_users(count):
+    """Two groups with `count` users between them, each with an email."""
+    return [{
+        "uuid": f"20000000-0000-4000-8000-00000000000{group}",
+        "name": f"Group {group}",
+        "members": [{
+            "type": "user",
+            "uuid": f"30000000-0000-4000-8000-{n:012d}",
+            "givenName": "User",
+            "surname": str(n),
+            "userPrincipalName": f"user{n}@test.invalid",
+            "email": f"user{n}@test.invalid",
+        } for n in range(count) if n % 2 == group],
+    } for group in (0, 1)]
+
+
+@pytest.mark.django_db
+class TestMSGraphImportQueries:
+    """The import reads the organization once, not once per user (T6)."""
+
+    def queries_for_second_import(self, org, data):
+        for _ in range(2):
+            with CaptureQueriesContext(connection) as queries:
+                msgraph_import_actions.perform_msgraph_import(deepcopy(data), org)
+        return len(queries)
+
+    def test_query_count_does_not_grow_with_users(self, test_org, settings):
+        settings.PREPNPUB_IMMEDIATE_CONSTRAINTS = False
+        MSGraphConfiguration.objects.create(
+                organization=test_org, hide_units_on_import=False,
+                last_modified=datetime.datetime(2025, 9, 2, 12, 0, 0,
+                                                tzinfo=datetime.timezone.utc))
+        few = self.queries_for_second_import(test_org, graph_users(4))
+        Account.objects.filter(organization=test_org).delete()
+        many = self.queries_for_second_import(test_org, graph_users(40))
+        assert many == few
+        assert Account.objects.filter(organization=test_org).count() == 40
+        assert Alias.objects.filter(account__organization=test_org,
+                                    _alias_type=AliasType.EMAIL).count() == 40

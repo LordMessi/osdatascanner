@@ -1,0 +1,41 @@
+{% extends 'components/common/base.html' %}
+{% load i18n %}
+
+{% block title %}
+  {{ role.name }}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="roles" %}
+
+    <div class="content">
+      <div class="content-header">
+        <div class="breadcrumb">
+          <a href="{% url 'role-list' %}" class="link-color">{% trans "roles"|capfirst %}</a>
+          <i class="material-symbols">chevron_right</i>
+          <span class="text-grey">{{ role.name }}</span>
+        </div>
+        <h1 class="page-title">{% blocktrans with name=role.name %}Delete the role {{ name }}?{% endblocktrans %}</h1>
+      </div>
+
+      <form class="form" method="post">
+        {% csrf_token %}
+        {% if users %}
+          <p>{% trans "These users lose the role's permissions:" %}</p>
+          <ul>
+            {% for u in users %}<li>{{ u.username }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+        <p>{% trans "Sign-in groups that give this role stop giving it." %}</p>
+        <div class="content-footer">
+          <div class="form__group">
+            <a class="button button--outline-button" href="{% url 'role-list' %}">{% trans "Cancel" %}</a>
+            <button type="submit" class="button button--cta-button" name="delete">{% trans "Delete" %}</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+{% endblock body %}

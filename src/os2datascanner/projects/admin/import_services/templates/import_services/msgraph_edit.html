@@ -29,6 +29,11 @@
           {% endfor %}
         </div>
       </fieldset>
+      {% if object.pk and perms.import_services.change_msgraphconfiguration %}
+        <p>
+          <a href="{% url 'msgraph-scope' object.pk %}">{% trans "choose groups, leaders and DPOs from Entra"|capfirst %}</a>
+        </p>
+      {% endif %}
     </section>
 
     <div class="content-footer">

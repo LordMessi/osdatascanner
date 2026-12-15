@@ -5,6 +5,8 @@
 
 import datetime
 import pytest
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from os2datascanner.projects.admin.import_services.models import LDAPConfig
 from ..models import Account, OrganizationalUnit, Alias, Position
 from .. import keycloak_actions
@@ -701,6 +703,16 @@ class TestKeycloakImport:
         # Assert<
         assert Account.objects.get(uuid=ted_dict["id"]).is_shared is expected
 
+    def test_preferred_language(self, TEST_CORP, test_org):
+        """The user's language from LDAP is kept, and cleared when it goes (T20)."""
+        ted_dict = TEST_CORP[0]
+        ted_dict["attributes"]["preferredLanguage"] = ["en"]
+        self.perform_ou_import(TEST_CORP, test_org)
+        assert Account.objects.get(uuid=ted_dict["id"]).preferred_language == "en"
+        del ted_dict["attributes"]["preferredLanguage"]
+        self.perform_ou_import(TEST_CORP, test_org)
+        assert Account.objects.get(uuid=ted_dict["id"]).preferred_language == ""
+
     def test_shared_mailbox_unshared_on_reimport(self, TEST_CORP, test_org):
         """An account that stops being a shared mailbox should be unmarked on the next
         import."""
@@ -715,3 +727,109 @@ class TestKeycloakImport:
 
         # Assert
         assert not Account.objects.get(uuid=ted_dict["id"]).is_shared
+
+
+def many_users(count):
+    """`count` users in two OUs, with an email address each."""
+    return [{
+        "id": f"00000000-0000-4000-8000-{n:012d}",
+        "username": f"user{n}@test.invalid",
+        "firstName": "User",
+        "lastName": str(n),
+        "email": f"user{n}@test.invalid",
+        "attributes": {
+            "LDAP_ENTRY_DN": [f"CN=User {n},OU=Team {n % 2},O=Test Corp."],
+            "LDAP_ID": [f"10000000-0000-4000-8000-{n:012d}"],
+        },
+    } for n in range(count)]
+
+
+@pytest.mark.django_db
+class TestKeycloakImportQueries:
+    """The import reads the organization once, not once per user (T6)."""
+
+    def queries_for_second_import(self, org, users):
+        for _ in range(2):
+            importer = keycloak_actions.KeycloakImporter(None)
+            importer.org = org
+            with CaptureQueriesContext(connection) as queries:
+                importer.perform_import_raw(users, keycloak_actions.keycloak_dn_selector)
+        return len(queries)
+
+    def test_query_count_does_not_grow_with_users(self, test_org):
+        LDAPConfig.objects.create(
+                organization=test_org, hide_units_on_import=False,
+                last_modified=datetime.datetime(2025, 9, 2, 12, 0, 0,
+                                                tzinfo=datetime.timezone.utc),
+                _ldap_password="topsecret", search_scope=1)
+        few = self.queries_for_second_import(test_org, many_users(5))
+        Account.objects.filter(organization=test_org).delete()
+        many = self.queries_for_second_import(test_org, many_users(40))
+        assert many == few
+
+    def test_existing_data_is_kept_on_a_second_import(self, test_org):
+        LDAPConfig.objects.create(
+                organization=test_org, hide_units_on_import=False,
+                last_modified=datetime.datetime(2025, 9, 2, 12, 0, 0,
+                                                tzinfo=datetime.timezone.utc),
+                _ldap_password="topsecret", search_scope=1)
+        users = many_users(6)
+        self.queries_for_second_import(test_org, users)
+        accounts = Account.objects.filter(organization=test_org)
+        assert accounts.count() == 6
+        assert Position.employees.filter(account__organization=test_org).count() == 6
+        assert Alias.objects.filter(account__organization=test_org).count() == 6
+
+
+@pytest.mark.django_db
+class TestKeycloakSynchronise:
+    """Routine imports only read changed users; a full read is remembered (T5)."""
+
+    @pytest.fixture
+    def config(self, test_org):
+        from unittest.mock import MagicMock
+        from os2datascanner.projects.admin.import_services.models import Realm
+        from django.utils.timezone import now
+        Realm.objects.create(realm_id=test_org.slug, organization=test_org,
+                             last_modified=now())
+        config = LDAPConfig.objects.create(
+                organization=test_org, vendor="other", username_attribute="cn",
+                rdn_attribute="cn", uuid_attribute="uidNumber",
+                user_obj_classes="inetOrgPerson", connection_protocol="ldap://",
+                connection_url="ldap-server:389", users_dn="ou=Test,dc=magenta,dc=test",
+                search_scope=2, bind_dn="cn=admin,dc=magenta,dc=test",
+                last_modified=now(), ldap_password="testMAG")
+        caller = MagicMock()
+        caller.post.return_value.json.return_value = {"added": 1, "removed": 0}
+        return config, caller
+
+    def sync(self, test_org, config, caller):
+        from os2datascanner.projects.admin.import_services.models import Realm
+        importer = keycloak_actions.KeycloakImporter(Realm.objects.get(organization=test_org))
+        return importer.synchronise(config, caller)
+
+    def test_first_import_is_full_and_remembered(self, test_org, config):
+        config, caller = config
+        assert self.sync(test_org, config, caller) is True
+        assert caller.post.call_args.args[0].endswith("action=triggerFullSync")
+        config.refresh_from_db()
+        assert config.last_full_sync is not None
+
+    def test_next_import_reads_changed_users(self, test_org, config):
+        config, caller = config
+        self.sync(test_org, config, caller)
+        config.refresh_from_db()
+        first = config.last_full_sync
+        assert self.sync(test_org, config, caller) is False
+        assert caller.post.call_args.args[0].endswith("action=triggerChangedUsersSync")
+        config.refresh_from_db()
+        assert config.last_full_sync == first
+
+    def test_failed_sync_is_not_remembered(self, test_org, config):
+        from requests import HTTPError
+        config, caller = config
+        caller.post.return_value.raise_for_status.side_effect = HTTPError("boom")
+        with pytest.raises(HTTPError):
+            self.sync(test_org, config, caller)
+        config.refresh_from_db()
+        assert config.last_full_sync is None

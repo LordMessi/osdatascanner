@@ -1,0 +1,20 @@
+{% load i18n %}
+<div class="action-wrapper button-group">
+  <a href="{% url 'msgraph-scope-edit' config.pk entry.pk %}"
+     class="button button--icon-button"
+     aria-label="{% trans "edit"|capfirst %}"
+     title="{% trans "edit"|capfirst %}">
+    <i class="material-symbols">edit</i>
+  </a>
+  <form method="post"
+        action="{% url 'msgraph-scope-delete' config.pk entry.pk %}"
+        data-confirm="{% trans "Remove this from the import? Its units and people are removed by the next import." %}">
+    {% csrf_token %}
+    <button type="submit"
+            class="button button--icon-button"
+            aria-label="{% trans "remove" %}"
+            title="{% trans "remove" %}">
+      <i class="material-symbols">delete_forever</i>
+    </button>
+  </form>
+</div>

@@ -1,0 +1,156 @@
+{% extends 'organizations/base.html' %}
+{% load i18n %}
+
+{% block title %}
+  {% if is_ad %}{% trans "Sign in with Active Directory" %}{% else %}{% trans "Sign in with Microsoft" %}{% endif %}
+{% endblock %}
+
+{% block content %}
+  {# Admin sign-in with Entra ID or AD (through Keycloak), permissions from security groups (T14) #}
+  <div class="aside">
+    <h1>
+      {% if is_ad %}{% trans "Sign in with Active Directory" %}{% else %}{% trans "Sign in with Microsoft" %}{% endif %}
+    </h1>
+  </div>
+  <p>
+    {% if is_ad %}
+      <a href="{% url 'admin-sign-in' organization.pk %}">{% trans "Sign in with Microsoft" %}</a>
+    {% else %}
+      <a href="{% url 'admin-sign-in-ad' organization.pk %}">{% trans "Sign in with Active Directory" %}</a>
+    {% endif %}
+  </p>
+
+  <div class="aside">
+    <h2>{% trans "Organization" %}: {{ organization }}</h2>
+  </div>
+
+  {% if not can_change_provider %}
+    <p class="text-grey">
+      {% trans "Only someone who holds all the permissions these groups give can change these settings." %}
+    </p>
+  {% endif %}
+  <form class="form" method="post">
+    {% csrf_token %}
+    <section class="data-form">
+      <fieldset class="form__fieldset"
+                {% if not can_change_provider %}disabled{% endif %}>
+        <div class="form__group">
+          {% for error in form.non_field_errors %}<div class="form__error">{{ error }}</div>{% endfor %}
+          {% for field in form %}
+            {% include 'import_services/msgraph_import_field_snippet.html' %}
+          {% endfor %}
+          {% if is_ad %}
+            <p class="form__help-text">
+              {% trans "Users sign in through the organisation's Keycloak realm, which checks their password against Active Directory. The client in Keycloak is set up automatically when this is saved. Only groups the LDAP import reads can be used, and only direct members count." %}
+            </p>
+          {% else %}
+            <p class="form__help-text">
+              {% trans "Redirect URI for the app registration:" %} <code>{{ redirect_uri }}</code>
+            </p>
+          {% endif %}
+        </div>
+      </fieldset>
+    </section>
+    {% if can_change_provider %}
+      <div class="content-footer">
+        <div class="form__group">
+          <button type="submit" class="button button--cta-button" name="save">{% trans "Save" %}</button>
+        </div>
+      </div>
+    {% endif %}
+  </form>
+
+  {% if provider_saved %}
+    <div class="aside">
+      <h2>{% trans "Security groups that give permissions" %}</h2>
+    </div>
+    <p>
+      {% trans "A user in several groups gets the permissions of all of them. Permissions are set each time the user signs in." %}
+      {% trans "A role can also hold report module permissions: the members get those at every import." %}
+      {% trans "You can only hand out permissions you have yourself." %}
+    </p>
+
+    <div class="datatable-wrapper card xl" role="region" tabindex="0">
+      <table class="datatable">
+        <thead>
+          <tr>
+            <th>{% trans "Security group" %}</th>
+            <th>{% trans "Permission groups" %}</th>
+            {% if not is_ad %}<th>{% trans "Nested groups" %}</th>{% endif %}
+            <th>{% trans "Enabled" %}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for mapping in mappings %}
+            <tr>
+              <td>
+                {{ mapping.group_name }}
+                <br>
+                <span class="text-grey">{{ mapping.group_id }}</span>
+              </td>
+              <td>
+                {% for group in mapping.permission_groups.all %}
+                  {{ group.name }}{% if not forloop.last %},{% endif %}
+                {% empty %}
+                  <span class="text-grey">{% trans "None" %}</span>
+                {% endfor %}
+              </td>
+              {% if not is_ad %}
+                <td>
+                  {% if mapping.include_nested %}
+                    {% trans "Yes" %}
+                  {% else %}
+                    {% trans "No" %}
+                  {% endif %}
+                </td>
+              {% endif %}
+              <td>
+                {% if mapping.enabled %}
+                  {% trans "Yes" %}
+                {% else %}
+                  {% trans "No" %}
+                {% endif %}
+              </td>
+              <td>
+                {% if mapping.can_change %}
+                  <a href="{% url 'admin-group-mapping-edit' mapping.pk %}"
+                     class="button button--outline-button button--icon-button"
+                     aria-label="{% trans "Edit" %}"
+                     title="{% trans "Edit" %}"><i class="material-symbols">edit</i></a>
+                  <a href="{% url 'admin-group-mapping-delete' mapping.pk %}"
+                     class="button button--outline-button button--icon-button"
+                     aria-label="{% trans "Delete" %}"
+                     title="{% trans "Delete" %}"><i class="material-symbols">delete</i></a>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="5">{% trans "No security groups yet. Nobody can sign in with Microsoft until one is added." %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <form class="form" method="post">
+      {% csrf_token %}
+      <section class="data-form">
+        <h3>{% trans "Add a security group" %}</h3>
+        <fieldset class="form__fieldset">
+          <div class="form__group">
+            {% for field in mapping_form %}
+              {% include 'import_services/msgraph_import_field_snippet.html' %}
+            {% endfor %}
+          </div>
+        </fieldset>
+      </section>
+      <div class="content-footer">
+        <div class="form__group">
+          <button type="submit" class="button button--cta-button" name="add_mapping">{% trans "Add group" %}</button>
+        </div>
+      </div>
+    </form>
+  {% endif %}
+{% endblock %}

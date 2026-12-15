@@ -1,0 +1,19 @@
+{% load i18n %}
+{% comment %}
+  Shown instead of the add button where roles come from Entra: which groups
+  they come from, and, for those who may change it, where that is changed.
+{% endcomment %}
+<li class="entra-managed"
+    title="{% trans "These roles come from a group in Entra ID and are changed there." %}">
+  <i class="material-symbols" aria-hidden="true">lock</i>
+  <span>
+    {% if source %}
+      {% blocktrans %}Managed by Entra: {{ source }}{% endblocktrans %}
+    {% else %}
+      {% trans "managed by Entra"|capfirst %}
+    {% endif %}
+  </span>
+  {% if may_change_entra and entra_managed.config_pk %}
+    <a href="{% url 'msgraph-scope' entra_managed.config_pk %}">{% trans "change" %}</a>
+  {% endif %}
+</li>

@@ -78,40 +78,51 @@ def check_ldap_authentication(
             timeout=timeout)
 
 
-def sync_users(realm, provider_id, timeout=5):
+def sync_users(realm, provider_id, timeout=5, caller=None, full=True):
     """Given a realm name and token, synchronises that realm's Keycloak users
-    with the realm's identity provider."""
-    return realm.make_caller().post(
-            f"/user-storage/{provider_id}/sync?action=triggerFullSync",
+    with the realm's identity provider: all of them, or with `full=False` only
+    those changed in LDAP since the last synchronisation."""
+    action = "triggerFullSync" if full else "triggerChangedUsersSync"
+    return (caller or realm.make_caller()).post(
+            f"/user-storage/{provider_id}/sync?action={action}",
             timeout=timeout)
 
 
-def get_users(realm, timeout=5, max_elements=500, start_with=0):
+def get_users(realm, timeout=5, max_elements=500, start_with=0, caller=None):
     """Given a realm name and token, returns a list of maximum 500 users at a time
     known to Keycloak under that realm, starting with user 0."""
-    return realm.make_caller().get(
-            f"/users?first={start_with}&max={max_elements}")
+    return (caller or realm.make_caller()).get(
+            f"/users?first={start_with}&max={max_elements}",
+            timeout=timeout)
 
 
-def get_group_members(realm, group_id=None, timeout=5, max_elements=500, start_with=0):
+def get_group_members(realm, group_id=None, timeout=5, max_elements=500, start_with=0,
+                      caller=None):
     """Given a realm name, token and group-id, returns a list of maximum 500 members at a time
     known to Keycloak in that group, starting with user 0."""
-    return realm.make_caller().get(
+    return (caller or realm.make_caller()).get(
             f"/groups/{group_id}/members"
-            f"?first={start_with}&max={max_elements}")
+            f"?first={start_with}&max={max_elements}",
+            timeout=timeout)
 
 
-def get_groups(realm, timeout=5, max_elements=500, start_with=0):
+def get_groups(realm, timeout=5, max_elements=500, start_with=0, caller=None):
     """Given a realm name and token, returns a list of maximum 500 groups at a time
     known to Keycloak under that realm, starting with group 0."""
-    return realm.make_caller().get(
+    return (caller or realm.make_caller()).get(
             f"/groups?first={start_with}&max={max_elements}"
-            "&briefRepresentation=false")
+            "&briefRepresentation=false",
+            timeout=timeout)
 
 
-def iter_api_call(realm, function, timeout=5, page_size=500, **kwargs):
+def iter_api_call(realm, function, timeout=5, page_size=500, caller=None, **kwargs):
     """Given a get_xxxx function, yields all results know to Keycloak,
-    making as many API calls as necessary given the specified page size."""
+    making as many API calls as necessary given the specified page size.
+
+    All pages are fetched with one caller, and so with one access token (T3):
+    pass `caller` to share it with other calls. The caller gets a new token
+    by itself if Keycloak refuses the old one."""
+    caller = caller or realm.make_caller()
     offset = 0
 
     while rq := function(
@@ -119,6 +130,7 @@ def iter_api_call(realm, function, timeout=5, page_size=500, **kwargs):
             start_with=offset,
             timeout=timeout,
             max_elements=page_size,
+            caller=caller,
             **kwargs):
         rq.raise_for_status()
 
@@ -130,21 +142,24 @@ def iter_api_call(realm, function, timeout=5, page_size=500, **kwargs):
             offset += len(results)
 
 
-def iter_group_members(realm, group_id, group_dn=None, timeout=5, page_size=500):
+def iter_group_members(realm, group_id, group_dn=None, timeout=5, page_size=500,
+                       caller=None):
     """Yields all members of given group, and saves the dn of the group as an attribute
     of the members"""
 
     for member in iter_api_call(realm, get_group_members, timeout=timeout,
-                                page_size=page_size, group_id=group_id):
+                                page_size=page_size, caller=caller, group_id=group_id):
         member["attributes"]["group_dn"] = group_dn
         yield member
 
 
-def iter_users(realm, timeout=5, page_size=500):
+def iter_users(realm, timeout=5, page_size=500, caller=None):
     """Yields all users known to Keycloak under the given realm."""
-    yield from iter_api_call(realm, get_users, timeout=timeout, page_size=page_size)
+    yield from iter_api_call(realm, get_users, timeout=timeout, page_size=page_size,
+                             caller=caller)
 
 
-def iter_groups(realm, timeout=5, page_size=500):
+def iter_groups(realm, timeout=5, page_size=500, caller=None):
     """Yields all groups known to Keycloak under the given realm."""
-    yield from iter_api_call(realm, get_groups, timeout=timeout, page_size=page_size)
+    yield from iter_api_call(realm, get_groups, timeout=timeout, page_size=page_size,
+                             caller=caller)

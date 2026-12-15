@@ -91,3 +91,14 @@ def broadcast_realm(sender, instance, **kwargs):
     realm = instance if isinstance(instance, Realm) else instance.realm
     organization = Organization.objects.get(pk=realm.organization_id)
     publish_events([BulkUpdateEvent(get_broadcastable_dict(Organization, organization))])
+
+
+@receiver(post_save, sender=Organization)
+def delete_photos_when_switched_off(sender, instance, raw=False, **kwargs):
+    """Profile pictures are personal data (T37): when an organisation doesn't want them, its
+    stored pictures go at once, however the setting was changed. Each one is audited and sent
+    to the report module."""
+    if raw or instance.profile_photos:
+        return
+    from ...import_services.msgraph_photos import clear_photos
+    clear_photos(instance)

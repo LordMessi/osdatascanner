@@ -1,0 +1,117 @@
+{% extends 'components/common/base.html' %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "roles"|capfirst %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="roles" %}
+
+    <div class="content">
+      <div class="content-header">
+        <div class="aside">
+          <h1 class="page-title">{% trans "roles"|capfirst %}</h1>
+          {% if may_create %}
+            <div class="btn">
+              <a class="button button--cta-button button--icon-text-button"
+                 href="{% url 'role-add' %}">
+                <i id="add" class="material-symbols">add</i>
+                <span>{% trans "add role"|capfirst %}</span>
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section__header">
+          <p class="description">
+            {% trans "A role is a set of permissions. You can only put permissions you have yourself into a role, and only change or delete roles that give no more than you have." %}
+          </p>
+        </div>
+        <div class="section__body">
+          <div class="datatablex__card-container">
+            <div class="datatablex__wrapper">
+              <table class="datatablex">
+                <thead>
+                  <tr class="datatablex__row table-topbar">
+                    <th class="column">{% trans "name"|capfirst %}</th>
+                    {% if user.is_superuser %}
+                      <th class="column">{% trans "client"|capfirst %}</th>
+                    {% endif %}
+                    <th class="column">{% trans "users"|capfirst %}</th>
+                    <th class="column"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for role in client_roles %}
+                    <tr class="datatablex__row">
+                      <td class="column">
+                        {% if role.can_change %}
+                          <a href="{% url 'role-edit' role.pk %}">{{ role.name }}</a>
+                        {% else %}
+                          {{ role.name }}
+                        {% endif %}
+                      </td>
+                      {% if user.is_superuser %}<td class="column">{{ role.client }}</td>{% endif %}
+                      <td class="column">{{ role.group.user_set.all|length }}</td>
+                      <td class="column">
+                        {% if role.can_change %}
+                          <a href="{% url 'role-delete' role.pk %}"
+                             class="link-color"
+                             title="{% trans "delete"|capfirst %}">
+                            <i class="material-symbols">delete</i>
+                          </a>
+                        {% else %}
+                          <span class="text-grey">{% trans "Gives more than you have" %}</span>
+                        {% endif %}
+                      </td>
+                    </tr>
+                  {% empty %}
+                    <tr class="datatablex__row">
+                      <td class="column" colspan="4">{% trans "No roles yet." %}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section__header">
+          <h2>{% trans "shared roles"|capfirst %}</h2>
+          <p class="description">
+            {% trans "These roles are shared by every client and can't be changed here. Updates of OSdatascanner add new permissions to them." %}
+          </p>
+        </div>
+        <div class="section__body">
+          <div class="datatablex__card-container">
+            <div class="datatablex__wrapper">
+              <table class="datatablex">
+                <thead>
+                  <tr class="datatablex__row table-topbar">
+                    <th class="column">{% trans "name"|capfirst %}</th>
+                    <th class="column">{% trans "permissions"|capfirst %}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for group in shared_roles %}
+                    <tr class="datatablex__row">
+                      <td class="column">{{ group.name }}</td>
+                      <td class="column">{{ group.permission_labels|join:", " }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+{% endblock body %}

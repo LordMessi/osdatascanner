@@ -17,9 +17,8 @@
        hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
        hx-push-url='true'>
 
-    {% include "components/common/breadcrumb.html" with page="orgunit_list" %}
-
     <div class="content-header">
+      {% include "components/common/breadcrumb.html" with page="orgunit_list" %}
       <h1>{% trans "organizational hierarchy for"|capfirst %} {{ organization }}</h1>
 
       <div class="uni-dpos-container">
@@ -33,29 +32,39 @@
         <div id="uni_dpos" class="uni-dpos">
           <ul>
             {% for uni_dpo in uni_dpos %}
-              <li class="dynamic_li"
-                  title="{% trans "Click to remove" %} {{ uni_dpo.get_full_name }} {% trans "as universal DPO of" %} {{ organization }}."
-                  hx-post=""
-                  hx-target="#uni_dpos"
-                  hx-select="#uni_dpos"
-                  hx-swap="outerHTML"
-                  hx-trigger="click"
-                  hx-vals='{"rem-uni-dpo": "{{ uni_dpo.uuid }}"}'
-                  hx-confirm="{% trans "Are you sure you want to remove" %} {{ uni_dpo.get_full_name }} {% trans "as universal DPO of" %} {{ organization }}?">
-                <span>{{ uni_dpo.get_full_name }}</span>
-              </li>
+              {% if entra_managed.universal_dpos %}
+                <li class="dynamic_li dynamic_li--locked">
+                  <span>{{ uni_dpo.get_full_name }}</span>
+                </li>
+              {% else %}
+                <li class="dynamic_li"
+                    title="{% trans "Click to remove" %} {{ uni_dpo.get_full_name }} {% trans "as universal DPO of" %} {{ organization }}."
+                    hx-post=""
+                    hx-target="#uni_dpos"
+                    hx-select="#uni_dpos"
+                    hx-swap="outerHTML"
+                    hx-trigger="click"
+                    hx-vals='{"rem-uni-dpo": "{{ uni_dpo.uuid }}"}'
+                    hx-confirm="{% trans "Are you sure you want to remove" %} {{ uni_dpo.get_full_name }} {% trans "as universal DPO of" %} {{ organization }}?">
+                  <span>{{ uni_dpo.get_full_name }}</span>
+                </li>
+              {% endif %}
             {% endfor %}
 
-            <li class="add_uni_dpo dynamic_li">
-              <button type="button"
-                      class="add_button button button--icon-button"
-                      hx-get="{% url 'uni-dpo-dropdown' organization.slug %}"
-                      hx-swap="outerHTML"
-                      hx-target="this"
-                      hx-push-url="false">
-                <i id="person_add_alt" class="material-symbols">person_add_alt</i>
-              </button>
-            </li>
+            {% if entra_managed.universal_dpos %}
+              {% include "organizations/components/entra_managed_label.html" with source=entra_managed.universal_dpo_group %}
+            {% else %}
+              <li class="add_uni_dpo dynamic_li">
+                <button type="button"
+                        class="add_button button button--icon-button"
+                        hx-get="{% url 'uni-dpo-dropdown' organization.slug %}"
+                        hx-swap="outerHTML"
+                        hx-target="this"
+                        hx-push-url="false">
+                  <i id="person_add_alt" class="material-symbols">person_add_alt</i>
+                </button>
+              </li>
+            {% endif %}
           </ul>
         </div>
       </div>
@@ -254,29 +263,39 @@
                       <div class="org-position__container">
                         <ul>
                           {% for manager_pos in orgunit.managers %}
-                            <li class="dynamic_li"
-                                title="{% trans "Click to remove" %} {{ manager_pos.account.get_full_name }} {% trans "as manager of" %} {{ orgunit }}."
-                                hx-post=""
-                                hx-swap="outerHTML"
-                                hx-target="#orgunit__{{ orgunit.pk }}"
-                                hx-select="#orgunit__{{ orgunit.pk }}"
-                                hx-trigger="click"
-                                hx-vals='{"orgunit": "{{ orgunit.pk }}", "rem-manager": "{{ manager_pos.account.uuid }}"}'
-                                hx-confirm="{% trans "Are you sure you want to remove" %} {{ manager_pos.account.get_full_name }} {% trans "as manager of" %} {{ orgunit }}?">
-                              <span>{{ manager_pos.account.get_full_name }}</span>
-                            </li>
+                            {% if orgunit.entra_leaders is not None %}
+                              <li class="dynamic_li dynamic_li--locked">
+                                <span>{{ manager_pos.account.get_full_name }}</span>
+                              </li>
+                            {% else %}
+                              <li class="dynamic_li"
+                                  title="{% trans "Click to remove" %} {{ manager_pos.account.get_full_name }} {% trans "as manager of" %} {{ orgunit }}."
+                                  hx-post=""
+                                  hx-swap="outerHTML"
+                                  hx-target="#orgunit__{{ orgunit.pk }}"
+                                  hx-select="#orgunit__{{ orgunit.pk }}"
+                                  hx-trigger="click"
+                                  hx-vals='{"orgunit": "{{ orgunit.pk }}", "rem-manager": "{{ manager_pos.account.uuid }}"}'
+                                  hx-confirm="{% trans "Are you sure you want to remove" %} {{ manager_pos.account.get_full_name }} {% trans "as manager of" %} {{ orgunit }}?">
+                                <span>{{ manager_pos.account.get_full_name }}</span>
+                              </li>
+                            {% endif %}
                           {% endfor %}
 
-                          <li class="add_manager">
-                            <button type="button"
-                                    class="add_button button button--icon-button"
-                                    hx-get="{% url 'manager-dropdown' organization.slug orgunit.pk %}"
-                                    hx-swap="outerHTML"
-                                    hx-target="this"
-                                    hx-push-url="false">
-                              <i id="person_add" class="material-symbols">person_add</i>
-                            </button>
-                          </li>
+                          {% if orgunit.entra_leaders is not None %}
+                            {% include "organizations/components/entra_managed_label.html" with source=orgunit.entra_leaders %}
+                          {% else %}
+                            <li class="add_manager">
+                              <button type="button"
+                                      class="add_button button button--icon-button"
+                                      hx-get="{% url 'manager-dropdown' organization.slug orgunit.pk %}"
+                                      hx-swap="outerHTML"
+                                      hx-target="this"
+                                      hx-push-url="false">
+                                <i id="person_add" class="material-symbols">person_add</i>
+                              </button>
+                            </li>
+                          {% endif %}
                         </ul>
                       </div>
                     </td>
@@ -285,29 +304,39 @@
                       <div class="org-position__container">
                         <ul>
                           {% for dpo_pos in orgunit.dpos %}
-                            <li class="dynamic_li"
-                                title="{% trans "Click to remove" %} {{ dpo_pos.account.get_full_name }} {% trans "as manager of" %} {{ orgunit }}."
-                                hx-post=""
-                                hx-swap="outerHTML"
-                                hx-target="#orgunit__{{ orgunit.pk }}"
-                                hx-select="#orgunit__{{ orgunit.pk }}"
-                                hx-trigger="click"
-                                hx-vals='{"orgunit": "{{ orgunit.pk }}", "rem-dpo": "{{ dpo_pos.account.uuid }}"}'
-                                hx-confirm="{% trans "Are you sure you want to remove" %} {{ dpo_pos.account.get_full_name }} {% trans "as DPO of" %} {{ orgunit }}?">
-                              <span>{{ dpo_pos.account.get_full_name }}</span>
-                            </li>
+                            {% if orgunit.entra_dpos is not None %}
+                              <li class="dynamic_li dynamic_li--locked">
+                                <span>{{ dpo_pos.account.get_full_name }}</span>
+                              </li>
+                            {% else %}
+                              <li class="dynamic_li"
+                                  title="{% trans "Click to remove" %} {{ dpo_pos.account.get_full_name }} {% trans "as manager of" %} {{ orgunit }}."
+                                  hx-post=""
+                                  hx-swap="outerHTML"
+                                  hx-target="#orgunit__{{ orgunit.pk }}"
+                                  hx-select="#orgunit__{{ orgunit.pk }}"
+                                  hx-trigger="click"
+                                  hx-vals='{"orgunit": "{{ orgunit.pk }}", "rem-dpo": "{{ dpo_pos.account.uuid }}"}'
+                                  hx-confirm="{% trans "Are you sure you want to remove" %} {{ dpo_pos.account.get_full_name }} {% trans "as DPO of" %} {{ orgunit }}?">
+                                <span>{{ dpo_pos.account.get_full_name }}</span>
+                              </li>
+                            {% endif %}
                           {% endfor %}
 
-                          <li class="add_dpo">
-                            <button type="button"
-                                    class="add_button button button--icon-button"
-                                    hx-get="{% url 'dpo-dropdown' organization.slug orgunit.pk %}"
-                                    hx-swap="outerHTML"
-                                    hx-target="this"
-                                    hx-push-url="false">
-                              <i id="person_add" class="material-symbols">person_add</i>
-                            </button>
-                          </li>
+                          {% if orgunit.entra_dpos is not None %}
+                            {% include "organizations/components/entra_managed_label.html" with source=orgunit.entra_dpos %}
+                          {% else %}
+                            <li class="add_dpo">
+                              <button type="button"
+                                      class="add_button button button--icon-button"
+                                      hx-get="{% url 'dpo-dropdown' organization.slug orgunit.pk %}"
+                                      hx-swap="outerHTML"
+                                      hx-target="this"
+                                      hx-push-url="false">
+                                <i id="person_add" class="material-symbols">person_add</i>
+                              </button>
+                            </li>
+                          {% endif %}
                         </ul>
                       </div>
                     </td>

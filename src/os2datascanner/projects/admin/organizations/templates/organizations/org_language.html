@@ -1,0 +1,76 @@
+{% extends 'organizations/base.html' %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "Language" %}
+{% endblock %}
+
+{% block content %}
+  {# How the language of the pages is found for the organisation's users (T20) #}
+  <div class="aside">
+    <h1>{% trans "Language" %}</h1>
+  </div>
+  <div class="aside">
+    <h2>{% trans "Organization" %}: {{ organization }}</h2>
+  </div>
+  <p class="form__help-text">
+    {% trans "Applies to the organisation's users in the report module, and to administrators who sign in to it with Microsoft or Active Directory." %}
+  </p>
+
+  <form class="form" method="post">
+    {% csrf_token %}
+    {% include "components/form_fields/errors.html" %}
+    <section class="data-form">
+      <fieldset class="form__fieldset">
+        {% include "components/form_fields/radio.html" with field=form.language_mode required=True %}
+        {% include 'import_services/msgraph_import_field_snippet.html' with field=form.language %}
+      </fieldset>
+
+      <fieldset class="form__fieldset">
+        <h3>{% trans "Language by organizational unit or group" %}</h3>
+        <p class="description">
+          {% trans "Used when the language is found from the user's organizational units or groups. The rules are tried from the top; the first unit the user belongs to decides." %}
+        </p>
+        {% if rules %}
+          <table class="datatablex">
+            <thead>
+              <tr class="datatablex__row table-topbar">
+                <th class="column">{% trans "organizational unit or group"|capfirst %}</th>
+                <th class="column">{% trans "language"|capfirst %}</th>
+                <th class="column">{% trans "remove"|capfirst %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for rule in rules %}
+                <tr class="datatablex__row">
+                  <td class="column">{{ rule.unit }}</td>
+                  <td class="column">{{ rule.language }}</td>
+                  <td class="column">
+                    <div class="ds-checkbox">
+                      <input type="checkbox"
+                             id="remove-{{ rule.index }}"
+                             name="{{ form.remove.html_name }}"
+                             value="{{ rule.index }}">
+                      <label for="remove-{{ rule.index }}">
+                        <span class="screen-reader-only">{% trans "remove"|capfirst %}</span>
+                      </label>
+                    </div>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% endif %}
+        {% include 'import_services/msgraph_import_field_snippet.html' with field=form.add_unit %}
+        {% include 'import_services/msgraph_import_field_snippet.html' with field=form.add_language %}
+      </fieldset>
+    </section>
+    <div class="content-footer">
+      <div class="form__group">
+        <a class="button button--outline-button"
+           href="{% url 'organization-list' %}">{% trans "Cancel" %}</a>
+        <button type="submit" class="button button--cta-button" name="save">{% trans "Save" %}</button>
+      </div>
+    </div>
+  </form>
+{% endblock %}

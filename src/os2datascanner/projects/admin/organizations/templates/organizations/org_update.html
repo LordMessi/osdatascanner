@@ -307,10 +307,90 @@
           </div>
         {% endif %}
 
-        <div class="form__row__item {% if form.email_header_banner.errors %}has-error{% endif %}">
-          <label for="{{ form.email_header_banner.id_for_label }}">{{ form.email_header_banner.label }}</label>
-          {{ form.email_header_banner }}
-          {% if form.email_header_banner.errors %}{{ form.email_header_banner.errors }}{% endif %}
+        {# Each upload is one block: its name, the current picture and its own upload button. In the "Klar" look (T34) the blocks are cards with the picture beside the button. #}
+        <div class="form__uploads">
+          <div class="form__row__item form__upload {% if form.email_header_banner.errors %}has-error{% endif %}">
+            <label for="{{ form.email_header_banner.id_for_label }}">{{ form.email_header_banner.label }}</label>
+            <div class="form__upload-body">
+              <div class="form__upload-controls">
+                {{ form.email_header_banner }}
+                {% if form.email_header_banner.errors %}{{ form.email_header_banner.errors }}{% endif %}
+              </div>
+            </div>
+          </div>
+
+          <div class="form__row__item form__upload {% if form.logo_upload.errors %}has-error{% endif %}">
+            <label for="{{ form.logo_upload.id_for_label }}">{{ form.logo_upload.label }}</label>
+            <div class="form__upload-body">
+              {% if object.logo_sha256 %}
+                <div class="form__upload-preview">
+                  <img class="form__logo-preview"
+                       src="{% url "organization-logo" object.uuid object.logo_sha256 %}"
+                       alt="{% trans "Current logo" %}">
+                </div>
+              {% else %}
+                <div class="form__upload-preview form__upload-preview--empty" aria-hidden="true"></div>
+              {% endif %}
+              <div class="form__upload-controls">
+                {{ form.logo_upload }}
+                <span class="form__help-text">{{ form.logo_upload.help_text }}</span>
+                {% if form.logo_upload.errors %}{{ form.logo_upload.errors }}{% endif %}
+              </div>
+            </div>
+          </div>
+
+          <div class="form__row__item form__upload {% if form.logo_dark_upload.errors %}has-error{% endif %}">
+            <label for="{{ form.logo_dark_upload.id_for_label }}">{{ form.logo_dark_upload.label }}</label>
+            <div class="form__upload-body">
+              {% if object.logo_dark_sha256 %}
+                {# Shown on the dark theme's background, whichever theme is used now #}
+                <div class="form__upload-preview form__upload-preview--dark">
+                  <img class="form__logo-preview form__logo-preview--dark"
+                       src="{% url "organization-logo" object.uuid object.logo_dark_sha256 %}"
+                       alt="{% trans "Current logo for dark mode" %}">
+                </div>
+              {% else %}
+                <div class="form__upload-preview form__upload-preview--dark form__upload-preview--empty"
+                     aria-hidden="true"></div>
+              {% endif %}
+              <div class="form__upload-controls">
+                {{ form.logo_dark_upload }}
+                <span class="form__help-text">{{ form.logo_dark_upload.help_text }}</span>
+                {% if form.logo_dark_upload.errors %}{{ form.logo_dark_upload.errors }}{% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form__row__item {% if form.admin_theme.errors %}has-error{% endif %}">
+          <label for="{{ form.admin_theme.id_for_label }}">{{ form.admin_theme.label|capfirst }}</label>
+          {{ form.admin_theme }}
+          {% if form.admin_theme.errors %}{{ form.admin_theme.errors }}{% endif %}
+        </div>
+
+        <div class="form__row__item {% if form.report_theme.errors %}has-error{% endif %}">
+          <label for="{{ form.report_theme.id_for_label }}">{{ form.report_theme.label|capfirst }}</label>
+          {{ form.report_theme }}
+          {% if form.report_theme.errors %}{{ form.report_theme.errors }}{% endif %}
+        </div>
+
+        {# Profile pictures from the import (T37) #}
+        <div class="form__row__item {% if form.profile_photos.errors %}has-error{% endif %}">
+          <div class="form__row__item__checkboxcontainer ds-checkbox">
+            {{ form.profile_photos }}
+            <label for="{{ form.profile_photos.id_for_label }}">{{ form.profile_photos.label|capfirst }}</label>
+          </div>
+          <span class="form__help-text">{{ form.profile_photos.help_text }}</span>
+          {% if photo_permission_missing %}
+            <p class="alert alert--warning" role="status">
+              {% blocktrans trimmed %}
+                Profile pictures can't be read: give the app registration of the Microsoft Graph
+                import the application permission ProfilePhoto.Read.All. Until then, initials are
+                shown.
+              {% endblocktrans %}
+            </p>
+          {% endif %}
+          {% if form.profile_photos.errors %}{{ form.profile_photos.errors }}{% endif %}
         </div>
 
         <div class="form__row__item {% if form.email_notification_schedule.errors %}has-error{% endif %}">

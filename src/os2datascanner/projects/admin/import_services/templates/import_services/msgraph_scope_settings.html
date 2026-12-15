@@ -1,0 +1,65 @@
+{% extends 'organizations/base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}
+  {% trans "import settings"|capfirst %}
+{% endblock %}
+
+{% block content %}
+  <div class="content-header">
+    {% trans "import settings"|capfirst as here %}
+    {% include "import_services/fields/breadcrumb.html" with here=here %}
+    <h1 class="page-title">{{ here }}</h1>
+  </div>
+
+  {% include "components/form_fields/errors.html" %}
+
+  <form class="form" role="form" method="post">
+    {% csrf_token %}
+
+    <section class="data-form">
+      <fieldset class="form__fieldset">
+        <h3>{% trans "which groups"|capfirst %}</h3>
+        <p class="description">{{ organization }}</p>
+        {% trans "Selected groups: only the chosen groups and name rules are imported. Leaders and DPOs can only come from groups when groups are selected." as mode_help %}
+        {% include "components/form_fields/radio.html" with field=form.scope_mode help=mode_help required=True %}
+      </fieldset>
+    </section>
+
+    <section class="data-form">
+      <fieldset class="form__fieldset">
+        <h3>{% trans "universal DPOs"|capfirst %}</h3>
+        <p class="description">
+          {% trans "Everyone in this group becomes a universal DPO and can see the results of the whole organization. While a group is chosen, universal DPOs can't be added or removed by hand. Use a private security group that few people can change." %}
+        </p>
+        {% trans "universal DPO group" as picker_label %}
+        {% include "import_services/msgraph_group_picker.html" with picker="universal_dpo" id_field=form.universal_dpo_group_id name_field=form.universal_dpo_group_name label=picker_label clearable=True %}
+      </fieldset>
+    </section>
+
+    <section class="data-form">
+      <fieldset class="form__fieldset">
+        <h3>{% trans "notifications"|capfirst %}</h3>
+        {% include "components/form_fields/textarea.html" with field=form.notification_emails %}
+      </fieldset>
+    </section>
+
+    <section class="data-form">
+      <fieldset class="form__fieldset">
+        <h3>{% trans "safety guard"|capfirst %}</h3>
+        <p class="description">
+          {% trans "An import that would remove too many accounts is stopped before it changes anything, and the notification addresses are told. Removing every account is always stopped." %}
+        </p>
+        {% include "components/form_fields/input.html" with field=form.removal_guard_percent %}
+        {% include "components/form_fields/input.html" with field=form.removal_guard_min_accounts %}
+        {% include "components/form_fields/input.html" with field=form.removal_guard_max_accounts %}
+        {% trans "Only for the next import, after you have checked the preview. It's switched off again by that import." as once_help %}
+        {% include "components/form_fields/checkbox.html" with field=form.allow_large_removal_once help=once_help %}
+      </fieldset>
+    </section>
+
+    {% include "components/form_fields/save.html" %}
+  </form>
+  <script src="{% static 'js/forms/groupPicker.js' %}"></script>
+{% endblock %}

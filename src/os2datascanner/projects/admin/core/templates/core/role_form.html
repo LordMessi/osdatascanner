@@ -1,0 +1,101 @@
+{% extends 'components/common/base.html' %}
+{% load i18n %}
+
+{% block title %}
+  {% if role %}
+    {{ role.name }}
+  {% else %}
+    {% trans "add role"|capfirst %}
+  {% endif %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="roles" %}
+
+    <div class="content">
+      <div class="content-header">
+        <div class="breadcrumb">
+          <a href="{% url 'role-list' %}" class="link-color">{% trans "roles"|capfirst %}</a>
+          <i class="material-symbols">chevron_right</i>
+          <span class="text-grey">
+            {% if role %}
+              {{ role.name }}
+            {% else %}
+              {% trans "add role"|capfirst %}
+            {% endif %}
+          </span>
+        </div>
+        <h1 class="page-title">
+          {% if role %}
+            {{ role.name }}
+          {% else %}
+            {% trans "add role"|capfirst %}
+          {% endif %}
+        </h1>
+      </div>
+
+      <form method="post" class="form" role="form">
+        {% csrf_token %}
+        {% include "components/form_fields/errors.html" %}
+        <section class="data-form">
+          <fieldset class="form__fieldset">
+            {% include "components/form_fields/input.html" with field=form.name %}
+            {% if form.client %}
+              {% include "import_services/msgraph_import_field_snippet.html" with field=form.client %}
+            {% endif %}
+          </fieldset>
+
+          <fieldset class="form__fieldset">
+            <h3>{% trans "permissions"|capfirst %}</h3>
+            <p class="description">{% trans "Only the permissions you have yourself are shown." %}</p>
+            {% for area, options in form.permissions.field.choices %}
+              <h4>{{ area }}</h4>
+              {% for name, label in options %}
+                <div class="form__group">
+                  <div class="ds-checkbox">
+                    <input type="checkbox"
+                           id="perm-{{ name|slugify }}"
+                           name="{{ form.permissions.html_name }}"
+                           value="{{ name }}"
+                           {% if name in form.permissions.value %}checked="checked"{% endif %}>
+                    <label for="perm-{{ name|slugify }}">{{ label }}</label>
+                  </div>
+                </div>
+              {% endfor %}
+            {% endfor %}
+            {% if form.permissions.errors %}{{ form.permissions.errors }}{% endif %}
+          </fieldset>
+
+          {% if form.users %}
+            <fieldset class="form__fieldset">
+              <h3>{% trans "users"|capfirst %}</h3>
+              <p class="description">{{ form.users.help_text }}</p>
+              {% for user_choice in form.users %}
+                <div class="form__group">
+                  <div class="ds-checkbox">
+                    {{ user_choice.tag }}
+                    <label for="{{ user_choice.id_for_label }}">{{ user_choice.choice_label }}</label>
+                  </div>
+                </div>
+              {% empty %}
+                <p>{% trans "There are no administrators who sign in with a password." %}</p>
+              {% endfor %}
+              {% if form.users.errors %}{{ form.users.errors }}{% endif %}
+            </fieldset>
+          {% elif not role %}
+            <p class="description">{% trans "Users can be added once the role has been saved." %}</p>
+          {% endif %}
+        </section>
+
+        <div class="content-footer">
+          <div class="form__group">
+            <a class="button button--outline-button" href="{% url 'role-list' %}">{% trans "Cancel" %}</a>
+            <button type="submit" class="button button--cta-button" name="save">{% trans "Save" %}</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+{% endblock body %}

@@ -1,0 +1,22 @@
+{% load i18n %}
+{# The kinds of grant that can be created, for the add menu of the "Klar" look (T34) #}
+{% if perms.grants.add_ewsgrant %}
+  <a href="{% url 'ewsgrant-create' org=organization.pk %}" class="button button--icon-button">
+    <span class="row-menu__label">{% trans "EWS Grant"|capfirst %}</span>
+  </a>
+{% endif %}
+{% if perms.grants.add_graphgrant %}
+  <a href="{% url 'msgraphgrant-create' org=organization.pk %}" class="button button--icon-button">
+    <span class="row-menu__label">{% trans "MSGraph Grant"|capfirst %}</span>
+  </a>
+{% endif %}
+{% if perms.grants.add_smbgrant %}
+  <a href="{% url 'smbgrant-create' org=organization.pk %}" class="button button--icon-button">
+    <span class="row-menu__label">{% trans "SMB Grant"|capfirst %}</span>
+  </a>
+{% endif %}
+{% if perms.grants.add_googleapigrant %}
+  <a href="{% url 'googleapigrant-create' org=organization.pk %}" class="button button--icon-button">
+    <span class="row-menu__label">{% trans "Google API Grant"|capfirst %}</span>
+  </a>
+{% endif %}

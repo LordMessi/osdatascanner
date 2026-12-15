@@ -1,0 +1,185 @@
+{% extends 'organizations/base.html' %}
+{% load i18n %}
+{% load tz %}
+{% load static %}
+
+{% block title %}
+  {% trans "preview of the next import"|capfirst %}
+{% endblock %}
+
+{% block content %}
+  <div class="content-header">
+    {% trans "preview of the next import"|capfirst as here %}
+    {% include "import_services/fields/breadcrumb.html" with here=here %}
+    <h1 class="page-title">{{ here }}</h1>
+  </div>
+
+  {% if error %}
+    <div class="alert" role="alert">
+      <p>{% trans "Entra couldn't be read, so there is no preview. Try again later." %}</p>
+    </div>
+  {% else %}
+    <section class="data-form">
+      <h3>{% trans "summary"|capfirst %}</h3>
+      <p class="description">
+        {% blocktrans with date=as_of|localtime|date:"DATETIME_FORMAT" %}Read from Entra at {{ date }}. Nothing has been changed. Managers from Entra's manager field and mailbox types aren't looked up here, so changes to them aren't shown.{% endblocktrans %}
+      </p>
+      <dl class="msgraph-summary">
+        <dt>{% trans "safety guard"|capfirst %}</dt>
+        <dd>
+          {% if preview.guard_stops %}
+            <strong>
+              {% if config.allow_large_removal_once %}
+                {% trans "Would stop the import, but it is allowed once." %}
+              {% else %}
+                {% trans "Would stop the import: it removes too many accounts." %}
+              {% endif %}
+            </strong>
+          {% else %}
+            {% trans "Would let the import through." %}
+          {% endif %}
+        </dd>
+        <dt>{% trans "accounts after the import"|capfirst %}</dt>
+        <dd>
+          {{ preview.outcome.imported_accounts }}
+        </dd>
+        <dt>{% trans "accounts added"|capfirst %}</dt>
+        <dd>
+          {{ preview.added_accounts|length }}
+        </dd>
+        <dt>{% trans "accounts removed"|capfirst %}</dt>
+        <dd>
+          {{ preview.removed_accounts|length }}
+        </dd>
+        <dt>{% trans "units added"|capfirst %}</dt>
+        <dd>
+          {{ preview.added_units|join:", "|default:"—" }}
+        </dd>
+        <dt>{% trans "units removed"|capfirst %}</dt>
+        <dd>
+          {{ preview.removed_units|join:", "|default:"—" }}
+        </dd>
+      </dl>
+    </section>
+
+    {% if findings %}
+      <section class="data-form">
+        <h3>{% trans "problems"|capfirst %}</h3>
+        <ul class="msgraph-preview__list">
+          {% for finding in findings %}<li>{{ finding }}</li>{% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% if granted or revoked %}
+      <section class="data-form">
+        <h3>{% trans "role changes"|capfirst %}</h3>
+        {% if granted %}
+          <h4>{% trans "given"|capfirst %}</h4>
+          <ul class="msgraph-preview__list">
+            {% for change in granted %}<li>{{ change }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+        {% if revoked %}
+          <h4>{% trans "taken away"|capfirst %}</h4>
+          <ul class="msgraph-preview__list">
+            {% for change in revoked %}<li>{{ change }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    {% if preview.removed_accounts %}
+      <section class="data-form">
+        <h3>{% trans "accounts removed"|capfirst %}</h3>
+        <ul class="msgraph-preview__list">
+          {% for name in preview.removed_accounts %}<li>{{ name }}</li>{% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% if preview.hand_made_roles or preview.hand_made_universal_dpos %}
+      <section class="data-form">
+        <h3>{% trans "roles given by hand"|capfirst %}</h3>
+        <p class="description">
+          {% trans "These roles were given by hand where the roles now come from Entra. The import leaves them alone, but they can't be removed by hand any more. Remove them here if they shouldn't be there." %}
+        </p>
+        <ul class="msgraph-preview__list">
+          {% for position in preview.hand_made_roles %}
+            <li>
+              {{ position.account }}:
+              {% if position.role == "manager" %}
+                {% trans "leader" %}
+              {% else %}
+                {% trans "DPO" %}
+              {% endif %}
+              {% trans "of" %} {{ position.unit }}
+            </li>
+          {% endfor %}
+          {% for account in preview.hand_made_universal_dpos %}
+            <li>{{ account }}: {% trans "universal DPO" %}</li>
+          {% endfor %}
+        </ul>
+        {% if can_change %}
+          <form method="post"
+            action="{% url 'msgraph-remove-hand-made' config.pk %}"
+            data-confirm="{% trans "Remove all the roles listed? This can't be undone here, but it is in the audit log." %}">
+            {% csrf_token %}
+            <input type="hidden" name="confirm" value="yes">
+            <button type="submit" class="button button--outline-button">
+              {% trans "remove the roles given by hand"|capfirst %}
+            </button>
+          </form>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    {% if universal_dpos %}
+      <section class="data-form">
+        <h3>{% trans "universal DPOs"|capfirst %}</h3>
+        <ul class="msgraph-preview__list">
+          {% for row in universal_dpos %}<li>{{ row.name }} ({{ row.username }})</li>{% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    <section class="section">
+      <div class="section__header">
+        <h2 class="page-title">{% trans "units"|capfirst %}</h2>
+      </div>
+      <div class="section__body">
+        {% for unit, rows in units %}
+          <details class="data-form msgraph-preview__unit">
+            <summary>
+              <strong>{{ unit.group.name }}</strong>
+              <span class="text-grey">
+                {% blocktrans count n=rows|length %}{{ n }} person{% plural %}{{ n }} people{% endblocktrans %}
+              </span>
+            </summary>
+            <div class="datatablex__wrapper">
+              <table class="datatablex">
+                <thead>
+                  <tr class="datatablex__row table-topbar">
+                    <th class="column">{% trans "name"|capfirst %}</th>
+                    <th class="column">{% trans "user name"|capfirst %}</th>
+                    <th class="column">{% trans "in the group as"|capfirst %}</th>
+                    <th class="column">{% trans "roles"|capfirst %}</th>
+                    <th class="column">{% trans "notes"|capfirst %}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for row in rows %}
+                    {% include "import_services/msgraph_preview_person.html" %}
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        {% empty %}
+          <p>{% trans "No units would be imported." %}</p>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+  <script src="{% static 'js/forms/groupPicker.js' %}"></script>
+{% endblock %}

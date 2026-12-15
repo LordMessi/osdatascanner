@@ -4,12 +4,15 @@
 # obtain one at http://mozilla.org/MPL/2.0/.
 
 """URL patterns for Organizations"""
-from django.urls import path
+from django.urls import path, re_path
 
 # Must be full path import to allow including url patterns in project urls
 from os2datascanner.projects.admin.organizations import views
+from os2datascanner.projects.utils.logo import serve_logo
 
 urlpatterns = [
+    re_path(r'^logo/(?P<pk>[0-9a-f-]{36})/(?P<sha256>[0-9a-f]{64})\.png$', serve_logo,
+            name='organization-logo'),
     path('', views.OrganizationListView.as_view(), name='organization-list'),
     path('add', views.AddOrganizationView.as_view(), name='add-organization'),
     path('add_for/<uuid:client_id>', views.AddOrganizationView.as_view(),
@@ -29,6 +32,12 @@ urlpatterns = [
          name='org_delete_block'),
     path('<slug:org_slug>/accounts/', views.AccountListView.as_view(), name='accounts'),
     path('<slug:org_slug>/accounts/<uuid:pk>', views.AccountDetailView.as_view(), name='account'),
+    path('<slug:org_slug>/direct-permissions/', views.DirectPermissionsView.as_view(),
+         name='direct-permissions'),
+    path('<slug:org_slug>/people/', views.PeopleSearchView.as_view(), name='people'),
+    path('<slug:org_slug>/people/<uuid:pk>/', views.PersonView.as_view(), name='person'),
+    path('<slug:org_slug>/people/<uuid:pk>/photo/<str:sha256>.jpg',
+         views.PersonPhotoView.as_view(), name='person-photo'),
     path('<slug:org_slug>/accounts/<uuid:acc_uuid>/alias/create',
          views.AliasCreateView.as_view(), name='create-alias'),
     path('<slug:org_slug>/accounts/<uuid:acc_uuid>/alias/<uuid:pk>/delete',
@@ -36,6 +45,24 @@ urlpatterns = [
     path('<uuid:org_id>/sso/add/', views.SSOCreateView.as_view(), name='add-sso'),
     path('<uuid:org_id>/sso/edit/', views.SSOUpdateView.as_view(), name='edit-sso'),
     path('sso/error', views.SSOErrorView.as_view(), name='sso-error'),
+    path('<uuid:org_id>/admin-sign-in/', views.AdminSignInView.as_view(),
+         name='admin-sign-in'),
+    path('<uuid:org_id>/language/', views.OrganizationLanguageView.as_view(),
+         name='organization-language'),
+    path('admin-sign-in/groups/<uuid:pk>/edit/', views.GroupMappingUpdateView.as_view(),
+         name='admin-group-mapping-edit'),
+    path('admin-sign-in/groups/<uuid:pk>/delete/', views.GroupMappingDeleteView.as_view(),
+         name='admin-group-mapping-delete'),
+    path('admin-sign-in/microsoft/<uuid:pk>/', views.EntraSignInStartView.as_view(),
+         name='admin-sign-in-entra'),
+    path('admin-sign-in/microsoft/callback/', views.EntraSignInCallbackView.as_view(),
+         name='admin-sign-in-entra-callback'),
+    path('<uuid:org_id>/admin-sign-in/active-directory/', views.AdminSignInView.as_view(),
+         {'kind': 'ad'}, name='admin-sign-in-ad'),
+    path('admin-sign-in/active-directory/<uuid:pk>/', views.ADSignInStartView.as_view(),
+         name='admin-sign-in-ad-start'),
+    path('admin-sign-in/active-directory/callback/', views.ADSignInCallbackView.as_view(),
+         name='admin-sign-in-ad-callback'),
     path('grants/', views.GrantListView.as_view(), name='grant-list'),
     path('grants/<str:type>/<uuid:pk>/edit/',
          views.GrantRedirectUpdateView.as_view(),

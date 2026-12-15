@@ -3,10 +3,13 @@
 # v. 2.0. If a copy of the MPL was not distributed with this file, you can
 # obtain one at http://mozilla.org/MPL/2.0/.
 
+from types import SimpleNamespace
 from typing import Any, Dict, override
+from django import forms
 from django.contrib.auth.models import User
 from django.contrib.auth.mixins import PermissionRequiredMixin
-from django.urls import reverse_lazy
+from django.core.files.uploadedfile import UploadedFile
+from django.urls import reverse, reverse_lazy
 from django.utils.translation import gettext_lazy as _
 from os2datascanner.projects.admin.adminapp.views.views import (
     RestrictedDeleteView,
@@ -14,13 +17,14 @@ from os2datascanner.projects.admin.adminapp.views.views import (
     RestrictedCreateView,
     RestrictedListView,
     RestrictedUpdateView)
-from django.core.exceptions import PermissionDenied
+from django.core.exceptions import PermissionDenied, ValidationError
 
 from os2datascanner.projects.grants.models import GraphGrant, EWSGrant
 
 from os2datascanner.projects.admin.core.models import Client, ImportSource, Administrator
 from os2datascanner.core_organizational_structure.models.organization import (
     OutlookCategorizeChoices)
+from os2datascanner.core_organizational_structure.logo import logo_sha256, normalise_logo
 from ..models.organization import Organization
 
 from django.conf import settings
@@ -127,6 +131,9 @@ class UpdateOrganizationView(PermissionRequiredMixin, RestrictedUpdateView):
         'gmail_delete_permission',
         'gdrive_delete_permission',
         'email_header_banner',
+        'admin_theme',
+        'report_theme',
+        'profile_photos',
         'email_notification_schedule',
         'synchronization_time',
         'retention_policy',
@@ -174,6 +181,36 @@ class UpdateOrganizationView(PermissionRequiredMixin, RestrictedUpdateView):
         if not settings.ENABLE_GOOGLEDRIVESCAN:
             form.fields.pop('gdrive_delete_permission', None)
 
+        # The logo is not a model form field: the stored image is made from the upload (T19).
+        # The same widget as the email banner; its "remove" marks the logo for removal.
+        form.fields['logo_upload'] = forms.FileField(
+            required=False, label=_("Logo"),
+            help_text=_("PNG, JPEG or WebP, at most 1 MB. Shown in the top bar instead of the "
+                        "OSdatascanner logo."),
+            widget=forms.ClearableFileInput(attrs={"accept": "image/png,image/jpeg,image/webp"}))
+        # Its version for dark mode (T30): light text, for the dark top bar
+        form.fields['logo_dark_upload'] = forms.FileField(
+            required=False, label=_("Logo for dark mode"),
+            help_text=_("Optional. Shown instead of the logo above when the dark theme is "
+                        "used, for example a version with light text. PNG, JPEG or WebP, "
+                        "at most 1 MB."),
+            widget=forms.ClearableFileInput(attrs={"accept": "image/png,image/jpeg,image/webp"}))
+        for field, sha256 in (('logo_upload', organization.logo_sha256),
+                              ('logo_dark_upload', organization.logo_dark_sha256)):
+            if sha256:
+                form.initial[field] = SimpleNamespace(
+                    name="logo.png",
+                    url=reverse('organization-logo', args=[organization.pk, sha256]))
+
+        # The look of the pages (T34): a post without them keeps the current choice, so
+        # older clients of this page keep working. An unknown value is still refused.
+        for field in ('admin_theme', 'report_theme'):
+            form.fields[field].required = False
+        if 'profile_photos' in form.fields:
+            form.fields['profile_photos'].help_text = _(
+                "Taken from Entra ID or Active Directory at every import. Profile pictures are "
+                "personal data: switching this off deletes the stored pictures at once.")
+
         form.required_css_class = 'required-form'
         # TODO: Overhaul styling of form: Dropdowns & Helptext
         # form.error_css_class = # TODO: add if relevant?
@@ -197,10 +234,41 @@ class UpdateOrganizationView(PermissionRequiredMixin, RestrictedUpdateView):
                 _('Outlook categorization requires a Microsoft Graph grant that is '
                   'synchronized to the report module.'))
 
+        self._apply_logo(form)
+
         if form.errors:
             return self.form_invalid(form)
 
         return super().form_valid(form)
+
+    @classmethod
+    def _apply_logo(cls, form):
+        """Replace or remove the logo and its dark mode version. Saved (and audited) with the
+        rest of the form."""
+        cls._apply_one_logo(form, 'logo_upload', 'logo')
+        cls._apply_one_logo(form, 'logo_dark_upload', 'logo_dark')
+        # The dark mode version replaces the logo; on its own it would be shown in dark mode
+        # only, with the OSdatascanner logo in light mode
+        if form.instance.logo_dark_sha256 and not form.instance.logo_sha256:
+            form.add_error('logo_dark_upload', _(
+                "A logo for dark mode can only be used together with the logo. Upload the "
+                "logo too, or remove the logo for dark mode."))
+
+    @staticmethod
+    def _apply_one_logo(form, field, attr):
+        upload = form.cleaned_data.get(field)
+        # A new file, False when the current logo was removed, or the current logo unchanged
+        if isinstance(upload, UploadedFile):
+            try:
+                png = normalise_logo(upload)
+            except ValidationError as e:
+                form.add_error(field, e)
+                return
+            setattr(form.instance, attr, png)
+            setattr(form.instance, f"{attr}_sha256", logo_sha256(png))
+        elif upload is False:
+            setattr(form.instance, attr, None)
+            setattr(form.instance, f"{attr}_sha256", "")
 
     @staticmethod
     def _has_synced_graphgrant(organization) -> bool:
@@ -223,6 +291,12 @@ class UpdateOrganizationView(PermissionRequiredMixin, RestrictedUpdateView):
             "gmail_delete_permission",
             "gdrive_delete_permission"
             ]])
+        # The import couldn't read profile pictures (T37)
+        from ...import_services.models import MSGraphConfiguration
+        context["photo_permission_missing"] = (
+            self.object.profile_photos
+            and MSGraphConfiguration.objects.filter(
+                organization=self.object, photo_permission_missing=True).exists())
         return context
 
 

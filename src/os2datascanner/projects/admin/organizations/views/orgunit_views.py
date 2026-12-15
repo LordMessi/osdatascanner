@@ -3,9 +3,11 @@
 # v. 2.0. If a copy of the MPL was not distributed with this file, you can
 # obtain one at http://mozilla.org/MPL/2.0/.
 
+from django.db import transaction
 from django.db.models import Q, Count, Prefetch
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
+from django.core.exceptions import PermissionDenied
 from django.utils.translation import gettext as _
 
 from ...adminapp.views.views import RestrictedListView
@@ -17,6 +19,10 @@ from os2datascanner.core_organizational_structure.models.position import Role
 from django.shortcuts import get_object_or_404
 from ..publish import publish_events
 from ..broadcast_bulk_events import BulkUpdateEvent
+from ...audit.context import current
+from ...audit.recorder import Actor, record_many
+from ...audit.organization_events import snapshot_before_update, updated
+from ...import_services.msgraph_roles import entra_managed
 
 
 class OrganizationalUnitListView(ClientAdminMixin, PermissionRequiredMixin, RestrictedListView):
@@ -73,6 +79,13 @@ class OrganizationalUnitListView(ClientAdminMixin, PermissionRequiredMixin, Rest
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['organization'] = self.kwargs['org']
+        managed = context['entra_managed'] = entra_managed(self.kwargs['org'])
+        context['may_change_entra'] = self.request.user.has_perm(
+                "import_services.change_msgraphconfiguration")
+        for orgunit in context['object_list']:
+            # Where the unit's leaders and DPOs come from, if from Entra
+            orgunit.entra_leaders = managed.source("manager", orgunit.pk)
+            orgunit.entra_dpos = managed.source("dpo", orgunit.pk)
         context['uni_dpos'] = Account.objects.filter(
             organization=self.kwargs['org'],
             is_universal_dpo=True
@@ -91,38 +104,55 @@ class OrganizationalUnitListView(ClientAdminMixin, PermissionRequiredMixin, Rest
         return self.request.GET.get('paginate_by', self.paginate_by)
 
     def post(self, request, *args, **kwargs):
-        org = self.kwargs['org']
+        # Role changes are audited (see audit/signals.py); a change and its
+        # audit event must be committed together
+        with transaction.atomic():
+            self.change_roles(request)
+        return self.get(request, *args, **kwargs)
 
-        def get_orgunit():
-            return get_object_or_404(
+    def change_roles(self, request):
+        org = self.kwargs['org']
+        # Roles that come from Entra groups can't be changed by hand: the
+        # next import would undo it
+        managed = entra_managed(org)
+
+        def get_orgunit(role):
+            orgunit = get_object_or_404(
                 OrganizationalUnit, organization=org, pk=request.POST.get("orgunit"))
+            if managed.manages(role, orgunit.pk):
+                raise PermissionDenied("this unit's roles come from Entra")
+            return orgunit
 
         def get_account(uuid):
             return get_object_or_404(Account, organization=org, uuid=uuid)
 
         # Add manager
         if new_manager_uuid := request.POST.get("add-manager", None):
-            orgunit = get_orgunit()
+            orgunit = get_orgunit("manager")
             new_manager = get_account(new_manager_uuid)
             Position.managers.get_or_create(account=new_manager, unit=orgunit)
 
         # Remove manager
         if rem_manager_uuid := request.POST.get("rem-manager", None):
-            orgunit = get_orgunit()
+            orgunit = get_orgunit("manager")
             rem_manager = get_account(rem_manager_uuid)
             Position.managers.filter(account=rem_manager, unit=orgunit).delete()
 
         # Add DPO
         if new_dpo_uuid := request.POST.get("add-dpo", None):
-            orgunit = get_orgunit()
+            orgunit = get_orgunit("dpo")
             new_dpo = get_account(new_dpo_uuid)
             Position.dpos.get_or_create(account=new_dpo, unit=orgunit)
 
         # Remove DPO
         if rem_dpo_uuid := request.POST.get("rem-dpo", None):
-            orgunit = get_orgunit()
+            orgunit = get_orgunit("dpo")
             rem_dpo = get_account(rem_dpo_uuid)
             Position.dpos.filter(account=rem_dpo, unit=orgunit).delete()
+
+        if managed.universal_dpos and ("add-uni-dpo" in request.POST
+                                       or "rem-uni-dpo" in request.POST):
+            raise PermissionDenied("universal DPOs come from Entra")
 
         # Add universal DPO
         if new_uni_dpo_uuid := request.POST.get("add-uni-dpo", None):
@@ -135,10 +165,6 @@ class OrganizationalUnitListView(ClientAdminMixin, PermissionRequiredMixin, Rest
             rem_uni_dpo = get_account(rem_uni_dpo_uuid)
             rem_uni_dpo.is_universal_dpo = False
             rem_uni_dpo.save()
-
-        response = self.get(request, *args, **kwargs)
-
-        return response
 
 
 class OrganizationalUnitEditVisibility(ClientAdminMixin, PermissionRequiredMixin,
@@ -179,6 +205,24 @@ class OrganizationalUnitEditVisibility(ClientAdminMixin, PermissionRequiredMixin
         # Allow `paginate_by` to be dynamically updated via URL params
         return self.request.GET.get('paginate_by', self.paginate_by)
 
+    def set_hidden(self, queryset, hidden):
+        """Hides or shows units, auditing the change. (QuerySet.update()
+        doesn't send the signals that audit changes, so this is done here.)
+        `hidden` is either a value or an expression."""
+        acting = current(default=Actor.system("unattributed"))
+        with transaction.atomic():
+            units = list(queryset.select_for_update())
+            before = snapshot_before_update(OrganizationalUnit, units)
+            queryset.update(hidden=hidden)
+            events = []
+            for unit in OrganizationalUnit.objects.filter(
+                    pk__in=[u.pk for u in units]).select_related("organization"):
+                events.extend(updated(
+                        unit, before.get(unit.pk, {}), actor=acting.actor,
+                        organization=unit.organization, import_job=acting.import_job))
+            record_many(events)
+        self.update_hidden_state_for_org_unit(queryset)
+
     def update_hidden_state_for_org_unit(self, queryset):
         update_dict = {"OrganizationalUnit": OrganizationalUnitSerializer(
             queryset.all(), many=True).data}
@@ -197,8 +241,7 @@ class OrganizationalUnitEditVisibility(ClientAdminMixin, PermissionRequiredMixin
                 org_unit_pk = self.request.POST.get("pk")
                 org_unit = self.object_list.filter(pk=org_unit_pk)
                 # This is a whack but functioning way to change the hidden state to the opposite
-                org_unit.update(hidden=Q(hidden=False))
-                self.update_hidden_state_for_org_unit(org_unit)
+                self.set_hidden(org_unit, Q(hidden=False))
 
                 updated_unit = org_unit.first()
                 if updated_unit.hidden:
@@ -216,8 +259,7 @@ class OrganizationalUnitEditVisibility(ClientAdminMixin, PermissionRequiredMixin
 
             # Change all OUs to visible
             elif htmx_trigger == "unhide_all_orgunits":
-                self.object_list.update(hidden=False)
-                self.update_hidden_state_for_org_unit(self.object_list)
+                self.set_hidden(self.object_list, False)
                 messages.add_message(
                     request,
                     messages.SUCCESS,
@@ -226,8 +268,7 @@ class OrganizationalUnitEditVisibility(ClientAdminMixin, PermissionRequiredMixin
 
             # Change all OUs to hidden
             elif htmx_trigger == "hide_all_orgunits":
-                self.object_list.update(hidden=True)
-                self.update_hidden_state_for_org_unit(self.object_list)
+                self.set_hidden(self.object_list, True)
                 messages.add_message(
                     request,
                     messages.SUCCESS,

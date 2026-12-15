@@ -1,0 +1,182 @@
+# Part of the OSdatascanner system, copyright © 2014-2026 Magenta ApS.
+# This Source Code Form is subject to the terms of the Mozilla Public License,
+# v. 2.0. If a copy of the MPL was not distributed with this file, you can
+# obtain one at http://mozilla.org/MPL/2.0/.
+
+"""Roles that belong to a client (T11): which permissions a role may hold, and who may see,
+change and hand out which roles.
+
+The rule throughout is "only what you have yourself": a user can only put permissions they hold
+into a role, and can only change, delete or hand out a role that gives no more than they hold.
+Superusers hold everything. Access to all clients (core.view_client) is never offered."""
+
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group, Permission
+from django.db.models import Q
+from django.utils.translation import gettext_lazy as _
+
+from .models import ClientRole
+
+MANAGE_ROLES = "core.manage_roles"
+# Report module permissions (T35) are given to accounts, not to administrators: whoever may give
+# them to people may also put them into roles
+GIVE_REPORT_PERMISSIONS = "organizations.change_permissions_account"
+# The same texts as SyncedPermission's, so that they are translated already
+REPORT_PERMISSIONS = (
+    ("organizations.view_sbsys_tab", _("Can view the SBSYS tab in the report module")),
+    ("organizations.filter_scannerjob_leader_overview",
+     _("Can filter by scannerjob in the leader overview")),
+    ("organizations.view_scannerjob_list",
+     _("Can view the scannerjob list in the report module")),
+    ("organizations.delete_documentreports",
+     _("Can permanently delete reports in the report module")),
+    ("organizations.view_withheld_results",
+     _("Can view the withheld results tab in the report module")),
+    ("organizations.handle_withheld_results",
+     _("Can handle withheld results in the report module")),
+    ("organizations.distribute_withheld_results",
+     _("Can distribute withheld results to users in the report module")),
+)
+REPORT_PERMISSION_NAMES = frozenset(name for name, _label in REPORT_PERMISSIONS)
+
+# Only the permissions the admin module checks, by area, with names people understand. A role
+# can't hold anything else through the roles page
+ROLE_PERMISSIONS = (
+    (_("Scanner jobs"), (
+        ("os2datascanner.add_scanner", _("Create scanner jobs")),
+        ("os2datascanner.change_scanner", _("Change scanner jobs")),
+        ("os2datascanner.delete_scanner", _("Delete scanner jobs")),
+        ("os2datascanner.can_validate", _("Validate scanner jobs")),
+        ("os2datascanner.hide_scanner", _("Hide scanner jobs")),
+        ("os2datascanner.view_hidden_scanner", _("See hidden scanner jobs")),
+        ("os2datascanner.unhide_scanner", _("Restore hidden scanner jobs")),
+        ("os2datascanner.cancel_scanstatus", _("Cancel running scans")),
+        ("os2datascanner.resolve_scanstatus", _("Resolve scan statuses")),
+        ("os2datascanner.delete_scanstatus", _("Delete scan statuses")),
+        ("os2datascanner.export_completed_scanstatus", _("Export completed scans")),
+    )),
+    (_("Error log"), (
+        ("os2datascanner.view_usererrorlog", _("See the error log")),
+        ("os2datascanner.mark_view_usererrorlog", _("Mark errors as seen")),
+        ("os2datascanner.resolve_usererrorlog", _("Resolve errors")),
+        ("os2datascanner.export_usererrorlog", _("Export the error log")),
+    )),
+    (_("Organizations"), (
+        ("organizations.add_organization", _("Create organizations")),
+        ("organizations.change_organization", _("Change organizations")),
+        ("organizations.delete_organization", _("Delete organizations")),
+        ("organizations.view_organizationalunit", _("See organizational units")),
+        ("organizations.change_visibility_organizationalunit",
+         _("Hide and show organizational units")),
+        ("organizations.change_permissions_account",
+         _("Give and take permissions in the report module")),
+        ("import_services.view_msgraphconfiguration", _("See the Microsoft import setup")),
+        ("import_services.change_msgraphconfiguration", _("Change the Microsoft import setup")),
+        ("organizations.change_adminsigninprovider", _("Set up sign-in for administrators")),
+    )),
+    (_("Grants"), (
+        ("grants.view_graphgrant", _("See Microsoft Graph grants")),
+        ("grants.add_graphgrant", _("Create Microsoft Graph grants")),
+        ("grants.change_graphgrant", _("Change Microsoft Graph grants")),
+        ("grants.view_ewsgrant", _("See Exchange grants")),
+        ("grants.add_ewsgrant", _("Create Exchange grants")),
+        ("grants.change_ewsgrant", _("Change Exchange grants")),
+        ("grants.view_googleapigrant", _("See Google grants")),
+        ("grants.add_googleapigrant", _("Create Google grants")),
+        ("grants.change_googleapigrant", _("Change Google grants")),
+        ("grants.view_smbgrant", _("See file share grants")),
+        ("grants.add_smbgrant", _("Create file share grants")),
+        ("grants.change_smbgrant", _("Change file share grants")),
+    )),
+    (_("Audit log"), (
+        ("audit.view_auditevent", _("See the audit log")),
+        ("audit.export_auditevent", _("Export the audit log")),
+        ("audit.change_auditretentionpolicy", _("Change how long the audit log is kept")),
+    )),
+    (_("Administration"), (
+        (MANAGE_ROLES, _("Manage roles")),
+    )),
+    (_("Report module"), REPORT_PERMISSIONS),
+)
+LABELS = {name: label for _area, perms in ROLE_PERMISSIONS for name, label in perms}
+
+
+def permission_name(p: Permission) -> str:
+    return f"{p.content_type.app_label}.{p.codename}"
+
+
+def permissions_of(groups) -> set[str]:
+    return {f"{app}.{codename}" for app, codename in Permission.objects.filter(
+        group__in=list(groups)).values_list("content_type__app_label", "codename")}
+
+
+def _may_put_in_role(user, held: set, name: str) -> bool:
+    if name in REPORT_PERMISSION_NAMES:
+        return GIVE_REPORT_PERMISSIONS in held
+    return name in held
+
+
+def can_give(user, groups) -> bool:
+    """Whether the user may hand out every permission of these roles: those they hold, and
+    report module permissions if they may give those to people."""
+    if user.is_superuser:
+        return True
+    held = user.get_all_permissions()
+    return all(_may_put_in_role(user, held, name) for name in permissions_of(groups))
+
+
+def client_of(user):
+    """The client a user administers, or None (superusers usually administer none)."""
+    admin = getattr(user, "administrator_for", None)
+    return admin.client if admin else None
+
+
+def offered_permissions(user) -> list[tuple]:
+    """The areas and permissions the user may put into a role: only those they hold."""
+    held = None if user.is_superuser else user.get_all_permissions()
+    return [(area, [(name, label) for name, label in perms
+                    if held is None or _may_put_in_role(user, held, name)])
+            for area, perms in ROLE_PERMISSIONS]
+
+
+def permission_objects(names) -> list[Permission]:
+    q = Q(pk__in=[])
+    for name in names:
+        app_label, codename = name.split(".", 1)
+        q |= Q(content_type__app_label=app_label, codename=codename)
+    return list(Permission.objects.filter(q))
+
+
+def roles_for(user):
+    """The client roles the user may see: their own client's, or every client's for a
+    superuser."""
+    roles = ClientRole.objects.select_related("group", "client").order_by("client__name", "name")
+    if user.is_superuser:
+        return roles
+    client = client_of(user)
+    return roles.filter(client=client) if client else roles.none()
+
+
+def shared_roles():
+    """Roles shared by every client (read-only in the roles page)."""
+    return Group.objects.filter(client_role__isnull=True).order_by("name")
+
+
+def can_change(user, role: ClientRole) -> bool:
+    return ((user.is_superuser or role.client_id == getattr(client_of(user), "pk", None))
+            and can_give(user, [role.group]))
+
+
+def local_users(client):
+    """The client's administrators who sign in with a password: roles can be handed to them in
+    the roles page. Users who sign in with Microsoft or Active Directory get their roles from
+    groups when they sign in, and superusers hold everything anyway."""
+    return (get_user_model().objects
+            .filter(administrator_for__client=client, is_superuser=False,
+                    admin_identity__isnull=True)
+            .order_by("username"))
+
+
+def group_name(client, name: str) -> str:
+    """The Django group's name: unique across clients, and recognisable in the sign-in setup."""
+    return f"{client.name}: {name}"[:150]

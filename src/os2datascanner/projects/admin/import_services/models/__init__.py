@@ -6,7 +6,9 @@
 from .exported_mixin import Exported  # noqa
 from .imported_mixin import Imported  # noqa
 from .ldap_configuration import LDAPConfig  # noqa
-from .msgraph_configuration import MSGraphConfiguration  # noqa
+from .msgraph_configuration import MSGraphConfiguration, ScopeMode  # noqa
+from .msgraph_group_scope import (  # noqa
+        MSGraphGroupScope, ScopeKind, GroupType, M365Relation)
 from .os2mo_configuration import OS2moConfiguration  # noqa
 from .realm import (Realm, KeycloakClient, IdentityProvider,  # noqa
                     IdPMappers, AuthenticationFlow, FlowExecution)  # noqa

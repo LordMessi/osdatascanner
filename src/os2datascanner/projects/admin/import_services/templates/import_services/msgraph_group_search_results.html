@@ -1,0 +1,40 @@
+{% load i18n %}
+{% if error %}
+  <p class="group-picker__message">{% trans "Entra couldn't be reached. Try again." %}</p>
+{% elif query|length < 2 %}
+  <p class="group-picker__message">{% trans "Type at least two characters." %}</p>
+{% elif not groups %}
+  <p class="group-picker__message">{% trans "No groups start with that." %}</p>
+{% else %}
+  <ul class="group-picker__list">
+    {% for group in groups %}
+      <li>
+        <button type="button"
+          class="group-picker__result"
+          data-picker="{{ picker }}"
+          data-id="{{ group.id }}"
+          data-name="{{ group.name }}"
+          data-m365="{{ group.is_m365|yesno:"1,0" }}"
+          {% if gives_role and group.is_public %}disabled title="{% trans "A public group can't give a role: anyone can join it." %}"{% endif %}>
+          <span>{{ group.name }}</span>
+          <small>
+            {% if group.is_m365 %}
+              {% trans "Microsoft 365 group" %}
+            {% else %}
+              {% trans "security group" %}
+            {% endif %}
+            {% if group.is_dynamic %}
+              · {% trans "dynamic" %}
+            {% endif %}
+            {% if group.is_public %}
+              · {% trans "public" %}
+            {% endif %}
+          </small>
+        </button>
+      </li>
+    {% endfor %}
+  </ul>
+  {% if groups|length >= 25 %}
+    <p class="group-picker__message">{% trans "Showing the first 25. Type more of the name to narrow it down." %}</p>
+  {% endif %}
+{% endif %}

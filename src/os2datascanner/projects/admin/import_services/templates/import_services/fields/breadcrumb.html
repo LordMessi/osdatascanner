@@ -1,0 +1,18 @@
+{% load i18n %}
+{% comment %}
+  Organisationer > Microsoft Graph configuration > groups and roles [> here],
+  in the markup of components/common/breadcrumb.html.
+{% endcomment %}
+<div class="breadcrumb">
+  <a href="{% url 'organization-list' %}" class="link-color">{% trans "organizations"|capfirst %}</a>
+  <i class="material-symbols">chevron_right</i>
+  <a href="{% url 'edit-msgraph' config.pk %}" class="link-color">{% trans "update MS Graph configuration"|capfirst %}</a>
+  <i class="material-symbols">chevron_right</i>
+  {% if here %}
+    <a href="{% url 'msgraph-scope' config.pk %}" class="link-color">{% trans "groups and roles from Entra"|capfirst %}</a>
+    <i class="material-symbols">chevron_right</i>
+    <span class="text-grey">{{ here }}</span>
+  {% else %}
+    <span class="text-grey">{% trans "groups and roles from Entra"|capfirst %}</span>
+  {% endif %}
+</div>

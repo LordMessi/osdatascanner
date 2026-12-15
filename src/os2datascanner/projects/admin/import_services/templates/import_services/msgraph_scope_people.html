@@ -1,0 +1,5 @@
+{% load i18n %}
+{{ entry.get_m365_relation_display|capfirst }}
+{% if entry.include_disabled %}
+  · {% trans "including disabled users" %}
+{% endif %}

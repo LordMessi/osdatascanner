@@ -28,6 +28,28 @@ class Account(Core_Account, Imported):
         verbose_name=_('imported LDAP distinguished name'),
     )
 
+    # Set when is_universal_dpo was set by an import (from a Microsoft Graph
+    # group), so that the import can also take it away again. Universal DPOs
+    # chosen by hand are never touched by an import
+    universal_dpo_imported = models.BooleanField(
+        default=False,
+        verbose_name=_('universal DPO from import'),
+    )
+
+    # Which version of the profile picture the directory had when it was fetched (T37): the
+    # import only downloads a picture again when this changes
+    photo_etag = models.CharField(max_length=255, blank=True, default="", editable=False)
+
+    @property
+    def image(self):
+        """The URL of the profile picture, while the organisation shows them (T37); else None,
+        and the initials are shown."""
+        if self.photo_sha256 and self.organization.profile_photos:
+            from django.urls import reverse
+            return reverse("person-photo",
+                           args=[self.organization.slug, self.pk, self.photo_sha256])
+        return None
+
     def get_remediator_scanners(self):
         """Returns a list of dicts of all scanners, which the user is
         specifically assigned remediator for. Each dict contains the name and

@@ -20,6 +20,9 @@ from ..organizations.broadcast_bulk_events import (BulkCreateEvent, BulkUpdateEv
                                                    BulkDeleteEvent)
 from ..organizations.publish import publish_events
 from ..utilities import UserWrapper
+from ..audit import context as audit_context
+from ..audit import organization_events
+from ..audit.recorder import Actor, PendingEvent, record_many
 
 logger = structlog.get_logger("admin_organizations")
 
@@ -75,7 +78,7 @@ def create_and_serialize(manager, instances):
     return serializer(instances, many=True).data
 
 
-def update_and_serialize(manager, instances):
+def update_and_serialize(manager, instances, audit=None):
     logger.debug(f"update_and_serialize received {manager} with instances: "
                  f"{instances}")
     properties = set()
@@ -88,12 +91,66 @@ def update_and_serialize(manager, instances):
     unique_instances = set(obj for obj, _ in instances)
     logger.debug(f"unique_instances: {unique_instances}")
 
+    after_update = audit.before_update(manager, unique_instances) if audit else None
     manager.bulk_update(unique_instances, properties)
+    if after_update:
+        after_update()
     return serializer(unique_instances, many=True).data
 
 
-def delete_and_listify(manager, instances):
+class ImportAudit:
+    """Collects the audit events for one call to prepare_and_publish(), so
+    they can be recorded together at the end of its transaction."""
+
+    def __init__(self, org):
+        acting = audit_context.current(default=Actor.system("import"))
+        self.org = org
+        self.kw = {"actor": acting.actor, "organization": org,
+                   "import_job": acting.import_job}
+        self.events = []
+        self.counts = {}
+
+    def _count(self, model, what, n):
+        key = f"{model.__name__}.{what}"
+        self.counts[key] = self.counts.get(key, 0) + n
+
+    def created(self, manager, instances):
+        self._count(manager.model, "created", len(instances))
+        for obj in instances:
+            self.events.extend(organization_events.created(obj, **self.kw))
+
+    def before_update(self, manager, unique_instances):
+        before = organization_events.snapshot_before_update(
+                manager.model, unique_instances)
+        return lambda: self._updated(manager, unique_instances, before)
+
+    def _updated(self, manager, unique_instances, before):
+        n = 0
+        for obj in unique_instances:
+            if events := organization_events.updated(
+                    obj, before.get(obj.pk, {}), **self.kw):
+                self.events.extend(events)
+                n += 1
+        self._count(manager.model, "updated", n)
+
+    def before_delete(self, manager, instances):
+        self._count(manager.model, "deleted", len(instances))
+        cascaded = organization_events.cascaded_positions(instances)
+        for obj in instances:
+            self.events.extend(organization_events.deleted(
+                    obj, cascaded_positions=cascaded.get(obj.pk, ()), **self.kw))
+
+    def record(self):
+        summary = PendingEvent(
+                "import.applied", target=self.org, context={"counts": self.counts},
+                **self.kw)
+        record_many(self.events + [summary])
+
+
+def delete_and_listify(manager, instances, audit=None):
     deletion_pks = [str(i.pk) for i in instances]
+    if audit:
+        audit.before_delete(manager, instances)
     logger.debug(f"delete_and_listify received instructions "
                  f"to delete for: {manager} the following list of primary keys: {deletion_pks}")
     manager.filter(pk__in=deletion_pks).delete()
@@ -106,7 +163,10 @@ def prepare_and_publish(
         *,
         # XXX: Remove this keyword argument and make all import jobs use the
         # same import order!
-        delete_first=False):
+        delete_first=False,
+        # Off only for a dry run inside a transaction that's rolled back:
+        # published events can't be taken back
+        publish=True):
 
     def do_deletion(to_delete, delete_dict):
         for model, selector_expr in [
@@ -131,11 +191,11 @@ def prepare_and_publish(
 
             logger.debug(f"Processing to_delete for model {manager} "
                          f" Instances: {instances}")
-            delete_dict[model_name] = delete_and_listify(manager, instances)
+            delete_dict[model_name] = delete_and_listify(manager, instances, audit)
 
     """ In a transaction, sorts out to_add, to_delete and to_update.
         Creates objects in the admin module and publishes broadcast events."""
-    with transaction.atomic():
+    with transaction.atomic(), audit_context.audited_in_bulk():
         if settings.PREPNPUB_IMMEDIATE_CONSTRAINTS:
             logger.warning("Enabling immediate database constraints")
             connection.cursor().execute("SET CONSTRAINTS ALL IMMEDIATE")
@@ -143,6 +203,7 @@ def prepare_and_publish(
                      f"{to_delete}")
 
         delete_dict = {}
+        audit = ImportAudit(org)
 
         if delete_first:
             do_deletion(to_delete, delete_dict)
@@ -155,6 +216,7 @@ def prepare_and_publish(
                 to_add, OrganizationalUnit, Account, Position, Alias):
             model_name = manager.model.__name__
             creation_dict[model_name] = create_and_serialize(manager, instances)
+            audit.created(manager, instances)
 
         # Updates
         # TODO: We're not actually updating "Imported" fields/timestamps. Should we?
@@ -166,7 +228,7 @@ def prepare_and_publish(
                 key=lambda k: k[0]):
             logger.debug(f"Iterating updates for manager {manager}")
             model_name = manager.model.__name__
-            update_dict[model_name] = update_and_serialize(manager, instances)
+            update_dict[model_name] = update_and_serialize(manager, instances, audit)
 
         if not delete_first:
             do_deletion(to_delete, delete_dict)
@@ -177,8 +239,13 @@ def prepare_and_publish(
                 0 if delete_first else 2,
                 BulkDeleteEvent(delete_dict))
 
+        # In the same transaction as the changes: if they can't be audited,
+        # they aren't made
+        audit.record()
         logger.info("Database operations complete")
 
+    if not publish:
+        return
     # Make sure we publish events _after_ the transaction is completed.
     logger.info("Publishing events..")
     publish_events(event)

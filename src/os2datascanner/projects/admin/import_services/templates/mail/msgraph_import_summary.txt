@@ -1,0 +1,21 @@
+{% load i18n %}{% autoescape off %}{% blocktrans %}Hello,
+
+This is a summary of the latest Microsoft Graph import for {{ organization }}.{% endblocktrans %}
+{% if stopped %}
+{{ stopped }}
+{% endif %}{% if findings %}
+{% trans "Needs your attention:" %}
+{% for finding in findings %}- {{ finding }}
+{% endfor %}{% endif %}{% if granted %}
+{% trans "Roles given:" %}
+{% for change in granted %}- {{ change }}
+{% endfor %}{% endif %}{% if revoked %}
+{% trans "Roles removed:" %}
+{% for change in revoked %}- {{ change }}
+{% endfor %}{% endif %}{% if link %}
+{% trans "See the import configuration:" %} {{ link }}
+{% endif %}
+{% trans "Kind regards," %}
+{% trans "The OSdatascanner system" %}{% if institution %}
+({% blocktrans %}on behalf of {{ institution }}{% endblocktrans %}){% endif %}
+{% endautoescape %}

@@ -3,8 +3,11 @@
 # v. 2.0. If a copy of the MPL was not distributed with this file, you can
 # obtain one at http://mozilla.org/MPL/2.0/.
 
+import datetime
+
 import structlog
 
+from django.conf import settings
 from django.db import models
 from django.shortcuts import get_object_or_404
 from django.utils.translation import gettext_lazy as _
@@ -84,6 +87,22 @@ class LDAPRecipientTypeMapper(LDAPUserAttributeMapper):
                          user_attr="msExchRecipientTypeDetails")
 
 
+class LDAPPreferredLanguageMapper(LDAPUserAttributeMapper):
+    def __init__(self):
+        # The user's language (T20), for organisations that take it from LDAP. Users without
+        # one (or servers without the attribute) simply won't have it.
+        super().__init__(name="preferredLanguage", ldap_attr="preferredLanguage",
+                         user_attr="preferredLanguage")
+
+
+class LDAPThumbnailPhotoMapper(LDAPUserAttributeMapper):
+    def __init__(self):
+        # Profile pictures (T37), only while the organisation shows them. Binary attributes are
+        # always read from AD, never stored in Keycloak
+        super().__init__(name="thumbnailPhoto", ldap_attr="thumbnailPhoto",
+                         user_attr="thumbnailPhoto", binary_attr=True)
+
+
 class LDAPGroupFilterMapper:
     def __init__(self, dn, prefix):
         self.name = "group_filter_mapper"
@@ -109,7 +128,8 @@ class LDAPGroupFilterMapper:
                 "mode": ["READ_ONLY"],
                 "user.roles.retrieve.strategy": ["LOAD_GROUPS_BY_MEMBER_ATTRIBUTE"],
                 "memberof.ldap.attribute": ["memberOf"],
-                "mapped.group.attributes": ["distinguishedName, managedBy"],
+                # groupType tells security groups apart, for admin sign-in (T14)
+                "mapped.group.attributes": ["distinguishedName, managedBy, groupType"],
                 "drop.non.existing.groups.during.sync": ["false"],
                 "groups.path": ["/"]
             },
@@ -293,6 +313,28 @@ class LDAPConfig(Exported, ImportService):
     _ldap_password = models.JSONField(verbose_name=_('LDAP password (encrypted)'))
     ldap_password = wrap_encrypted_field("_ldap_password")
 
+    # When Keycloak last read every user from LDAP for this configuration;
+    # None until the first full synchronisation and after every change to the
+    # configuration (T5)
+    last_full_sync = models.DateTimeField(
+        null=True, blank=True, editable=False,
+        verbose_name=_("last full synchronisation"))
+
+    def full_sync_due(self, now) -> bool:
+        """Whether the next import must read every user from LDAP rather
+        than only those changed since the last synchronisation.
+
+        A changed-users synchronisation only sees entries whose LDAP
+        modification time is newer than the last synchronisation, so it can't
+        pick up a new filter or base DN, and it trusts the clocks of LDAP and
+        Keycloak to agree; a regular full synchronisation catches up on
+        anything it missed. Users deleted in LDAP are removed by Keycloak
+        either way, when they're listed (see `removeInvalidUsersEnabled`)."""
+        days = settings.KEYCLOAK_FULL_SYNC_DAYS
+        if self.last_full_sync is None or days <= 0:
+            return True
+        return now - self.last_full_sync >= datetime.timedelta(days=days)
+
     @property
     def realm(self):
         realm = get_object_or_404(Realm, organization_id=self.pk)
@@ -343,6 +385,11 @@ class LDAPConfig(Exported, ImportService):
                 "editMode": ['READ_ONLY'],
                 "importEnabled": ["true"],
                 "syncRegistrations": ["false"],
+                # Users deleted in LDAP must disappear from Keycloak, and so
+                # from OSdatascanner, when the importer lists users. This is
+                # Keycloak's default, but it's set here so that it can't be
+                # switched off by accident in the Keycloak console (T5)
+                "removeInvalidUsersEnabled": ["true"],
                 "vendor": [self.vendor],
                 "usePasswordModifyExtendedOp": [],
                 "usernameLDAPAttribute": [self.username_attribute],
@@ -381,10 +428,11 @@ class LDAPConfig(Exported, ImportService):
         }
 
     # API calls
-    def get_mappers(self):
+    def get_mappers(self, timeout=30):
         return self.realm.make_caller().get(
                 f"/components?parent={self.pk!s}"
-                "&type=org.keycloak.storage.ldap.mappers.LDAPStorageMapper")
+                "&type=org.keycloak.storage.ldap.mappers.LDAPStorageMapper",
+                timeout=timeout)
 
     def update_or_create_mapper(
             self,

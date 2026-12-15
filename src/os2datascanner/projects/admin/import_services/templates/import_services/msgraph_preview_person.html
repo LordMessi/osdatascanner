@@ -1,0 +1,55 @@
+{% load i18n %}
+<tr class="datatablex__row{% if row.excluded %} msgraph-preview__excluded{% endif %}">
+  <td class="column">{{ row.name }}</td>
+  <td class="column">{{ row.username }}</td>
+  <td class="column">
+    {% if row.relation == "owner" %}
+      {% trans "owner" %}
+    {% elif row.relation == "owner_and_member" %}
+      {% trans "owner and member" %}
+    {% elif row.relation == "member" %}
+      {% trans "member" %}
+    {% else %}
+      —
+    {% endif %}
+  </td>
+  <td class="column">
+    {% for role, why in row.roles %}
+      {% if role == "manager" %}
+        {% trans "leader" %}
+      {% else %}
+        {% trans "DPO" %}
+      {% endif %}
+      (
+      {% if why == "owners" %}
+        {% trans "owner of the group" %}
+      {% elif why == "leader_group" %}
+        {% trans "leader group" %}
+      {% elif why == "owners_and_leader_group" %}
+        {% trans "owner and leader group" %}
+      {% else %}
+        {% trans "DPO group" %}
+      {% endif %}
+      )
+      {% if not forloop.last %},{% endif %}
+    {% empty %}
+      —
+    {% endfor %}
+  </td>
+  <td class="column">
+    {% if row.excluded == "no_upn" %}
+      {% trans "not imported: no user name" %}
+    {% elif row.excluded == "guest" %}
+      {% trans "not imported: guest" %}
+    {% elif row.excluded == "disabled" %}
+      {% trans "not imported: disabled" %}
+    {% else %}
+      {% if row.disabled %}
+        {% trans "disabled" %}
+      {% endif %}
+      {% if row.guest %}
+        {% trans "guest" %}
+      {% endif %}
+    {% endif %}
+  </td>
+</tr>

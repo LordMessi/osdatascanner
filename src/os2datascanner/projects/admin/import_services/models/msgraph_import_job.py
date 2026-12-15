@@ -5,9 +5,8 @@
 
 import structlog
 import requests
-from collections import defaultdict
 from itertools import batched
-from django.db import models
+from django.db import models, transaction
 from django.utils.translation import gettext_lazy as _
 from requests import HTTPError
 
@@ -63,90 +62,36 @@ class MSGraphImportJob(BackgroundJob):
     def job_label(self) -> str:
         return "MSGraph Import Job"
 
-    # TODO: Try to bring down complexity.
-    def run(self):  # noqa: CCR001, too high cognitive complexity
-        data_type_user = "#microsoft.graph.user"
-        data_type_group = "#microsoft.graph.group"
-        # MSGraph allows constructing select statements as a query parameter, this is a
-        # specification of the fields we're interested in.
-        graph_select = "?$select="
-        graph_select_params = ("id,displayName,givenName,surname,mail,userPrincipalName,"
-                               "onPremisesSecurityIdentifier,userType,onPremisesSamAccountName")
+    def run(self):
+        from .msgraph_configuration import MSGraphConfiguration
+        from ..msgraph_directory import Directory
+        from ..msgraph_scope import build_plan, to_import_data
+        from ..msgraph_summary import ImportSummary
+        from ...organizations.msgraph_import_actions import (
+                GuardLimits, ImportGuardStop, perform_msgraph_import)
 
-        hierarchy = list()
-        group_info = dict()
-        group_members = list()
-        purpose_pending = defaultdict(list)
+        config = (MSGraphConfiguration.objects.filter(organization=self.organization)
+                  .prefetch_related("scopes").first())
 
         self.status = "Initializing MSGraph AAD Import..."
         self.save()
 
         with requests.Session() as session:
-            gc = GraphCaller(self._make_token, session)
-            groups = gc.paginated_get("groups")
+            directory = Directory(GraphCaller(self._make_token, session))
+            plan = build_plan(config, directory, exclude_guests=self.exclude_guests)
 
-            for group in groups:
-                uuid = group["id"]  # We absolutely need an id.
-                dn = group.get("displayName", "No display name")
-                # Store group info in dict
-                group_info['uuid'] = uuid
-                group_info['name'] = dn
-
-                # Check for transitive members of current group
-                transitive_members = gc.paginated_get(
-                    f'groups/{uuid}/transitiveMembers{graph_select}{graph_select_params}')
-
-                # TODO: Should we include groups with no members?
-                if transitive_members:
-                    for member in transitive_members:
-                        if member['@odata.type'] == data_type_group:
-                            group_members.append({
-                                "type": "group",
-                                "uuid": member.get("id"),
-                                "displayName": (
-                                        member.get("displayName")
-                                        or "Unnamed group")
-                            })
-
-                        if member['@odata.type'] == data_type_user:
-                            if self.exclude_guests and member.get("userType") == "Guest":
-                                continue
-
-                            member_id = member.get("id")
-                            userinfo = gc.get(
-                                f'/users/{member_id}/?$expand=manager($select=id, '
-                                f'givenName, surname ,userPrincipalName)').json()
-                            member_dict = {
-                                "type": "user",
-                                "uuid": member.get("id"),
-                                "givenName": member.get("givenName"),
-                                "surname": member.get("surname"),
-                                "email": member.get("mail"),
-                                "sid": member.get("onPremisesSecurityIdentifier"),
-                                "samAccountName": member.get("onPremisesSamAccountName"),
-                                "userPrincipalName": member.get(
-                                        "userPrincipalName"),
-                                "manager": userinfo.get("manager"),
-                            }
-                            group_members.append(member_dict)
-                            # Without a mail address there is no mailbox to ask about
-                            if member.get("mail"):
-                                purpose_pending[member_id].append(member_dict)
-                        else:
-                            # Not an object of interest. Pass.
-                            pass
-
-                    # Copy objects and then clear. Otherwise, referenced objects will be lost
-                    group_info["members"] = group_members.copy()
-                    hierarchy.append(group_info.copy())
-                    group_info.clear()
-                    group_members.clear()
+            self.status = "Fetching managers..."
+            self.save()
+            managers = directory.managers(plan.users())
+            hierarchy, role_holders, universal_dpos = to_import_data(plan, managers)
 
             self.status = "Fetching mailbox settings..."
             self.save()
-            self._fill_user_purposes(gc, purpose_pending)
-
-        from ...organizations.msgraph_import_actions import perform_msgraph_import
+            people = {m["uuid"]: m for group in hierarchy for m in group["members"]}
+            people.update({m["uuid"]: m for m in role_holders})
+            # Without a mail address there is no mailbox to ask about
+            self._fill_user_purposes(
+                    directory.gc, {uid: [m] for uid, m in people.items() if m.get("email")})
 
         # Perform msgraph import runs in a transaction, this means we can't get
         # updates while it runs.
@@ -160,17 +105,72 @@ class MSGraphImportJob(BackgroundJob):
             elif action == "group_handled":
                 group_name = args[0]
                 self.handled += 1
-                self.status = f"Handled {self.handled}/{self.to_handle} groups \n" \
-                    f"Last group handled: {group_name}"
+                self.status = (f"Handled {self.handled}/{self.to_handle} groups \n"
+                               f"Last group handled: {group_name}")
                 self.save()
+
+        summary = ImportSummary(self.organization, config, plan.findings)
+        allow = bool(config and config.allow_large_removal_once)
 
         self.status = "OK.. Data received, build and store relations..."
         self.save()
-        perform_msgraph_import(hierarchy, self.organization,
-                               progress_callback=_callback)
+        try:
+            outcome = perform_msgraph_import(
+                    hierarchy, self.organization, progress_callback=_callback,
+                    role_holders=role_holders,
+                    universal_dpos=universal_dpos,
+                    kept_unit_ids=plan.kept_unit_ids,
+                    kept_manager_unit_ids=plan.kept_manager_unit_ids,
+                    kept_dpo_unit_ids=plan.kept_dpo_unit_ids,
+                    allow_large_removal=allow,
+                    guard_limits=config.guard_limits if config else GuardLimits())
+        except ImportGuardStop as stop:
+            summary.guard_stop = stop
+            self.status = str(stop.message)
+            raise
+        else:
+            summary.role_changes = outcome.role_changes
+            if allow:
+                # The confirmation was for this one import only
+                config.allow_large_removal_once = False
+                with transaction.atomic():
+                    config.save(update_fields=["allow_large_removal_once"])
+        finally:
+            summary.report()
+
+        # Report module permissions from security groups attached to roles (T35)
+        self._apply_group_permissions()
+        # Profile pictures, if the organisation wants them (T37)
+        self._update_photos(config)
 
         from ..utils import post_import_cleanup
         post_import_cleanup()
+
+    def _apply_group_permissions(self):
+        from ..msgraph_directory import Directory
+        from ...organizations.group_permissions import (
+                apply_group_permissions, wanted_from_groups)
+        from ...organizations.models import AdminSignInKind
+
+        self.status = "Giving report permissions from security groups..."
+        self.save()
+        with requests.Session() as session:
+            directory = Directory(GraphCaller(self._make_token, session))
+            wanted = wanted_from_groups(self.organization, directory)
+        if wanted is not None:
+            changed = apply_group_permissions(self.organization, wanted,
+                                              kind=AdminSignInKind.ENTRA)
+            logger.info("report permissions from security groups", changed=changed)
+
+    def _update_photos(self, config):
+        from ..msgraph_photos import update_photos
+
+        self.organization.refresh_from_db(fields=["profile_photos"])
+        if self.organization.profile_photos:
+            self.status = "Fetching profile pictures..."
+            self.save()
+        with requests.Session() as session:
+            update_photos(self.organization, GraphCaller(self._make_token, session), config)
 
     def _fill_user_purposes(self, gc, pending: dict[str, list[dict]]):
         """Sets userPurpose on every member dict of each pending user,

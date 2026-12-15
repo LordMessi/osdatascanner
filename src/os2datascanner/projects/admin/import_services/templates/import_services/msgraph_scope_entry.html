@@ -1,0 +1,83 @@
+{% extends 'organizations/base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}
+  {% if entry.kind == "group" %}
+    {% trans "group in the import"|capfirst %}
+  {% else %}
+    {% trans "name rule"|capfirst %}
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  <div class="content-header">
+    {% if entry.kind == "group" %}
+      {% trans "group in the import"|capfirst as here %}
+    {% else %}
+      {% trans "name rule"|capfirst as here %}
+    {% endif %}
+    {% include "import_services/fields/breadcrumb.html" with here=here %}
+    <h1 class="page-title">{{ here }}</h1>
+  </div>
+
+  {% include "components/form_fields/errors.html" %}
+
+  <form class="form" role="form" method="post">
+    {% csrf_token %}
+
+    <section class="data-form">
+      <fieldset class="form__fieldset">
+        <h3>{% trans "which groups"|capfirst %}</h3>
+        {% if entry.kind == "group" %}
+          {% trans "group" as picker_label %}
+          {% include "import_services/msgraph_group_picker.html" with picker="group" id_field=form.group_id name_field=form.display_name label=picker_label required=True %}
+        {% else %}
+          <p class="description">{% trans "Upper and lower case don't matter." %}</p>
+          {% include "components/form_fields/input.html" with field=form.name_prefix %}
+          {% include "components/scanner/scanner_form_select_option_field.html" with field=form.group_type %}
+        {% endif %}
+      </fieldset>
+    </section>
+
+    <section class="data-form">
+      <fieldset class="form__fieldset">
+        <h3>{% trans "who is imported"|capfirst %}</h3>
+        <p class="description">
+          {% trans "Security groups always import their members, including members of groups within them." %}
+        </p>
+        {# Only Microsoft 365 groups have owners: groupPicker.js shows these when one is chosen #}
+        <div class="msgraph-m365-only" {% if not shows_m365 %}hidden{% endif %}>
+          {% include "components/scanner/scanner_form_select_option_field.html" with field=form.m365_relation %}
+        </div>
+        {% include "components/form_fields/checkbox.html" with field=form.include_disabled %}
+      </fieldset>
+    </section>
+
+    <section class="data-form">
+      <fieldset class="form__fieldset">
+        <h3>{% trans "leaders and DPOs"|capfirst %}</h3>
+        {% if entry.kind == "group" %}
+          <p class="description">
+            {% trans "While leaders or DPOs come from Entra, they can't be added or removed by hand for this unit. Anyone who can change a role group's members can give the role: use private security groups that few people can change." %}
+          </p>
+        {% endif %}
+        {% trans "Owners can add members to the group themselves, so they decide whose results they see." as owners_help %}
+        <div class="msgraph-m365-only" {% if not shows_m365 %}hidden{% endif %}>
+          {% include "components/form_fields/checkbox.html" with field=form.owners_are_managers help=owners_help %}
+        </div>
+        {% if entry.kind == "group" %}
+          {% trans "leader group" as leader_label %}
+          {% trans "Everyone in this group becomes a leader of the unit." as leader_help %}
+          {% include "import_services/msgraph_group_picker.html" with picker="leader" id_field=form.leader_group_id name_field=form.leader_group_name label=leader_label help=leader_help clearable=True %}
+          {% trans "DPO group" as dpo_label %}
+          {% trans "Everyone in this group becomes a DPO of the unit." as dpo_help %}
+          {% include "import_services/msgraph_group_picker.html" with picker="dpo" id_field=form.dpo_group_id name_field=form.dpo_group_name label=dpo_label help=dpo_help clearable=True %}
+        {% endif %}
+      </fieldset>
+    </section>
+
+    {% include "components/form_fields/save.html" %}
+  </form>
+  <script src="{% static 'js/forms/groupPicker.js' %}"></script>
+{% endblock %}

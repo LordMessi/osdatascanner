@@ -1,0 +1,205 @@
+{% extends 'components/common/base.html' %}
+{% load i18n %}
+{% load audit_labels %}
+
+{% block title %}
+  {{ account.get_full_name|default:account.username }}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="organizations" %}
+
+    <div class="content person">
+      <nav class="breadcrumb">
+        <a href="{% url 'people' organization.slug %}">{% trans "Find a person" %}</a>
+      </nav>
+      <div class="content-header">
+        <div class="aside">
+          {# The profile picture, or the initials (T37) #}
+          <span class="user__avatar user__avatar--medium person__avatar" aria-hidden="true">
+            {% include "components/decoration/account_image.html" with account=account %}
+          </span>
+          <h1 class="page-title">{{ account.get_full_name|default:account.username }}</h1>
+          <div class="btn">
+            <a class="button button--outline-button button--text-button"
+               href="{% url 'account' organization.slug account.pk %}">{% trans "Edit" %}</a>
+          </div>
+        </div>
+        <p class="description">
+          {{ account.username }}
+          {% if account.email %}· {{ account.email }}{% endif %}
+          · {{ organization.name }}
+          {% if account.imported %}
+            · {% trans "from the import" %}
+          {% else %}
+            · {% trans "given by hand" %}
+          {% endif %}
+        </p>
+      </div>
+
+      {# Report module: roles #}
+      <section class="person__section">
+        <h2>{% trans "Roles in the report module" %}</h2>
+        <table class="datatablex person__table">
+          <thead>
+            <tr class="datatablex__row table-topbar">
+              <th class="column">{% trans "role"|capfirst %}</th>
+              <th class="column">{% trans "organizational unit"|capfirst %}</th>
+              <th class="column">{% trans "Why" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in report_roles %}
+              <tr class="datatablex__row">
+                <td class="column">{{ row.role }}</td>
+                <td class="column">{{ row.unit.name|default:"" }}</td>
+                <td class="column">{{ row.why }}</td>
+              </tr>
+            {% empty %}
+              <tr class="datatablex__row">
+                <td class="column" colspan="3">{% trans "Employee only: sees their own results." %}</td>
+              </tr>
+            {% endfor %}
+            {% for scanner in remediator_for %}
+              <tr class="datatablex__row">
+                <td class="column">{% trans "remediator"|capfirst %}</td>
+                <td class="column">{{ scanner.name }}</td>
+                <td class="column">{% trans "given by hand" %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      {# Report module: permissions #}
+      <section class="person__section">
+        <h2>{% trans "Permissions in the report module" %}</h2>
+        <table class="datatablex person__table">
+          <thead>
+            <tr class="datatablex__row table-topbar">
+              <th class="column">{% trans "permissions"|capfirst %}</th>
+              <th class="column">{% trans "Why" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in permission_rows %}
+              <tr class="datatablex__row">
+                <td class="column">{% translate row.permission.name %}</td>
+                <td class="column">
+                  {% if row.groups %}
+                    {% blocktranslate with groups=row.groups|join:", " %}from the group {{ groups }}{% endblocktranslate %}
+                  {% endif %}
+                  {% if row.groups and row.direct %}·{% endif %}
+                  {% if row.direct %}
+                    {% translate "given directly" %}
+                  {% endif %}
+                </td>
+              </tr>
+            {% empty %}
+              <tr class="datatablex__row">
+                <td class="column" colspan="2">{% translate "None" %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      {# Admin module #}
+      <section class="person__section">
+        <h2>{% trans "admin module"|capfirst %}</h2>
+        {% if admin %}
+          <p class="description">
+            {% blocktranslate with name=admin.user.username when=admin.identity.last_sign_in|default:"–" %}Signs in as {{ name }}; roles are given from security groups at every sign-in. Last sign-in: {{ when }}.{% endblocktranslate %}
+          </p>
+          <table class="datatablex person__table">
+            <thead>
+              <tr class="datatablex__row table-topbar">
+                <th class="column">{% trans "role"|capfirst %}</th>
+                <th class="column">{% trans "Why" %}</th>
+                <th class="column">{% trans "permissions"|capfirst %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for role in admin.roles %}
+                <tr class="datatablex__row">
+                  <td class="column">{{ role.name }}</td>
+                  <td class="column">
+                    {% if role.groups %}
+                      {% blocktranslate with groups=role.groups|join:", " %}from the group {{ groups }}{% endblocktranslate %}
+                    {% else %}
+                      {% translate "given directly" %}
+                    {% endif %}
+                  </td>
+                  <td class="column">{{ role.permissions|join:", " }}</td>
+                </tr>
+              {% empty %}
+                <tr class="datatablex__row">
+                  <td class="column" colspan="3">{% translate "None" %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p class="description">{% trans "Doesn't sign in to the admin module." %}</p>
+        {% endif %}
+      </section>
+
+      {# Settings #}
+      <section class="person__section">
+        <h2>{% trans "Settings" %}</h2>
+        <table class="datatablex person__table">
+          <tbody>
+            {% for setting in settings %}
+              <tr class="datatablex__row">
+                <td class="column">{{ setting.name|capfirst }}</td>
+                <td class="column">{{ setting.value }}</td>
+                <td class="column text-grey">{{ setting.why }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      {# Changes, from the audit log #}
+      {% if changes is not None %}
+        <section class="person__section">
+          <h2>{% trans "changes"|capfirst %}</h2>
+          <table class="datatablex person__table">
+            <thead>
+              <tr class="datatablex__row table-topbar">
+                <th class="column">{% trans "time"|capfirst %}</th>
+                <th class="column">{% trans "By" %}</th>
+                <th class="column">{% trans "What" %}</th>
+                <th class="column">{% trans "Change" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for event in changes %}
+                <tr class="datatablex__row">
+                  <td class="column">{{ event.timestamp }}</td>
+                  <td class="column">{{ event.actor_name }}</td>
+                  <td class="column">{{ event.action|action_label }}
+                    {% if event.target_type != "organizations.Account" %}<span class="text-grey">· {{ event.target_repr }}</span>{% endif %}
+                  </td>
+                  <td class="column">
+                    {% for field, values in event.changes.items %}
+                      <div>
+                        <strong>{{ field }}</strong>: {{ values.0|default_if_none:"–" }} → {{ values.1|default_if_none:"–" }}
+                      </div>
+                    {% endfor %}
+                  </td>
+                </tr>
+              {% empty %}
+                <tr class="datatablex__row">
+                  <td class="column" colspan="4">{% trans "No changes recorded." %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </section>
+      {% endif %}
+    </div>
+  </main>
+{% endblock body %}

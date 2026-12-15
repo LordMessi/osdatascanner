@@ -151,6 +151,15 @@ class LDAPAddView(LoginRequiredMixin, UserOrgFromURLMixin, CreateView):
         return result
 
 
+def _full_sync_next_time(config_instance):
+    """A changed-users synchronisation can't apply a changed configuration
+    (a new filter or base DN) to users that haven't changed in LDAP, so the
+    next import reads every user (T5). Cleared on the instance too, as the
+    edit view saves it afterwards."""
+    config_instance.last_full_sync = None
+    type(config_instance).objects.filter(pk=config_instance.pk).update(last_full_sync=None)
+
+
 # TODO: consider handling this in a queue
 # TODO: add proper error-handling
 def _keycloak_creation(config_instance):
@@ -169,6 +178,7 @@ def _keycloak_creation(config_instance):
         create_realm(realm.realm_id)
     payload = config_instance.get_payload_dict()
     request_create_component(realm, payload)
+    _full_sync_next_time(config_instance)
     # TODO: consider moving request elsewhere,
     # else add error-handling!
 
@@ -209,6 +219,7 @@ def _keycloak_update(config_instance):
 
     # Update general fields (those on the user federation)
     request_update_component(realm, *args)
+    _full_sync_next_time(config_instance)
 
     # Update username attribute mapper. This is created behind the scenes by Keycloak on creation.
     config_instance.update_or_create_mapper(

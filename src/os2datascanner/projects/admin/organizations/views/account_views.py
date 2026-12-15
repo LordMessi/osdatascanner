@@ -24,6 +24,7 @@ from django import forms
 from django.db import IntegrityError, transaction
 
 from ..models import Account, Alias, OrganizationalUnit, SyncedPermission
+from .. import group_permissions
 from ..models.aliases import AliasType
 from ...adminapp.views.views import RestrictedListView
 from ...adminapp.models.scannerjobs.scanner import Scanner
@@ -100,6 +101,28 @@ class AccountListView(ClientAdminMixin, RestrictedListView):
         return self.request.GET.get('paginate_by', self.paginate_by)
 
 
+def assignable_permissions():
+    """Returns the permissions that can be given to an account: the synced
+    permissions, but not the ones for managing the SyncedPermission model
+    itself."""
+    return Permission.objects.filter(
+            content_type__app_label=SyncedPermission._meta.app_label,
+            content_type__model=SyncedPermission._meta.model_name
+        ).exclude(codename__in=[
+            "add_syncedpermission",
+            "delete_syncedpermission",
+            "change_syncedpermission",
+            "view_syncedpermission"
+        ])
+
+
+def _permission_pk(value) -> int:
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        raise Http404()
+
+
 class AccountDetailView(LoginRequiredMixin, ClientAdminMixin, DetailView):
     model = Account
     template_name = "organizations/account_detail.html"
@@ -120,18 +143,22 @@ class AccountDetailView(LoginRequiredMixin, ClientAdminMixin, DetailView):
         context["scanners"] = list(Scanner.objects.filter(organization=self.kwargs['org'])
                                    .exclude(pk__in=existing_pks)
                                    .values('name', 'pk'))
-        context["permissions"] = Permission.objects.filter(
-                content_type__app_label=SyncedPermission._meta.app_label,
-                content_type__model=SyncedPermission._meta.model_name
-            ).exclude(codename__in=[
-                "add_syncedpermission",
-                "delete_syncedpermission",
-                "change_syncedpermission",
-                "view_syncedpermission"
-            ]).exclude(pk__in=self.object.permissions.values_list("pk", flat=True))
+        context["permissions"] = assignable_permissions().exclude(
+                pk__in=self.object.permissions.values_list("pk", flat=True))
+        # Where each report permission comes from (T35); while the organisation gets
+        # permissions from security groups, none can be given here
+        context["permission_groups_in_use"] = group_permissions.groups_in_use(
+                self.object.organization)
+        context["permission_rows"] = group_permissions.permission_rows(self.object)
         return context
 
     def post(self, request, *args, **kwargs):
+        # These changes are audited (see audit/signals.py); a change and its
+        # audit event must be committed together
+        with transaction.atomic():
+            return self.change_account(request, *args, **kwargs)
+
+    def change_account(self, request, *args, **kwargs):
         trigger_name = request.headers.get('HX-Trigger-Name')
 
         acc = self.get_object()
@@ -170,18 +197,28 @@ class AccountDetailView(LoginRequiredMixin, ClientAdminMixin, DetailView):
 
             case 'add-permission':
                 if request.user.has_perm('organizations.change_permissions_account'):
-                    added_permission = request.POST.get('add-permission')
+                    # Only the permissions offered on the page: anything else
+                    # posted here would otherwise be stored on the account
+                    if group_permissions.groups_in_use(acc.organization):
+                        # Given through roles attached to security groups only (T35)
+                        raise PermissionDenied("Permissions come from security groups")
+                    added_permission = get_object_or_404(
+                            assignable_permissions(),
+                            pk=_permission_pk(request.POST.get('add-permission')))
 
-                    acc.permissions.add(added_permission)
+                    group_permissions.give_directly(acc, added_permission)
                 else:
                     raise PermissionDenied("User does not have the 'change_permissions_account'"
                                            "-permission.")
 
             case 'rem-permission':
                 if request.user.has_perm('organizations.change_permissions_account'):
-                    removed_permission = request.POST.get('rem-permission')
+                    removed_permission = get_object_or_404(
+                            acc.permissions.all(),
+                            pk=_permission_pk(request.POST.get('rem-permission')))
 
-                    acc.permissions.remove(removed_permission)
+                    # One given by a group stays until the group stops giving it
+                    group_permissions.take_directly(acc, removed_permission)
                 else:
                     raise PermissionDenied("User does not have the 'change_permissions_account'"
                                            "-permission.")
@@ -241,7 +278,9 @@ class AliasCreateView(LoginRequiredMixin, ClientAdminMixin, CreateView):
     def form_valid(self, form: ModelForm):
         form.instance.account = self.get_account()
         try:
-            form.save()
+            # Audited; the alias and its audit event must be committed together
+            with transaction.atomic():
+                form.save()
             messages.add_message(
                 self.request,
                 messages.SUCCESS,
@@ -436,7 +475,9 @@ class ManageSharedAccessView(LoginRequiredMixin, ClientAdminMixin, DetailView):
         ticked = form.cleaned_data["accounts"]
         members = self.members()
 
-        self.shared_aliases().filter(account__in=members.exclude(uuid__in=ticked)).delete()
+        with transaction.atomic():
+            self.shared_aliases().filter(
+                    account__in=members.exclude(uuid__in=ticked)).delete()
 
         failed = []
         for account in ticked.exclude(uuid__in=members):

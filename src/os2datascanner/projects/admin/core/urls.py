@@ -5,7 +5,7 @@
 
 from django.urls import path
 
-from . import views
+from . import role_views, views
 
 urlpatterns = [
     path(
@@ -16,4 +16,8 @@ urlpatterns = [
             "background_job/<uuid:pk>/cancel",
             views.cancel_background_job,
             name="background_job_cancel"),
+    path("roles/", role_views.RoleListView.as_view(), name="role-list"),
+    path("roles/add/", role_views.RoleFormView.as_view(), name="role-add"),
+    path("roles/<int:pk>/", role_views.RoleFormView.as_view(), name="role-edit"),
+    path("roles/<int:pk>/delete/", role_views.RoleDeleteView.as_view(), name="role-delete"),
 ]

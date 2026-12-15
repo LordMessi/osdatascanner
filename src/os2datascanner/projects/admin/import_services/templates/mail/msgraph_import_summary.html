@@ -1,0 +1,51 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8">
+    <title>{% trans "Microsoft Graph import" %}</title>
+  </head>
+  <body>
+    <p>{% trans "Hello," %}</p>
+    <p>
+      {% blocktrans %}This is a summary of the latest Microsoft Graph import for {{ organization }}.{% endblocktrans %}
+    </p>
+    {% if stopped %}
+      <p>
+        <strong>{{ stopped }}</strong>
+      </p>
+    {% endif %}
+    {% if findings %}
+      <p>{% trans "Needs your attention:" %}</p>
+      <ul>
+        {% for finding in findings %}<li>{{ finding }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% if granted %}
+      <p>{% trans "Roles given:" %}</p>
+      <ul>
+        {% for change in granted %}<li>{{ change }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% if revoked %}
+      <p>{% trans "Roles removed:" %}</p>
+      <ul>
+        {% for change in revoked %}<li>{{ change }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% if link %}
+      <p>
+        <a href="{{ link }}">{% trans "See the import configuration" %}</a>
+      </p>
+    {% endif %}
+    <p>
+      {% trans "Kind regards," %}
+      <br>
+      {% trans "The OSdatascanner system" %}
+      {% if institution %}
+        <br>
+        ({% blocktrans %}on behalf of {{ institution }}{% endblocktrans %})
+      {% endif %}
+    </p>
+  </body>
+</html>

@@ -29,304 +29,368 @@
   <!-- NOTE:  -->
   <!-- Change the class names from "datatablex" to "datatable" after all tables have been refactored. -->
   <!-- Remeber to do the same in all other relevant HTML docs and in _datatable.scss. -->
-  <div class="datatablex__card-container">
-    <div class="datatablex__wrapper">
-      <table class="datatablex org-table">
-        <thead>
-          <tr class="datatablex__row">
-            <th class="column column--name">{% trans "name"|capfirst %}</th>
-            <th class="column column--info">{% trans "contact info"|capfirst %}</th>
-            {% if client.import_source == IMPORT_SOURCE.LDAP %}
-              <th class="column column--import">{% trans "import service (LDAP)"|capfirst %}</th>
-            {% elif client.import_source == IMPORT_SOURCE.MS_GRAPH %}
-              <th class="column column--import">{% trans "import service (Microsoft Graph)"|capfirst %}</th>
-            {% elif client.import_source == IMPORT_SOURCE.OS2MO %}
-              <th class="column column--import">{% trans "import service (OS2mo)"|capfirst %}</th>
-            {% elif client.import_source == IMPORT_SOURCE.GOOGLE_WORKSPACE %}
-              <th class="column column--import">{% trans "import service (Google Workspace)"|capfirst %}</th>
-            {% endif %}
-            <th class="column column--actions">{% trans "Actions" %}</th>
-          </tr>
-        </thead>
+  {% if client.organizations.all %}
+    <div class="datatablex__card-container">
+      <div class="datatablex__wrapper">
+        <table class="datatablex org-table">
+          <thead>
+            <tr class="datatablex__row">
+              <th class="column column--name">{% trans "name"|capfirst %}</th>
+              <th class="column column--info">{% trans "contact info"|capfirst %}</th>
+              {% if client.import_source == IMPORT_SOURCE.LDAP %}
+                <th class="column column--import">{% trans "import service (LDAP)"|capfirst %}</th>
+              {% elif client.import_source == IMPORT_SOURCE.MS_GRAPH %}
+                <th class="column column--import">{% trans "import service (Microsoft Graph)"|capfirst %}</th>
+              {% elif client.import_source == IMPORT_SOURCE.OS2MO %}
+                <th class="column column--import">{% trans "import service (OS2mo)"|capfirst %}</th>
+              {% elif client.import_source == IMPORT_SOURCE.GOOGLE_WORKSPACE %}
+                <th class="column column--import">{% trans "import service (Google Workspace)"|capfirst %}</th>
+              {% endif %}
+              <th class="column column--actions">{% trans "Actions" %}</th>
+            </tr>
+          </thead>
 
-        {% if client.organizations.all %}
-          <tbody>
-            {% for organization in client.organizations.all %}
-              <tr class="datatablex__row">
-                <td class="column column--name">
-                  {% if perms.organizations.change_organization %}
-                    <a href="{% url 'edit-organization' slug=organization.slug %}">{{ organization.name }}</a>
-                  {% else %}
-                    <span>{{ organization.name }}</span>
+          {% if client.organizations.all %}
+            <tbody>
+              {% for organization in client.organizations.all %}
+                <tr class="datatablex__row">
+                  <td class="column column--name">
+                    {% if perms.organizations.change_organization %}
+                      <a href="{% url 'edit-organization' slug=organization.slug %}">{{ organization.name }}</a>
+                    {% else %}
+                      <span>{{ organization.name }}</span>
+                    {% endif %}
+                  </td>
+                  <td class="column column--info">
+                    <div class="info__wrapper">
+                      <div class="info info__container info--email">
+                        <i id="mail" class="material-symbols info__icon">mail</i>
+                        <span class="info__label">{{ organization.contact_email|default_if_none:"---" }}</span>
+                      </div>
+
+                      <div class="info info__container info--phone">
+                        <i id="call" class="material-symbols  info__icon">call</i>
+                        <span class="info__label">{{ organization.contact_phone|default_if_none:"---" }}</span>
+                      </div>
+                    </div>
+                  </td>
+
+                  {% if client.import_source == IMPORT_SOURCE.LDAP %}
+                    <td id="import_column__{{ organization.slug }}"
+                        class="column column--import">
+                      <div class="flex">
+                        <div class="button-group">
+                          <!-- NB: importservice is in one word because a reverse name was not specified on the ImportService model's relation to Organization and this is the default -->
+                          {% if not organization.importservice %}
+                            <a href="{% url 'add-ldap' org_id=organization.pk %}"
+                               id="button-add-configuration"
+                               aria-label="{% trans "Edit LDAP configuration" %}"
+                               title="{% trans "Edit LDAP configuration" %}"
+                               class="button button--outline-button button--icon-button">
+                              <i id="library_add_check" class="material-symbols">library_add_check</i>
+                            <span class="row-menu__label">{% trans "Edit LDAP configuration" %}</span></a>
+                          {% else %}
+                            {% if ui_theme == "clear" %}<details class="row-menu"><summary class="button button--outline-button button--text-button">{% trans "Settings" %}</summary><div class="row-menu__list">{% endif %}
+                            <a href="{% url 'edit-ldap' pk=organization.pk %}"
+                               id="button-add-configuration"
+                               aria-label="{% trans "Edit LDAP configuration" %}"
+                               title="{% trans "Edit LDAP configuration" %}"
+                               class="button button--outline-button button--icon-button">
+                              <i id="library_add_check" class="material-symbols">library_add_check</i>
+                            <span class="row-menu__label">{% trans "Edit LDAP configuration" %}</span></a>
+                            {% if ui_theme == "clear" %}</div></details>{% endif %}
+                            <button type="button"
+                                    aria-label="{% trans "sync"|capfirst %}"
+                                    title="{% trans "sync"|capfirst %}"
+                                    class="btn-text button button--outline-button button--text-button"
+                                    data-sync-for="{{ organization.pk }}"
+                                    hx-post="{% url "import-ldap" pk=organization.pk %}"
+                                    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                                    hx-trigger="click"
+                                    hx-target=".organizations-overview"
+                                    hx-swap="innerHTML">{% trans "sync"|capfirst %}</button>
+                            <div class="flex">
+                              {% if organization.realm.importjobs %}
+                                {% include "components/background_job.html" with job=organization.realm.importjobs.first %}
+                              {% endif %}
+                            </div>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </td>
+                  {% elif client.import_source == IMPORT_SOURCE.OS2MO %}
+                    <td id="import_column__{{ organization.slug }}"
+                        class="column column--import">
+                      <div class="flex">
+                        <div class="button-group">
+                          {% if not organization.importservice %}
+                            <a href="{% url 'add-os2mo' org_id=organization.pk %}"
+                               id="button-add-os2mo-configuration"
+                               aria-label="{% trans "Add OS2mo configuration" %}"
+                               title="{% trans "Add OS2mo configuration" %}"
+                               class="button button--outline-button button--icon-button">
+                              <i id="library_add_check" class="material-symbols">library_add_check</i>
+                            <span class="row-menu__label">{% trans "Add OS2mo configuration" %}</span></a>
+                          {% else %}
+                            {% if ui_theme == "clear" %}<details class="row-menu"><summary class="button button--outline-button button--text-button">{% trans "Settings" %}</summary><div class="row-menu__list">{% endif %}
+                            <a href="{% url "edit-os2mo" pk=organization.pk %}"
+                               id="button-add-configuration"
+                               aria-label="{% trans "edit OS2mo configuration"|capfirst %}"
+                               title="{% trans "edit OS2mo configuration"|capfirst %}"
+                               class="button button--outline-button button--icon-button">
+                              <i id="library_add_check" class="material-symbols">library_add_check</i>
+                            <span class="row-menu__label">{% trans "edit OS2mo configuration"|capfirst %}</span></a>
+                            {% if ui_theme == "clear" %}</div></details>{% endif %}
+                            <button type="button"
+                                    aria-label="{% trans "sync"|capfirst %}"
+                                    title="{% trans "sync"|capfirst %}"
+                                    class="btn-text button button--outline-button button--text-button"
+                                    data-sync-for="{{ organization.pk }}"
+                                    hx-post="{% url "import-os2mo" pk=organization.pk %}"
+                                    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                                    hx-trigger="click"
+                                    hx-target=".organizations-overview"
+                                    hx-swap="innerHTML">{% trans "sync"|capfirst %}</button>
+                            <div class="flex">
+                              {% if organization.os2moimportjobs %}
+                                {% include "components/background_job.html" with job=organization.os2moimportjobs.first %}
+                              {% endif %}
+                            </div>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </td>
+                  {% elif client.import_source == IMPORT_SOURCE.MS_GRAPH %}
+                    <td id="import_column__{{ organization.slug }}"
+                        class="column column--import">
+                      <div class="flex">
+                        <div class="button-group">
+                          {% if not organization.importservice %}
+                            {% if not tenant_id %}
+                              <a href="{% url "add-msgraph" org_id=organization.pk %}"
+                                 id="button-add-msgraph-configuration"
+                                 aria-label="{% trans "Add Microsoft Graph configuration" %}"
+                                 title="{% trans "Add Microsoft Graph configuration" %}"
+                                 class="button button--outline-button button--icon-button">
+                                <i id="library_add_check" class="material-symbols">library_add_check</i>
+                              <span class="row-menu__label">{% trans "Add Microsoft Graph configuration" %}</span></a>
+                            {% else %}
+                              <a href="{% url "add-msgraph" org_id=organization.pk tenant_id=tenant_id %}"
+                                 id="button-add-msgraph-configuration"
+                                 aria-label="{% trans "Add Microsoft Graph configuration" %}"
+                                 title="{% trans "Add Microsoft Graph configuration" %}"
+                                 class="button button--outline-button button--icon-button">
+                                <i id="library_add_check" class="material-symbols">library_add_check</i>
+                              <span class="row-menu__label">{% trans "Add Microsoft Graph configuration" %}</span></a>
+                            {% endif %}
+                          {% else %}
+                            {% if ui_theme == "clear" %}<details class="row-menu"><summary class="button button--outline-button button--text-button">{% trans "Settings" %}</summary><div class="row-menu__list">{% endif %}
+                            <a href="{% url 'edit-msgraph' pk=organization.pk %}"
+                               id="button-add-msgraph-configuration"
+                               aria-label="{% trans "Edit Microsoft Graph configuration" %}"
+                               title="{% trans "Edit Microsoft Graph configuration" %}"
+                               class="button button--outline-button button--icon-button">
+                              <i id="library_add_check" class="material-symbols">library_add_check</i>
+                            <span class="row-menu__label">{% trans "Edit Microsoft Graph configuration" %}</span></a>
+                            {% if perms.import_services.change_msgraphconfiguration %}
+                              <a href="{% url 'msgraph-scope' pk=organization.pk %}"
+                                 aria-label="{% trans "groups and roles from Entra"|capfirst %}"
+                                 title="{% trans "groups and roles from Entra"|capfirst %}"
+                                 class="button button--outline-button button--icon-button">
+                                <i class="material-symbols">diversity_3</i>
+                              <span class="row-menu__label">{% trans "groups and roles from Entra"|capfirst %}</span></a>
+                            {% endif %}
+                            {% if perms.organizations.change_organization %}
+                              {# How the language of the pages is found for its users (T20) #}
+                              <a href="{% url 'organization-language' org_id=organization.pk %}"
+                                 aria-label="{% trans "Language" %}"
+                                 title="{% trans "Language" %}"
+                                 class="button button--outline-button button--icon-button">
+                                <i class="material-symbols">flag</i>
+                              <span class="row-menu__label">{% trans "Language" %}</span></a>
+                            {% endif %}
+                            {% if perms.organizations.change_adminsigninprovider %}
+                              {# Admin sign-in with Microsoft, permissions from security groups (T14) #}
+                              <a href="{% url 'admin-sign-in' org_id=organization.pk %}"
+                                 aria-label="{% trans "Sign in with Microsoft" %}"
+                                 title="{% trans "Sign in with Microsoft" %}"
+                                 class="button button--outline-button button--icon-button">
+                                <i class="material-symbols">key</i>
+                              <span class="row-menu__label">{% trans "Sign in with Microsoft" %}</span></a>
+                            {% endif %}
+                            {% if ui_theme == "clear" %}</div></details>{% endif %}
+                            <button type="button"
+                                    aria-label="{% trans "sync"|capfirst %}"
+                                    title="{% trans "sync"|capfirst %}"
+                                    class="btn-text button button--outline-button button--text-button"
+                                    data-sync-for="{{ organization.pk }}"
+                                    hx-post="{% url "import-msgraph" pk=organization.pk %}"
+                                    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                                    hx-trigger="click"
+                                    hx-target=".organizations-overview"
+                                    hx-swap="innerHTML">{% trans "sync"|capfirst %}</button>
+                            <div class="flex">
+                              {% if organization.msimportjobs %}
+                                {% include "components/background_job.html" with job=organization.msimportjobs.first %}
+                              {% endif %}
+                            </div>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </td>
+                  {% elif client.import_source == IMPORT_SOURCE.GOOGLE_WORKSPACE %}
+                    <td id="import_column__{{ organization.slug }}" class="column--import">
+                      <div class="flex">
+                        <div class="button-group">
+                          {% if not organization.importservice %}
+                            <a href="{% url 'add-googleworkspace' org_id=organization.pk %}"
+                               id="button-add-googleworkspace-configuration"
+                               aria-label="{% trans "Edit Google Workspace configuration" %}"
+                               title="{% trans "Edit Google Workspace configuration" %}"
+                               class="button button--outline-button button--icon-button">
+                              <i id="library_add_check" class="material-symbols">library_add_check</i>
+                            <span class="row-menu__label">{% trans "Edit Google Workspace configuration" %}</span></a>
+                          {% else %}
+                            {% if ui_theme == "clear" %}<details class="row-menu"><summary class="button button--outline-button button--text-button">{% trans "Settings" %}</summary><div class="row-menu__list">{% endif %}
+                            <a href="{% url "edit-googleworkspace" pk=organization.pk %}"
+                               id="button-add-googleworkspace-configuration"
+                               aria-label="{% trans "Edit Google Workspace configuration" %}"
+                               title="{% trans "Edit Google Workspace configuration" %}"
+                               class="button button--outline-button button--icon-button">
+                              <i id="library_add_check" class="material-symbols">library_add_check</i>
+                            <span class="row-menu__label">{% trans "Edit Google Workspace configuration" %}</span></a>
+                            {% if ui_theme == "clear" %}</div></details>{% endif %}
+                            <button type="button"
+                                    aria-label="{% trans "sync"|capfirst %}"
+                                    title="{% trans "sync"|capfirst %}"
+                                    class="btn-text button button--outline-button button--text-button"
+                                    data-sync-for="{{ organization.pk }}"
+                                    hx-post="{% url "import-googleworkspace" pk=organization.pk %}"
+                                    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                                    hx-trigger="click"
+                                    hx-target=".organizations-overview"
+                                    hx-swap="innerHTML">{% trans "sync"|capfirst %}</button>
+                            <div class="flex">
+                              {% if organization.googleworkspaceimportjobs %}
+                                {% include "components/background_job.html" with job=organization.googleworkspaceimportjobs.first %}
+                              {% endif %}
+                            </div>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </td>
+                  {% endif %}
+                  <td class="column column--actions">
+                    {# In the "Klar" look (T34): edit first, the other actions in a labelled menu #}
+                    {% if ui_theme == "clear" %}
+                      <div class="row-actions">
+                        {% if perms.organizations.change_organization %}
+                          <a href="{% url 'edit-organization' slug=organization.slug %}"
+                             class="button button--outline-button button--text-button">{% trans "Edit" %}</a>
+                        {% endif %}
+                        <details class="row-menu">
+                          <summary class="button button--outline-button button--text-button">{% trans "More" %}</summary>
+                        {% endif %}
+                        <div class="action-wrapper button-group">
+                      {% if perms.organizations.view_organizationalunit %}
+                        <a href="{% url "orgunit-list" organization.slug %}"
+                           class="button button--icon-button"
+                           aria-label="{% trans "View organizational units." %}"
+                           title="{% trans "View organizational units." %}">
+                          {% include "../components/svg-icons/org.svg" %}
+                        <span class="row-menu__label">{% trans "View organizational units." %}</span></a>
+                      {% endif %}
+                      <a href="{% url 'accounts' organization.slug %}"
+                         class="button button--icon-button"
+                         aria-label="{% trans "View accounts." %}"
+                         title="{% trans "View accounts." %}">{% include "../components/svg-icons/people.svg" %}<span class="row-menu__label">{% trans "View accounts." %}</span></a>
+                      {# A person's roles, permissions, settings and changes, and why (T35) #}
+                      <a href="{% url 'people' organization.slug %}"
+                         class="button button--icon-button"
+                         aria-label="{% trans "Find a person" %}"
+                         title="{% trans "Find a person" %}">
+                        <i class="material-symbols">search</i><span class="row-menu__label">{% trans "Find a person" %}</span>
+                      </a>
+                      {% if perms.organizations.change_permissions_account %}
+                        <a href="{% url 'direct-permissions' organization.slug %}"
+                           class="button button--icon-button"
+                           aria-label="{% trans "Permissions given directly" %}"
+                           title="{% trans "Permissions given directly" %}">
+                          <i class="material-symbols">key</i><span class="row-menu__label">{% trans "Permissions given directly" %}</span>
+                        </a>
+                      {% endif %}
+                      {% if perms.organizations.delete_organization %}
+                        {% if organization.scanners_running %}
+                          <a href="#delete-org-blocked"
+                             data-modal="modal:open"
+                             data-src="{% url 'org_delete_block' slug=organization.slug %}"
+                             class="button button--icon-button"
+                             aria-label="{% trans "Delete" %}"
+                             title="{% trans "Delete" %}">
+                            <i id="delete_forever" class="material-symbols">delete_forever</i>
+                          <span class="row-menu__label">{% trans "Delete" %}</span></a>
+                        {% else %}
+                          <form action="{% url 'delete-organization' slug=organization.slug %}"
+                                method="post">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button type="submit"
+                                    class="button button--icon-button"
+                                    onclick="return confirm(`{% trans "Do you really want to delete this organization?" %}\n\n{{ organization.name }}\n\n{% trans "This will delete all associated import- and scannerjobs. The action cannot be reversed" %}`)"
+                                    aria-label="{% trans "Delete" %}"
+                                    title="{% trans "Delete" %}">
+                              <i id="delete_forever" class="material-symbols">delete_forever</i>
+                            <span class="row-menu__label">{% trans "Delete" %}</span></button>
+                          </form>
+                        {% endif %}
+                      {% endif %}
+                      {% if organization.realm and organization.realm.providers.exists %}
+                        <a href="{% url "edit-sso" organization.pk %}"
+                           class="button button--icon-button"
+                           aria-label="{% trans "Edit Single SignOn configuration" %}"
+                           title="{% trans "Edit Single SignOn configuration" %}">
+                          <div class="sso-icon-container">
+                            <i id="cloud" class="material-symbols">cloud</i>
+                            <i id="key" class="material-symbols">key</i>
+                          </div>
+                        <span class="row-menu__label">{% trans "Edit Single SignOn configuration" %}</span></a>
+                      {% else %}
+                        <a href="{% url 'add-sso' organization.pk %}"
+                           class="button button--icon-button"
+                           aria-label="{% trans "Configure Single SignOn" %}"
+                           title="{% trans "Configure Single SignOn" %}">
+                          <div class="sso-icon-container">
+                            <i id="cloud" class="material-symbols">cloud</i>
+                            <i id="key" class="material-symbols">key</i>
+                          </div>
+                        <span class="row-menu__label">{% trans "Configure Single SignOn" %}</span></a>
+                      {% endif %}
+                      {% if client.import_source == IMPORT_SOURCE.MS_GRAPH or client.import_source == IMPORT_SOURCE.LDAP %}
+                        <a href="{% url 'manage-shared' organization.slug %}"
+                           class="button button--icon-button"
+                           id="manage-shared-button"
+                           aria-label="{% trans "configure shared mailboxes"|capfirst %}"
+                           title="{% trans "configure shared mailboxes"|capfirst %}">
+                          <i id="forward_to_inbox" class="material-symbols">forward_to_inbox</i>
+                        <span class="row-menu__label">{% trans "configure shared mailboxes"|capfirst %}</span></a>
+                      {% endif %}
+                    </div>
+                    {% if ui_theme == "clear" %}
+                      </details>
+                    </div>
                   {% endif %}
                 </td>
-                <td class="column column--info">
-                  <div class="info__wrapper">
-                    <div class="info info__container info--email">
-                      <i id="mail" class="material-symbols info__icon">mail</i>
-                      <span class="info__label">{{ organization.contact_email|default_if_none:"---" }}</span>
-                    </div>
+                </tr>
+              {% endfor %}
+            </tbody>
+          {% endif %}
 
-                    <div class="info info__container info--phone">
-                      <i id="call" class="material-symbols  info__icon">call</i>
-                      <span class="info__label">{{ organization.contact_phone|default_if_none:"---" }}</span>
-                    </div>
-                  </div>
-                </td>
-
-                {% if client.import_source == IMPORT_SOURCE.LDAP %}
-                  <td id="import_column__{{ organization.slug }}"
-                      class="column column--import">
-                    <div class="flex">
-                      <div class="button-group">
-                        <!-- NB: importservice is in one word because a reverse name was not specified on the ImportService model's relation to Organization and this is the default -->
-                        {% if not organization.importservice %}
-                          <a href="{% url 'add-ldap' org_id=organization.pk %}"
-                             id="button-add-configuration"
-                             aria-label="{% trans "Edit LDAP configuration" %}"
-                             title="{% trans "Edit LDAP configuration" %}"
-                             class="button button--outline-button button--icon-button">
-                            <i id="library_add_check" class="material-symbols">library_add_check</i>
-                          </a>
-                        {% else %}
-                          <a href="{% url 'edit-ldap' pk=organization.pk %}"
-                             id="button-add-configuration"
-                             aria-label="{% trans "Edit LDAP configuration" %}"
-                             title="{% trans "Edit LDAP configuration" %}"
-                             class="button button--outline-button button--icon-button">
-                            <i id="library_add_check" class="material-symbols">library_add_check</i>
-                          </a>
-                          <button type="button"
-                                  aria-label="{% trans "sync"|capfirst %}"
-                                  title="{% trans "sync"|capfirst %}"
-                                  class="btn-text button button--outline-button button--text-button"
-                                  data-sync-for="{{ organization.pk }}"
-                                  hx-post="{% url "import-ldap" pk=organization.pk %}"
-                                  hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
-                                  hx-trigger="click"
-                                  hx-target=".organizations-overview"
-                                  hx-swap="innerHTML">{% trans "sync"|capfirst %}</button>
-                          <div class="flex">
-                            {% if organization.realm.importjobs %}
-                              {% include "components/background_job.html" with job=organization.realm.importjobs.first %}
-                            {% endif %}
-                          </div>
-                        {% endif %}
-                      </div>
-                    </div>
-                  </td>
-                {% elif client.import_source == IMPORT_SOURCE.OS2MO %}
-                  <td id="import_column__{{ organization.slug }}"
-                      class="column column--import">
-                    <div class="flex">
-                      <div class="button-group">
-                        {% if not organization.importservice %}
-                          <a href="{% url 'add-os2mo' org_id=organization.pk %}"
-                             id="button-add-os2mo-configuration"
-                             aria-label="{% trans "Add OS2mo configuration" %}"
-                             title="{% trans "Add OS2mo configuration" %}"
-                             class="button button--outline-button button--icon-button">
-                            <i id="library_add_check" class="material-symbols">library_add_check</i>
-                          </a>
-                        {% else %}
-                          <a href="{% url "edit-os2mo" pk=organization.pk %}"
-                             id="button-add-configuration"
-                             aria-label="{% trans "edit OS2mo configuration"|capfirst %}"
-                             title="{% trans "edit OS2mo configuration"|capfirst %}"
-                             class="button button--outline-button button--icon-button">
-                            <i id="library_add_check" class="material-symbols">library_add_check</i>
-                          </a>
-                          <button type="button"
-                                  aria-label="{% trans "sync"|capfirst %}"
-                                  title="{% trans "sync"|capfirst %}"
-                                  class="btn-text button button--outline-button button--text-button"
-                                  data-sync-for="{{ organization.pk }}"
-                                  hx-post="{% url "import-os2mo" pk=organization.pk %}"
-                                  hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
-                                  hx-trigger="click"
-                                  hx-target=".organizations-overview"
-                                  hx-swap="innerHTML">{% trans "sync"|capfirst %}</button>
-                          <div class="flex">
-                            {% if organization.os2moimportjobs %}
-                              {% include "components/background_job.html" with job=organization.os2moimportjobs.first %}
-                            {% endif %}
-                          </div>
-                        {% endif %}
-                      </div>
-                    </div>
-                  </td>
-                {% elif client.import_source == IMPORT_SOURCE.MS_GRAPH %}
-                  <td id="import_column__{{ organization.slug }}"
-                      class="column column--import">
-                    <div class="flex">
-                      <div class="button-group">
-                        {% if not organization.importservice %}
-                          {% if not tenant_id %}
-                            <a href="{% url "add-msgraph" org_id=organization.pk %}"
-                               id="button-add-msgraph-configuration"
-                               aria-label="{% trans "Add Microsoft Graph configuration" %}"
-                               title="{% trans "Add Microsoft Graph configuration" %}"
-                               class="button button--outline-button button--icon-button">
-                              <i id="library_add_check" class="material-symbols">library_add_check</i>
-                            </a>
-                          {% else %}
-                            <a href="{% url "add-msgraph" org_id=organization.pk tenant_id=tenant_id %}"
-                               id="button-add-msgraph-configuration"
-                               aria-label="{% trans "Add Microsoft Graph configuration" %}"
-                               title="{% trans "Add Microsoft Graph configuration" %}"
-                               class="button button--outline-button button--icon-button">
-                              <i id="library_add_check" class="material-symbols">library_add_check</i>
-                            </a>
-                          {% endif %}
-                        {% else %}
-                          <a href="{% url 'edit-msgraph' pk=organization.pk %}"
-                             id="button-add-msgraph-configuration"
-                             aria-label="{% trans "Edit Microsoft Graph configuration" %}"
-                             title="{% trans "Edit Microsoft Graph configuration" %}"
-                             class="button button--outline-button button--icon-button">
-                            <i id="library_add_check" class="material-symbols">library_add_check</i>
-                          </a>
-                          <button type="button"
-                                  aria-label="{% trans "sync"|capfirst %}"
-                                  title="{% trans "sync"|capfirst %}"
-                                  class="btn-text button button--outline-button button--text-button"
-                                  data-sync-for="{{ organization.pk }}"
-                                  hx-post="{% url "import-msgraph" pk=organization.pk %}"
-                                  hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
-                                  hx-trigger="click"
-                                  hx-target=".organizations-overview"
-                                  hx-swap="innerHTML">{% trans "sync"|capfirst %}</button>
-                          <div class="flex">
-                            {% if organization.msimportjobs %}
-                              {% include "components/background_job.html" with job=organization.msimportjobs.first %}
-                            {% endif %}
-                          </div>
-                        {% endif %}
-                      </div>
-                    </div>
-                  </td>
-                {% elif client.import_source == IMPORT_SOURCE.GOOGLE_WORKSPACE %}
-                  <td id="import_column__{{ organization.slug }}" class="column--import">
-                    <div class="flex">
-                      <div class="button-group">
-                        {% if not organization.importservice %}
-                          <a href="{% url 'add-googleworkspace' org_id=organization.pk %}"
-                             id="button-add-googleworkspace-configuration"
-                             aria-label="{% trans "Edit Google Workspace configuration" %}"
-                             title="{% trans "Edit Google Workspace configuration" %}"
-                             class="button button--outline-button button--icon-button">
-                            <i id="library_add_check" class="material-symbols">library_add_check</i>
-                          </a>
-                        {% else %}
-                          <a href="{% url "edit-googleworkspace" pk=organization.pk %}"
-                             id="button-add-googleworkspace-configuration"
-                             aria-label="{% trans "Edit Google Workspace configuration" %}"
-                             title="{% trans "Edit Google Workspace configuration" %}"
-                             class="button button--outline-button button--icon-button">
-                            <i id="library_add_check" class="material-symbols">library_add_check</i>
-                          </a>
-                          <button type="button"
-                                  aria-label="{% trans "sync"|capfirst %}"
-                                  title="{% trans "sync"|capfirst %}"
-                                  class="btn-text button button--outline-button button--text-button"
-                                  data-sync-for="{{ organization.pk }}"
-                                  hx-post="{% url "import-googleworkspace" pk=organization.pk %}"
-                                  hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
-                                  hx-trigger="click"
-                                  hx-target=".organizations-overview"
-                                  hx-swap="innerHTML">{% trans "sync"|capfirst %}</button>
-                          <div class="flex">
-                            {% if organization.googleworkspaceimportjobs %}
-                              {% include "components/background_job.html" with job=organization.googleworkspaceimportjobs.first %}
-                            {% endif %}
-                          </div>
-                        {% endif %}
-                      </div>
-                    </div>
-                  </td>
-                {% endif %}
-                <td class="column column--actions">
-                  <div class="action-wrapper button-group">
-                    {% if perms.organizations.view_organizationalunit %}
-                      <a href="{% url "orgunit-list" organization.slug %}"
-                         class="button button--icon-button"
-                         aria-label="{% trans "View organizational units." %}"
-                         title="{% trans "View organizational units." %}">
-                        {% include "../components/svg-icons/org.svg" %}
-                      </a>
-                    {% endif %}
-                    <a href="{% url 'accounts' organization.slug %}"
-                       class="button button--icon-button"
-                       aria-label="{% trans "View accounts." %}"
-                       title="{% trans "View accounts." %}">{% include "../components/svg-icons/people.svg" %}</a>
-                    {% if perms.organizations.delete_organization %}
-                      {% if organization.scanners_running %}
-                        <a href="#delete-org-blocked"
-                           data-modal="modal:open"
-                           data-src="{% url 'org_delete_block' slug=organization.slug %}"
-                           class="button button--icon-button"
-                           aria-label="{% trans "Delete" %}"
-                           title="{% trans "Delete" %}">
-                          <i id="delete_forever" class="material-symbols">delete_forever</i>
-                        </a>
-                      {% else %}
-                        <form action="{% url 'delete-organization' slug=organization.slug %}"
-                              method="post">
-                          {% csrf_token %}
-                          {{ form.as_p }}
-                          <button type="submit"
-                                  class="button button--icon-button"
-                                  onclick="return confirm(`{% trans "Do you really want to delete this organization?" %}\n\n{{ organization.name }}\n\n{% trans "This will delete all associated import- and scannerjobs. The action cannot be reversed" %}`)"
-                                  aria-label="{% trans "Delete" %}"
-                                  title="{% trans "Delete" %}">
-                            <i id="delete_forever" class="material-symbols">delete_forever</i>
-                          </button>
-                        </form>
-                      {% endif %}
-                    {% endif %}
-                    {% if organization.realm and organization.realm.providers.exists %}
-                      <a href="{% url "edit-sso" organization.pk %}"
-                         class="button button--icon-button"
-                         aria-label="{% trans "Edit Single SignOn configuration" %}"
-                         title="{% trans "Edit Single SignOn configuration" %}">
-                        <div class="sso-icon-container">
-                          <i id="cloud" class="material-symbols">cloud</i>
-                          <i id="key" class="material-symbols">key</i>
-                        </div>
-                      </a>
-                    {% else %}
-                      <a href="{% url 'add-sso' organization.pk %}"
-                         class="button button--icon-button"
-                         aria-label="{% trans "Configure Single SignOn" %}"
-                         title="{% trans "Configure Single SignOn" %}">
-                        <div class="sso-icon-container">
-                          <i id="cloud" class="material-symbols">cloud</i>
-                          <i id="key" class="material-symbols">key</i>
-                        </div>
-                      </a>
-                    {% endif %}
-                    {% if client.import_source == IMPORT_SOURCE.MS_GRAPH or client.import_source == IMPORT_SOURCE.LDAP %}
-                      <a href="{% url 'manage-shared' organization.slug %}"
-                         class="button button--icon-button"
-                         id="manage-shared-button"
-                         aria-label="{% trans "configure shared mailboxes"|capfirst %}"
-                         title="{% trans "configure shared mailboxes"|capfirst %}">
-                        <i id="forward_to_inbox" class="material-symbols">forward_to_inbox</i>
-                      </a>
-                    {% endif %}
-                  </div>
-                </td>
-              </tr>
-            {% endfor %}
-          </tbody>
-        {% endif %}
-
-      </table>
+        </table>
+      </div>
     </div>
-  </div>
 
-  {% if not client.organizations.all %}
-    <p>{% trans "no organization added"|capfirst %}</p>
+  {% else %}
+    <p class="org-table__empty">{% trans "no organization added"|capfirst %}</p>
   {% endif %}
 
   {% block modal %}

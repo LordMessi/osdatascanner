@@ -1,0 +1,72 @@
+{% extends 'components/common/base.html' %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "Find a person" %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="organizations" %}
+
+    <div class="content">
+      <div class="content-header">
+        <h1 class="page-title">{% trans "Find a person" %}: {{ organization.name }}</h1>
+      </div>
+
+      <section class="section">
+        <div class="section__header">
+          <p class="description">
+            {% trans "See which roles, permissions and settings a person gets, where each comes from, and what has been changed." %}
+          </p>
+        </div>
+        <div class="section__body">
+          <form method="get" class="people-search" role="search">
+            <label for="people-search-q">{% trans "Name, username or e-mail" %}</label>
+            <div class="people-search__row">
+              <input id="people-search-q"
+                     type="search"
+                     name="q"
+                     value="{{ query }}"
+                     autofocus
+                     autocomplete="off">
+              <button type="submit" class="button button--cta-button">{% trans "Search" %}</button>
+            </div>
+          </form>
+
+          {% if query %}
+            <div class="datatablex__card-container">
+              <div class="datatablex__wrapper">
+                <table class="datatablex">
+                  <thead>
+                    <tr class="datatablex__row table-topbar">
+                      <th class="column">{% trans "name"|capfirst %}</th>
+                      <th class="column">{% trans "username"|capfirst %}</th>
+                      <th class="column">{% trans "e-mail"|capfirst %}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for account in found %}
+                      <tr class="datatablex__row">
+                        <td class="column">
+                          <a href="{% url 'person' organization.slug account.pk %}">{{ account.get_full_name|default:account.username }}</a>
+                        </td>
+                        <td class="column">{{ account.username }}</td>
+                        <td class="column">{{ account.email|default:"" }}</td>
+                      </tr>
+                    {% empty %}
+                      <tr class="datatablex__row">
+                        <td class="column" colspan="3">{% trans "Nobody found." %}</td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </section>
+    </div>
+  </main>
+{% endblock body %}

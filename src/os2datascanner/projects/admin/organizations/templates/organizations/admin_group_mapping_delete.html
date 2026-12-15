@@ -1,0 +1,27 @@
+{% extends 'organizations/base.html' %}
+{% load i18n %}
+
+{% block title %}
+  {{ object.group_name }}
+{% endblock %}
+
+{% block content %}
+  {# Removing a security group that gives admin permissions (T14) #}
+  <div class="aside">
+    <h1>{{ object.group_name }}</h1>
+  </div>
+
+  <form class="form" method="post">
+    {% csrf_token %}
+    <p>
+      {% trans "Members of this group lose its permissions the next time they sign in." %}
+    </p>
+    <div class="content-footer">
+      <div class="form__group">
+        <a class="button button--outline-button"
+           href="{% url 'admin-sign-in' object.provider.organization_id %}">{% trans "Cancel" %}</a>
+        <button type="submit" class="button button--cta-button" name="delete">{% trans "Delete" %}</button>
+      </div>
+    </div>
+  </form>
+{% endblock %}

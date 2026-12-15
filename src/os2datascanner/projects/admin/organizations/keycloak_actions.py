@@ -5,9 +5,12 @@
 
 import base64
 import struct
+from collections import defaultdict
 import structlog
 from typing import Tuple, Sequence, Optional
+from uuid import UUID
 from os2datascanner.utils.ldap import RDN, LDAPNode
+from os2datascanner.utils.system_utilities import time_now
 from .utils import prepare_and_publish
 from ..import_services import keycloak_services
 from .models import Alias, Account, Position, OrganizationalUnit
@@ -15,7 +18,6 @@ from .models.aliases import AliasType
 from os2datascanner.projects.admin.import_services.models.errors import LDAPNothingImportedWarning
 from django.utils.translation import gettext_lazy as _
 from os2datascanner.core_organizational_structure.models.position import Role
-from django.db.models import Q
 
 logger = structlog.get_logger("admin_organizations")
 # TODO: Place somewhere reusable, or find a smarter way to ID aliases imported_id..
@@ -56,6 +58,15 @@ def _dummy_pc(action, *args):
     pass
 
 
+def _as_uuid(value) -> Optional[UUID]:
+    """Keycloak's user id as a UUID (the Account primary key), or None if it
+    isn't one."""
+    try:
+        return UUID(str(value))
+    except ValueError:
+        return None
+
+
 def _convert_sid(sid):
     # We'll need it in bytes first.
     b_sid = base64.decodebytes(sid.encode())
@@ -90,6 +101,17 @@ def _convert_sid(sid):
     return __convert_binary_sid_to_str(b_sid)
 
 
+def _sync_result(response) -> dict:
+    """Keycloak's counts for a synchronisation, for the log."""
+    try:
+        body = response.json()
+    except ValueError:
+        return {}
+    if not isinstance(body, dict):
+        return {}
+    return {key: body.get(key) for key in ("added", "updated", "removed", "failed")}
+
+
 class KeycloakImporter:
     """I keycloak importer takes a realm and uses it to import an organization through keycloak.
     A KeycloakImporter object is only intended to be used once, but can be reset using reset()."""
@@ -111,6 +133,68 @@ class KeycloakImporter:
         self.org_units = {}
         self.account_employee_positions = {}
         self.account_manager_positions = {}
+        self._known = None
+
+    def _load_known(self):
+        """Reads the organization's imported units, accounts, aliases and
+        positions once, instead of once per LDAP entry (T6). Every query is
+        limited to this organization. Where several objects match, the one with
+        the lowest primary key is used, as `.first()` did before."""
+        if self._known is not None:
+            return self._known
+        units, by_iid, by_dn, by_uuid = {}, {}, {}, {}
+        for unit in OrganizationalUnit.objects.filter(
+                organization=self.org, imported=True).order_by("pk"):
+            units.setdefault(unit.imported_id, unit)
+        for account in Account.objects.filter(
+                organization=self.org, imported=True).order_by("pk"):
+            if account.imported_id is not None:
+                by_iid.setdefault(account.imported_id, account)
+            else:
+                by_dn.setdefault(account.distinguished_name, account)
+            by_uuid[account.pk] = account
+        aliases = {}
+        for alias in Alias.objects.filter(
+                imported=True, account__organization=self.org).order_by("pk"):
+            aliases.setdefault((alias.account_id, alias._alias_type), alias)
+        positions = defaultdict(list)
+        for position in Position.objects.filter(
+                imported=True, account__organization=self.org,
+                role__in=(Role.EMPLOYEE, Role.MANAGER)).order_by("pk"):
+            positions[(position.account_id, position.role)].append(position)
+        self._known = {"units": units, "accounts_by_iid": by_iid, "accounts_by_dn": by_dn,
+                       "accounts_by_uuid": by_uuid, "aliases": aliases,
+                       "positions": positions}
+        return self._known
+
+    def _sync_positions(self, account, units, role):
+        """Adds the account's missing imported positions of `role` in `units`,
+        and deletes its other imported positions of that role."""
+        existing = self._load_known()["positions"].get((account.pk, role), [])
+        have = {position.unit_id for position in existing}
+        wanted = {unit.pk for unit in units}
+        for unit in units:
+            if unit.pk not in have:
+                self.to_add.append(Position(account=account, unit=unit, role=role))
+        if stale := [position for position in existing if position.unit_id not in wanted]:
+            self.to_delete.append(stale)
+
+    def synchronise(self, ldapconfig, caller) -> bool:
+        """Has Keycloak read the users from LDAP: only those changed since the
+        last synchronisation, or all of them when a full synchronisation is
+        due (T5). Returns whether it was a full one."""
+        started = time_now()
+        full = ldapconfig.full_sync_due(started)
+        response = keycloak_services.sync_users(self.realm, self.org.pk, timeout=1800,
+                                                caller=caller, full=full)
+        response.raise_for_status()
+        logger.info("keycloak synchronisation done", organization=str(self.org.pk),
+                    full=full, result=_sync_result(response))
+        if full:
+            # update(), not save(): this is bookkeeping, not a change to the
+            # configuration
+            type(ldapconfig).objects.filter(pk=ldapconfig.pk).update(last_full_sync=started)
+        return full
 
     def perform_import(self) -> Tuple[int, int, int]:  # noqa: CCR001, too high cognitive complexity
         import_service = self.org.importservice
@@ -122,8 +206,9 @@ class KeycloakImporter:
         if import_service.ldapconfig.import_into == "group":
             dn_selector = keycloak_group_dn_selector
 
-        sync_message = keycloak_services.sync_users(self.realm, self.org.pk, timeout=1800)
-        sync_message.raise_for_status()
+        # One caller, and so one access token, for the whole import (T3)
+        caller = self.realm.make_caller()
+        self.synchronise(import_service.ldapconfig, caller)
 
         mappers = import_service.ldapconfig.get_mappers().json()
         has_group_filter = any(mapper['name'] == "group_filter_mapper" for mapper in mappers)
@@ -143,22 +228,26 @@ class KeycloakImporter:
 
                     members = keycloak_services.iter_group_members(
                         self.realm, group['id'], group["attributes"]["distinguishedName"][0],
-                        timeout=1800, page_size=1000
+                        timeout=1800, page_size=1000, caller=caller
                     )
                     yield from members
 
-            group_iter = keycloak_services.iter_groups(self.realm, timeout=1800)
+            group_iter = keycloak_services.iter_groups(self.realm, timeout=1800, caller=caller)
             user_iter = member_iter(group_iter)
         else:
-            user_iter = keycloak_services.iter_users(self.realm, timeout=1800, page_size=1000)
+            user_iter = keycloak_services.iter_users(self.realm, timeout=1800, page_size=1000,
+                                                     caller=caller)
 
+        from ..import_services.ldap_photos import strip_photos
         return self.perform_import_raw(
-            user_iter,
+            # The import holds every user at once: never their profile pictures (T37)
+            strip_photos(user_iter),
             dn_selector,
             do_manager_import=import_service.ldapconfig.import_managers,
         )
 
     def perform_import_raw(self, user_iter, dn_selector, do_manager_import=False):  # noqa: CCR001
+        self._known = None
         root_node = LDAPNode.from_iterator(user_iter, name_selector=dn_selector)
 
         for child in root_node.children:
@@ -174,22 +263,7 @@ class KeycloakImporter:
             raise LDAPNothingImportedWarning(no_users_warning.format(org=self.org.name))
 
         for acc in self.accounts.values():
-            ous = self.account_employee_positions.get(acc, [])
-            for ou in ous:
-                if not Position.employees.filter(account=acc, imported=True, unit=ou).exists():
-                    position = Position(
-                        account=acc,
-                        unit=ou,
-                    )
-                    self.to_add.append(position)
-
-            positions_to_delete = Position.employees.filter(
-                account=acc, imported=True
-            ).exclude(
-                unit__in=ous,
-            )
-            if positions_to_delete:
-                self.to_delete.append(positions_to_delete)
+            self._sync_positions(acc, self.account_employee_positions.get(acc, ()), Role.EMPLOYEE)
 
         if do_manager_import:
             for acc in self.accounts.values():
@@ -209,22 +283,7 @@ class KeycloakImporter:
                                 manager=acc.distinguished_name,
                                 group_dn=dn,
                             )
-                for ou in ous:
-                    if not Position.managers.filter(account=acc, imported=True, unit=ou).exists():
-                        position = Position(
-                            account=acc,
-                            unit=ou,
-                            role=Role.MANAGER,
-                        )
-                        self.to_add.append(position)
-
-                positions_to_delete = Position.managers.filter(
-                    account=acc, imported=True
-                ).exclude(
-                    unit__in=ous,
-                )
-                if positions_to_delete:
-                    self.to_delete.append(positions_to_delete)
+                self._sync_positions(acc, ous, Role.MANAGER)
 
         prepare_and_publish(self.org, self.iids, self.to_add, self.to_delete, self.to_update)
 
@@ -242,13 +301,7 @@ class KeycloakImporter:
         name = path[-1].value
         self.iids.add(dn)
 
-        try:
-            org_unit = OrganizationalUnit.objects.get(
-                organization=self.org,
-                imported=True,
-                imported_id=dn,
-            )
-
+        if org_unit := self._load_known()["units"].get(dn):
             if org_unit.name != name:
                 org_unit.name = name
                 self.to_update.append((org_unit, ('name',)))
@@ -257,7 +310,7 @@ class KeycloakImporter:
                 org_unit.parent = parent
                 self.to_update.append((org_unit, ('parent',)))
 
-        except OrganizationalUnit.DoesNotExist:
+        else:
             org_unit = OrganizationalUnit(
                 imported_id=dn,
                 organization=self.org,
@@ -297,28 +350,33 @@ class KeycloakImporter:
             case _:
                 is_shared = False
 
-        base_filter = Q(organization=self.org, imported=True)
-        query_methods = (
+        # The user's language (T20); missing for users without one
+        match node.properties:
+            case {"attributes": {"preferredLanguage": [preferred_language, *_]}}:
+                preferred_language = str(preferred_language)[:35]
+            case _:
+                preferred_language = ""
+
+        known = self._load_known()
+        lookups = (
             # Standard identifying method:
             # Find the Account with the expected imported_id.
-            Q(imported_id=imported_id),
+            (known["accounts_by_iid"], imported_id),
 
             # Deprecated method:
             # Find an Account with matching dn, and no imported_id
             # (see organization migration 0068).
-            Q(imported_id__isnull=True, distinguished_name=dn),
+            (known["accounts_by_dn"], dn),
 
             # Backup method:
             # The above method fails for users that have been moved in AD between
             # last pre-migration import and first post-migration import.
             # But if the user has persisted in keycloak we might be able to use their keycloak id
             # to identify the coresponding account object.
-            Q(uuid=node.properties["id"]),
+            (known["accounts_by_uuid"], _as_uuid(node.properties["id"])),
         )
-        for q in query_methods:
-            qs = Account.objects.filter(base_filter & q)
-            if qs.exists():
-                account = qs.first()
+        for found, key in lookups:
+            if key is not None and (account := found.get(key)) is not None:
                 break
         else:
             account = Account(
@@ -334,7 +392,8 @@ class KeycloakImporter:
                 ("first_name", first_name),
                 ("last_name", last_name),
                 ("email", email),
-                ("is_shared", is_shared)):
+                ("is_shared", is_shared),
+                ("preferred_language", preferred_language)):
             if getattr(account, attr_name) != expected:
                 setattr(account, attr_name, expected)
                 self.to_update.append((account, (attr_name,)))
@@ -362,13 +421,8 @@ class KeycloakImporter:
         suffix = ALIAS_TYPE_IMPORTED_ID_SUFFIX[alias_type]
         iid = account.imported_id + suffix
         self.iids.add(iid)
-        try:
-            alias = Alias.objects.get(
-                imported=True,
-                account=account,
-                _alias_type=alias_type,
-            )
-        except Alias.DoesNotExist:
+        alias = self._load_known()["aliases"].get((account.pk, alias_type))
+        if alias is None:
             alias = Alias(
                 account=account,
                 _alias_type=alias_type,

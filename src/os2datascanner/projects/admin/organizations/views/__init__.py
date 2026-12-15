@@ -12,3 +12,9 @@ from .ews_views import EWSGrantCreateView, EWSGrantUpdateView  # noqa
 from .googleapi_views import GoogleApiGrantCreateView, GoogleApiGrantUpdateView  # noqa
 from .msgraph_views import MSGraphGrantRequestView, MSGraphGrantReceptionView, MSGraphGrantCreateView, MSGraphGrantUpdateView  # noqa
 from .smb_views import SMBGrantCreateView, SMBGrantUpdateView  # noqa
+from .admin_sign_in_views import AdminSignInView, GroupMappingUpdateView, GroupMappingDeleteView  # noqa
+from .entra_sign_in_views import (AdminLoginView, EntraSignInStartView, EntraSignInCallbackView,  # noqa
+                                  ADSignInStartView, ADSignInCallbackView)  # noqa
+from .language_views import OrganizationLanguageView  # noqa
+from .direct_permission_views import DirectPermissionsView  # noqa
+from .person_views import PeopleSearchView, PersonPhotoView, PersonView  # noqa

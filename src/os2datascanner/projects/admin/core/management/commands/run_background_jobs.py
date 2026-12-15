@@ -16,6 +16,7 @@ from prometheus_client import CollectorRegistry, Enum, push_to_gateway
 from django.conf import settings
 
 from ...models.background_job import JobState, BackgroundJob
+from ....audit.jobs import audited_job, job_ended
 from os2datascanner.utils import debug
 
 import time
@@ -155,7 +156,8 @@ class Command(BaseCommand):
                                 continue
                             try:
                                 logger.info(f"starting job {job}")
-                                job.run()
+                                with audited_job(job):
+                                    job.run()
                                 logger.info(f"finished job {job}")
                                 count += 1
                             except BackgroundJob.MustStop:
@@ -188,6 +190,7 @@ class Command(BaseCommand):
                                 job.exec_state = JobState.FINISHED
                                 job.save()
                             publish_job_state(job)
+                            job_ended(job)
                             job.finish()
                             job = None
                     elif not single:

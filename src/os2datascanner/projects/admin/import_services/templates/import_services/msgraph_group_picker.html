@@ -1,0 +1,63 @@
+{% load i18n %}
+{% comment %}
+  A group picker: a search box that finds Entra groups, and the hidden form
+  fields (id_field, name_field) that hold the chosen group.
+{% endcomment %}
+<div class="form__group group-picker{% if id_field.errors %} has-error{% endif %}"
+     data-picker="{{ picker }}"
+     data-id-field="{{ id_field.id_for_label }}"
+     data-name-field="{{ name_field.id_for_label }}"
+     data-none-text="{% trans "none chosen" %}">
+  {{ id_field }}
+  {{ name_field }}
+  <label {% if required %}class="required-form"{% endif %}
+         for="id_{{ picker }}_search">{{ label|capfirst }}</label>
+  <div class="group-picker__chosen">
+    <span class="group-picker__name">
+      {% if name_field.value %}
+        {{ name_field.value }}
+      {% else %}
+        {% trans "none chosen" %}
+      {% endif %}
+    </span>
+    {% if clearable %}
+      <button type="button"
+              class="button button--text-button group-picker__clear"
+              data-picker="{{ picker }}"
+              {% if not name_field.value %}hidden{% endif %}>{% trans "remove the group" %}</button>
+    {% endif %}
+  </div>
+  <div class="group-picker__search-row">
+    <input type="text"
+      id="id_{{ picker }}_search"
+      name="{{ picker }}_search"
+      class="form-control group-picker__search"
+      autocomplete="off"
+      maxlength="64"
+      placeholder="{% trans "Search for the start of the group's name" %}"
+      hx-get="{% url 'msgraph-group-search' config.pk %}"
+      hx-trigger="input changed delay:400ms"
+      hx-target="#{{ picker }}-results"
+      hx-include="#id_{{ picker }}_filter"
+      hx-vals='{"picker": "{{ picker }}"}'>
+      <select id="id_{{ picker }}_filter"
+              name="{{ picker }}_filter"
+              class="form-control group-picker__type"
+              aria-label="{% trans "group type"|capfirst %}"
+              title="{% trans "group type"|capfirst %}"
+              hx-get="{% url 'msgraph-group-search' config.pk %}"
+              hx-trigger="change"
+              hx-target="#{{ picker }}-results"
+              hx-include="#id_{{ picker }}_search"
+              hx-vals='{"picker": "{{ picker }}"}'>
+        <option value="any">{% trans "any group"|capfirst %}</option>
+        <option value="microsoft365">{% trans "Microsoft 365 group" %}</option>
+        <option value="security">{% trans "security group"|capfirst %}</option>
+      </select>
+    </div>
+    <div id="{{ picker }}-results"
+         class="group-picker__results"
+         aria-live="polite"></div>
+    {% if help %}<span class="form__help-text">{{ help }}</span>{% endif %}
+    {% if id_field.errors %}{{ id_field.errors }}{% endif %}
+  </div>
