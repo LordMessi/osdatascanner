@@ -1932,3 +1932,15 @@ automatic baseline.
   database and on the demo.
 - Tests: new `test_rule_categories_and_admin.py` (9); built-in pack tests updated for 1.2.0.
 
+## 2026-12-15 – T44: the report demo's test user can try every view
+
+- Test VM only (no code change). `~/upgrade/t44_test_user.py`, run in a one-off report
+  container, gives ux-review in `report_ux`: positions employee, manager and dpo in Økonomi,
+  Bent Nielsen as leader (Account.manager), and the three report permissions. Safe to run
+  again.
+- The report demo's position id counter was behind the copied rows (max id 64); set to 64.
+- Checked with a test client signed in as ux-review: front page, leader overview (accounts
+  and units, showing Bent and Økonomi) and DPO overview answer 200, and the menu has both.
+- The report demo container had lost its settings mount after a repository sync; restarted.
+- Not in the offline demo package (C:\osds\demo-package, a copy from 2026-12-10).
+
