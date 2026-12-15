@@ -198,6 +198,19 @@ class Scanner(models.Model):
                              related_name='scanners',
                              on_delete=models.PROTECT)
 
+    # Extra rules from the scanning packs switched on for the organisation, scanned together
+    # with the rule above: single rules, or whole packs (which follow the pack's rules as it is
+    # updated). Only those of packs still switched on for the organisation are used.
+    pack_rules = models.ManyToManyField(Rule,
+                                        blank=True,
+                                        related_name='pack_scanners',
+                                        limit_choices_to={'scan_pack__isnull': False},
+                                        verbose_name=_('rules from scanning packs'))
+    scan_packs = models.ManyToManyField('os2datascanner.ScanPack',
+                                        blank=True,
+                                        related_name='scanners',
+                                        verbose_name=_('whole scanning packs'))
+
     VALID = 1
     INVALID = 0
 
@@ -323,10 +336,22 @@ class Scanner(models.Model):
         scanner."""
         return {} if self.do_ocr else {"skip_mime_types": ["image/*"]}
 
+    def active_pack_rules(self):
+        """The scanning pack rules chosen for this scanner whose pack is (still) switched on
+        for its organisation."""
+        if not self.pk:
+            return Rule.objects.none()
+        return Rule.objects.filter(
+                Q(pk__in=self.pack_rules.values("pk"))
+                | Q(scan_pack__in=self.scan_packs.values("pk")),
+                scan_pack__activations__organization=self.organization_id,
+        ).distinct().order_by("pk")
+
     def _construct_rule(self, force: bool) -> Rule:
         """Builds an object that represents the rules configured for this
         scanner."""
         configured_rule = self.rule.make_engine2_rule()
+        pack_rules = [r.make_engine2_rule() for r in self.active_pack_rules()]
 
         prerules = []
         if not force and self.do_last_modified_check:
@@ -341,7 +366,7 @@ class Scanner(models.Model):
                     prerules.append(LastModifiedRule(last))
 
         # Rules that inspect converted content.
-        content_rules = AllRule.make(*self.local_all_rules(), configured_rule)
+        content_rules = AllRule.make(*self.local_all_rules(), configured_rule, *pack_rules)
 
         if self.do_ocr and any(
                 r.operates_on == OutputType.Text

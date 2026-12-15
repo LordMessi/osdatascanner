@@ -1,0 +1,26 @@
+{
+  "id": "hu-taj",
+  "name": "Hungary: TAJ number",
+  "description": "Hungarian social security numbers (TAJ szám) with a valid check digit, found next to the word TAJ.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>\\d{3}[ -]?\\d{3}[ -]?\\d{3})\\b",
+    "check": "hu_taj",
+    "context_words": [
+      "taj"
+    ]
+  },
+  "samples": {
+    "match": [
+      "TAJ szám: 123456788"
+    ],
+    "no_match": [
+      "TAJ szám: 123456789",
+      "Nothing to find here.",
+      "Order 123456788 was sent."
+    ]
+  }
+}

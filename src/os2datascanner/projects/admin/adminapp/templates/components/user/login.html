@@ -44,6 +44,7 @@
         </div>
 
         {% for error in form.non_field_errors %}<div class="form__error">{{ error }}</div>{% endfor %}
+        {% if admin_sign_in_error %}<div class="form__error">{{ admin_sign_in_error }}</div>{% endif %}
 
         <div class="form__group">
           <div class="ds-checkbox">
@@ -54,6 +55,21 @@
 
         <div class="form__group">
           <button class="button button--cta-button button--login-button" type="submit">{% trans "Login" %}</button>
+          {% if entra_providers or ad_providers %}<p id="sso-or">{% trans "or" %}</p>{% endif %}
+          {% for provider in entra_providers %}
+            {# Sign in with Microsoft Entra ID, permissions from security groups (T14) #}
+            <a class="button button--login-button"
+               href="{% url "admin-sign-in-entra" provider.pk %}{% if next %}?next={{ next|urlencode }}{% endif %}">
+              {% trans "Sign in with Microsoft" %}{% if entra_providers|length > 1 %} ({{ provider.organization.name }}){% endif %}
+            </a>
+          {% endfor %}
+          {% for provider in ad_providers %}
+            {# Sign in with Active Directory through Keycloak (T14) #}
+            <a class="button button--login-button"
+               href="{% url "admin-sign-in-ad-start" provider.pk %}{% if next %}?next={{ next|urlencode }}{% endif %}">
+              {% trans "Sign in with Active Directory" %}{% if ad_providers|length > 1 %} ({{ provider.organization.name }}){% endif %}
+            </a>
+          {% endfor %}
         </div>
 
         <div class="form__group">

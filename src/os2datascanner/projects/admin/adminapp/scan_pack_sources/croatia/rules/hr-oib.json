@@ -1,0 +1,26 @@
+{
+  "id": "hr-oib",
+  "name": "Croatia: OIB",
+  "description": "Croatian personal identification numbers (OIB) with a valid check digit, found next to the word OIB.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>\\d{11})\\b",
+    "check": "hr_oib",
+    "context_words": [
+      "oib"
+    ]
+  },
+  "samples": {
+    "match": [
+      "OIB: 12345678903"
+    ],
+    "no_match": [
+      "OIB: 12345678904",
+      "Nothing to find here.",
+      "Order 12345678903 was sent."
+    ]
+  }
+}

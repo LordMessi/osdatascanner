@@ -1,0 +1,12 @@
+{
+  "id": "france",
+  "name": "France",
+  "version": "1.0.0",
+  "country": "FR",
+  "sources": [
+    {
+      "title": "INSEE, Courrier des statistiques N8 (2022), encadré 1",
+      "url": "https://www.insee.fr/fr/information/6667643"
+    }
+  ]
+}

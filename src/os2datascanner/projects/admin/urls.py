@@ -13,12 +13,16 @@ from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 
+from os2datascanner.projects.shared.views.language_views import choose_language
+
 _active_apps = settings.INSTALLED_APPS
 
 urlpatterns = [
     path('', include('os2datascanner.projects.admin.adminapp.urls')),
     path('core/', include('os2datascanner.projects.admin.core.urls')),
     path('admin/', admin.site.urls),  # Enables admin
+    # The language menu (T13, T20)
+    path('language/', choose_language, name='choose-language'),
 ]
 
 # Conditionally include urls for relevant active osdatascanner apps:
@@ -37,6 +41,9 @@ if 'os2datascanner.projects.admin.import_services' in _active_apps:
         path(
             'imports/',
             include('os2datascanner.projects.admin.import_services.urls')))
+if 'os2datascanner.projects.admin.audit' in _active_apps:
+    urlpatterns.append(
+        path('audit/', include('os2datascanner.projects.admin.audit.urls')))
 if (hasattr(settings, "OPTIONAL_APPS") and "debug_toolbar" in settings.OPTIONAL_APPS):
     import debug_toolbar
     urlpatterns.append(path('__debug__/', include(debug_toolbar.urls)))

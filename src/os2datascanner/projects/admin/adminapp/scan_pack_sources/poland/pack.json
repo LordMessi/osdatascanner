@@ -1,0 +1,12 @@
+{
+  "id": "poland",
+  "name": "Poland",
+  "version": "1.0.0",
+  "country": "PL",
+  "sources": [
+    {
+      "title": "gov.pl, Czym jest numer PESEL",
+      "url": "https://www.gov.pl/web/gov/czym-jest-numer-pesel"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "slovakia",
+  "name": "Slovakia",
+  "version": "1.0.0",
+  "country": "SK",
+  "sources": [
+    {
+      "title": "Zákon 301/1995 Z. z. § 2",
+      "url": "https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/1995/301/"
+    }
+  ]
+}

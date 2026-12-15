@@ -1,0 +1,28 @@
+{
+  "id": "hu-adoazonosito-jel",
+  "name": "Hungary: tax ID",
+  "description": "Hungarian tax identification numbers (adóazonosító jel) with a valid check digit, found next to the word adóazonosító.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>8\\d{9})\\b",
+    "check": "hu_adoazonosito_jel",
+    "context_words": [
+      "adóazonosító",
+      "adoazonosito",
+      "adószám"
+    ]
+  },
+  "samples": {
+    "match": [
+      "Adóazonosító jel: 8123456786"
+    ],
+    "no_match": [
+      "Adóazonosító jel: 8123456787",
+      "Nothing to find here.",
+      "Order 8123456786 was sent."
+    ]
+  }
+}

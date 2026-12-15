@@ -1,0 +1,23 @@
+{
+  "id": "lu-matricule",
+  "name": "Luxembourg: national identification number",
+  "description": "Luxembourg national identification numbers (matricule) with both check digits (Luhn and Verhoeff) and a possible date.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>\\d{4}\\s?\\d{2}\\s?\\d{2}\\s?\\d{3}\\s?\\d{2})\\b",
+    "check": "lu_matricule"
+  },
+  "samples": {
+    "match": [
+      "Matricule : 2099123110051",
+      "Some text, then 2099123110051 and more."
+    ],
+    "no_match": [
+      "Matricule : 2099123110052",
+      "Nothing to find here."
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "be-rijksregisternummer",
+  "name": "Belgium: national register number",
+  "description": "Belgian national register numbers (rijksregisternummer, numéro de registre national) with valid check digits.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>\\d{2}[.\\s]?\\d{2}[.\\s]?\\d{2}[-.\\s]?\\d{3}[-.\\s]?\\d{2})\\b",
+    "check": "be_rijksregisternummer"
+  },
+  "samples": {
+    "match": [
+      "Rijksregisternummer: 99.12.31-001.97",
+      "Some text, then 99.12.31-001.97 and more."
+    ],
+    "no_match": [
+      "Rijksregisternummer: 99.12.31-001.98",
+      "Nothing to find here."
+    ]
+  }
+}

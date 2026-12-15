@@ -1,0 +1,128 @@
+{% extends "components/common/base.html" %}
+{% load i18n %}
+{% load tz %}
+
+{% block title %}
+  {{ pack.name }} – {% trans "scanning packs"|capfirst %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab=active_tab %}
+
+    <div class="content">
+      <div class="content-header">
+        <div class="aside">
+          <h1 class="page-title">{{ pack.name }}</h1>
+
+          {% if from_packages %}
+            <a class="button button--text-button" href="{% url "packages" %}">
+              <span>{% trans "back to packages"|capfirst %}</span>
+            </a>
+          {% else %}
+            <a class="button button--text-button"
+               href="{% url "scan_packs" %}{% if selected_org %}?selected_org={{ selected_org|urlencode }}{% endif %}">
+              <span>{% trans "back to scanning packs"|capfirst %}</span>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <section class="section" aria-label="{% trans "rules"|capfirst %}">
+        <div class="section__header">
+          <p class="description">
+            {% trans "country"|capfirst %}: {{ pack.country|default:"—" }}
+            · {% trans "version"|capfirst %}: {{ pack.version }}{% if pack.built_in %} ({% trans "built in" %}){% endif %}
+            · {% trans "installed"|capfirst %}: {{ pack.installed_at|localtime|date:"SHORT_DATETIME_FORMAT" }}
+            · SHA-256: <code title="{{ pack.sha256 }}">{{ pack.sha256|slice:":16" }}…</code>
+            {% if pack.sources %}
+              <br>
+              <span title="{% trans "Where the pack's rules come from, as the pack itself states." %}">{% trans "sources"|capfirst %}:</span>
+              {% for source in pack.sources %}
+                {% if source.url|slice:":8" == "https://" %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }}</a>{% else %}{{ source.title }}{% endif %}{% if not forloop.last %} · {% endif %}
+              {% endfor %}
+            {% endif %}
+          </p>
+        </div>
+
+        <div class="section__body">
+          <div class="datatablex__card-container">
+            <div class="datatablex__wrapper">
+              <table class="datatablex rules-table pack-rules-table">
+                <colgroup>
+                  <col class="pack-rules-table__name" />
+                  <col />
+                  <col class="pack-rules-table__looks-for" />
+                </colgroup>
+                <thead>
+                  <tr class="datatablex__row table-topbar">
+                    <th class="column column--name">{% trans "name"|capfirst %}</th>
+                    <th class="column column--categories">{% trans "categories"|capfirst %}</th>
+                    <th class="column column--info">{% trans "what the rule looks for"|capfirst %}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for rule in rules %}
+                    <tr class="datatablex__row">
+                      <td class="column column--name">
+                        <div class="name__container">
+                          <strong>{{ rule.name }}</strong>
+                          <small>{{ rule.description }}</small>
+                        </div>
+                      </td>
+                      <td class="column column--categories">
+                        {% for category in rule.categories.all %}<span class="category tag">{{ category|capfirst }}</span>{% endfor %}
+                      </td>
+                      <td class="column column--info">
+                        {% for step in rule.steps %}
+                          <div class="rule-step rule-step--depth-{{ step.depth }}">
+                            {% if step.kind == "checked-id" and not step.check_digit %}
+                              {% blocktrans with check=step.check %}Numbers that match the pattern below and have the form of a {{ check }}. These numbers have no check digit, so the words close by matter.{% endblocktrans %}
+                              <br>
+                              {% trans "pattern"|capfirst %}: <code>{{ step.expression }}</code>
+                              {% if step.words %}
+                                <br>
+                                {% blocktrans with distance=step.distance %}Only reported when one of these words is close by (within {{ distance }} characters):{% endblocktrans %}
+                                {% for word in step.words %}<code>{{ word }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}
+                              {% endif %}
+                            {% elif step.kind == "checked-id" %}
+                              {% blocktrans with check=step.check %}Numbers that match the pattern below and pass the check for {{ check }} (check digits and, where the number holds one, a real date).{% endblocktrans %}
+                              <br>
+                              {% trans "pattern"|capfirst %}: <code>{{ step.expression }}</code>
+                              {% if step.words %}
+                                <br>
+                                {% blocktrans with distance=step.distance %}Only reported when one of these words is close by (within {{ distance }} characters):{% endblocktrans %}
+                                {% for word in step.words %}<code>{{ word }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}
+                              {% endif %}
+                            {% elif step.kind == "regex" %}
+                              {% trans "Text that matches the pattern:" %} <code>{{ step.expression }}</code>
+                            {% elif step.kind == "cpr" %}
+                              {% trans "Danish CPR numbers." %}
+                            {% elif step.kind == "and" %}
+                              {% trans "All of the following:" %}
+                            {% elif step.kind == "or" %}
+                              {% trans "One of the following:" %}
+                            {% elif step.kind == "not" %}
+                              {% trans "Not the following:" %}
+                            {% else %}
+                              <code>{{ step.kind }}</code>
+                            {% endif %}
+                          </div>
+                        {% endfor %}
+                      </td>
+                    </tr>
+                  {% empty %}
+                    <tr class="datatablex__row">
+                      <td class="nothing_found_row" colspan="3">{% trans "The pack has no rules." %}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+{% endblock body %}

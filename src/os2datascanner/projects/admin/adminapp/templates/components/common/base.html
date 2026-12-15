@@ -1,8 +1,11 @@
 {% load static %}
 {% load i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
 <!DOCTYPE html>
-{% language 'da' %}
-  <html lang="da" class="{% block rendertype %}{% endblock %}">
+  <html lang="{{ CURRENT_LANGUAGE }}"
+        class="{% block rendertype %}{% endblock %}"
+        data-ui-theme="{{ ui_theme|default:'classic' }}"
+        data-sticky-top-bar>
     <head>
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +17,8 @@
         {% block title %}{% endblock %}
       | OSdatascanner</title>
 
+      {# Before the styles, so that the page is drawn in the right theme from the start #}
+      <script src="{% static 'js/theme.js' %}"></script>
       {% block styling %}
         <link href="{% static 'css/master.css' %}" rel="stylesheet">
       {% endblock %}
@@ -84,9 +89,15 @@
 
       {% endblock %}
 
+      {% comment %}Outside the scripts block, so pages that replace that block keep it: it asks
+        before deleting from a row menu (T34){% endcomment %}
+      <script src="{% static 'js/row-menu.js' %}"></script>
+      <template id="form-index-label">{% trans "On this page" %}</template>
+      <script src="{% static 'js/form-index.js' %}"></script>
+      <script src="{% static 'js/page-title.js' %}"></script>
+
       <!-- TODO: Do 'scripts' and 'jquery_script' need to be separate blocks? -->
       {% block jquery_script %}{% endblock %}
 
     </body>
   </html>
-{% endlanguage %}

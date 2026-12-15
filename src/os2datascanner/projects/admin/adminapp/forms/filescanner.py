@@ -34,6 +34,7 @@ class FileScannerForm(ScannerForm):
             _("Scan settings"),
             [
                 "rule",
+                "pack_choices",
                 "do_last_modified_check",
                 Groups.FILE_SETTINGS,
             ]

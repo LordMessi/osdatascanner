@@ -1,0 +1,23 @@
+{
+  "id": "sk-rodne-cislo",
+  "name": "Slovakia: rodné číslo",
+  "description": "Slovak birth numbers (rodné číslo) with 10 digits, written with a slash, that are divisible by 11 and hold a possible date.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>\\d{6}/\\d{4})\\b",
+    "check": "sk_rodne_cislo"
+  },
+  "samples": {
+    "match": [
+      "Rodné číslo: 536231/1009",
+      "Some text, then 536231/1009 and more."
+    ],
+    "no_match": [
+      "Rodné číslo: 536231/1000",
+      "Nothing to find here."
+    ]
+  }
+}

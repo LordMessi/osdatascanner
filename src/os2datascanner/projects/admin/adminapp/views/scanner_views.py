@@ -43,10 +43,13 @@ from ..models.scannerjobs.googleshareddrivescannner import GoogleSharedDriveScan
 from ..models.scannerjobs.sbsysdb import SBSYSDBScanner
 
 from ..models.scannerjobs.scanner_helpers import CoveredAccount
+from ..forms import scan_pack_choice
 from ..forms.shared import get_possible_contacts
 from ..utils import CleanAccountMessage
 from .utils.remediators import reconcile_remediators
+from ...audit.context import actor_for_request
 from ...organizations.models.aliases import AliasType
+from os2datascanner.projects.utils.logo import admin_branding
 
 logger = structlog.get_logger("adminapp")
 
@@ -59,13 +62,62 @@ class ScannerViewType(Enum):
     CLEANUP = "cleanup"
 
 
+# The scanner list the user last chose in the "Klar" look's drop-down (T34): a scanner type,
+# "all" or "removed". Kept in the session, so the list comes back the same after saving,
+# copying or deleting a scanner job and from the menu's "Scannerjob" link.
+SCANNER_LIST_CHOICE = "scanner_list_choice"
+
+SCANNER_MODELS = [
+    WebScanner, FileScanner, ExchangeScanner, ExchangeCalendarScanner, MSGraphMailScanner,
+    MSGraphFileScanner, MSGraphTeamsFileScanner, MSGraphCalendarScanner,
+    MSGraphSharepointScanner, GoogleDriveScanner, GoogleSharedDriveScanner, GmailScanner,
+    SBSYSDBScanner
+]
+
+
+def uses_clear_theme(request):
+    return admin_branding(request).get("ui_theme") == "clear"
+
+
+def remembered_scanner_list_url(request):
+    """The URL of the scanner list the user last chose, or None."""
+    choice = request.session.get(SCANNER_LIST_CHOICE)
+    if not choice or not uses_clear_theme(request):
+        return None
+    if choice == "all":
+        return reverse_lazy("all_scanners")
+    if choice == "removed":
+        return reverse_lazy("removed_scanners") \
+            if request.user.has_perm("os2datascanner.view_hidden_scanner") else None
+    for model in SCANNER_MODELS:
+        if model.get_type() == choice and model.enabled():
+            return model.get_absolute_url()
+    return None
+
+
 class ScannerList(RestrictedListView):
     """Displays list of scanners."""
 
     scanner_view_type = ScannerViewType.LIST
+    # The value stored as the user's choice when this list is chosen in the drop-down
+    list_choice = None
 
     template_name = 'components/scannerjobs/scannerjobs--active.html'
     context_object_name = 'scanner_list'
+
+    def get(self, request, *args, **kwargs):
+        choice = self.list_choice or self.model.get_type()
+        if "choose" in request.GET:
+            # Chosen in the drop-down: remember it
+            request.session[SCANNER_LIST_CHOICE] = choice
+        elif (request.session.get(SCANNER_LIST_CHOICE) == "all" and choice != "all"
+                and not request.headers.get("HX-Request")):
+            # Back from creating, editing, copying or deleting a scanner job, which return to
+            # that job's type: show the list the user chose instead
+            url = remembered_scanner_list_url(request)
+            if url:
+                return redirect(url)
+        return super().get(request, *args, **kwargs)
 
     def get_queryset(self):
         qs = super().get_queryset()
@@ -81,16 +133,21 @@ class ScannerList(RestrictedListView):
         return context
 
     def add_scanner_tabs(self, context):
-        scanner_models = [
-            WebScanner, FileScanner, ExchangeScanner, ExchangeCalendarScanner, MSGraphMailScanner,
-            MSGraphFileScanner, MSGraphTeamsFileScanner, MSGraphCalendarScanner,
-            MSGraphSharepointScanner, GoogleDriveScanner, GoogleSharedDriveScanner, GmailScanner,
-            SBSYSDBScanner
-        ]
-
-        context["scanner_tabs"] = [scanner for scanner in scanner_models if scanner.enabled()]
-
+        context["scanner_tabs"] = [scanner for scanner in SCANNER_MODELS if scanner.enabled()]
+        if uses_clear_theme(self.request):
+            context["scanner_counts"] = self.scanner_counts(context["scanner_tabs"])
         return context
+
+    def scanner_counts(self, models):
+        """How many scanner jobs of each type the user can see, counted when the list is
+        shown, so they always match what has been created and deleted."""
+        org_q = UserWrapper(self.request.user).make_org_Q(org_path="organization")
+        counts = {model.get_type(): model.objects.filter(org_q).count() for model in models}
+        counts["all"] = sum(counts.values())
+        if self.request.user.has_perm("os2datascanner.view_hidden_scanner"):
+            counts["removed"] = Scanner.objects.unfiltered().filter(
+                org_q, hidden=True).count()
+        return counts
 
 
 class _FormMixin:
@@ -125,7 +182,8 @@ class _FormMixin:
             # We are creating a new scanner, grab the first organization we can find
             org = user_orgs.order_by("name").first()
 
-        kwargs.update({"user": self.request.user, "org": org, "this_url": self.request.path})
+        kwargs.update({"user": self.request.user, "org": org, "this_url": self.request.path,
+                       "actor": actor_for_request(self.request)})
         return kwargs
 
 
@@ -204,7 +262,9 @@ class ScannerCopyDf(PermissionRequiredMixin, _AdminOnlyMixin, OrgRestrictedMixin
             # Copied scannerjobs should be "Invalid" by default
             # to avoid being able to misuse this feature.
             "validation_status": Scanner.INVALID,
-            "name": new_name
+            "name": new_name,
+            # Its rules from scanning packs are copied too:
+            "copy_of": self.get_object(),
         }
 
 
@@ -252,6 +312,13 @@ class ScannerBase(object):
             allowed_rules,
             validators=ModelMultipleChoiceField.default_validators,
         )
+
+        # Rules from the scanning packs switched on for the organization (a copy gets those of
+        # the job it copies):
+        form.fields["pack_choices"] = scan_pack_choice.make_field(selected_org)
+        if self.kwargs.get("pk"):
+            form.fields["pack_choices"].initial = scan_pack_choice.initial_for(
+                    self.get_object())
 
         form.fields["contacts"].queryset = get_possible_contacts(org_qs)
         if "org_units" in form.fields:
@@ -372,7 +439,11 @@ class ScannerBase(object):
         if form.errors:
             return super().form_invalid(form)
 
-        return super().form_valid(form)
+        response = super().form_valid(form)
+        if self.object and self.object.pk and "pack_choices" in form.cleaned_data:
+            scan_pack_choice.save_choices(self.object, form.cleaned_data["pack_choices"],
+                                          actor_for_request(self.request))
+        return response
 
 
 class ScannerCreate(PermissionRequiredMixin, ScannerBase, RestrictedCreateView):
@@ -661,8 +732,26 @@ class ScannerCleanupStaleAccounts(RestrictedDetailView):
         return context
 
 
+class AllScannersView(ScannerList):
+    """All the user's scanner jobs, of every type (the "Klar" look, T34)."""
+    model = Scanner
+    type = "all"
+    list_choice = "all"
+
+    def get_queryset(self):
+        return super().get_queryset().select_subclasses()
+
+    def get_context_data(self, **kwargs):
+        # Like RemovedScannersView: the base Scanner model has no create URL of its own
+        context = super(ScannerList, self).get_context_data(**kwargs)
+        context = self.add_scanner_tabs(context)
+        context["active_tab"] = "all"
+        return context
+
+
 class RemovedScannersView(PermissionRequiredMixin, ScannerList):
     """View for listing all removed scanners."""
+    list_choice = "removed"
     template_name = "components/scannerjobs/scannerjobs--removed.html"
     model = Scanner
     queryset = Scanner.objects.unfiltered().filter(hidden=True)

@@ -1,0 +1,23 @@
+{
+  "id": "fi-henkilotunnus",
+  "name": "Finland: henkilötunnus",
+  "description": "Finnish personal identity codes (henkilötunnus) with a valid check character, including the century signs from 2023. Test codes (individual number 900–999) are not reported.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>\\d{6}[-+A-FU-Y]\\d{3}[0-9A-Y])\\b",
+    "check": "fi_henkilotunnus"
+  },
+  "samples": {
+    "match": [
+      "Henkilötunnus: 311299A0029",
+      "Some text, then 311299A0029 and more."
+    ],
+    "no_match": [
+      "Henkilötunnus: 311299A0020",
+      "Nothing to find here."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{% load i18n static %}
+
+{# Rules from scanning packs, for the scanner job forms that aren't built from form groups. #}
+<section class="data-form">
+  <fieldset class="form__fieldset">
+    <h3>{{ field.label }}</h3>
+    <div class="form__group{% if field.errors %} has-error{% endif %}">
+      {{ field }}
+      {% if field.help_text %}<span class="form__help-text">{{ field.help_text }}</span>{% endif %}
+      {% if field.errors %}{{ field.errors }}{% endif %}
+    </div>
+  </fieldset>
+</section>
+
+<script defer src="{% static "js/scannerjob/scan-pack-choice.js" %}"></script>

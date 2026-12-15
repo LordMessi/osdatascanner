@@ -1,0 +1,12 @@
+{
+  "id": "croatia",
+  "name": "Croatia",
+  "version": "1.0.0",
+  "country": "HR",
+  "sources": [
+    {
+      "title": "Croatian tax administration, OECD TIN sheet",
+      "url": "https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Croatia-TIN.pdf"
+    }
+  ]
+}

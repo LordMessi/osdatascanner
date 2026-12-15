@@ -1,0 +1,23 @@
+{
+  "id": "lt-asmens-kodas",
+  "name": "Lithuania: asmens kodas",
+  "description": "Lithuanian personal codes (asmens kodas) with a valid check digit and date.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>[1-6]\\d{10})\\b",
+    "check": "lt_asmens_kodas"
+  },
+  "samples": {
+    "match": [
+      "Asmens kodas: 59912311009",
+      "Some text, then 59912311009 and more."
+    ],
+    "no_match": [
+      "Asmens kodas: 59912311000",
+      "Nothing to find here."
+    ]
+  }
+}

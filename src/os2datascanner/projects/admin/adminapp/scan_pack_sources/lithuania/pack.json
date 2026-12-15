@@ -1,0 +1,12 @@
+{
+  "id": "lithuania",
+  "name": "Lithuania",
+  "version": "1.0.0",
+  "country": "LT",
+  "sources": [
+    {
+      "title": "Lithuanian tax authority, OECD TIN sheet",
+      "url": "https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Lithuania-TIN.pdf"
+    }
+  ]
+}

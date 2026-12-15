@@ -8,7 +8,6 @@ import sys
 from django.contrib.auth.models import User
 from django.conf import settings
 from django.core.management.base import BaseCommand
-from django.core.management import call_command
 from django.db import transaction
 from recurrence import Recurrence
 
@@ -104,8 +103,17 @@ class Command(BaseCommand):
         else:
             self.stdout.write("Superuser dev/dev already exists!")
 
-        self.stdout.write("Loading CPR rule fixture")
-        call_command("loaddata", "rules-cpr-da")
+        # The CPR rule comes in the built-in Denmark scanning pack (T41), installed by migrate
+        if organization := Organization.objects.first():
+            from ....audit.recorder import Actor
+            from ... import scan_packs
+            from ...models.scan_packs import ScanPack
+            self.stdout.write("Switching on the Denmark scanning pack")
+            actor = Actor.system("quickstart_dev")
+            if not ScanPack.objects.filter(pk="denmark").exists():
+                scan_packs.sync_built_in_packs(actor)  # if migrate didn't
+            with transaction.atomic():
+                scan_packs.enable("denmark", organization, actor)
 
         self.stdout.write("Creating & synchronizing corresponding dev Account")
         org, cpr = get_default_org_and_cprrule()

@@ -1,0 +1,33 @@
+{% load i18n %}
+{# The scanner job's less used actions, in the "More" menu of the "Klar" look (T34) #}
+{% if perms.os2datascanner.add_scanner %}
+  <a href="{{ scanner.get_copy_url }}" class="button button--icon-button">
+    <i class="material-symbols">content_copy</i><span class="row-menu__label">{% trans "Copy scanner job" %}</span>
+  </a>
+{% endif %}
+{% if perms.os2datascanner.hide_scanner %}
+  <form action="{{ scanner.get_remove_url }}" method="post">
+    {% csrf_token %}
+    <button type="submit"
+            class="button button--icon-button"
+            title="{% trans "Remove scanner job. This does not delete the scanner's scanning history." %}">
+      <i class="material-symbols">close</i><span class="row-menu__label">{% trans "Remove scanner job" %}</span>
+    </button>
+  </form>
+{% endif %}
+{% if perms.os2datascanner.delete_scanner and not scanner.scans %}
+  <form action="{{ scanner.get_delete_url }}"
+        method="post"
+        data-confirm="{% trans "Do you really want to delete this scanner?" %}
+
+{{ scanner.name }}
+
+{% trans "This will permanently delete the scanner job, its scanning history and all of its reports. The action cannot be reversed." %}">
+    {% csrf_token %}
+    <button type="submit"
+            class="button button--icon-button"
+            title="{% trans "Delete scanner job. The scannerjob, its scanning history and all of its reports will be permanently deleted." %}">
+      <i class="material-symbols">delete_forever</i><span class="row-menu__label">{% trans "Delete scanner job" %}</span>
+    </button>
+  </form>
+{% endif %}

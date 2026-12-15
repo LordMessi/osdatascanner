@@ -26,23 +26,31 @@
     {% include "components/common/main.html" with active_tab="rules" %}
 
     <div class="content">
-      <section class="section">
-        <div class="section__header">
-          <div class="label-wrapper">
-            <h1 class="page-title">{% trans "rules"|capfirst %}</h1>
+      <div class="content-header">
+        <div class="aside">
+          <h1 class="page-title">{% trans "rules"|capfirst %}</h1>
 
-            <a class="button button--cta-button button--icon-text-button"
-               href="{% url "customrule_add" %}"
-               aria-label="{% trans "Add rule" %}"
-               title="{% trans "Click here to add a new rule." %}">
-              <svg class="icon button__plus-icon">
-                <use xlink:href="/static/svg/symbol-defs.svg#icon-plus"></use>
-              </svg>
-              <span>{% trans "add rule"|capfirst %}</span>
+          <a class="button button--cta-button button--icon-text-button"
+             href="{% url "customrule_add" %}"
+             aria-label="{% trans "Add rule" %}"
+             title="{% trans "Click here to add a new rule." %}">
+            <svg class="icon button__plus-icon">
+              <use xlink:href="/static/svg/symbol-defs.svg#icon-plus"></use>
+            </svg>
+            <span>{% trans "add rule"|capfirst %}</span>
+          </a>
+
+          {% if scan_packs_installed %}
+            <a class="button button--text-button"
+               href="{% url "scan_packs" %}"
+               title="{% trans "Choose which scanning packs this organization uses." %}">
+              <span>{% trans "scanning packs"|capfirst %}</span>
             </a>
-          </div>
+          {% endif %}
         </div>
+      </div>
 
+      <section class="section">
         <div class="section__body">
           <div class="datatablex__card-container no-side-scroll"
                role="region"
@@ -98,6 +106,26 @@
                         </td>
 
                         <td class="column column--actions">
+                          {# The "Klar" look (T34): labelled buttons #}
+                          {% if ui_theme == "clear" %}
+                            <div class="row-actions">
+                              <a href="{% url "customrule_update" rule.pk %}"
+                                 class="button button--outline-button button--text-button">{% trans "Edit" %}</a>
+                              <form action="{% url 'customrule_delete' rule.pk %}"
+                                    method="post"
+                                    data-confirm="{% trans "Do you really want to delete this rule?" %}
+
+&quot;{{ rule.name }}&quot;
+
+{% trans "The action cannot be reversed" %}">
+                                {% csrf_token %}
+                                <button type="submit"
+                                        class="button button--outline-button button--text-button"
+                                        title="{% if rule.scanners.exists %}{% trans "This rule cannot be deleted, as it is used in the following scanners" %}: {{ rule.scanners.all|join:", " }}. {% trans "Update or delete the scanners first in order to delete the rule" %}.{% else %}{% trans "delete"|capfirst %}{% endif %}"
+                                        {% if rule.scanners.exists %}disabled{% endif %}>{% trans "delete"|capfirst %}</button>
+                              </form>
+                            </div>
+                          {% else %}
                           <div class="action-wrapper button-group">
                             <a href="{% url "customrule_update" rule.pk %}"
                                class="button button--icon-button"
@@ -120,6 +148,7 @@
                               </button>
                             </form>
                           </div>
+                          {% endif %}
                         </td>
                       </tr>
                     {% endfor %}

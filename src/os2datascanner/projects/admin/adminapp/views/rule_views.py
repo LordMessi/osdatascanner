@@ -23,6 +23,8 @@ from .views import RestrictedListView, RestrictedCreateView, \
 from .validators import customrule_validator
 from ..models.scannerjobs.scanner import Scanner
 from ..models.rules import Rule, RuleCategory
+from ..models.scan_packs import ScanPack
+from ..scan_packs import offered_q
 from ...utilities import UserWrapper
 
 
@@ -34,7 +36,9 @@ class RuleList(RestrictedListView):
     template_name = 'rules.html'
 
     def get_system_rules(self, organization):
-        system_rules = Rule.objects.filter(organization__isnull=True)
+        # Rules of scanning packs only where the organisation has switched the pack on
+        system_rules = Rule.objects.filter(organization__isnull=True).filter(
+                offered_q(organization)).distinct()
         if selected_categories_pks := self.request.GET.getlist("categories"):
             unselected_categories = RuleCategory.objects.exclude(pk__in=selected_categories_pks)
 
@@ -67,6 +71,7 @@ class RuleList(RestrictedListView):
             "categories") or RuleCategory.objects.all()
 
         context["systemrule_list"] = self.get_system_rules(selected_org)
+        context["scan_packs_installed"] = ScanPack.objects.exists()
         context["customrule_list"] = self.get_queryset().filter(organization__isnull=False
                                                                 ).prefetch_related("scanners")
 
@@ -165,6 +170,10 @@ class RuleUpdate(RestrictedUpdateView):
     model = Rule
     fields = ['name', 'description', 'organization']
 
+    def get_queryset(self):
+        # Rules installed by a scanning pack can only be changed by a new version of the pack
+        return super().get_queryset().filter(scan_pack__isnull=True)
+
     def get_form(self, form_class=None):
         form = super().get_form(form_class)
         user = UserWrapper(self.request.user)
@@ -208,6 +217,10 @@ class RuleDelete(RestrictedDeleteView):
     model = Rule
     success_url = '/rules/'
 
+    def get_queryset(self):
+        # Rules installed by a scanning pack are removed with the pack
+        return super().get_queryset().filter(scan_pack__isnull=True)
+
     def delete(self, request, *args, **kwargs):
         if Scanner.objects.filter(rule=self.get_object()).exists():
             messages.add_message(
@@ -245,6 +258,11 @@ class CustomRuleConnect(LoginRequiredMixin, UpdateView):
             raise Http404("User is not connected to a valid organization.")
 
         connection = int(request.POST.get('table-checkbox', '0')) == self.object.pk
+
+        if (connection and self.object.scan_pack_id
+                and not self.object.scan_pack.activations.filter(
+                    organization=organization).exists()):
+            raise Http404("The rule's scanning pack is not switched on for the organization.")
 
         if connection:
             self.object.organizations.add(organization)

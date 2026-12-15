@@ -12,13 +12,14 @@ from django.shortcuts import render
 from django.views.generic import TemplateView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib import messages as django_messages
-from django.db.models import F
+from django.db.models import F, Q
 from django.urls import reverse
 from django.http import HttpResponse
 from django.utils.translation import gettext_lazy as _
 
 
 from ..models.rules import Rule
+from ...organizations.models import Organization
 
 from os2datascanner.engine2.rules.rule import Rule as E2Rule
 from os2datascanner.engine2.model.core import SourceManager
@@ -48,9 +49,15 @@ class MiniScanner(TemplateView, LoginRequiredMixin):
         context = super().get_context_data()
 
         # System rules and rules belonging to the user's organizations
-        rules = (Rule.objects.filter(organization__isnull=True)
-                 | Rule.objects.filter(UserWrapper(self.request.user).make_org_Q())
-                 ).annotate(rule_field=F("raw_rule"))
+        user = UserWrapper(self.request.user)
+        # Rules of scanning packs only where one of the user's organisations has switched the
+        # pack on
+        system_rules = Rule.objects.filter(organization__isnull=True).filter(
+                Q(scan_pack__isnull=True)
+                | Q(scan_pack__activations__organization__in=Organization.objects.filter(
+                    user.make_org_Q("uuid"))))
+        rules = (system_rules | Rule.objects.filter(user.make_org_Q())
+                 ).distinct().annotate(rule_field=F("raw_rule"))
 
         if self.request.GET.get('customrulepk'):
             try:

@@ -1,0 +1,12 @@
+{
+  "id": "belgium",
+  "name": "Belgium",
+  "version": "1.0.0",
+  "country": "BE",
+  "sources": [
+    {
+      "title": "IBZ, Registre national, instruction TI 000",
+      "url": "https://www.ibz.rrn.fgov.be/"
+    }
+  ]
+}

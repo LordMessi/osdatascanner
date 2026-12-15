@@ -1,6 +1,30 @@
-{% load i18n %}
+{% load i18n utility_tags %}
 {% if page == 'scannerjob' %}
-  {% if user.is_authenticated %}
+  {% if user.is_authenticated and ui_theme == "clear" %}
+    {# The "Klar" look (T34): one drop-down instead of a tab per scanner type #}
+    <div class="scanner-type">
+      <label for="scanner-type">{% trans "Scanner type" %}</label>
+      {# "?choose" makes the list remember the choice; the number is how many jobs there are #}
+      <select id="scanner-type" data-navigate>
+        <option value="{% url "all_scanners" %}?choose"
+                {% if active_tab == "all" %}selected{% endif %}>
+          {% trans "All scanner types" %} ({{ scanner_counts.all|default:0 }})
+        </option>
+        {% for scanner in scanner_tabs %}
+          <option value="{{ scanner.get_absolute_url }}?choose"
+                  {% if scanner.get_type == active_tab %}selected{% endif %}>
+            {{ scanner.verbose_name }} ({{ scanner_counts|get_item:scanner.get_type|default:0 }})
+          </option>
+        {% endfor %}
+        {% if perms.os2datascanner.view_hidden_scanner %}
+          <option value="{% url "removed_scanners" %}?choose"
+                  {% if active_tab == "removed" %}selected{% endif %}>
+            {% trans "Removed scanners" %} ({{ scanner_counts.removed|default:0 }})
+          </option>
+        {% endif %}
+      </select>
+    </div>
+  {% elif user.is_authenticated %}
     <div class="scrollbar-content">
       <div class="tabs">
         {% for scanner in scanner_tabs %}

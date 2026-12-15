@@ -1,0 +1,23 @@
+{
+  "id": "no-fodselsnummer",
+  "name": "Norway: fødselsnummer",
+  "description": "Norwegian national identity numbers and D numbers (fødselsnummer, D-nummer) with both check digits, including numbers issued from 2032.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>\\d{6}\\s?\\d{5})\\b",
+    "check": "no_fodselsnummer"
+  },
+  "samples": {
+    "match": [
+      "Fødselsnummer 31123999935",
+      "Some text, then 31123999935 and more."
+    ],
+    "no_match": [
+      "Fødselsnummer 31123999936",
+      "Nothing to find here."
+    ]
+  }
+}

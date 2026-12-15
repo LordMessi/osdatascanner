@@ -16,6 +16,7 @@ from os2datascanner import __version__, __commit__, __tag__, __branch__
 from os2datascanner.projects.admin.adminapp.views.analysis_views import (AnalysisPageView,
                                                                          AnalysisJobRunView)
 from os2datascanner.projects.shared.views import CustomPasswordResetView
+from os2datascanner.projects.admin.organizations.views import AdminLoginView
 
 from os2datascanner.projects.shared.egg import EggView
 
@@ -37,8 +38,11 @@ from .views.rule_views import (RuleList, CustomRuleCreate,
                                CustomRuleUpdate, CustomRuleDelete,
                                CustomRuleConnect)
 
-from .views.scanner_views import RemovedScannersView, RecreateScannerView, DeleteRemovedScannerView
+from .views.scanner_views import (AllScannersView, RemovedScannersView, RecreateScannerView,
+                                  DeleteRemovedScannerView)
 from .views.user_error_log_views import UserErrorLogView, UserErrorLogCSVView
+from .views.package_views import PackageListView
+from .views.scan_pack_views import ScanPackDetailView, ScanPackListView
 from .views.status_views import (StatusOverview, StatusCompletedView, StatusCompletedCSVView,
                                  StatusDelete, StatusCancel, StatusTimeline)
 
@@ -87,12 +91,14 @@ urlpatterns = [
     re_path(r'^status-completed/timeline/(?P<pk>\d+)/$',
             StatusTimeline.as_view(), name='status-timeline'),
     re_path(r'^error-log/$', UserErrorLogView.as_view(), name='error-log'),
+    path('packages/', PackageListView.as_view(), name='packages'),
     re_path(r'^error-log/csv/$', UserErrorLogCSVView.as_view(), name='export-error-log'),
     re_path(r'^status/(?P<pk>\d+)/delete/$', StatusDelete.as_view(), name='status-delete'),
     path("status/<int:pk>/cancel/", StatusCancel.as_view(), name="status-cancel"),
     re_path(r'^help/guide/$', GuideView.as_view(), name='guide'),
     re_path(r'^org-units-listing/', OrganizationalUnitListing.as_view(), name='org-units-listing'),
     path("sharepoint-listing/", msgraph_views.SharePointListing.as_view(), name='sharepoint-listing'),  # noqa
+    path("scanners/all/", AllScannersView.as_view(), name="all_scanners"),
     path("scanners/removed/", RemovedScannersView.as_view(), name="removed_scanners"),
     path("scanners/removed/<int:pk>/recreate", RecreateScannerView.as_view(),
          name="recreate_scanner"),
@@ -105,6 +111,9 @@ urlpatterns = [
 
     # Rules
     re_path(r'^rules/$', RuleList.as_view(), name='rules'),
+    path('rules/packs/', ScanPackListView.as_view(), name='scan_packs'),
+    path('rules/packs/<str:identifier>/', ScanPackDetailView.as_view(),
+         name='scan_pack_detail'),
     re_path(r'^rules/custom/add/$', CustomRuleCreate.as_view(), name='customrule_add'),
     re_path(r'^rules/custom/(?P<pk>\d+)/$', CustomRuleUpdate.as_view(),
             name='customrule_update'),
@@ -114,7 +123,7 @@ urlpatterns = [
             name='connect-rule-to-org'),
     # Login/logout stuff
     re_path(r'^accounts/login/',
-            django.contrib.auth.views.LoginView.as_view(
+            AdminLoginView.as_view(
                 template_name='components/user/login.html',
             ),
             name='login'),

@@ -1,0 +1,24 @@
+{% comment %}
+  A choice field as radio buttons, styled like the other admin forms
+  (see organizations/org_update.html).
+{% endcomment %}
+<div class="form__group{% if field.errors %} has-error{% endif %}">
+  <label {% if required %}class="required-form"{% endif %}>{{ field.label|capfirst }}</label>
+  <div class="form__row__item__radiocontainer">
+    {% for value, label in field.field.choices %}
+      <label class="radio radio-before">
+        <span class="radio__input">
+          <input id="{{ field.auto_id }}_{{ forloop.counter0 }}"
+                 type="radio"
+                 name="{{ field.html_name }}"
+                 value="{{ value }}"
+                 {% if field.value|stringformat:"s" == value|stringformat:"s" %}checked{% endif %} />
+          <span class="radio__control radio__control--notify"></span>
+        </span>
+        <span class="radio__label">{{ label|capfirst }}</span>
+      </label>
+    {% endfor %}
+  </div>
+  {% if help %}<span class="form__help-text">{{ help }}</span>{% endif %}
+  {% if field.errors %}{{ field.errors }}{% endif %}
+</div>

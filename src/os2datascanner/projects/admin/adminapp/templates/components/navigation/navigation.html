@@ -4,6 +4,8 @@
 <nav class="navi">
   <ul>
     {% if user.is_authenticated %}
+      {# Group headings, shown only in the "Klar" look (T34) #}
+      <li class="navi__heading" role="presentation">{% translate "Scanning" context "menu group" %}</li>
       <li>
         <a href="{% url "status" %}"
            class="{% if active_tab == 'status' %}active{% endif %}">
@@ -43,6 +45,7 @@
           <span class="width">{% trans "Rules" %}</span>
         </a>
       </li>
+      <li class="navi__heading" role="presentation">{% translate "Organization" %}</li>
       {% if perms.grants.view_ewsgrant or perms.grants.view_graphgrant or perms.grants.view_smbgrant or perms.grants.view_googleapigrant %}
         <li>
           <a href="{% url "grant-list" %}"
@@ -59,6 +62,34 @@
           <span class="width">{% trans "organizations"|capfirst %}</span>
         </a>
       </li>
+      {% if perms.core.manage_roles %}
+        <li>
+          <a href="{% url "role-list" %}"
+             class="{% if active_tab == 'roles' %}active{% endif %}">
+            <i id="lock" class="material-symbols">lock</i>
+            <span class="width">{% trans "roles"|capfirst %}</span>
+          </a>
+        </li>
+      {% endif %}
+      <li class="navi__heading" role="presentation">{% translate "Control" context "menu group" %}</li>
+      {% if perms.audit.view_auditevent %}
+        <li>
+          <a href="{% url "audit-list" %}"
+             class="{% if active_tab == 'audit' %}active{% endif %}">
+            <i id="history" class="material-symbols">history</i>
+            <span class="width">{% trans "audit log"|capfirst %}</span>
+          </a>
+        </li>
+      {% endif %}
+      {% if user.is_superuser %}
+        <li>
+          <a href="{% url "packages" %}"
+             class="{% if active_tab == 'packages' %}active{% endif %}">
+            <i id="archive" class="material-symbols">archive</i>
+            <span class="width">{% trans "packages"|capfirst %}</span>
+          </a>
+        </li>
+      {% endif %}
       <li>
         <a href="{% report_module_url %}" target="_blank">
           {% include "components/svg-icons/assignment.svg" %}
@@ -83,6 +114,18 @@
         </li>
       {% endif %}
     {% endif %}
+    <li class="theme-toggle">
+      {# Cycles between the operating system's theme, light and dark (T17) #}
+      <button type="button"
+              data-theme-toggle
+              data-label-prefix="{% trans "Theme" %}"
+              data-label-system="{% trans "Automatic" %}"
+              data-label-light="{% trans "Light" %}"
+              data-label-dark="{% trans "Dark" %}">
+        {% include "components/svg-icons/brightness_6.svg" %}
+        <span class="width">{% trans "Theme" %}: <span data-theme-label>{% trans "Automatic" %}</span></span>
+      </button>
+    </li>
     {% if request.user.is_authenticated %}
       <li class="logout">
         <form method="post" action="{% url "logout" %}">

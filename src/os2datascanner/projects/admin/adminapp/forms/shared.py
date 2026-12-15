@@ -20,6 +20,7 @@ from os2datascanner.projects.admin.utilities import UserWrapper
 from os2datascanner.projects.admin.adminapp.models.rules import Rule
 
 from ...organizations.models.aliases import AliasType
+from . import scan_pack_choice
 
 
 def get_possible_contacts(orgs):
@@ -370,7 +371,13 @@ class ScannerForm(GroupingModelForm):
         self.user = kwargs.pop("user")
         self.org = kwargs.pop("org")
         self.this_url = kwargs.pop("this_url")
+        self.actor = kwargs.pop("actor", None)
         super().__init__(*args, **kwargs)
+
+        # Rules from the scanning packs switched on for the organization:
+        self.fields["pack_choices"] = scan_pack_choice.make_field(self.org, oob=True)
+        self.fields["pack_choices"].initial = scan_pack_choice.initial_for(
+                self.instance if self.instance.pk else self.initial.get("copy_of"))
 
         for field in self.fields.values():
             if isinstance(field.widget, ScanMaxFileSizeWidget):
@@ -439,3 +446,10 @@ class ScannerForm(GroupingModelForm):
         if not self.user.has_perm("os2datascanner.can_validate"):
             self.fields["validation_status"].disabled = True
             self.fields["validation_status"].required = False
+
+    def _save_m2m(self):
+        from ...audit.recorder import Actor
+        super()._save_m2m()
+        if "pack_choices" in self.cleaned_data:
+            scan_pack_choice.save_choices(self.instance, self.cleaned_data["pack_choices"],
+                                          self.actor or Actor.for_user(self.user))

@@ -1,0 +1,23 @@
+{
+  "id": "de-rentenversicherungsnummer",
+  "name": "Germany: Rentenversicherungsnummer",
+  "description": "German pension insurance numbers (Versicherungsnummer der Rentenversicherung) with a valid check digit.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>\\d{2}\\s?\\d{6}\\s?[A-Z]\\s?\\d{3})\\b",
+    "check": "de_rentenversicherungsnummer"
+  },
+  "samples": {
+    "match": [
+      "Versicherungsnummer 15 070649 C 103",
+      "Some text, then 15 070649 C 103 and more."
+    ],
+    "no_match": [
+      "Versicherungsnummer 15 070649 C 104",
+      "Nothing to find here."
+    ]
+  }
+}

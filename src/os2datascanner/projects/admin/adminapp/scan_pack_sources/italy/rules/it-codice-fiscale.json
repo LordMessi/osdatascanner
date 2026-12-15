@@ -1,0 +1,23 @@
+{
+  "id": "it-codice-fiscale",
+  "name": "Italy: codice fiscale",
+  "description": "Italian tax codes of persons (codice fiscale) with a valid check letter, including codes changed for omocodia.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>[A-Z]{6}[0-9LMNPQRSTUV]{2}[A-EHLMPRST][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z])\\b",
+    "check": "it_codice_fiscale"
+  },
+  "samples": {
+    "match": [
+      "Codice fiscale: RSSMRA80A01H501U",
+      "Some text, then RSSMRA80A01H501U and more."
+    ],
+    "no_match": [
+      "Codice fiscale: RSSMRA80A01H501B",
+      "Nothing to find here."
+    ]
+  }
+}

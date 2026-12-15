@@ -1,0 +1,23 @@
+{
+  "id": "se-personnummer",
+  "name": "Sweden: personnummer",
+  "description": "Swedish personal identity and coordination numbers (personnummer, samordningsnummer) with a valid check digit and a possible date.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>(?:19|20)\\d{6}-?\\d{4}|\\d{6}[-+]\\d{4})\\b",
+    "check": "se_personnummer"
+  },
+  "samples": {
+    "match": [
+      "Personnummer: 19121212-1212",
+      "Some text, then 19121212-1212 and more."
+    ],
+    "no_match": [
+      "Personnummer: 19121212-1213",
+      "Nothing to find here."
+    ]
+  }
+}

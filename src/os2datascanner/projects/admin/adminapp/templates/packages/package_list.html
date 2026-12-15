@@ -1,0 +1,117 @@
+{% extends "components/common/base.html" %}
+{% load i18n %}
+{% load tz %}
+
+{% block title %}
+  {% trans "packages"|capfirst %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="packages" %}
+
+    <div class="content">
+      <div class="content-header">
+        <h1 class="page-title">{% trans "packages"|capfirst %}</h1>
+      </div>
+
+      <section class="section">
+        <div class="section__header">
+          <p class="description">
+            {% blocktrans %}Packages add to OSdatascanner without a new image. They are installed with a command in the admin module, and the admin and report modules must be restarted to use them.{% endblocktrans %}
+          </p>
+        </div>
+      </section>
+
+      {% for status in statuses %}
+        <section class="section" aria-labelledby="packages-{{ status.kind.key }}">
+          <div class="section__header">
+            <h2 id="packages-{{ status.kind.key }}">{{ status.kind.label|capfirst }}</h2>
+            <p class="description">{{ status.kind.description }}</p>
+            {% if not status.enabled %}
+              <p class="alert alert--warning" role="status">
+                {% blocktrans with setting=status.kind.directory_setting %}Turned off: {{ setting }} is not set.{% endblocktrans %}
+              </p>
+            {% elif not status.directory_exists %}
+              <p class="alert alert--warning" role="status">
+                {% blocktrans with directory=status.directory %}The folder {{ directory }} doesn't exist.{% endblocktrans %}
+              </p>
+            {% elif not status.keys %}
+              <p class="alert alert--warning" role="status">
+                {% blocktrans with setting=status.kind.keys_setting %}No signing keys are configured ({{ setting }}), so no package can be installed.{% endblocktrans %}
+              </p>
+            {% else %}
+              <p class="description">
+                {% blocktrans with count=status.keys %}Signing keys configured: {{ count }}{% endblocktrans %}
+                ·
+                {% trans "Install with:" %} <code>{{ status.kind.install_command }}</code>
+              </p>
+            {% endif %}
+          </div>
+
+          {% if status.directory_exists %}
+            <div class="section__body">
+              <div class="datatablex__card-container">
+                <div class="datatablex__wrapper">
+                  <table class="datatablex">
+                    <thead>
+                      <tr class="datatablex__row table-topbar">
+                        <th class="column">{% trans "code"|capfirst %}</th>
+                        <th class="column">{% trans "name"|capfirst %}</th>
+                        <th class="column">{% trans "version"|capfirst %}</th>
+                        <th class="column">{% trans "made for"|capfirst %}</th>
+                        <th class="column">{% trans "installed"|capfirst %}</th>
+                        <th class="column">SHA-256</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for pack in status.packs %}
+                        <tr class="datatablex__row">
+                          <td class="column">{{ pack.code }}</td>
+                          <td class="column">
+                            {% if status.kind.key == "scan" %}
+                              <a href="{% url "scan_pack_detail" pack.code %}?from=packages"
+                                 title="{% trans "See what the pack looks for." %}">{{ pack.name }}</a>
+                            {% else %}
+                              {{ pack.name }}
+                            {% endif %}
+                          </td>
+                          <td class="column">{{ pack.version }}</td>
+                          <td class="column">
+                            OSdatascanner {{ pack.made_for }}
+                            {% if not pack.made_for_this_version %}
+                              <br>
+                              <small class="text-grey">
+                                {% blocktrans with version=osds_version %}This is OSdatascanner {{ version }}.{% endblocktrans %}
+                                {{ status.kind.other_version_note }}
+                              </small>
+                            {% endif %}
+                          </td>
+                          <td class="column">
+                            {% if pack.installed %}
+                              {{ pack.installed|localtime|date:"SHORT_DATETIME_FORMAT" }}
+                            {% else %}
+                              —
+                            {% endif %}
+                          </td>
+                          <td class="column">
+                            <code title="{{ pack.sha256 }}">{{ pack.sha256|slice:":16" }}…</code>
+                          </td>
+                        </tr>
+                      {% empty %}
+                        <tr class="datatablex__row">
+                          <td class="column" colspan="6">{% trans "No packages are installed." %}</td>
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        </section>
+      {% endfor %}
+    </div>
+  </main>
+{% endblock body %}

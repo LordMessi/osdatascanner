@@ -1,0 +1,27 @@
+{
+  "id": "hu-szemelyi-azonosito",
+  "name": "Hungary: personal number",
+  "description": "Hungarian personal identification numbers (személyi azonosító) with a valid check digit and date, found next to the word személyi.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>[1-8][ -]?\\d{6}[ -]?\\d{4})\\b",
+    "check": "hu_szemelyi_azonosito",
+    "context_words": [
+      "személyi",
+      "szemelyi"
+    ]
+  },
+  "samples": {
+    "match": [
+      "Személyi azonosító: 39912311004"
+    ],
+    "no_match": [
+      "Személyi azonosító: 39912311005",
+      "Nothing to find here.",
+      "Order 39912311004 was sent."
+    ]
+  }
+}

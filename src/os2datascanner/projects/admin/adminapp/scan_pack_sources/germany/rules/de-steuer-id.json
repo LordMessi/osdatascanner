@@ -1,0 +1,32 @@
+{
+  "id": "de-steuer-id",
+  "name": "Germany: Steuer-ID",
+  "description": "German tax identification numbers (steuerliche Identifikationsnummer) with a valid check digit, found next to a word such as Steuer-ID or IdNr.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>\\d{2}\\s?\\d{3}\\s?\\d{3}\\s?\\d{3})\\b",
+    "check": "de_steuer_id",
+    "context_words": [
+      "steuer-id",
+      "steuerid",
+      "steueridentifikationsnummer",
+      "identifikationsnummer",
+      "idnr",
+      "steuer-idnr",
+      "tin"
+    ]
+  },
+  "samples": {
+    "match": [
+      "Steuer-ID: 86095742719"
+    ],
+    "no_match": [
+      "Steuer-ID: 86095742710",
+      "Nothing to find here.",
+      "Order 86095742719 was sent."
+    ]
+  }
+}

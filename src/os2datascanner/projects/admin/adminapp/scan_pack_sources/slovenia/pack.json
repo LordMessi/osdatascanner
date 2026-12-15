@@ -1,0 +1,12 @@
+{
+  "id": "slovenia",
+  "name": "Slovenia",
+  "version": "1.0.0",
+  "country": "SI",
+  "sources": [
+    {
+      "title": "Uredba o načinu določanja osebne identifikacijske številke (pisrs.si)",
+      "url": "https://pisrs.si/pregledPredpisa?id=URED342"
+    }
+  ]
+}

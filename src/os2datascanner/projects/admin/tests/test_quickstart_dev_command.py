@@ -76,7 +76,9 @@ class TestQuickstartDevCommand:
     def test_created_object_fields(self, debug_setting_on, model, expected_fields):
         call_command("quickstart_dev")
 
-        obj = model.objects.first()
+        # The Denmark scanning pack has more rules than CPR (T41)
+        objects = model.objects.filter(scan_pack_rule="dk-cpr") if model is Rule else model.objects
+        obj = objects.first()
 
         for field, value in expected_fields.items():
             assert getattr(obj, field) == value

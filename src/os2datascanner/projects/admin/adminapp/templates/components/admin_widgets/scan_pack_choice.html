@@ -1,0 +1,42 @@
+{% load i18n %}
+
+{# The rules of the scanning packs switched on for the organization: per pack, a box for the #}
+{# whole pack, then one per rule. js/scannerjob/scan-pack-choice.js ticks and locks the rules #}
+{# of a pack chosen as a whole. #}
+<div id="{{ widget.attrs.id }}_wrapper"
+     class="scan-pack-choice"
+     {% if oob %}hx-swap-oob="{{ oob }}"{% endif %}>
+  {% for item in packs %}
+    <fieldset class="scan-pack-choice__pack">
+      <legend class="screen-reader-only">{{ item.pack.name }}</legend>
+      <div class="ds-checkbox scan-pack-choice__whole">
+        <input type="checkbox"
+               id="{{ widget.attrs.id }}_pack_{{ item.pack.pk }}"
+               name="{{ widget.name }}"
+               value="{{ item.value }}"
+               data-scan-pack="{{ item.pack.pk }}"
+               {% if item.checked %}checked{% endif %}>
+        <label for="{{ widget.attrs.id }}_pack_{{ item.pack.pk }}">
+          <strong>{{ item.pack.name }}</strong>
+          <span class="scan-pack-choice__note">{% trans "the whole pack" %}</span>
+        </label>
+      </div>
+      <ul class="scan-pack-choice__rules">
+        {% for choice in item.rules %}
+          <li class="ds-checkbox">
+            <input type="checkbox"
+                   id="{{ widget.attrs.id }}_rule_{{ choice.rule.pk }}"
+                   name="{{ widget.name }}"
+                   value="{{ choice.value }}"
+                   data-scan-pack-rule="{{ item.pack.pk }}"
+                   {% if choice.checked %}checked{% endif %}>
+            <label for="{{ widget.attrs.id }}_rule_{{ choice.rule.pk }}"
+                   title="{{ choice.rule.description }}">{{ choice.rule.name }}</label>
+          </li>
+        {% endfor %}
+      </ul>
+    </fieldset>
+  {% empty %}
+    <p class="form__help-text">{% trans "No scanning packs are switched on for this organization." %}</p>
+  {% endfor %}
+</div>

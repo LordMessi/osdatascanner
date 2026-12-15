@@ -1,0 +1,12 @@
+{
+  "id": "finland",
+  "name": "Finland",
+  "version": "1.0.0",
+  "country": "FI",
+  "sources": [
+    {
+      "title": "DVV, henkilötunnus",
+      "url": "https://dvv.fi/en/personal-identity-code"
+    }
+  ]
+}

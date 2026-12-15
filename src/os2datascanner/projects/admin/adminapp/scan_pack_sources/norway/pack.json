@@ -1,0 +1,12 @@
+{
+  "id": "norway",
+  "name": "Norway",
+  "version": "1.0.0",
+  "country": "NO",
+  "sources": [
+    {
+      "title": "Skatteetaten, Nytt fødselsnummer fra 2032",
+      "url": "https://www.skatteetaten.no/person/folkeregister/identitetsnummer/fodselsnummer/nytt-fodselsnummer-fra-2032/"
+    }
+  ]
+}

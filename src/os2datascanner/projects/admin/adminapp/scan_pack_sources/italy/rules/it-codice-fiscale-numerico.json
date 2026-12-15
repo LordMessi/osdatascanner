@@ -1,0 +1,28 @@
+{
+  "id": "it-codice-fiscale-numerico",
+  "name": "Italy: 11-digit codice fiscale",
+  "description": "Italian 11-digit tax codes (provisional codes of persons, and entities) with a valid check digit, found next to the words codice fiscale.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>\\d{11})\\b",
+    "check": "it_codice_fiscale_numerico",
+    "context_words": [
+      "codice fiscale",
+      "cod. fisc",
+      "c.f."
+    ]
+  },
+  "samples": {
+    "match": [
+      "Codice fiscale 06363391001"
+    ],
+    "no_match": [
+      "Codice fiscale 06363391002",
+      "Nothing to find here.",
+      "Order 06363391001 was sent."
+    ]
+  }
+}

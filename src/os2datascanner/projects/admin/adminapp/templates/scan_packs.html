@@ -1,0 +1,143 @@
+{% extends "components/common/base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "scanning packs"|capfirst %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="rules" %}
+
+    <div class="content">
+      <div class="content-header">
+        <div class="aside">
+          <h1 class="page-title">{% trans "scanning packs"|capfirst %}</h1>
+
+          <a class="button button--text-button" href="{% url "rules" %}">
+            <span>{% trans "back to rules"|capfirst %}</span>
+          </a>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section__header">
+          <p class="description">
+            {% blocktrans %}Scanning packs add system rules, for example for other countries' ID numbers. When a pack is switched on, its rules appear among the organization's system rules, where they can be chosen for scanner jobs. A pack can't be switched off while scanner jobs use its rules.{% endblocktrans %}
+          </p>
+
+          <form class="form form--new" method="get" action="{% url "scan_packs" %}">
+            <fieldset class="fieldset">
+              <div class="fieldset__body">
+                <div class="form-widget form-widget--filtering">
+                  <label class="form-widget__label" for="selected_org">
+                    <span>{% trans "select organization"|capfirst %}</span>
+                  </label>
+
+                  <div class="form-widget__input-wrapper">
+                    <select id="selected_org" name="selected_org">
+                      {% for organization in organizations %}
+                        <option value="{{ organization.uuid }}"
+                                {% if organization == selected_org %}selected{% endif %}>{{ organization.name }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                </div>
+
+                <button type="submit" class="button button--text-button">
+                  <span>{% trans "show"|capfirst %}</span>
+                </button>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+
+        {% if error %}
+          <p class="alert alert--warning" role="alert">{{ error }}</p>
+        {% endif %}
+
+        <div class="section__body">
+          <div class="datatablex__card-container"
+               role="region"
+               tabindex="0"
+               aria-label="{% trans "scanning packs"|capfirst %}">
+            <div class="datatablex__wrapper">
+              <table class="datatablex">
+                <thead>
+                  <tr class="datatablex__row table-topbar">
+                    <th class="column column--name">{% trans "name"|capfirst %}</th>
+                    <th class="column">{% trans "country"|capfirst %}</th>
+                    <th class="column">{% trans "version"|capfirst %}</th>
+                    <th class="column">{% trans "rules"|capfirst %}</th>
+                    <th class="column">{% trans "status"|capfirst %}</th>
+                    <th class="column column--actions">{% trans "action"|capfirst %}</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {% for pack in packs %}
+                    <tr class="datatablex__row">
+                      <td class="column column--name">
+                        <a href="{% url "scan_pack_detail" pack.pk %}?selected_org={{ selected_org.uuid }}"
+                           title="{% trans "See what the pack looks for." %}">{{ pack.name }}</a>
+                      </td>
+                      <td class="column">{{ pack.country|upper }}</td>
+                      <td class="column">{{ pack.version }}{% if pack.built_in %} ({% trans "built in" %}){% endif %}</td>
+                      <td class="column">
+                        {% for name in pack.rule_names %}{{ name }}{% if not forloop.last %}<br>{% endif %}{% endfor %}
+                      </td>
+                      <td class="column">
+                        {% if pack.enabled %}
+                          <span class="status-dot status-dot--on">{% trans "switched on"|capfirst %}</span>
+                          {% if pack.used_by %}
+                            <br>
+                            <span class="description">{% blocktrans with jobs=pack.used_by|join:", " %}Used by: {{ jobs }}{% endblocktrans %}</span>
+                          {% endif %}
+                        {% else %}
+                          <span class="status-dot">{% trans "switched off"|capfirst %}</span>
+                        {% endif %}
+                      </td>
+                      <td class="column column--actions">
+                        <form method="post" action="{% url "scan_packs" %}">
+                          {% csrf_token %}
+                          <input type="hidden" name="selected_org" value="{{ selected_org.uuid }}">
+                          <input type="hidden" name="pack" value="{{ pack.pk }}">
+                          {% if pack.enabled %}
+                            <button type="submit"
+                                    name="action"
+                                    value="disable"
+                                    class="switch"
+                                    role="switch"
+                                    aria-checked="true"
+                                    {% if pack.used_by %}disabled title="{% trans "Scanner jobs use the pack's rules." %}"{% else %}title="{% trans "switch off"|capfirst %}"{% endif %}>
+                              <span class="screen-reader-only">{% blocktrans with name=pack.name %}Switch off {{ name }}{% endblocktrans %}</span>
+                            </button>
+                          {% else %}
+                            <button type="submit"
+                                    name="action"
+                                    value="enable"
+                                    class="switch"
+                                    role="switch"
+                                    aria-checked="false"
+                                    title="{% trans "switch on"|capfirst %}">
+                              <span class="screen-reader-only">{% blocktrans with name=pack.name %}Switch on {{ name }}{% endblocktrans %}</span>
+                            </button>
+                          {% endif %}
+                        </form>
+                      </td>
+                    </tr>
+                  {% empty %}
+                    <tr class="datatablex__row">
+                      <td class="nothing_found_row" colspan="6">{% trans "No scanning packs are installed." %}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+{% endblock body %}

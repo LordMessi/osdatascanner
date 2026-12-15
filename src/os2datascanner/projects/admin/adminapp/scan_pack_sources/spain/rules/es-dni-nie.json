@@ -1,0 +1,23 @@
+{
+  "id": "es-dni-nie",
+  "name": "Spain: DNI/NIE",
+  "description": "Spanish identity numbers (DNI/NIF) and foreigner numbers (NIE) with a valid check letter.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>(?:\\d{8}|[XYZ]\\d{7})-?[A-Z])\\b",
+    "check": "es_dni_nie"
+  },
+  "samples": {
+    "match": [
+      "DNI: 12345678Z",
+      "Some text, then 12345678Z and more."
+    ],
+    "no_match": [
+      "DNI: 12345678B",
+      "Nothing to find here."
+    ]
+  }
+}

@@ -210,6 +210,10 @@ class DialogSuccess(LoginRequiredMixin, TemplateView):
 class IndexView(LoginRequiredMixin, RedirectView):
 
     def get_redirect_url(self, *args, **kwargs):
+        # The "Klar" look (T34): the scanner list the user last chose
+        from .scanner_views import remembered_scanner_list_url
+        if url := remembered_scanner_list_url(self.request):
+            return url
         model_and_url_list = [
             (WebScanner, reverse_lazy("webscanners")),
             (FileScanner, reverse_lazy("filescanners")),

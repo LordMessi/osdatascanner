@@ -1,0 +1,23 @@
+{
+  "id": "si-emso",
+  "name": "Slovenia: EMŠO",
+  "description": "Slovenian personal identification numbers (EMŠO), and JMBG numbers of the other former Yugoslav republics, with a valid check digit and date.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>\\d{13})\\b",
+    "check": "si_emso"
+  },
+  "samples": {
+    "match": [
+      "EMŠO: 3112099500100",
+      "Some text, then 3112099500100 and more."
+    ],
+    "no_match": [
+      "EMŠO: 3112099500101",
+      "Nothing to find here."
+    ]
+  }
+}

@@ -7,9 +7,10 @@ import structlog
 
 from django.db import models
 from django.db.models.signals import pre_save
-# We cannot lazily evaluate translations in this file, because we are defining some translations
-# in a static dictionary, and that will break the "name" property of RuleCategory
-from django.utils.translation import gettext
+# The category texts below are only marked for translation (gettext_noop) and translated when
+# they're read, in the language of the request. Translating them in the dictionary itself fixed
+# them in the language that was active when the module was imported.
+from django.utils.translation import gettext, gettext_noop
 from django.utils.translation import gettext_lazy as _
 from django.dispatch import receiver
 from model_utils.managers import InheritanceManager
@@ -25,35 +26,35 @@ class RuleCategory(models.Model):
     name_desc_map = {
         # Properties of the target scanned for
         "number_id": {
-            "name": gettext("number ID"),
-            "description": gettext("Rules for finding identification numbers.")
+            "name": gettext_noop("number ID"),
+            "description": gettext_noop("Rules for finding identification numbers.")
         },
         "names": {
-            "name": gettext("names"),
-            "description": gettext("Rules for finding human names.")
+            "name": gettext_noop("names"),
+            "description": gettext_noop("Rules for finding human names.")
         },
         "addresses": {
-            "name": gettext("addresses"),
-            "description": gettext("Rules for finding physical addresses.")
+            "name": gettext_noop("addresses"),
+            "description": gettext_noop("Rules for finding physical addresses.")
         },
         "sick_leave": {
-            "name": gettext("sick leave"),
-            "description": gettext("Rules for finding messages about sick leave.")
+            "name": gettext_noop("sick leave"),
+            "description": gettext_noop("Rules for finding messages about sick leave.")
         },
         # Scanner types
         "sbsys": {
-            "name": gettext("SBSYS"),
-            "description": gettext("Rules specifically for SBSYS sources.")
+            "name": gettext_noop("SBSYS"),
+            "description": gettext_noop("Rules specifically for SBSYS sources.")
         },
         # Languages
         "danish": {
-            "name": gettext("Danish"),
-            "description": gettext("Rules searching for Danish words or sentences.")
+            "name": gettext_noop("Danish"),
+            "description": gettext_noop("Rules searching for Danish words or sentences.")
         },
         # Misc
         -1: {
             "name": None,
-            "description": gettext("No description available for this category.")
+            "description": gettext_noop("No description available for this category.")
         }
     }
 
@@ -71,11 +72,11 @@ class RuleCategory(models.Model):
 
     @property
     def name(self):
-        return self._map["name"] if self._map["name"] else self.identifier
+        return gettext(self._map["name"]) if self._map["name"] else self.identifier
 
     @property
     def description(self):
-        return self._map["description"]
+        return gettext(self._map["description"])
 
     def __str__(self):
         return self.name
@@ -112,6 +113,20 @@ class Rule(models.Model):
         RuleCategory,
         verbose_name=_("categories"),
         related_name="rules"
+    )
+
+    # Rules installed by a scanning pack are system rules that the pack owns: read-only, and
+    # only offered to organisations that have switched the pack on (T39)
+    scan_pack = models.ForeignKey(
+        "os2datascanner.ScanPack",
+        on_delete=models.PROTECT,
+        related_name="rules",
+        verbose_name=_("scanning pack"),
+        null=True, blank=True, default=None,
+    )
+    scan_pack_rule = models.CharField(
+        max_length=64, blank=True, default="",
+        verbose_name=_("rule in the scanning pack"),
     )
 
     @property

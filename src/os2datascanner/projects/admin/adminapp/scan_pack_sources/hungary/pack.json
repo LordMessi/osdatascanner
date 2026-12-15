@@ -1,0 +1,12 @@
+{
+  "id": "hungary",
+  "name": "Hungary",
+  "version": "1.0.0",
+  "country": "HU",
+  "sources": [
+    {
+      "title": "1996. évi XX. törvény, mellékletek (njt.jog.gov.hu)",
+      "url": "https://njt.jog.gov.hu/jogszabaly/1996-20-00-00"
+    }
+  ]
+}

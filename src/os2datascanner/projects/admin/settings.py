@@ -14,6 +14,7 @@ import sys
 from django.dispatch import receiver
 from django_structlog import signals
 from os2datascanner.projects.django_toml_configuration import process_toml_conf_for_django
+from os2datascanner.projects.language_packs import apply_to_settings as apply_language_packs
 from structlog.processors import CallsiteParameter
 
 BASE_DIR = str(pathlib.Path(__file__).resolve().parent.parent.parent.parent.absolute())
@@ -27,6 +28,8 @@ process_toml_conf_for_django(
     sys_var='OS2DS_ADMIN_SYSTEM_CONFIG_PATH',
     user_var='OS2DS_ADMIN_USER_CONFIG_PATH',
 )
+# Languages installed from language packs (T26)
+apply_language_packs(globals(), "admin")
 
 USE_TZ = True
 
@@ -42,6 +45,8 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'django_settings_export.settings_export',
                 'os2datascanner.projects.utils.context_processors.version',
+                'os2datascanner.projects.utils.logo.admin_branding',
+                'os2datascanner.projects.shared.language_middleware.language_menu',
             ],
         },
     },

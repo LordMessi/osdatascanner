@@ -1,0 +1,12 @@
+{
+  "id": "czechia",
+  "name": "Czechia",
+  "version": "1.0.0",
+  "country": "CZ",
+  "sources": [
+    {
+      "title": "Zákon 133/2000 Sb. § 13",
+      "url": "https://www.zakonyprolidi.cz/cs/2000-133"
+    }
+  ]
+}

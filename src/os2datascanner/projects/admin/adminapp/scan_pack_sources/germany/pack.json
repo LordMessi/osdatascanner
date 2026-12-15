@@ -1,0 +1,16 @@
+{
+  "id": "germany",
+  "name": "Germany",
+  "version": "1.0.0",
+  "country": "DE",
+  "sources": [
+    {
+      "title": "ELSTER, Prüfung der Steuer- und Steueridentifikationsnummer",
+      "url": "https://download.elster.de/download/schnittstellen/Pruefung_der_Steuer_und_Steueridentifikatsnummer.pdf"
+    },
+    {
+      "title": "VKVV § 2 (gesetze-im-internet.de)",
+      "url": "https://www.gesetze-im-internet.de/vkvv/__2.html"
+    }
+  ]
+}

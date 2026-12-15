@@ -1,0 +1,26 @@
+{
+  "id": "pl-pesel",
+  "name": "Poland: PESEL",
+  "description": "Polish PESEL numbers with a valid check digit and date, found next to the word PESEL.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>\\d{11})\\b",
+    "check": "pl_pesel",
+    "context_words": [
+      "pesel"
+    ]
+  },
+  "samples": {
+    "match": [
+      "PESEL: 99323110002"
+    ],
+    "no_match": [
+      "PESEL: 99323110003",
+      "Nothing to find here.",
+      "Order 99323110002 was sent."
+    ]
+  }
+}

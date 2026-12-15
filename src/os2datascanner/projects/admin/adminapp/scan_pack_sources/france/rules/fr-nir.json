@@ -1,0 +1,23 @@
+{
+  "id": "fr-nir",
+  "name": "France: NIR",
+  "description": "French social security numbers (NIR) with a valid key.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>[12]\\s?\\d{2}\\s?\\d{2}\\s?(?:\\d{2}|2[AB])\\s?\\d{3}\\s?\\d{3}\\s?\\d{2})\\b",
+    "check": "fr_nir"
+  },
+  "samples": {
+    "match": [
+      "N° de sécurité sociale : 1 21 12 77 131 232 50",
+      "Some text, then 1 21 12 77 131 232 50 and more."
+    ],
+    "no_match": [
+      "N° de sécurité sociale : 1 21 12 77 131 232 51",
+      "Nothing to find here."
+    ]
+  }
+}

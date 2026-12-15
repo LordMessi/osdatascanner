@@ -1,0 +1,29 @@
+{
+  "id": "nl-bsn",
+  "name": "Netherlands: BSN",
+  "description": "Dutch citizen service numbers (burgerservicenummer) that pass the elfproef, found next to a word such as BSN.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>\\d{9}|\\d{4}\\.\\d{2}\\.\\d{3}|\\d{3}[ .]\\d{3}[ .]\\d{3})\\b",
+    "check": "nl_bsn",
+    "context_words": [
+      "bsn",
+      "burgerservicenummer",
+      "sofinummer",
+      "sofi-nummer"
+    ]
+  },
+  "samples": {
+    "match": [
+      "BSN: 999990019"
+    ],
+    "no_match": [
+      "BSN: 999990010",
+      "Nothing to find here.",
+      "Order 999990019 was sent."
+    ]
+  }
+}

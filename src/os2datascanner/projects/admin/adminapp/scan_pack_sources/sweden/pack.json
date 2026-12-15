@@ -1,0 +1,12 @@
+{
+  "id": "sweden",
+  "name": "Sweden",
+  "version": "1.0.0",
+  "country": "SE",
+  "sources": [
+    {
+      "title": "Skatteverket, test personal identity numbers (open data, CC0)",
+      "url": "https://skatteverket.entryscape.net/catalog/9/datasets/147"
+    }
+  ]
+}

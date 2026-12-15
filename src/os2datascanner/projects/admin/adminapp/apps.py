@@ -24,3 +24,9 @@ class AdminappConfig(AppConfig):
     def ready(self) -> None:
         pre_migrate.connect(refuse_migrate_unless_owner, sender=self)
         post_migrate.connect(grant_row_access_after_migrate, sender=self)
+        # The built-in scanning packs (T41) are installed once the audit log is ready after
+        # migrate (its key and baselines first), as installing them is audited:
+        from os2datascanner.projects.admin.audit.apps import audit_log_prepared
+        from .scan_packs import sync_built_in_packs_after_migrate
+        audit_log_prepared.connect(sync_built_in_packs_after_migrate,
+                                   dispatch_uid="sync_built_in_packs")

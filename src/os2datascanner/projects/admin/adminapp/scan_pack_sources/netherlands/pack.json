@@ -1,0 +1,12 @@
+{
+  "id": "netherlands",
+  "name": "Netherlands",
+  "version": "1.0.0",
+  "country": "NL",
+  "sources": [
+    {
+      "title": "RvIG, Logisch Ontwerp BSN",
+      "url": "https://www.rvig.nl/"
+    }
+  ]
+}

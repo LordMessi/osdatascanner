@@ -6,7 +6,6 @@
 from django.conf import settings
 from django.contrib.auth.models import User, Group, Permission
 from django.core.management.base import BaseCommand
-from django.core.management import call_command
 from django.db import IntegrityError, transaction
 
 from ....core.models.client import Client
@@ -149,12 +148,19 @@ class Command(BaseCommand):
         self.stdout.write(f"{creation_dict}")
 
         if load_cpr_rule:
-            self.stdout.write("Load CPR rule fixture...")
-            call_command("loaddata", "rules-cpr-da")
-
-            self.stdout.write("Add Organization to CPR rule...")
-            rule = Rule.objects.get(pk=8880100)  # The "CPR regel"
+            # The CPR rule comes in the built-in Denmark scanning pack (T41), installed by
+            # migrate; switch it on for the organisation and connect the rule
+            from ....audit.recorder import Actor
+            from ... import scan_packs
+            from ...models.scan_packs import ScanPack
             organization = Organization.objects.first()
+            self.stdout.write("Switch on the Denmark scanning pack...")
+            actor = Actor.system("initial_setup")
+            if not ScanPack.objects.filter(pk="denmark").exists():
+                scan_packs.sync_built_in_packs(actor)  # if migrate didn't
+            with transaction.atomic():
+                scan_packs.enable("denmark", organization, actor)
+            rule = Rule.objects.get(scan_pack="denmark", scan_pack_rule="dk-cpr")
             rule.organizations.add(organization)
             self.stdout.write(self.style.SUCCESS(f"{organization} added to CPR rule!"))
 

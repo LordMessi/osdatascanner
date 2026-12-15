@@ -1,0 +1,12 @@
+{
+  "id": "italy",
+  "name": "Italy",
+  "version": "1.0.0",
+  "country": "IT",
+  "sources": [
+    {
+      "title": "DM 23 dicembre 1976 (Gazzetta Ufficiale)",
+      "url": "https://www.gazzettaufficiale.it/"
+    }
+  ]
+}

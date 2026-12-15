@@ -1,0 +1,27 @@
+{
+  "id": "bg-egn",
+  "name": "Bulgaria: ЕГН",
+  "description": "Bulgarian uniform civil numbers (ЕГН) with a valid check digit and date, found next to the word ЕГН.",
+  "categories": [
+    "number_id"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>\\d{10})\\b",
+    "check": "bg_egn",
+    "context_words": [
+      "егн",
+      "egn"
+    ]
+  },
+  "samples": {
+    "match": [
+      "ЕГН: 9952311007"
+    ],
+    "no_match": [
+      "ЕГН: 9952311008",
+      "Nothing to find here.",
+      "Order 9952311007 was sent."
+    ]
+  }
+}

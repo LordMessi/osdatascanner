@@ -5,6 +5,8 @@
 {% block jquery_script %}
   <script type="text/javascript">
   (function ($) {
+    // Translated texts are put into JavaScript strings, so escaped for that (T13)
+    var expressionLabel = "{% trans "Regular expression" as expression_label %}{{ expression_label|escapejs }}";
 
     // adding a new expression
     $("#button-add-expression").click(function () {
@@ -18,7 +20,7 @@
       var labelClone = containerClone.find("label").first();
 
       labelClone.attr("for", "id_" + newInputName);
-      labelClone.text("Regulært Udtryk" + " " + (numInput + 1)); // plus one because the numInput is 0-indexed, and label should be 1-indexed
+      labelClone.text(expressionLabel + " " + (numInput + 1)); // plus one because the numInput is 0-indexed, and label should be 1-indexed
       inputClone.attr("name", newInputName).attr("id", "id_" + newInputName).val("").attr("value", "");
       if (!containerClone.find(".button-remove-expression").length) { // if we haven't already cloned a button for removal...
         inputClone.after($("<span />", { // ... add the button to remove expression
@@ -26,7 +28,7 @@
           html: $("<button />", {
             class: "button-remove-expression button button--danger",
             type: "button",
-            text: "Fjern udtryk"
+            text: "{% trans "Remove expression" as remove_label %}{{ remove_label|escapejs }}"
           })
         }));
         inputClone.next(".input-group-btn").addBack().wrapAll("<div class=\"input-group\"></div>"); // wrap it in the input-group wrapper for proper Bootstrap styling
@@ -39,7 +41,7 @@
       var btn = $(this);
       var inputValue = btn.closest(".input-group-btn").prev("input").val();
       if (inputValue) {
-        var confirmation = confirm("Feltet indeholder en værdi. Tryk OK hvis du stadig vil slette feltet.");
+        var confirmation = confirm("{% trans "The field has a value. Press OK if you still want to delete it." as confirm_text %}{{ confirm_text|escapejs }}");
         if (confirmation) {
           btn.closest(".form-group").remove();
         }
@@ -67,7 +69,7 @@
         var label = $this.find("label");
         var oldInputName = input.attr("name").split(/(.+_)/);
         input.attr("name", oldInputName[1] + idx).attr("id", "id_" + oldInputName[1] + idx);
-        label.attr("for", "id_" + oldInputName[1] + idx).text("Regulært {{ form.pattern_0.label }} " + (idx + 1)); // we want 1-indexed label texts
+        label.attr("for", "id_" + oldInputName[1] + idx).text(expressionLabel + " " + (idx + 1)); // we want 1-indexed label texts
       });
     }
   })(jQuery);

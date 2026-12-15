@@ -1,0 +1,8 @@
+{% comment %}A multi-line field, styled like the other admin forms.{% endcomment %}
+<div class="form__group{% if field.errors %} has-error{% endif %}">
+  <label {% if field.field.required %}class="required-form"{% endif %}
+         for="{{ field.auto_id }}">{{ field.label|capfirst }}</label>
+  <textarea name="{{ field.html_name }}" id="{{ field.auto_id }}" rows="3">{{ field.value|default_if_none:"" }}</textarea>
+  {% if field.help_text %}<span class="form__help-text">{{ field.help_text }}</span>{% endif %}
+  {% if field.errors %}{{ field.errors }}{% endif %}
+</div>

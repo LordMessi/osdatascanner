@@ -1,0 +1,12 @@
+{
+  "id": "luxembourg",
+  "name": "Luxembourg",
+  "version": "1.0.0",
+  "country": "LU",
+  "sources": [
+    {
+      "title": "Administration des contributions directes, OECD TIN sheet",
+      "url": "https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Luxembourg-TIN.pdf"
+    }
+  ]
+}

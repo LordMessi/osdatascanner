@@ -9,19 +9,21 @@
     {% include "components/common/main.html" with active_tab="home" %}
 
     <div class="content">
-      <h1>
-        {{ user.get_full_name }}
-        {% if perms.auth.change_user %}
-          <span class="edit-button">
-            <a href="{% url "user-edit" user.pk %}"
-               class="button button--icon-button"
-               aria-label="{% trans "Edit user" %}"
-               title="{% trans "Edit user" %}">
-              <i id="edit" class="material-symbols">edit</i>
-            </a>
-          </span>
-        {% endif %}
-      </h1>
+      <div class="content-header">
+        <h1 class="page-title">
+          {{ user.get_full_name }}
+          {% if perms.auth.change_user %}
+            <span class="edit-button">
+              <a href="{% url "user-edit" user.pk %}"
+                 class="button button--icon-button"
+                 aria-label="{% trans "Edit user" %}"
+                 title="{% trans "Edit user" %}">
+                <i id="edit" class="material-symbols">edit</i>
+              </a>
+            </span>
+          {% endif %}
+        </h1>
+      </div>
       <div class="userprofile-content-wrapper user-tables">
         <h2>{% trans "User information" %}</h2>
         <table class="userprofile-table account-info">
@@ -67,6 +69,11 @@
               <td>{% trans "User permissions" %}</td>
               <td>
                 {% include "components/containers/permission_list.html" with permissions=user.user_permissions.all can_remove=false can_add=false %}
+                {% if user.user_permissions.exists %}
+                  <p class="form__help-text">
+                    {% trans "These permissions were given directly to the user in Django's own admin pages. Use roles instead." %}
+                  </p>
+                {% endif %}
               </td>
             </tr>
             {% if user.is_superuser %}

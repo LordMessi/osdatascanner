@@ -16,6 +16,10 @@ FORM_RENDERER = 'django.forms.renderers.TemplatesSetting'
 # It only collects a count of un-run migrations, which we don't really care
 # about anyways, so we just leave it off.
 PROMETHEUS_EXPORT_MIGRATIONS = false
+
+# Install and update the scanning packs that come with OSdatascanner (Denmark, SBSYS) after
+# every migrate (T41). Only the test settings turn this off.
+BUILT_IN_SCAN_PACKS_AT_MIGRATE = true
 # Prometheus pushgateway, used as input when push_to_gateway method is used.
 # Must point to the pushgateway, example: http://pushgateway:9091
 # Without it, no metrics can be pushed to the pushgateway.
@@ -47,7 +51,11 @@ ENABLE_SCANNERJOB_INFO_ROW = false
 SITE_URL = "*"
 SITE_ID = 1
 ALLOWED_HOSTS = []
-SESSION_COOKIE_NAME = "sessionid"
+# Admin and report have their own cookie names, so both can run on the same host name (on
+# different ports, e.g. a test or demo setup) without overwriting each other's cookies, which
+# makes signing in fail with "CSRF token from POST incorrect".
+SESSION_COOKIE_NAME = "osds_admin_sessionid"
+CSRF_COOKIE_NAME = "osds_admin_csrftoken"
 # Default value - required to be set properly in production.
 # https://docs.djangoproject.com/en/4.2/ref/settings/#csrf-trusted-origins
 CSRF_TRUSTED_ORIGINS = []
@@ -61,7 +69,14 @@ REPORT_URL = "*"
 # [keycloak]
 KEYCLOAK_BASE_URL = ""
 KEYCLOAK_ADMIN_CLIENT = "os2datascanner_admin"
+# Keycloak's address as users' browsers reach it, for "Sign in with Active Directory"
+# (T14). Empty: the same as KEYCLOAK_BASE_URL.
+KEYCLOAK_PUBLIC_URL = ""
 KEYCLOAK_ADMIN_SECRET = ""
+# Imports from LDAP through Keycloak read only the users changed since the last
+# import, and every user when the last full read is this many days old, or the
+# LDAP configuration has changed. 0: always read every user.
+KEYCLOAK_FULL_SYNC_DAYS = 7
 # It's important that this corresponds to the same value in the report module!
 OIDC_RP_CLIENT_ID = "OSdatascanner Report"
 OIDC_CREATE_USER = false
@@ -96,6 +111,67 @@ OS2MO_REQUEST_TIMEOUT = 120
 # 2.0 token provider before concluding that something has gone wrong
 OAUTH2_TOKEN_TIMEOUT = 180
 
+# [audit]
+# The audit log's hash chain is signed with a secret key (at least 32 bytes),
+# which must be kept out of the database and out of logs, like SECRET_KEY, and
+# backed up: without it, the audit log can't be verified. Set ONE of:
+#
+# - AUDIT_HMAC_KEY: the key itself, hex-encoded. Generate one with
+#     python -c "import secrets; print(secrets.token_hex(32))"
+# - AUDIT_HMAC_KEY_FILE: a path on a persistent volume shared by all admin
+#     containers. If the file doesn't exist and the audit log is still empty,
+#     `manage.py migrate` generates a key there.
+#
+# With neither, `manage.py migrate` and `manage.py check` fail with an
+# explanation, and every audited change is refused.
+AUDIT_HMAC_KEY = ""
+AUDIT_HMAC_KEY_FILE = ""
+# Reverse proxies (addresses or networks, e.g. ["10.0.0.0/8"]) whose
+# X-Forwarded-For header is trusted for the client IP address recorded in the
+# audit log. Leave empty to record the address the request came from: the
+# header can be set to anything by a client, so it's ignored unless the
+# request came through one of these.
+AUDIT_TRUSTED_PROXIES = []
+# The limit on failed sign-ins with a password (T29). After SIGNIN_LIMIT_FAILURES
+# failed sign-ins from one address within SIGNIN_LIMIT_WINDOW_SECONDS, sign-ins from
+# that address are refused for a minute, then twice as long after each further
+# failure, up to SIGNIN_LIMIT_MAX_BLOCK_SECONDS. Each block is logged as a warning,
+# counted in the metric os2datascanner_signin_blocked_total and (admin) audited.
+# 0 failures switches the limit off. Behind a reverse proxy, the limit only applies
+# once the proxy is listed in AUDIT_TRUSTED_PROXIES: without it every request seems
+# to come from the proxy. Addresses in SIGNIN_LIMIT_EXEMPT_NETWORKS (for example
+# ["192.0.2.0/24"]) are never limited.
+SIGNIN_LIMIT_FAILURES = 20
+SIGNIN_LIMIT_WINDOW_SECONDS = 900
+SIGNIN_LIMIT_MAX_BLOCK_SECONDS = 900
+SIGNIN_LIMIT_EXEMPT_NETWORKS = []
+# "Sign in with Microsoft" (T14). While the user works, their token is renewed and
+# their security groups are checked again every ADMIN_SSO_REFRESH_SECONDS, so someone
+# removed from a group, disabled or signed out in Entra ID loses access within that
+# time. A session ends after ADMIN_SSO_SESSION_SECONDS without use.
+ADMIN_SSO_REFRESH_SECONDS = 900
+ADMIN_SSO_SESSION_SECONDS = 28800
+# The most events one export may contain. Larger exports are refused (rather
+# than cut short), and the user is asked to narrow down the filters.
+AUDIT_EXPORT_MAX_ROWS = 100000
+# Identifies which key signed an event; change it if the key is ever replaced
+AUDIT_HMAC_KEY_ID = "1"
+# Keys that signed events before a key rotation, by their old AUDIT_HMAC_KEY_ID.
+# They're only used to verify the log, never to sign, but must be kept as
+# secret as the current key. Either a table here, e.g. { "1" = "<hex key>" },
+# or a file (mode 0600) with one `identifier=hex key` per line.
+AUDIT_HMAC_RETIRED_KEYS = {}
+AUDIT_HMAC_RETIRED_KEYS_FILE = ""
+# How long audit events are kept is decided per organisation on the audit
+# log's retention page; until it has been decided, nothing is removed. The
+# events are removed by `manage.py audit_purge`, run daily by admin_cron.
+# The shortest audit log retention period an organisation may choose
+AUDIT_RETENTION_MIN_DAYS = 180
+# How long a shortened retention period waits before it takes effect (this
+# includes the first decision, which shortens it from "for ever"). Until then
+# it is shown as pending and can be cancelled.
+AUDIT_RETENTION_SHORTENING_DELAY_DAYS = 30
+
 
 # [installation]
 INSTALLED_APPS = [
@@ -119,6 +195,7 @@ OS2DATASCANNER_APPS = [
     'os2datascanner.projects.admin.core',
     'os2datascanner.projects.admin.organizations',
     'os2datascanner.projects.admin.import_services',
+    'os2datascanner.projects.admin.audit',
     'os2datascanner.projects.grants',
     'os2datascanner.projects.shared',
     'os2datascanner.core_organizational_structure.apps.CoreOrganizationalStructureConfig'
@@ -151,6 +228,11 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "os2datascanner.projects.admin.audit.middleware.AuditActorMiddleware",
+    # Keeps "Sign in with Microsoft" sessions in step with Entra ID (T14)
+    "os2datascanner.projects.admin.organizations.entra_session.EntraSessionMiddleware",
+    # The organisation's language setting (T20)
+    "os2datascanner.projects.shared.language_middleware.LanguagePolicyMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django_structlog.middlewares.RequestMiddleware",
@@ -158,7 +240,9 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     "django_prometheus.middleware.PrometheusAfterMiddleware",
     # Custom middleware for sending global notifications
-    'os2datascanner.projects.admin.adminapp.views.utils.middleware.NotificationMiddleware'
+    'os2datascanner.projects.admin.adminapp.views.utils.middleware.NotificationMiddleware',
+    # Browsers don't keep pages, so a normal reload shows the current version
+    "os2datascanner.projects.shared.caching.NoStoredPagesMiddleware",
 ]
 
 X_FRAME_OPTIONS = 'SAMEORIGIN'
@@ -200,6 +284,23 @@ _LOCALE_PATHS = [
     ["*", "src", "os2datascanner", "core_organizational_structure", "locale"],
     ["*", "src", "os2datascanner", "projects", "grants", "locale"],
 ]
+# The languages users can choose (T13). Danish is the only complete translation; English
+# needs no translation files (the texts are written in English). With more than one language,
+# users get a language menu, and their browser's language is used until they choose one. Add
+# ["en", "English"] to offer English.
+# Language packs (T26): more languages, installed with `install_language_pack` in the admin
+# module instead of a new image. LANGUAGE_PACK_DIR must be writable by the admin module, kept
+# between restarts and shared with the report module (the same path in both); empty turns
+# language packs off. Only packs signed with one of LANGUAGE_PACK_PUBLIC_KEYS (Ed25519 public
+# keys, base64) are installed. See docs/language-packs.md.
+LANGUAGE_PACK_DIR = ""
+LANGUAGE_PACK_PUBLIC_KEYS = []
+# Scanning packs (T39): detection rules, for example a country's national ID numbers,
+# installed with `django-admin scan_pack install`. Only packs signed with one of these Ed25519
+# public keys (base64) are installed; they are separate from the language pack keys, so a key
+# trusted for translations can never add rules. Empty: no scanning pack can be installed. See
+# docs/scanning-packs.md.
+SCAN_PACK_PUBLIC_KEYS = []
 _LANGUAGES = [
     ["da", "Danish"],
 ]
@@ -304,7 +405,9 @@ AMQP_VHOST = "/"
     # to be set to 'storages.backends.gcloud.GoogleCloudStorage'
     # See https://django-storages.readthedocs.io/en/latest/backends/gcloud.html
     [STORAGES.staticfiles]
-    BACKEND = "django.contrib.staticfiles.storage.StaticFilesStorage"
+    # Fingerprinted file names, so browsers fetch a changed style sheet or script
+    # without a forced reload (see os2datascanner.projects.shared.caching)
+    BACKEND = "os2datascanner.projects.shared.caching.FingerprintedStaticFilesStorage"
 
 GS_BUCKET_NAME = ""
 

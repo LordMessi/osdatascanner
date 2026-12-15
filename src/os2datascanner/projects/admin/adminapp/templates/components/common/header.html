@@ -1,5 +1,16 @@
+{% load i18n %}
 <header class="banner" role="banner">
   {% include "components/common/logo.html" %}
+  {# The theme button sits here in the "Klar" look (T34), and in the menu otherwise #}
+  <button type="button"
+          class="banner__theme"
+          data-theme-toggle
+          data-label-prefix="{% trans "Theme" %}"
+          data-label-system="{% trans "Automatic" %}"
+          data-label-light="{% trans "Light" %}"
+          data-label-dark="{% trans "Dark" %}">
+    {% include "components/svg-icons/brightness_6.svg" %}
+  </button>
   {% include "components/navigation/user_menu.html" with account=None profile_url_name="my-user" show_password_change=True %}
   <button id="navigation-toggle" aria-haspopup="true" aria-controls="sidemenu">
     <span class="screen-reader-only">Menu</span>

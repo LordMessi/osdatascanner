@@ -161,7 +161,8 @@
           <fieldset class="form__fieldset">
             <h3>{% trans "General" %}</h3>
 
-            {% include "components/scanner/scanner_form_input_field.html" with field=form.name required="True" autofocus="True" placeholder="Navn på scannerjob" %}
+            {% trans "Name of the scanner job" as name_placeholder %}
+            {% include "components/scanner/scanner_form_input_field.html" with field=form.name required="True" autofocus="True" placeholder=name_placeholder %}
 
             {% if form.url %}
               {% include "components/scanner/scanner_form_input_field.html" with field=form.url required="True" placeholder=form.url.field.widget.attrs.placeholder %}
@@ -214,7 +215,8 @@
               {% endif %}
 
               {% if form.token %}
-                {% include "components/scanner/scanner_form_input_field.html" with field=form.token placeholder="(Uændret)" password="True" required="True" %}
+                {% trans "(Unchanged)" as unchanged_placeholder %}
+                {% include "components/scanner/scanner_form_input_field.html" with field=form.token placeholder=unchanged_placeholder password="True" required="True" %}
               {% endif %}
 
               {% comment %}
@@ -456,7 +458,7 @@
 
               {% comment %}
                 <!-- Available Employees widget -->
-                <p class="information">Vælg kun medarbejdere, som du ønsker at tilføje til scannerjobbet.</p>
+                <p class="information">{% trans "Only choose the employees you want to add to the scanner job." %}</p>
 
                 <div id="{% if view.edit %}messageColorId{% endif %}" class="form__group{% if form.rule.errors %} has-error{% endif %}">
                   <div class="select-employees">
@@ -464,7 +466,7 @@
                     <ul id="available_employees" class="select-employees__available">
                       <div class="select-employees-title">{% trans "Available employees" %}</div>
 
-                      <input type="text" class="employee-filter" id="employee-filter" placeholder="Søg">
+                      <input type="text" class="employee-filter" id="employee-filter" placeholder="{% trans "Search" %}">
 
                       {% for value, tag in form.org_unit.field.choices %}
                       <li class="employee" data-employee-id="{{ value }}">
@@ -735,6 +737,10 @@
         </section>
 
         {% include "components/rules/rule_selector.html" with rule=form.rule required="True" selector_id="rule" component_title="Add rule" changed_id="changed_rule" %}
+
+        {% if form.pack_choices %}
+          {% include "components/scanner/scan_pack_choice_section.html" with field=form.pack_choices %}
+        {% endif %}
 
         <section class="data-form">
           <fieldset class="form__fieldset">

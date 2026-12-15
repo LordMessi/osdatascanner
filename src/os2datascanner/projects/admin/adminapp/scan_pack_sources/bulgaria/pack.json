@@ -1,0 +1,12 @@
+{
+  "id": "bulgaria",
+  "name": "Bulgaria",
+  "version": "1.0.0",
+  "country": "BG",
+  "sources": [
+    {
+      "title": "Наредба № РД-02-20-9 от 21.05.2012, чл. 104 (grao.bg)",
+      "url": "https://www.grao.bg/"
+    }
+  ]
+}

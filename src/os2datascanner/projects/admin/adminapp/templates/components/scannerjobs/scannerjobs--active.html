@@ -7,7 +7,24 @@
 {% endblock scripts %}
 
 {% block aside_extra %}
-  {% if perms.os2datascanner.add_scanner %}
+  {% if perms.os2datascanner.add_scanner and view.type == "all" %}
+    {# All scanner types: choose which type to add #}
+    <details class="row-menu row-menu--add">
+      <summary class="button button--cta-button button--icon-text-button">
+        <svg class="icon button__plus-icon">
+          <use xlink:href="/static/svg/symbol-defs.svg#icon-plus"></use>
+        </svg>
+        <span>{% trans "Add scannerjob" %}</span>
+      </summary>
+      <div class="row-menu__list">
+        {% for scanner_type in scanner_tabs %}
+          <a href="{{ scanner_type.get_create_url }}" class="button button--icon-button">
+            <span class="row-menu__label">{{ scanner_type.verbose_name }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </details>
+  {% elif perms.os2datascanner.add_scanner %}
     <div class="btn">
       {% comment %} We should use a {% url %}-tag here, but cannot currently, since the
       scanner type is a variable. We should think of a better way to do this. {% endcomment %}
@@ -32,6 +49,10 @@
           <thead>
             <tr class="datatablex__row">
               <th class="column column--name">{% trans "Name" %}</th>
+
+              {% if view.type == 'all' %}
+                <th class="column column--type">{% trans "Type" %}</th>
+              {% endif %}
 
               {% if view.type == 'web' %}
                 <th class="column column--url">{% trans "URL" %}</th>
@@ -85,6 +106,10 @@
                     {% endif %}
                   </div>
                 </td>
+
+                {% if view.type == 'all' %}
+                  <td class="column column--type">{{ scanner.verbose_name }}</td>
+                {% endif %}
 
                 {% if view.type == 'web' %}
                   <td class="column column--url">
@@ -153,6 +178,35 @@
                 </td>
 
                 <td class="scanner-actions column column--actions">
+                  {# In the "Klar" look (T34): run and edit first, the other actions in a labelled menu #}
+                  {% if ui_theme == "clear" %}
+                    <div class="row-actions">
+                      <a href="#run-scanner-modal"
+                         data-modal="modal:open"
+                         data-src="{{ scanner.get_askrun_url }}"
+                         class="button button--cta-button button--text-button">{% trans "Run" %}</a>
+                      {% if perms.os2datascanner.change_scanner %}
+                        <a href="{{ scanner.get_update_url }}"
+                           class="button button--outline-button button--text-button">{% trans "Edit" %}</a>
+                      {% endif %}
+                      {% if perms.os2datascanner.add_scanner or perms.os2datascanner.hide_scanner or perms.os2datascanner.delete_scanner and not scanner.scans %}
+                        <details class="row-menu">
+                          <summary class="button button--outline-button button--text-button">{% trans "More" %}</summary>
+                          <div class="row-menu__list">
+                            {% include "components/scannerjobs/scannerjob_more_actions.html" %}
+                          </div>
+                        </details>
+                      {% endif %}
+                      {% if settings.ENABLE_SCANNERJOB_INFO_ROW %}
+                        <button class="scanner-settings-expand toggleInfoRow button button--caret-button"
+                                aria-label="{% trans "Show more information about this scannerjob." %}"
+                                title="{% trans "Show more information about this scannerjob." %}"
+                                type="button">
+                          <i class="material-symbols" aria-hidden="true">expand_more</i>
+                        </button>
+                      {% endif %}
+                    </div>
+                  {% else %}
                   <div class="action-wrapper button-group">
                     <a href="#run-scanner-modal"
                        data-modal="modal:open"
@@ -235,6 +289,7 @@
                       </button>
                     {% endif %}
                   </div>
+                  {% endif %}
                 </td>
               </tr>
 

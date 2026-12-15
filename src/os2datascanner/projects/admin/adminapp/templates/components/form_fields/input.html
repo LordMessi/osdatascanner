@@ -1,0 +1,17 @@
+{% comment %}
+  A text, number or date field, styled like the other admin forms.
+  Optional: type (default text), placeholder.
+{% endcomment %}
+{% load l10n %}
+<div class="form__group{% if field.errors %} has-error{% endif %}">
+  <label {% if field.field.required %}class="required-form"{% endif %}
+         for="{{ field.auto_id }}">{{ field.label|capfirst }}</label>
+  <input type="{{ type|default:"text" }}"
+         class="form-control"
+         name="{{ field.html_name }}"
+         id="{{ field.auto_id }}"
+         {% if field.value is not None %}value="{{ field.value|unlocalize }}"{% endif %}
+         {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}>
+  {% if field.help_text %}<span class="form__help-text">{{ field.help_text }}</span>{% endif %}
+  {% if field.errors %}{{ field.errors }}{% endif %}
+</div>

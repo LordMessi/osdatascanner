@@ -1,0 +1,17 @@
+{% comment %}A boolean field, styled like the other admin forms.{% endcomment %}
+<div class="form__group{% if field.errors %} has-error{% endif %}">
+  <div class="ds-checkbox">
+    <input type="checkbox"
+           id="{{ field.auto_id }}"
+           name="{{ field.html_name }}"
+           {% if field.value %}checked="checked"{% endif %}>
+    <label for="{{ field.auto_id }}">{{ field.label|capfirst }}</label>
+  </div>
+  {% if help or field.help_text %}
+    <span class="form__help-text">
+      {% if field.help_text %}{{ field.help_text }}{% endif %}
+      {% if help %}{{ help }}{% endif %}
+    </span>
+  {% endif %}
+  {% if field.errors %}{{ field.errors }}{% endif %}
+</div>
