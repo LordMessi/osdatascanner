@@ -53,7 +53,7 @@
       margin: 0;
 
       .ds-checkbox {
-        border: 1px solid rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(var(--rgb-ink), 0.1);
         border-radius: var(--border-radius-small);
         padding: 0.625rem;
         margin-right: 0;
@@ -82,7 +82,7 @@
   cursor: pointer;
   border: none;
   background: none;
-  color: var(--color-primary-dark);
+  color: var(--color-primary-dark-fg);
   font-size: small;
 }
 
@@ -204,7 +204,7 @@
     }
 
     &::before {
-      border: 2px solid rgba(0, 0, 0, 0.4);
+      border: 2px solid rgba(var(--rgb-ink), 0.4);
       border-radius: 3px;
     }
 
@@ -220,20 +220,20 @@
   }
 
   input[type="checkbox"]:focus + label::before {
-    border-color: #12496e;
+    border-color: var(--color-checkbox);
   }
 
   &:hover {
     input[type="checkbox"] + label {
       &::before {
-        border-color: #12496e;
+        border-color: var(--color-checkbox);
       }
     }
   }
 
   input[type="checkbox"]:checked + label {
     &::before {
-      background-color: #12496e;
+      background-color: var(--color-checkbox);
       border-color: transparent;
     }
 
@@ -246,7 +246,7 @@
     opacity: 0.5;
 
     &::before {
-      border: 2px solid rgba(0, 0, 0, 0.1);
+      border: 2px solid rgba(var(--rgb-ink), 0.1);
     }
   }
 }
@@ -286,7 +286,7 @@
   input[type="search"] {
     background-color: var(--color-widget-bg);
     border: none !important;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(var(--rgb-ink), 0.1);
     font-size: 1rem;
     outline: none;
     padding: 0.75rem 2.25rem 0.75rem 0.75rem;

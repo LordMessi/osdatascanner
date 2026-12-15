@@ -1,6 +1,6 @@
 :root {
   // Button colors
-  --color-btn-neutral: #e5e5e5;
+  --color-btn-neutral: var(--color-neutral-200);
   --color-btn-neutral-hover: #cacaca;
   --color-btn-outline: #cbd5e2;
 
@@ -12,7 +12,7 @@
   --btn-focus-style: 4px solid;
 
   // Used for the vertical <hr> dividing some button groups for ✨fancy✨ UI
-  --color-border-neutral: rgba(0, 0, 0, 0.1);
+  --color-border-neutral: rgba(var(--rgb-ink), 0.1);
 }
 
 .__button {
@@ -104,7 +104,7 @@
     border: var(--btn-border-default) var(--color-btn-outline);
 
     // Visual
-    color: var(--color-primary);
+    color: var(--color-primary-fg);
     background-color: transparent;
 
     // Typography
@@ -124,7 +124,7 @@
     padding: 0.5rem 0.25rem;
 
     // Visual
-    color: var(--color-primary-dark);
+    color: var(--color-primary-dark-fg);
     background-color: transparent !important;
 
     &:disabled {
@@ -137,7 +137,7 @@
     &:hover:not([disabled]),
     &:focus:not([disabled]) {
       border: none;
-      color: var(--color-primary);
+      color: var(--color-primary-fg);
       background-color: transparent;
     }
 
@@ -145,11 +145,11 @@
       padding: 0;
 
       &:hover:not([disabled]) {
-        color: var(--color-primary-light);
+        color: var(--color-primary-light-fg);
       }
 
       &.copied:not([disabled]) {
-        color: var(--color-primary);
+        color: var(--color-primary-fg);
       }
     }
   }
@@ -164,10 +164,10 @@
     .material-symbols#expand_more {
       pointer-events: none;
       transition: var(--transition-default);
-      color: #aaa;
+      color: var(--color-text-disabled);
 
       &.active {
-        color: var(--color-primary);
+        color: var(--color-primary-fg);
       }
     }
 
@@ -183,7 +183,7 @@
 
     &:hover:not([disabled]),
     &:focus:not([disabled]) {
-      color: var(--color-primary-dark);
+      color: var(--color-primary-dark-fg);
       border: var(--btn-border-default) transparent;
       background-color: transparent;
     }
@@ -195,7 +195,7 @@
     border: var(--btn-border-default) transparent;
 
     .material-symbols {
-      color: var(--color-primary-dark);
+      color: var(--color-primary-dark-fg);
     }
 
     &:disabled {
@@ -398,7 +398,7 @@
   // ***** This is only used on the "probability" radio button on the Report module *****
   position: relative;
   display: inline-block;
-  background-color: #fff;
+  background-color: var(--color-widget-bg);
   border: none;
   color: currentColor;
   cursor: pointer;
@@ -412,7 +412,7 @@
     position: absolute;
     left: 0.5em;
     top: 0.5em;
-    box-shadow: 0 0 0 3px #aaa;
+    box-shadow: 0 0 0 3px var(--color-text-disabled);
     border-radius: 0.5em;
     transition: var(--transition-default);
   }
@@ -425,7 +425,7 @@
   }
 
   &::before {
-    color: #aaa;
+    color: var(--color-text-disabled);
     font-weight: bold;
     font-family: "Material Symbols";
     width: 2.25em;
@@ -433,7 +433,7 @@
   }
 
   &::after {
-    background-color: #fff;
+    background-color: var(--color-widget-bg);
     content: "";
     width: 1em;
     height: 1em;
@@ -442,7 +442,7 @@
   &[aria-pressed="false"] {
     &::before {
       content: "close";
-      color: var(--color-error);
+      color: var(--color-error-fg);
       background-color: #f7b0b0;
       padding-left: 1em;
     }
@@ -451,7 +451,7 @@
   &[aria-pressed="true"] {
     &::before {
       content: "check";
-      color: var(--color-ok-dark);
+      color: var(--color-ok-dark-fg);
       background-color: #cbf7e3;
       padding-right: calc(1em + 3px);
     }
@@ -466,7 +466,7 @@
   // *****Used for the "filter" button in the report module
   height: 2.69rem;
   width: 5rem;
-  background-color: var(--color-white);
+  background-color: var(--color-widget-bg);
   border-width: 1px;
   border-style: solid;
   border-color: var(--color-dropdown);

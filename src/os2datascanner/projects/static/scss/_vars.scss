@@ -83,6 +83,7 @@
 
   --color-logo-mark: var(--color-main);
   --color-logo-text: var(--color-text-main);
+  --color-logo-wordmark: #012f60;
   --color-header-bg: #ffffff;
 
   //border-radius
@@ -98,7 +99,7 @@
   --box-shadow-default: 0px 0px 5px #22222229;
   --box-shadow-filter: var(--box-shadow-default);
   --box-shadow-login: 0px 0px 40px #00496e80;
-  --box-shadow--form-widget: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  --box-shadow--form-widget: inset 0 0 0 1px rgba(var(--rgb-ink), 0.1);
   --box-shadow-focus: inset 0 0 0 4px #5ca4cd40;
 
   //z-index
@@ -108,6 +109,8 @@
   // Size vars
   --width-sidemenu: 15rem;
   --padding-content: 5rem;
+  --padding-content-top: 3rem;
+  --height-breadcrumb-row: 1.5rem;
   --ui-control-height--default: 2.5rem !important; // 40px
 
   // Status tags/pill labels
@@ -115,11 +118,145 @@
   --color-tag-green-text: #207255;
 
   --color-tag-blue-background: #bccded;
-  --color-tag-blue-text: #3157a1;
+  --color-tag-blue-text: #2b4f94; // 4.9:1 on its background (was 4.35:1)
 
   --color-tag-red-background: #f8cfcf;
   --color-tag-red-text: #af1d1d;
 
   --color-tag-neutral-background: #eaeff2;
   --color-tag-neutral-text: #6f7f88;
+
+  // Theme colours (T17). Lines, tints and outlines are drawn in --rgb-ink at
+  // some opacity, so they work on light and dark backgrounds alike.
+  --rgb-ink: 0, 0, 0;
+  --rgb-paper: 255, 255, 255;
+  --color-text-disabled: #aaa;
+  --color-text-faint: #9e9e9e;
+  --color-checkbox: #12496e;
+
+  --color-neutral-50: #f4f4f4;
+  --color-neutral-100: #eee;
+  --color-neutral-150: #e9e9e9;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-250: #e0e0e0;
+  --color-neutral-300: #ddd;
+  --color-neutral-350: #dadada;
+  --color-neutral-400: #ccc;
+  --color-neutral-500: #bbb;
+  --color-neutral-600: #555;
+  --color-neutral-700: #50565d;
+
+  // Accent colours used for text and icons. In the light theme they're the
+  // accent colours themselves; the dark theme lightens them so that they can
+  // be read on dark backgrounds, while buttons keep the accent colours.
+  --color-main-fg: var(--color-main);
+  --color-primary-fg: var(--color-primary);
+  --color-primary-dark-fg: var(--color-primary-dark);
+  --color-primary-light-fg: var(--color-primary-light);
+  --color-ok-fg: var(--color-ok);
+  --color-ok-dark-fg: var(--color-ok-dark);
+  --color-error-fg: var(--color-error);
+  --color-error-dark-fg: var(--color-error-dark);
+  --color-warning-dark-fg: var(--color-warning-dark);
+  --color-notification-fg: var(--color-notification);
+  --color-checkmark-fg: var(--color-checkmark);
+  --color-clear-fg: var(--color-clear);
+}
+
+// The dark theme (T17): chosen in the user interface (data-theme="dark" on
+// <html>, set by js/theme.js), or by the operating system when the user
+// hasn't chosen. Every text colour here has at least 4.5:1 contrast against
+// the backgrounds it's used on (WCAG AA).
+@mixin dark-theme {
+  color-scheme: dark;
+  --rgb-ink: 255, 255, 255;
+  --rgb-paper: 31, 35, 40;
+
+  --color-body-bg: #16191d;
+  --color-widget-bg: #1f2328;
+  --color-header-bg: #1f2328;
+  --color-disabled-widget-bg: #2a2f35;
+  --color-dropdown: #2c3238;
+  --color-hover: #2a3037;
+
+  --color-text-main: #e6e8eb;
+  --color-text-secondary: #b0b6bd;
+  --color-text-disabled: #7d848c;
+  --color-text-faint: #8d949c;
+  --color-icon: #a3aab2;
+  --color-checkbox: #5ca4cd;
+
+  --color-neutral-50: #24292f;
+  --color-neutral-100: #2a2f35;
+  --color-neutral-150: #2e343a;
+  --color-neutral-200: #343a41;
+  --color-neutral-250: #3a4048;
+  --color-neutral-300: #434a52;
+  --color-neutral-350: #4a515a;
+  --color-neutral-400: #555d66;
+  --color-neutral-500: #5f6770;
+  --color-neutral-600: #8a929b;
+  --color-neutral-700: #b0b6bd;
+
+  --color-main-fg: #8fb3ec;
+  --color-primary-fg: #6fb6dc;
+  --color-primary-dark-fg: #8cc8ea;
+  --color-primary-light-fg: #8cc8ea;
+  --color-ok-fg: #8fb3ec;
+  --color-ok-dark-fg: #5fc99b;
+  --color-error-fg: #ff8a8a;
+  --color-error-dark-fg: #ff8a8a;
+  --color-warning-dark-fg: #f5b041;
+  --color-notification-fg: #8cc8ea;
+  --color-checkmark-fg: #5fc99b;
+  --color-clear-fg: #ff8a8a;
+
+  // Alert boxes (.alert--success/warning/danger): dark tints under light text,
+  // at least 4.5:1 against --color-text-main
+  --color-alert-success-bg: #173a2b;
+  --color-alert-warning-bg: #3d3214;
+  --color-alert-danger-bg: #3d1c1c;
+
+  --color-primary-lightest: #1d3a4d;
+  // Text on --color-primary-lightest (form chips): --color-primary-dark is too dark here
+  --color-form-chip-text: var(--color-tag-blue-text);
+  --color-row-expanded: rgba(92, 164, 205, 0.08);
+  --color-alert-default-accent: #4a515a;
+  --color-alert-success: #17372e;
+  --color-alert-success-accent: #3f8a74;
+  --color-alert-warning: #3d3216;
+  --color-alert-warning-accent: #c9a227;
+  --color-alert-error: #3f1f1f;
+  --color-alert-error-accent: #b85c5c;
+  --color-warning-light: #4a3d14;
+
+  --color-logo-wordmark: #e6e8eb;
+
+  --color-tag-green-background: #1d3d32;
+  --color-tag-green-text: #7fd6b5;
+  --color-tag-blue-background: #23314d;
+  --color-tag-blue-text: #a9c1f0;
+  --color-tag-red-background: #4a2121;
+  --color-tag-red-text: #f4a3a3;
+  --color-tag-neutral-background: #2c3238;
+  --color-tag-neutral-text: #b0bcc4;
+
+  --color-btn-neutral-hover: #4a515a;
+  --color-btn-outline: #4a5563;
+  --color-btn-focus: #2f5f80;
+
+  --box-shadow-widget: 0px 0px 40px #00000066;
+  --box-shadow-default: 0px 0px 5px #00000066;
+}
+
+// More specific than :root, so these win over the light values wherever
+// those are set
+:root[data-theme="dark"] {
+  @include dark-theme;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-theme;
+  }
 }

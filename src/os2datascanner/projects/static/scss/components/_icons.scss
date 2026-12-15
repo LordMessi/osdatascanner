@@ -3,8 +3,8 @@
   width: 1rem;
   height: 1rem;
   stroke-width: 0;
-  stroke: #222;
-  fill: #222;
+  stroke: var(--color-text-main);
+  fill: var(--color-text-main);
 
   &--white {
     color: #fff;
@@ -12,8 +12,8 @@
   }
 
   &--notify {
-    color: var(--color-notification);
-    fill: var(--color-notification);
+    color: var(--color-notification-fg);
+    fill: var(--color-notification-fg);
   }
 
   &--warning {
@@ -27,8 +27,8 @@
   }
 
   &--critical {
-    color: var(--color-error);
-    fill: var(--color-error);
+    color: var(--color-error-fg);
+    fill: var(--color-error-fg);
   }
 }
 
@@ -42,8 +42,8 @@ Single-colored icons can be modified like so:
 
 /* datatable severity icons, start */
 .level-label {
-  background-color: rgba(0, 0, 0, 0.05);
-  border-left: 5px solid rgba(0, 0, 0, 0.1);
+  background-color: rgba(var(--rgb-ink), 0.05);
+  border-left: 5px solid rgba(var(--rgb-ink), 0.1);
   border-radius: 3px 1px 1px 3px;
   display: inline-block;
   font-size: 0.5rem;
@@ -79,16 +79,16 @@ Single-colored icons can be modified like so:
   > svg {
     display: block;
     height: 100%;
-    fill: #50565d;
+    fill: var(--color-neutral-700);
     width: 100%;
   }
 
   &--msgraph-files svg {
-    fill: var(--color-main);
+    fill: var(--color-main-fg);
   }
 
   &--msgraph-mail svg {
-    fill: var(--color-main);
+    fill: var(--color-main-fg);
   }
 
   &--ews svg {
@@ -123,7 +123,7 @@ Single-colored icons can be modified like so:
     $icon-size: 1.25rem; // 20px — matches the opsz value below
     width: $icon-size;
     height: $icon-size;
-    color: var(--color-primary-dark);
+    color: var(--color-primary-dark-fg);
     opacity: 50%;
     font-size: $icon-size;
     vertical-align: middle;

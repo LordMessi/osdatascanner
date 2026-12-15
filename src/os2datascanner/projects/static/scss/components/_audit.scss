@@ -1,0 +1,44 @@
+// The audit log pages (admin module). They use the shared form, section and
+// table styles; these are only the parts those don't have.
+
+// The filter fields, side by side
+.audit-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem 1.5rem;
+
+  .form__group,
+  .form__group + .form__group {
+    margin: 0;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--size-ds-unit);
+    margin-top: calc(var(--size-ds-unit) * 2);
+  }
+}
+
+// Label/value pairs on the event and retention pages
+.audit-summary {
+  display: grid;
+  grid-template-columns: max-content auto;
+  gap: 0.75rem 2rem;
+  margin: 0;
+
+  dt {
+    font-weight: bold;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.audit-context {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}

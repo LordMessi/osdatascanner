@@ -60,18 +60,18 @@
 
     &[disabled] {
       cursor: default;
-      background-color: rgba(0, 0, 0, 0.07);
+      background-color: rgba(var(--rgb-ink), 0.07);
       color: red;
 
       &,
       .text-secondary {
-        color: rgba(0, 0, 0, 0.35);
+        color: rgba(var(--rgb-ink), 0.35);
       }
     }
 
     &:focus:not([disabled]),
     &:hover:not([disabled]) {
-      background-color: rgba(0, 0, 0, 0.2);
+      background-color: rgba(var(--rgb-ink), 0.2);
       text-decoration: none;
       transition: background-color 0.2s ease-in-out;
 
@@ -130,20 +130,20 @@
       }
 
       &[disabled] {
-        $inactive-color: #e5e5e5;
+        $inactive-color: var(--color-neutral-200);
         cursor: default;
         background-color: $inactive-color;
         border-color: $inactive-color;
 
         &,
         .text-secondary {
-          color: rgba(0, 0, 0, 0.35);
+          color: rgba(var(--rgb-ink), 0.35);
         }
       }
 
       &:focus:not([disabled]),
       &:hover:not([disabled]) {
-        background-color: rgba(0, 0, 0, 0.2);
+        background-color: rgba(var(--rgb-ink), 0.2);
         text-decoration: none;
         transition: background-color 0.2s ease-in-out;
 
@@ -170,5 +170,5 @@
 #mass_handle_button.htmx-swapping {
   cursor: not-allowed;
   text-decoration: line-through;
-  background-color: rgba(0, 0, 0, 0.2);
+  background-color: rgba(var(--rgb-ink), 0.2);
 }

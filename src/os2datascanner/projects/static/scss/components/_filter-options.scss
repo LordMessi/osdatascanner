@@ -23,7 +23,7 @@
 }
 
 .filter__option label {
-  background-color: rgba(255, 255, 255, 0.75);
+  background-color: rgba(var(--rgb-paper), 0.75);
   display: inline-block;
   font-size: 1rem;
   border-radius: 1.5rem;
@@ -36,7 +36,7 @@
 }
 
 .filter__option label:hover {
-  background-color: rgba(255, 255, 255, 1);
+  background-color: rgba(var(--rgb-paper), 1);
   box-shadow: var(--box-shadow);
 }
 

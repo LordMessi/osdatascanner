@@ -43,10 +43,10 @@
 
     a {
       text-decoration: none;
-      color: var(--color-main);
+      color: var(--color-main-fg);
 
       &:hover {
-        color: var(--color-widget-bg);
+        color: var(--color-text-white);
 
         > li,
         > h3 {

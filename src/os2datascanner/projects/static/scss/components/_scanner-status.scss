@@ -1,5 +1,5 @@
 .error {
-  color: var(--color-clear);
+  color: var(--color-clear-fg);
 }
 
 // Completed icon
@@ -10,7 +10,7 @@
   justify-content: flex-start;
 
   svg {
-    fill: var(--color-checkmark);
+    fill: var(--color-checkmark-fg);
     min-width: 1.5rem;
     min-height: 1.5rem;
     height: 1.5rem;
@@ -26,8 +26,8 @@
   width: clamp(10rem, 100%, 30rem);
   height: 0.75rem;
   border-radius: 0.25rem;
-  background-color: #f4f4f4;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+  background-color: var(--color-neutral-50);
+  box-shadow: inset 0 1px 2px rgba(var(--rgb-ink), 0.1);
 
   &__bar {
     width: 0%;
@@ -92,7 +92,8 @@
   font-size: 0.9rem;
 
   &:not(:first-child) {
-    border-top: 1px solid var(--color-border-neutral, rgba(0, 0, 0, 0.08));
+    border-top: 1px solid
+      var(--color-border-neutral, rgba(var(--rgb-ink), 0.08));
     padding-top: 1rem !important;
   }
 

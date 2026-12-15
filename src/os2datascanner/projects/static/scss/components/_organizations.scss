@@ -28,11 +28,11 @@
     height: 1.25rem;
 
     &--error {
-      color: var(--color-error);
+      color: var(--color-error-fg);
     }
 
     &--success {
-      color: var(--color-ok-dark);
+      color: var(--color-ok-dark-fg);
     }
 
     &--warning {
@@ -159,6 +159,27 @@
   }
 }
 
+// Roles that come from Entra groups: shown, but not changed here
+.dynamic_li--locked {
+  cursor: default;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.entra-managed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+
+  .material-symbols {
+    font-size: 1rem;
+  }
+}
+
 .select_options {
   height: 2.125rem;
   width: 12rem;
@@ -171,4 +192,119 @@
 .orgunits {
   display: flex;
   justify-content: center;
+}
+
+// Microsoft Graph import. The pages use the shared form and table styles;
+// these are only the parts those don't have.
+.group-picker {
+  &__search-row {
+    display: flex;
+    gap: 0.5rem;
+
+    .group-picker__search {
+      flex: 1;
+    }
+
+    .group-picker__type {
+      flex: 0 0 14rem;
+    }
+  }
+
+  &__chosen {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0.25rem 0 0;
+    max-height: 20rem;
+    overflow-y: auto;
+    border: 1px solid var(--color-border-neutral);
+    border-radius: var(--border-radius-widget);
+  }
+
+  &__result {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background-color: var(--color-hover);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    small {
+      color: var(--color-text-secondary);
+    }
+  }
+
+  &__message {
+    color: var(--color-text-secondary);
+  }
+}
+
+// Label/value pairs: the settings summary and the preview summary
+.msgraph-summary {
+  display: grid;
+  grid-template-columns: max-content auto;
+  gap: 0.5rem 2rem;
+  margin: 0;
+
+  dt {
+    font-weight: bold;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.msgraph-preview {
+  &__list {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  &__unit {
+    summary {
+      display: flex;
+      gap: 1rem;
+      align-items: baseline;
+      cursor: pointer;
+    }
+
+    .datatablex__wrapper {
+      margin-top: 1rem;
+    }
+  }
+
+  &__excluded {
+    color: var(--color-text-secondary);
+  }
+}
+
+// The organization list has a header and table per client: keep the blocks
+// close together (T16)
+.organizations-overview {
+  .datatablex__card-container {
+    margin-bottom: 2rem;
+  }
+
+  .org-table__empty {
+    margin: 0 0 2rem;
+  }
 }

@@ -1,6 +1,6 @@
 .alert {
-  background-color: rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  background-color: rgba(var(--rgb-ink), 0.1);
+  border: 1px solid rgba(var(--rgb-ink), 0.1);
   border-radius: var(--border-radius-small);
   margin: 1rem 0;
   padding: 1rem;
@@ -16,17 +16,20 @@
   }
 
   &--success {
-    background-color: var(--color-ok);
+    // The dark theme gives a muted background, so its light text stays readable
+    background-color: var(--color-alert-success-bg, var(--color-ok));
     border-color: var(--color-ok-dark);
   }
 
   &--warning {
-    background-color: var(--color-warning);
+    // The dark theme gives a muted background, so its light text stays readable
+    background-color: var(--color-alert-warning-bg, var(--color-warning));
     border-color: var(--color-warning-dark);
   }
 
   &--danger {
-    background-color: var(--color-error);
+    // The dark theme gives a muted background, so its light text stays readable
+    background-color: var(--color-alert-danger-bg, var(--color-error));
     border-color: var(--color-error-dark);
   }
 }

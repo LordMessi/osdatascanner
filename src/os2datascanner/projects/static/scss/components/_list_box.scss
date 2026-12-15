@@ -1,5 +1,5 @@
 .list_box {
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(var(--rgb-ink), 0.1);
   border-radius: var(--border-radius-default);
   padding: 0.3rem 0.7rem;
   margin: 0.3rem 0;

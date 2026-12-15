@@ -31,5 +31,9 @@
     color: var(--color-tag-blue-text);
     display: inline-block;
     margin: 0.1rem;
+    // One line in every language: a long category name widens its column
+    // instead of breaking inside the tag
+    text-wrap: nowrap;
+    white-space: nowrap;
   }
 }

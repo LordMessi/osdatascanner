@@ -47,8 +47,13 @@
             display: none;
             width: 10px;
             height: 10px;
-            background-size: 100% 100%;
-            background-image: url("../svg/navigation_corner.svg");
+            // The concave corner beside the active item, in the page's
+            // colour (an image couldn't follow the theme)
+            background-image: radial-gradient(
+              circle at 0 100%,
+              transparent 9.5px,
+              var(--color-body-bg) 10px
+            );
             position: absolute;
             right: 0;
           }
@@ -119,21 +124,21 @@
         height: 100%;
         padding: 0rem 0.5rem;
 
-        color: var(--color-primary-dark);
+        color: var(--color-primary-dark-fg);
 
         &:hover {
-          color: var(--color-primary);
+          color: var(--color-primary-fg);
 
           svg {
-            fill: var(--color-primary);
+            fill: var(--color-primary-fg);
           }
         }
 
         &.active {
-          color: var(--color-primary);
+          color: var(--color-primary-fg);
 
           svg {
-            fill: var(--color-primary);
+            fill: var(--color-primary-fg);
           }
 
           &::after {
@@ -149,7 +154,7 @@
 
         svg {
           height: 30px;
-          fill: var(--color-primary-dark);
+          fill: var(--color-primary-dark-fg);
         }
       }
 
@@ -178,7 +183,7 @@
     color: var(--color-text-white);
 
     // Remove default button styling
-    background-color: rgba(0, 0, 0, 0);
+    background-color: rgba(var(--rgb-ink), 0);
     border: none;
     font-size: 1rem;
 
@@ -188,41 +193,41 @@
     }
 
     &:hover {
-      color: var(--color-primary-dark);
+      color: var(--color-primary-dark-fg);
       cursor: pointer;
 
       svg {
-        fill: var(--color-primary-dark);
+        fill: var(--color-primary-dark-fg);
       }
 
       .st1,
       .st2,
       .st3 {
-        stroke: var(--color-primary-dark);
+        stroke: var(--color-primary-dark-fg);
         fill: none;
       }
     }
 
     &.active {
-      color: var(--color-primary-dark);
+      color: var(--color-primary-dark-fg);
       font-weight: 700;
       background-color: var(--color-body-bg);
       border-radius: 10px;
 
       svg {
-        fill: var(--color-primary-dark);
+        fill: var(--color-primary-dark-fg);
       }
 
       .st1,
       .st2,
       .st3 {
-        stroke: var(--color-primary-dark);
+        stroke: var(--color-primary-dark-fg);
         fill: none;
       }
     }
 
     svg {
-      fill: var(--color-widget-bg);
+      fill: var(--color-text-white);
       width: 2rem;
       height: auto;
     }
@@ -240,8 +245,11 @@
     }
   }
 
-  #key:has(+ .width) {
+  // Font icons take the same width as the SVG icons, so that every label
+  // starts in the same place
+  .material-symbols:has(+ .width) {
     width: 2rem;
+    text-align: center;
   }
 
   .width {

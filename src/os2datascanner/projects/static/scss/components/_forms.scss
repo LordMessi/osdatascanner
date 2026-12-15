@@ -265,10 +265,10 @@
   input[type="text"],
   input[type="password"],
   input[type="email"] {
-    background-color: #fff;
+    background-color: var(--color-widget-bg);
     border: none;
     border-radius: var(--border-radius-xxs);
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(var(--rgb-ink), 0.1);
     font-size: 1rem;
     line-height: 1;
     outline: none;
@@ -296,7 +296,7 @@
     box-sizing: border-box;
     margin: 0;
     border: none !important;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(var(--rgb-ink), 0.1);
     border-radius: 0;
     -moz-appearance: none;
     -webkit-appearance: none;
@@ -341,10 +341,10 @@
   }
 
   .date-field {
-    background-color: #fff;
+    background-color: var(--color-widget-bg);
     border: none;
     border-radius: var(--border-radius-xxs);
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(var(--rgb-ink), 0.1);
     font-size: 1rem;
     line-height: 1;
     outline: none;
@@ -359,10 +359,10 @@
 
   // textarea
   textarea {
-    background-color: #fff;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    background-color: var(--color-widget-bg);
+    border: 1px solid rgba(var(--rgb-ink), 0.1);
     border-radius: var(--border-radius-xxs);
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(var(--rgb-ink), 0.1);
     min-height: 10rem;
     width: 100%;
     padding: 0.75rem;
@@ -408,25 +408,25 @@
       &:focus + .radio__control {
         &--notify {
           box-shadow:
-            0 0 0 0.05em #fff,
+            0 0 0 0.05em var(--color-widget-bg),
             0 0 0.15em 0.1rem var(--color-notification);
         }
 
         &--critical {
           box-shadow:
-            0 0 0 0.05em #fff,
+            0 0 0 0.05em var(--color-widget-bg),
             0 0 0.15em 0.1rem var(--color-error);
         }
 
         &--problem {
           box-shadow:
-            0 0 0 0.05em #fff,
+            0 0 0 0.05em var(--color-widget-bg),
             0 0 0.15em 0.1rem var(--color-problem);
         }
 
         &--warning {
           box-shadow:
-            0 0 0 0.05em #fff,
+            0 0 0 0.05em var(--color-widget-bg),
             0 0 0.15em 0.1rem var(--color-warning);
         }
       }
@@ -548,7 +548,7 @@
     opacity: 0.75;
 
     &::before {
-      color: var(--color-main);
+      color: var(--color-main-fg);
       content: "\2191";
       line-height: 1;
       margin-right: 0.5em;
@@ -609,7 +609,7 @@
       }
 
       &::before {
-        border: 2px solid rgba(0, 0, 0, 0.4);
+        border: 2px solid rgba(var(--rgb-ink), 0.4);
         border-radius: 3px;
       }
 
@@ -640,20 +640,20 @@
   }
 
   input[type="checkbox"]:focus + label::before {
-    border-color: #12496e;
+    border-color: var(--color-checkbox);
   }
 
   &:hover {
     input[type="checkbox"] + label {
       &::before {
-        border-color: #12496e;
+        border-color: var(--color-checkbox);
       }
     }
   }
 
   input[type="checkbox"]:checked + label {
     &::before {
-      background-color: #12496e;
+      background-color: var(--color-checkbox);
       border-color: transparent;
     }
 
@@ -666,7 +666,7 @@
     opacity: 0.5;
 
     &::before {
-      border: 2px solid rgba(0, 0, 0, 0.1);
+      border: 2px solid rgba(var(--rgb-ink), 0.1);
     }
   }
 }
@@ -676,7 +676,7 @@
   padding-left: 1rem;
 
   .errorlist {
-    color: var(--color-error);
+    color: var(--color-error-fg);
     font-size: 0.75rem;
     list-style: none;
     margin: 0.5rem 0 0 0;
@@ -688,7 +688,7 @@
 }
 
 .has-warning {
-  color: var(--color-warning-dark);
+  color: var(--color-warning-dark-fg);
   border-left: 5px solid var(--color-warning-dark);
   padding-left: 1rem;
 
@@ -708,10 +708,10 @@
   padding: 0.75rem;
   width: 50%;
   text-align: center;
-  background-color: #fff;
+  background-color: var(--color-widget-bg);
   border: none;
   border-radius: var(--border-radius-small);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(var(--rgb-ink), 0.1);
 }
 
 #file-clear-btn {
@@ -802,7 +802,7 @@
   @include layout-vertical(1rem);
 
   &__wrapper {
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(var(--rgb-ink), 0.1);
     border-radius: var(--border-radius-button);
   }
 
@@ -813,7 +813,7 @@
 
       // Column math
       column-gap: 2.5rem;
-      column-rule: 1px dashed rgba(0, 0, 0, 0.1);
+      column-rule: 1px dashed rgba(var(--rgb-ink), 0.1);
       column-count: 3;
 
       @media (min-width: $break-lg) {
@@ -864,7 +864,7 @@ input[type="file"] {
   max-width: 100%;
   padding: 5px;
   border-radius: 10px;
-  border: 1px solid #555;
+  border: 1px solid var(--color-neutral-600);
 }
 
 input[type="file"]::file-selector-button {
@@ -1099,7 +1099,7 @@ input[type="file"]::file-selector-button:hover {
 
       border: none !important;
       border-radius: var(--border-radius-xs);
-      color: var(--color-primary-dark);
+      color: var(--color-form-chip-text, var(--color-primary-dark));
       background-color: var(--color-primary-lightest) !important;
       font-size: 0.875rem;
       line-height: $form-chip-icon-size;
@@ -1160,7 +1160,7 @@ input[type="file"]::file-selector-button:hover {
           }
 
           &__placeholder {
-            color: var(--color-icon);
+            color: var(--color-text-secondary); // text: the icon colour is under 4.5:1
           }
 
           &__rendered {
@@ -1324,7 +1324,7 @@ input[type="file"]::file-selector-button:hover {
         &::before {
           @include pseudo-icon($size: $icon);
 
-          color: var(--color-primary-dark);
+          color: var(--color-primary-dark-fg);
         }
 
         &[aria-selected="true"] {
@@ -1347,7 +1347,7 @@ input[type="file"]::file-selector-button:hover {
           border-radius: var(--border-radius-s);
           // Right: balanced against the "add" icon's built-in space (5 of its 24 units):
           padding: 0 calc(#{$inset} + #{$icon} * 5 / 24 + 0.125rem) 0 $inset;
-          color: var(--color-primary-dark);
+          color: var(--color-primary-dark-fg);
           background-color: var(--color-widget-bg);
           margin-bottom: $action-margin;
 
@@ -1479,7 +1479,7 @@ input[type="file"]::file-selector-button:hover {
 
         &::before {
           content: "remove" / "";
-          color: var(--color-primary-dark);
+          color: var(--color-primary-dark-fg);
         }
       }
 
@@ -1534,7 +1534,7 @@ input[type="file"]::file-selector-button:hover {
     }
 
     &__help-icon {
-      color: var(--color-primary);
+      color: var(--color-primary-fg);
       opacity: 50%;
     }
 
@@ -1544,7 +1544,7 @@ input[type="file"]::file-selector-button:hover {
       font-size: 0.75rem;
 
       a {
-        color: var(--color-primary);
+        color: var(--color-primary-fg);
         text-decoration: underline;
       }
     }
@@ -1673,7 +1673,7 @@ input[type="file"]::file-selector-button:hover {
           }
 
           &--new {
-            color: var(--color-primary-dark);
+            color: var(--color-primary-dark-fg);
             background-color: var(--color-primary-lightest);
           }
 
@@ -1718,7 +1718,7 @@ input[type="file"]::file-selector-button:hover {
 
         .errorlist {
           margin-top: 0.5rem;
-          color: var(--color-error);
+          color: var(--color-error-fg);
           font-size: 0.75rem;
           list-style: none;
 

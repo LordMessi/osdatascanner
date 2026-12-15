@@ -29,10 +29,74 @@
   height: 100%;
 }
 
+// An organisation's own logo (T19): the bar's height, as wide as its proportions need, up to
+// twice the width of the OSdatascanner logo
+.logo--organization {
+  width: auto;
+
+  img {
+    display: block;
+    height: var(--size-logo-height);
+    width: auto;
+    max-width: calc(var(--size-logo-width) * 2);
+    object-fit: contain;
+    object-position: left center;
+  }
+}
+
 .logo .cls-1 {
   fill: var(--color-logo-mark);
 }
 
 .logo .cls-2 {
   fill: var(--color-logo-text);
+}
+
+// The "DATASCANNER" wordmark is drawn in a fixed colour in the logo's markup;
+// this lets the theme change it (T17)
+.logo path[fill="#012F60"] {
+  fill: var(--color-logo-wordmark);
+}
+
+// An organisation's logo for dark mode (T30): shown instead of the logo in the dark theme,
+// chosen in the user interface or, when the user hasn't chosen, by the operating system.
+// The same conditions as the dark theme itself in _vars.scss.
+.logo--organization img.logo__dark {
+  display: none;
+}
+
+@mixin organization-logo-dark {
+  .logo--has-dark img.logo__light {
+    display: none;
+  }
+
+  .logo--organization img.logo__dark {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include organization-logo-dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include organization-logo-dark;
+  }
+}
+
+// The current logo on the organisation's edit page (T19)
+.form__logo-preview {
+  display: block;
+  max-height: calc(var(--size-logo-height) * 2);
+  max-width: 20rem;
+  margin: 0.5rem 0;
+}
+
+// The logo for dark mode, previewed on the dark theme's top bar colour (--color-header-bg),
+// whichever theme is used now
+.form__logo-preview--dark {
+  background-color: #1f2328;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
 }

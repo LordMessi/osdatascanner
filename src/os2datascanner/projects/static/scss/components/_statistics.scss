@@ -49,7 +49,7 @@
   .statistic_total_count {
     font-size: 4rem;
     font-weight: 600;
-    color: black;
+    color: var(--color-text-main);
   }
 }
 
@@ -210,7 +210,7 @@
   // because the color from the prototype is different
   a {
     text-align: right;
-    color: var(--color-primary);
+    color: var(--color-primary-fg);
     -ms-grid-column-align: end;
     justify-self: end;
     height: 0;
@@ -442,17 +442,17 @@
 
   &[data-status="0"] {
     background-color: var(--color-status-good);
-    color: var(--color-checkmark);
+    color: var(--color-checkmark-fg);
   }
 
   &[data-status="1"] {
     background-color: var(--color-status-ok);
-    color: var(--color-ok);
+    color: var(--color-ok-fg);
   }
 
   &[data-status="2"] {
     background-color: var(--color-status-bad);
-    color: var(--color-error);
+    color: var(--color-error-fg);
   }
 }
 
@@ -529,7 +529,7 @@ table .overview_wrapper {
 }
 
 .week-overview {
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(var(--rgb-ink), 0.1);
   border-radius: 10px;
   width: 100%;
   border-spacing: 0;
@@ -542,11 +542,11 @@ table .overview_wrapper {
     padding: 0.5rem 1rem;
 
     &:first-of-type {
-      border-right: 1px solid rgba(0, 0, 0, 0.1);
+      border-right: 1px solid rgba(var(--rgb-ink), 0.1);
     }
 
     &:last-of-type {
-      border-left: 1px solid rgba(0, 0, 0, 0.1);
+      border-left: 1px solid rgba(var(--rgb-ink), 0.1);
     }
   }
 
@@ -567,7 +567,7 @@ table .overview_wrapper {
     font-family: monospace;
 
     &.new {
-      color: var(--color-error);
+      color: var(--color-error-fg);
       top: 0px;
 
       &::before {
@@ -576,7 +576,7 @@ table .overview_wrapper {
     }
 
     &.handled {
-      color: var(--color-checkmark);
+      color: var(--color-checkmark-fg);
       bottom: 0px;
 
       &::before {
@@ -717,11 +717,11 @@ table .overview_wrapper {
       width: 100%;
       height: fit-content;
       padding: 1rem 1.25rem;
-      border: 1px solid rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(var(--rgb-ink), 0.1);
       border-radius: 0.375rem;
 
       // Visual
-      background-color: rgba(0, 0, 0, 0.025);
+      background-color: rgba(var(--rgb-ink), 0.025);
 
       &__content {
         /* This section handles the visual dividers between elements in the 3-week overview */
@@ -772,7 +772,7 @@ table .overview_wrapper {
           gap: 1rem;
 
           // Box Model
-          border: 1px solid rgba(0, 0, 0, 0.1);
+          border: 1px solid rgba(var(--rgb-ink), 0.1);
           border-radius: 0.375rem;
         }
 
@@ -816,7 +816,7 @@ table .overview_wrapper {
             font-size: 0.813rem;
 
             &.new {
-              color: var(--color-error);
+              color: var(--color-error-fg);
 
               &::before {
                 content: "+";
@@ -824,7 +824,7 @@ table .overview_wrapper {
             }
 
             &.handled {
-              color: var(--color-checkmark);
+              color: var(--color-checkmark-fg);
 
               &::before {
                 content: "-";
@@ -875,11 +875,11 @@ table .overview_wrapper {
       width: 100%;
       height: fit-content;
       padding: 1rem 1.25rem;
-      border: 1px solid rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(var(--rgb-ink), 0.1);
       border-radius: 0.375rem;
 
       // Visual
-      background-color: rgba(0, 0, 0, 0.025);
+      background-color: rgba(var(--rgb-ink), 0.025);
 
       .unhandled-results {
         &__container {
@@ -1143,7 +1143,7 @@ $statistics-card-spacing: 1.5rem;
       }
 
       .material-symbols {
-        color: var(--color-primary-dark);
+        color: var(--color-primary-dark-fg);
 
         &#chat_error {
           // Would overpower the others if left "filled", so it's changed to "outlined".

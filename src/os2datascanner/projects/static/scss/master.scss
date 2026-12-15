@@ -22,12 +22,14 @@
 @import "components/logo";
 @import "components/navigation";
 @import "components/user";
+@import "components/person";
 @import "components/breadcrumb";
 @import "components/footer";
 
 /* Single components */
 @import "components/alerts";
 @import "components/analysis";
+@import "components/audit";
 @import "components/buttons";
 @import "components/cards";
 @import "components/dashboard-widgets";
@@ -66,3 +68,8 @@
 @import "components/rule-builder";
 @import "components/popover";
 @import "components/tags";
+@import "components/scan-packs";
+@import "components/select2-theme";
+
+// The "Klar" look (T34): last, so that it wins over the components
+@import "themes/clear";

@@ -37,14 +37,14 @@
   }
 
   &__content {
-    background-color: #fff;
+    background-color: var(--color-widget-bg);
     overflow-y: hidden;
     padding: 1rem;
     position: fixed;
   }
 
   &__form {
-    background-color: #fff;
+    background-color: var(--color-widget-bg);
     height: calc(100vh - 2rem);
     overflow-y: scroll;
     padding: 1rem;
@@ -163,7 +163,7 @@
         }
 
         .material-symbols {
-          color: #222222;
+          color: var(--color-text-main);
           font-size: 2rem;
         }
       }
@@ -172,7 +172,7 @@
         display: flex;
         align-items: flex-start;
         background-color: transparent;
-        border-top: 1px solid rgba(0, 0, 0, 0.2);
+        border-top: 1px solid rgba(var(--rgb-ink), 0.2);
         border-bottom: none;
         border-left: none;
         border-right: none;
@@ -192,7 +192,7 @@
   right: 1rem;
 
   svg {
-    fill: #222222;
+    fill: var(--color-text-main);
     height: 1rem;
     vertical-align: middle;
     width: 1rem;

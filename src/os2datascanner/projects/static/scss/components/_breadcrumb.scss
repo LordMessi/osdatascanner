@@ -2,6 +2,7 @@
   margin-top: 1rem;
   display: flex;
   align-items: center;
+  min-height: var(--height-breadcrumb-row);
 
   @media (min-width: $break-lg) {
     margin-top: 0;
@@ -9,11 +10,11 @@
 
   .link-color {
     font-weight: 600;
-    color: var(--color-primary);
+    color: var(--color-primary-fg);
     text-decoration: none;
   }
   a:hover {
-    color: var(--color-primary-dark);
+    color: var(--color-primary-dark-fg);
   }
 
   .text-grey {

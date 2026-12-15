@@ -28,6 +28,14 @@
     position: static;
     width: auto;
     z-index: auto;
+
+    // STICKY_TOP_BAR: the bar stays in view while the page scrolls (T18).
+    // Below the modal backdrop, so that an open modal covers it too.
+    [data-sticky-top-bar] & {
+      position: sticky;
+      top: 0;
+      z-index: calc(var(--z-index-modal) - 2);
+    }
   }
 }
 

@@ -18,7 +18,7 @@
     border-radius: calc(var(--service-button-size) / 2);
     background-color: var(--color-body-bg);
     font-size: calc(0.64 * var(--service-button-size));
-    color: var(--color-main);
+    color: var(--color-main-fg);
     line-height: var(--service-button-size);
     text-align: center;
     cursor: pointer;
@@ -29,7 +29,7 @@
     bottom: 0px;
 
     &:hover {
-      color: var(--color-body-bg);
+      color: var(--color-text-white);
       background-color: var(--color-main);
 
       + .popup {
@@ -68,7 +68,7 @@
     background-color: var(--color-widget-bg);
     box-shadow: var(--box-shadow-widget);
     border-radius: var(--border-radius-widget);
-    color: var(--color-main);
+    color: var(--color-main-fg);
     position: relative;
 
     &:hover {
@@ -119,7 +119,7 @@
 
         &:hover {
           background-color: var(--color-main);
-          color: var(--color-widget-bg);
+          color: var(--color-text-white);
         }
       }
     }

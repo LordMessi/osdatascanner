@@ -13,6 +13,18 @@ body {
   height: 100%;
 }
 
+// STICKY_TOP_BAR (T18): a sticky element only stays in view inside its parent, so the body must
+// grow with the page instead of being one screen high. Anchor links scroll clear of the bar.
+@media (min-width: $break-lg) {
+  html[data-sticky-top-bar] {
+    scroll-padding-top: 5rem;
+
+    body {
+      height: auto;
+    }
+  }
+}
+
 .page {
   .iframe-modal & {
     padding: calc(var(--size-ds-unit) * 2);
@@ -58,6 +70,8 @@ body {
 
   @media (min-width: $break-lg) {
     padding: var(--padding-content);
+    // Less empty space above the page header (T16)
+    padding-top: var(--padding-content-top);
   }
 
   &--maxwidth {
@@ -75,6 +89,16 @@ body {
 
   @media (min-width: $break-lg) {
     padding: 0rem;
+  }
+
+  // Every page's title starts at the same height (T16): the first row is for
+  // the breadcrumb, and a page without one keeps the row empty. Not below
+  // tabs, which take that row, nor for the second and later headers of pages
+  // that repeat them (one per client or organization).
+  &:not(:has(.breadcrumb)):not(.content-header ~ .content-header):not(
+      .scrollbar-content ~ .content-header
+    ):not(.tabs ~ .content-header) {
+    padding-top: var(--height-breadcrumb-row);
   }
 
   &__wrapper {
@@ -117,6 +141,13 @@ body {
   display: flex;
   align-items: center;
 
+  // A section's heading takes the room, so its buttons go to the right, as
+  // on the page header (T21)
+  > h2,
+  > h3 {
+    flex-grow: 2;
+  }
+
   h1 {
     flex-grow: 2;
     overflow: hidden;
@@ -126,7 +157,7 @@ body {
 }
 
 .data-form {
-  background-color: #fff;
+  background-color: var(--color-widget-bg);
   box-shadow: var(--box-shadow-widget);
   border-radius: var(--border-radius-widget);
   padding: 2rem;
@@ -138,7 +169,7 @@ body {
   min-width: 45rem;
 
   tr {
-    border-bottom: 1px solid #bbb;
+    border-bottom: 1px solid var(--color-neutral-500);
 
     td,
     th {

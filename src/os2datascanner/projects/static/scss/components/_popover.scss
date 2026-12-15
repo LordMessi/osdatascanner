@@ -52,7 +52,7 @@
   &__error-container {
     width: 100%;
     padding: 0.25rem;
-    border: 1px solid rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(var(--rgb-ink), 0.2);
     color: var(--color-text-main);
     background-color: var(--color-body-bg);
   }

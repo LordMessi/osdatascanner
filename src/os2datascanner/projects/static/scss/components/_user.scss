@@ -28,14 +28,14 @@ h1.userprofile-text {
 
   background-color: var(--color-widget-bg);
   border-radius: var(--border-radius-default);
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(var(--rgb-ink), 0.1);
   border-collapse: separate;
   border-spacing: 0px;
 
   tr {
     &:not(:last-child) {
       td {
-        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        border-bottom: 1px solid rgba(var(--rgb-ink), 0.1);
       }
     }
 
@@ -99,7 +99,7 @@ h1.userprofile-text {
     }
 
     &.true > svg {
-      fill: var(--color-checkmark);
+      fill: var(--color-checkmark-fg);
     }
   }
 }
@@ -289,4 +289,42 @@ h1.userprofile-text {
   &--logout button {
     color: var(--color-tag-red-text);
   }
+}
+
+// The language menu (T13): its drop-down had no style of its own
+.menu-item--language {
+  .menu-item__wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  select {
+    margin: 0.25rem 0 0.25rem 2.25rem;
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
+    border: 1px solid rgba(var(--rgb-ink), 0.2);
+    border-radius: var(--border-radius-xxs);
+    background-color: var(--color-widget-bg);
+    // The arrow as a grey that reads on both light and dark backgrounds
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%238a95a0' d='M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1.25rem;
+    color: var(--color-text-main);
+    font: inherit;
+    font-size: 0.906rem;
+    cursor: pointer;
+    appearance: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 1px;
+    }
+  }
+}
+
+// The profile picture before a person's name on the person page (T37)
+.person__avatar {
+  flex-shrink: 0;
+  margin-right: 0.75rem;
 }

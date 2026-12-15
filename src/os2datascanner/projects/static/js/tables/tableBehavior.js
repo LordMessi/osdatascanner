@@ -2,9 +2,16 @@
 function handleTableCorners() {
   const stickyElm = document.querySelector(".table-topbar");
 
+  // The table sticks below the top bar when the bar stays in view (small screens, or
+  // STICKY_TOP_BAR), so it is "stuck" when it reaches the bar, not the top of the window
+  const bar = document.querySelector(".banner");
+  const barPosition = bar ? getComputedStyle(bar).position : "";
+  const barHeight =
+    barPosition === "sticky" || barPosition === "fixed" ? bar.offsetHeight : 0;
+
   const observer = new IntersectionObserver(
     ([e]) => e.target.classList.toggle("stuck", e.intersectionRatio < 1),
-    { rootMargin: "-1px 0px 0px 0px", threshold: [1] }
+    { rootMargin: `-${barHeight + 1}px 0px 0px 0px`, threshold: [1] }
   );
 
   if (stickyElm) {

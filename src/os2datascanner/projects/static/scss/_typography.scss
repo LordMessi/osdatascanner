@@ -82,12 +82,12 @@ mark {
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-primary-fg);
   text-decoration-skip-ink: auto;
 }
 
 .text-ok-dark {
-  color: var(--color-ok-dark);
+  color: var(--color-ok-dark-fg);
 }
 
 .text-secondary {
@@ -113,8 +113,8 @@ a {
 }
 
 pre {
-  background-color: rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  background-color: rgba(var(--rgb-ink), 0.05);
+  border: 1px solid rgba(var(--rgb-ink), 0.05);
   margin: 1em 0;
   max-width: 100%;
   overflow-x: auto;
@@ -122,8 +122,8 @@ pre {
 }
 
 code {
-  background-color: rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  background-color: rgba(var(--rgb-ink), 0.05);
+  border: 1px solid rgba(var(--rgb-ink), 0.05);
   padding: 0.125rem 0.25em;
   display: inline-block;
 }
@@ -149,7 +149,8 @@ pre code {
 }
 
 .description {
-  color: #777777;
+  // Text colour, not the icon colour (#777 is 4.2–4.4:1 on the light backgrounds; text needs 4.5)
+  color: var(--color-text-secondary);
   margin-top: -0.5rem;
   line-height: 1.5;
   font-size: 0.75rem;

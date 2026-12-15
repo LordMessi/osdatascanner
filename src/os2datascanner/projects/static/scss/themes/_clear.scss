@@ -1,0 +1,913 @@
+// The "Klar" look of the pages (T34), chosen per organisation and module: <html> then has
+// data-ui-theme="clear". Everything here is scoped to it, so the classic look is unchanged.
+// It uses the shared colour variables, so the dark theme (T17) works the same way; its dark
+// greys are neutral rather than blue.
+
+:root[data-ui-theme="clear"] {
+  --color-body-bg: #f5f7f9;
+  --color-header-bg: #ffffff;
+  --color-text-main: #1c2630;
+  --color-text-secondary: #3b4754;
+  --clear-border: #e3e8ee;
+  --clear-control-border: #cfd7df;
+  --clear-muted: #5b6875;
+  --clear-hover-bg: #eef2f5;
+  --clear-active-bg: #e6f1f7;
+  --clear-active-fg: #0f4c6a;
+  --clear-sidebar-width: 16rem;
+  --clear-bar-height: 4rem;
+}
+
+@mixin clear-dark {
+  --color-body-bg: #151617;
+  --color-widget-bg: #1e1f21;
+  --color-header-bg: #1e1f21;
+  --color-disabled-widget-bg: #2a2b2e;
+  --color-dropdown: #2f3033;
+  --color-hover: #29292c;
+  --color-text-main: #ececec;
+  --color-text-secondary: #cbcbcb;
+  --color-neutral-50: #232427;
+  --color-neutral-100: #29292c;
+  --color-neutral-150: #2e2f32;
+  --color-neutral-200: #34363a;
+  --color-neutral-250: #3a3c40;
+  --color-neutral-300: #43454a;
+  --color-neutral-350: #4a4c51;
+  --color-neutral-400: #56585d;
+  --color-neutral-500: #626468;
+  --color-neutral-600: #8f8f8f;
+  --color-neutral-700: #b3b3b3;
+  --clear-border: #34363a;
+  --clear-control-border: #5a5c61;
+  --clear-muted: #a3a3a3;
+  --clear-hover-bg: #29292c;
+  --clear-active-bg: #17384a;
+  --clear-active-fg: #8fcbea;
+}
+
+// More specific than the light values above and the classic dark theme
+:root[data-ui-theme="clear"][data-theme="dark"] {
+  @include clear-dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-ui-theme="clear"]:not([data-theme="light"]) {
+    @include clear-dark;
+  }
+}
+
+// Menu group headings, the top bar's theme button and the labels of icon buttons are shown
+// only in this look
+.navi__heading,
+.navi__klar-only,
+.banner__theme,
+.row-menu__label,
+.form__upload-preview--empty {
+  display: none;
+}
+
+:root[data-ui-theme="clear"] {
+  .banner {
+    background-color: var(--color-header-bg);
+    box-shadow: none;
+    border-bottom: 1px solid var(--clear-border);
+  }
+
+  .banner .user {
+    margin-left: 0;
+  }
+
+  .banner__theme {
+    display: inline-flex;
+    margin-left: auto;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-right: 0.75rem;
+    border: 1px solid var(--clear-border);
+    border-radius: 0.5rem;
+    background: var(--color-header-bg);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: currentColor;
+    }
+
+    &:hover {
+      background: var(--clear-hover-bg);
+    }
+  }
+
+  .sidemenu {
+    background: var(--color-widget-bg);
+  }
+
+  // Form controls: one look for text fields, drop-downs, text areas, check boxes and buttons
+  $text-fields: 'input[type="text"], input[type="password"], input[type="email"], input[type="number"], input[type="url"], input[type="search"], input[type="tel"], input[type="date"], input[type="time"], input[type="datetime-local"]';
+
+  #{$text-fields},
+  select,
+  textarea {
+    &:not(.screen-reader-only) {
+      min-height: 2.5rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--clear-control-border) !important;
+      border-radius: 0.5rem;
+      box-shadow: none;
+      background-color: var(--color-widget-bg);
+      color: var(--color-text-main);
+      font: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.4;
+      transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+
+      &:hover {
+        border-color: var(--clear-muted) !important;
+      }
+
+      &:focus,
+      &:focus-visible {
+        outline: none;
+        border-color: var(--color-primary) !important;
+        box-shadow: 0 0 0 3px rgba(33, 117, 156, 0.25);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  select:not([multiple]):not(.screen-reader-only) {
+    padding-right: 2.25rem;
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%238a95a0' d='M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.625rem center;
+    background-size: 1.25rem;
+  }
+
+  textarea:not(.screen-reader-only) {
+    min-height: 6rem;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-primary);
+  }
+
+  .ds-checkbox input[type="checkbox"] + label {
+    &::before {
+      border: 1.5px solid var(--clear-control-border);
+      border-radius: 0.3rem;
+    }
+  }
+
+  .ds-checkbox input[type="checkbox"]:checked + label::before {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  .ds-checkbox input[type="checkbox"]:focus-visible + label::before {
+    box-shadow: 0 0 0 3px rgba(33, 117, 156, 0.25);
+  }
+
+  .button {
+    border-radius: 0.5rem;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+  }
+
+  // Room between fields
+  .form__row__item + .form__row__item {
+    margin-top: 1rem;
+  }
+
+  // Field names readable rather than tiny
+  .form__row__item > label {
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .form__help-text {
+    display: block;
+    margin-top: 0.375rem;
+    color: var(--clear-muted);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  // Uploads (logos, e-mail banner): one card each, picture beside its own button
+  .form__uploads {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0.5rem 0 1rem;
+  }
+
+  .form__upload {
+    padding: 1rem 1.125rem;
+    border: 1px solid var(--clear-border);
+    border-radius: 0.75rem;
+    background-color: var(--color-widget-bg);
+
+    > label {
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  .form__upload-body {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .form__upload-preview {
+    display: flex;
+    flex: 0 0 13rem;
+    align-items: center;
+    justify-content: center;
+    width: 13rem;
+    height: 5.5rem;
+    padding: 0.5rem;
+    border: 1px dashed var(--clear-control-border);
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+
+    img,
+    .form__logo-preview {
+      max-width: 100%;
+      max-height: 100%;
+      margin: 0;
+      padding: 0;
+      object-fit: contain;
+      background: transparent;
+    }
+
+    &--dark {
+      background-color: #151617;
+    }
+
+    &--empty {
+      display: flex;
+    }
+  }
+
+  .form__upload-controls {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    .field__wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .field__content,
+    .uploaded-file {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.875rem;
+    }
+
+    .uploaded-file__placeholder {
+      color: var(--clear-muted);
+      font-size: 0.875rem;
+    }
+
+    .uploaded-file__icon {
+      font-size: 1.125rem;
+    }
+  }
+
+  // Row actions in lists: the main action, then the rest in a labelled menu
+  .row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .row-menu {
+    position: relative;
+    display: inline-block;
+
+    > summary {
+      list-style: none;
+      cursor: pointer;
+      white-space: nowrap;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        content: "\25BE";
+        margin-left: 0.375rem;
+      }
+    }
+
+    &[open] > summary {
+      background-color: var(--clear-hover-bg);
+    }
+
+    > .row-menu__list,
+    > .action-wrapper {
+      position: absolute;
+      top: calc(100% + 0.25rem);
+      right: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      min-width: 16rem;
+      padding: 0.375rem;
+      background-color: var(--color-widget-bg);
+      border: 1px solid var(--clear-border);
+      border-radius: 0.5rem;
+      box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.18);
+
+      form,
+      p {
+        margin: 0;
+      }
+
+      .button {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.625rem;
+        width: 100%;
+        height: 2.25rem;
+        padding: 0 0.625rem;
+        border: 0;
+        border-radius: 0.375rem;
+        background: transparent;
+        color: var(--color-text-main);
+        font-weight: 500;
+        text-align: left;
+        white-space: nowrap;
+
+        &:hover {
+          background-color: var(--clear-hover-bg);
+        }
+
+        // Every icon in the same box, so that icons and labels start in one line
+        > :first-child:not(.row-menu__label) {
+          flex: 0 0 1.25rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 1.25rem;
+          min-width: 1.25rem;
+          height: 1.25rem;
+          margin: 0;
+          padding: 0;
+          font-size: 1.25rem;
+          overflow: hidden;
+        }
+
+        svg {
+          width: 1.25rem;
+          height: 1.25rem;
+          margin: 0;
+          fill: currentColor;
+        }
+
+        .row-menu__label {
+          margin: 0;
+        }
+      }
+
+      .sso-icon-container {
+        i {
+          margin: 0;
+          font-size: 1.25rem;
+        }
+
+        i + i {
+          display: none;
+        }
+      }
+
+      .row-menu__label {
+        display: inline-block;
+
+        // Some of the labels are lower-case texts made for other places
+        &::first-letter {
+          text-transform: uppercase;
+        }
+      }
+    }
+  }
+
+  // The import service column: a set-up service's settings in a menu; the button to set one
+  // up says what it does
+  .org-table {
+    .column--import .button-group {
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .column--import > .flex > .button-group > .button--icon-button .row-menu__label {
+      display: inline;
+      margin-left: 0.5rem;
+    }
+  }
+
+  // The menus must not be cut off by the table's scrolling box
+  .datatablex__card-container:has(.org-table),
+  .datatablex__wrapper:has(.org-table) {
+    overflow: visible;
+  }
+
+  // The page's own upload button (the email banner and logo fields)
+  .field__upload-button {
+    display: inline-flex;
+    align-items: center;
+    height: 2.25rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--clear-control-border);
+    border-radius: 0.5rem;
+    background-color: var(--color-widget-bg);
+    color: var(--color-text-main);
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    &:hover {
+      background-color: var(--clear-hover-bg);
+    }
+  }
+
+  // File fields. The shared rule for their button puts :not() after ::file-selector-button,
+  // which browsers reject, so the button has never been styled; done properly here.
+  input[type="file"] {
+    border: 1px solid var(--clear-control-border);
+    border-radius: 0.5rem;
+    padding: 0.375rem;
+    background: var(--color-widget-bg);
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+
+    &::file-selector-button {
+      margin-right: 0.75rem;
+      padding: 0.5rem 0.875rem;
+      border: 1px solid var(--color-primary);
+      border-radius: 0.5rem;
+      background-color: var(--color-primary);
+      color: #ffffff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    &::file-selector-button:hover {
+      border-color: var(--color-primary-dark);
+      background-color: var(--color-primary-dark);
+    }
+  }
+
+  .navi {
+    a,
+    button {
+      color: var(--color-text-secondary);
+      font-weight: 500;
+      border-radius: 0.5rem;
+
+      svg {
+        fill: var(--color-text-secondary);
+      }
+
+      &:hover {
+        color: var(--color-text-main);
+        background-color: var(--clear-hover-bg);
+
+        svg {
+          fill: var(--color-text-main);
+        }
+      }
+
+      &.active {
+        color: var(--clear-active-fg);
+        background-color: var(--clear-active-bg);
+        font-weight: 600;
+        border-radius: 0.5rem;
+
+        svg {
+          fill: var(--clear-active-fg);
+        }
+
+        &::before,
+        &::after {
+          display: none !important;
+        }
+      }
+    }
+
+    .navi__heading {
+      display: block;
+      text-align: left;
+      margin-top: 1.25rem;
+      padding: 0 0.75rem 0.375rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--clear-muted);
+
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
+    // In the top bar instead
+    .theme-toggle {
+      display: none;
+    }
+  }
+
+  @media (min-width: $break-lg) {
+    .banner {
+      min-height: var(--clear-bar-height);
+      padding: 0;
+
+      .logo {
+        // Above the menu, as wide as it, so the two read as one column
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        width: var(--clear-sidebar-width);
+        min-width: var(--clear-sidebar-width);
+        height: auto;
+        min-height: var(--clear-bar-height);
+        margin: 0;
+        padding: 0 1.25rem;
+        border-right: 1px solid var(--clear-border);
+
+        > a {
+          display: flex;
+          align-items: center;
+        }
+      }
+    }
+
+    .sidemenu {
+      width: var(--clear-sidebar-width);
+      min-width: var(--clear-sidebar-width);
+      border-right: 1px solid var(--clear-border);
+
+      // The menu stays in view while the page scrolls; a long menu scrolls on its own
+      .navi {
+        position: sticky;
+        top: 0;
+        max-height: 100vh;
+        overflow-y: auto;
+        margin: 0;
+        padding: 1.25rem 0.875rem;
+
+        ul {
+          display: block;
+          height: auto;
+        }
+
+        li {
+          margin: 0 0 0.125rem;
+        }
+
+        li.navi__heading {
+          margin-top: 1.25rem;
+
+          &:first-child {
+            margin-top: 0;
+          }
+        }
+
+        a,
+        button {
+          width: 100%;
+          height: 2.5rem;
+          padding: 0 0.625rem;
+          font-size: 0.9375rem;
+        }
+
+        svg,
+        .material-symbols {
+          width: 1.25rem;
+          font-size: 1.25rem;
+        }
+
+        .width {
+          margin-left: 0.75rem;
+        }
+      }
+    }
+
+    .content {
+      max-width: 80rem;
+      padding: 1.75rem 2rem 3rem;
+    }
+  }
+}
+
+// With the sticky top bar (T18) the menu stays just below it
+@media (min-width: $break-lg) {
+  :root[data-ui-theme="clear"][data-sticky-top-bar] .sidemenu .navi {
+    top: var(--clear-bar-height);
+    max-height: calc(100vh - var(--clear-bar-height));
+  }
+}
+
+// The report module's Classic top menu sets its items' display, so hide these more firmly there
+:root:not([data-ui-theme="clear"]) {
+  .navi__heading,
+  .navi__klar-only {
+    display: none;
+  }
+}
+
+// The report module's page body (T34). Classic lays it out as if the wrapper weren't there.
+.wrapper__main {
+  display: contents;
+}
+
+:root[data-ui-theme="clear"] {
+  .navi__klar-only {
+    display: list-item;
+  }
+
+  @media (min-width: $break-lg) {
+    .wrapper__main {
+      display: block;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    // The profile and sign-out are in the user menu in the top bar
+    .sidemenu .navi {
+      .profile,
+      .logout {
+        display: none;
+      }
+    }
+  }
+}
+
+// The report module's results in the "Klar" look (T34): figures above the list, and what was
+// found, where and when, under each result's name
+:root[data-ui-theme="clear"] {
+  .results-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.75rem;
+    margin: 0 0 1.25rem;
+
+    &__item {
+      padding: 0.875rem 1rem;
+      background: var(--color-widget-bg);
+      border: 1px solid var(--clear-border);
+      border-radius: 0.75rem;
+    }
+
+    dt {
+      font-size: 0.8125rem;
+      color: var(--clear-muted);
+    }
+
+    dd {
+      margin: 0.25rem 0 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+  }
+
+  .result-meta {
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    white-space: normal;
+
+    &__rules {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    &__line {
+      color: var(--clear-muted);
+    }
+
+    &__context {
+      margin-top: 0.25rem;
+      color: var(--color-text-secondary);
+      font-family: var(--font-family-monospace, monospace);
+      font-size: 0.75rem;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .result-chip {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: var(--clear-active-bg);
+    color: var(--clear-active-fg);
+    font-weight: 600;
+    font-size: 0.75rem;
+  }
+}
+
+// Admin lists and forms in the "Klar" look (T34)
+:root[data-ui-theme="clear"] {
+  // One drop-down instead of a tab per scanner type
+  .scanner-type {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    select {
+      min-width: 16rem;
+    }
+  }
+
+  // Status in lists as small labels: valid / invalid, planned / not planned
+  .datatablex .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.625rem 0.125rem 0.375rem;
+    border-radius: 999px;
+    background: var(--clear-active-bg);
+    color: var(--color-text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    .status__wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .material-symbols {
+      font-size: 1rem;
+    }
+
+    &.status--valid {
+      background: rgba(46, 125, 50, 0.12);
+      color: #2e7d32;
+    }
+
+    &.status--invalid {
+      background: rgba(198, 40, 40, 0.12);
+      color: #c62828;
+    }
+  }
+
+  &:not([data-theme="light"]) .datatablex .status {
+    @media (prefers-color-scheme: dark) {
+      &.status--valid {
+        color: #81c784;
+      }
+
+      &.status--invalid {
+        color: #ef9a9a;
+      }
+    }
+  }
+
+  &[data-theme="dark"] .datatablex .status {
+    &.status--valid {
+      color: #81c784;
+    }
+
+    &.status--invalid {
+      color: #ef9a9a;
+    }
+  }
+
+  // Run is the main action in a scanner job's row
+  .row-actions .button--cta-button {
+    color: #ffffff;
+  }
+
+  // Forms: the save button stays in view at the bottom of the window
+  form .content-footer,
+  form .form__footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    width: auto;
+    margin: 1.5rem 0 0;
+    padding: 0.75rem 1rem;
+    background: var(--color-widget-bg);
+    border-top: 1px solid var(--clear-border);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+
+    .form__group {
+      margin: 0;
+    }
+  }
+
+  // Long forms: numbered sections with an index beside them (built by form-index.js)
+  .form-index__heading::before {
+    content: attr(data-section);
+    color: var(--clear-muted);
+  }
+
+  .form-index {
+    display: none;
+  }
+
+  @media (min-width: $break-xl) {
+    .form-with-index {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 14rem;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .form-index {
+      display: block;
+      position: sticky;
+      top: calc(var(--clear-bar-height) + 1.5rem);
+      padding: 1rem;
+      background: var(--color-widget-bg);
+      border: 1px solid var(--clear-border);
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+
+      &__title {
+        margin: 0 0 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--clear-muted);
+      }
+
+      ol {
+        margin: 0;
+        padding-left: 1.25rem;
+      }
+
+      li + li {
+        margin-top: 0.375rem;
+      }
+
+      a {
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+// Audit log in the "Klar" look (T34): readable action names with the code underneath
+:root[data-ui-theme="clear"] {
+  .audit-action {
+    font-weight: 600;
+  }
+
+  .audit-action__code {
+    font-size: 0.75rem;
+    color: var(--clear-muted);
+    background: none;
+    padding: 0;
+  }
+
+  .page-title .audit-action__code {
+    margin-left: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+
+  .audit-filters__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+}
+
