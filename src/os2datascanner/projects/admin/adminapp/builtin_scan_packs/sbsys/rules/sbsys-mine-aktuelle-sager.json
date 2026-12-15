@@ -1,0 +1,17 @@
+{
+  "id": "sbsys-mine-aktuelle-sager",
+  "adopt_pk": 9990104,
+  "name": "(SBSYS) Mine aktuelle sager",
+  "description": "SBSYS-sager i aktiv tilstand.",
+  "categories": [
+    "danish",
+    "sbsys"
+  ],
+  "rule": {
+    "type": "sbsys-db-fieldrule",
+    "field": "SagsStatus.SagsTilstand.Navn",
+    "operator": "eq",
+    "value": "Aktiv",
+    "name": "Mine aktuelle sager"
+  }
+}

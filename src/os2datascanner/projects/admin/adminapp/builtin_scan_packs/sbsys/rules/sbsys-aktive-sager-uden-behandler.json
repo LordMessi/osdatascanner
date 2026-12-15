@@ -1,0 +1,29 @@
+{
+  "id": "sbsys-aktive-sager-uden-behandler",
+  "adopt_pk": 9990112,
+  "name": "(SBSYS) Aktive sager uden behandler",
+  "description": "SBSYS-sager som er 'Aktive', men som ikke har en aktiv behandler.",
+  "categories": [
+    "danish",
+    "sbsys"
+  ],
+  "rule": {
+    "type": "and",
+    "components": [
+      {
+        "type": "sbsys-db-fieldrule",
+        "field": "SagsStatus.SagsTilstand",
+        "operator": "eq",
+        "value": 0,
+        "name": ""
+      },
+      {
+        "type": "sbsys-db-fieldrule",
+        "field": "Behandler.Status",
+        "operator": "eq",
+        "value": 0,
+        "name": "Aktive sager uden behandler"
+      }
+    ]
+  }
+}

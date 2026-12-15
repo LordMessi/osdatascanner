@@ -1,0 +1,29 @@
+{
+  "id": "sbsys-ulaaste-sager-med-sagspart",
+  "adopt_pk": 9990101,
+  "name": "(SBSYS) Ulåste sager med sagspart",
+  "description": "SBSYS-sager med sagspart, men som mangler beskyttelse.",
+  "categories": [
+    "danish",
+    "sbsys"
+  ],
+  "rule": {
+    "type": "and",
+    "components": [
+      {
+        "type": "sbsys-db-fieldrule",
+        "field": "SagsPart",
+        "operator": "neq",
+        "value": null,
+        "name": ""
+      },
+      {
+        "type": "sbsys-db-fieldrule",
+        "field": "ErBeskyttet",
+        "operator": "eq",
+        "value": false,
+        "name": "Ulåste sager med sagspart"
+      }
+    ]
+  }
+}

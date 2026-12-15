@@ -1,0 +1,33 @@
+{
+  "id": "dk-bankkonto",
+  "name": "Bankkontonumre",
+  "description": "Finder danske bankkontonumre (reg.nr. og kontonummer), når et ord som konto eller reg.nr. står tæt på.",
+  "categories": [
+    "danish"
+  ],
+  "rule": {
+    "type": "checked-id",
+    "expression": "\\b(?P<id>\\d{4}[ -]\\d{6,10})\\b",
+    "check": "dk_bankkonto",
+    "context_words": [
+      "konto",
+      "reg.nr",
+      "reg. nr",
+      "regnr",
+      "registreringsnummer",
+      "bankoplysninger"
+    ]
+  },
+  "samples": {
+    "match": [
+      "Kontonummer: 1234 0000000001",
+      "Lønnen udbetales til reg.nr. og konto 1234-000001."
+    ],
+    "no_match": [
+      "Ordrenummer 1234 5678901 er afsendt.",
+      "Konto: 0000 1234567",
+      "Kontonummer: 1234 0000000",
+      "CPR og konto: 1234567890"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "sbsys-laaste-sager-uden-sikkerhedsgruppe",
+  "adopt_pk": 9990103,
+  "name": "(SBSYS) Låste sager uden sikkerhedsgruppe",
+  "description": "SBSYS-sager med beskyttelse, men som mangler sikkerhedsgruppe.",
+  "categories": [
+    "danish",
+    "sbsys"
+  ],
+  "rule": {
+    "type": "and",
+    "components": [
+      {
+        "type": "sbsys-db-fieldrule",
+        "field": "ErBeskyttet",
+        "operator": "eq",
+        "value": true,
+        "name": ""
+      },
+      {
+        "!ref": 9990200,
+        "name": "Låste sager uden sikkerhedsgruppe"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "sbsys-sager-oprettet-uden-sagsskabelon",
+  "adopt_pk": 9990111,
+  "name": "(SBSYS) Sager oprettet uden sagsskabelon",
+  "description": "SBSYS sager som er oprettet uden sagsskabelon.",
+  "categories": [
+    "danish",
+    "sbsys"
+  ],
+  "rule": {
+    "type": "sbsys-db-fieldrule",
+    "field": "SkabelonID",
+    "operator": "eq",
+    "value": null,
+    "name": "Sager oprettet uden sagsskabelon"
+  }
+}

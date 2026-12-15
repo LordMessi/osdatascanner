@@ -1,0 +1,29 @@
+{
+  "id": "sbsys-sager-hvor-part-er-fraflyttet-kommune",
+  "adopt_pk": 9990109,
+  "name": "(SBSYS) Sager hvor part er fraflyttet kommune",
+  "description": "SBSYS-sager med sagspart, men hvor sagsparten er flyttet fra kommunen.",
+  "categories": [
+    "danish",
+    "sbsys"
+  ],
+  "rule": {
+    "type": "and",
+    "components": [
+      {
+        "type": "sbsys-db-fieldrule",
+        "field": "SagsPart.PartType.Navn",
+        "operator": "eq",
+        "value": "Person",
+        "name": ""
+      },
+      {
+        "type": "sbsys-db-fieldrule",
+        "field": "SagsPart.Part as Person.KommuneID",
+        "operator": "neq",
+        "value": "&KommuneID",
+        "name": "Sager hvor part er fraflyttet kommune"
+      }
+    ]
+  }
+}

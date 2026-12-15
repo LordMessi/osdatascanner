@@ -1,0 +1,67 @@
+{
+  "id": "sbsys-sager-der-muligvis-kan-afsluttes",
+  "adopt_pk": 9990100,
+  "name": "(SBSYS) Sager der muligvis kan afsluttes",
+  "description": "SBSYS-sager med sagspart og aktiv tilstand, som ikke er blevet opdateret indenfor 6 måneder (for personer) eller 12 måneder (for virksomheder).",
+  "categories": [
+    "danish",
+    "sbsys"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "and",
+        "components": [
+          {
+            "type": "sbsys-db-fieldrule",
+            "field": "SagsStatus.SagsTilstand.Navn",
+            "operator": "eq",
+            "value": "Aktiv",
+            "name": ""
+          },
+          {
+            "type": "sbsys-db-fieldrule",
+            "field": "SagsPart.PartType.Navn",
+            "operator": "eq",
+            "value": "Person",
+            "name": ""
+          },
+          {
+            "type": "sbsys-db-fieldrule",
+            "field": "?Age?",
+            "operator": "gt",
+            "value": 180,
+            "name": "Sager der muligvis kan afsluttes"
+          }
+        ]
+      },
+      {
+        "type": "and",
+        "components": [
+          {
+            "type": "sbsys-db-fieldrule",
+            "field": "SagsStatus.SagsTilstand.Navn",
+            "operator": "eq",
+            "value": "Aktiv",
+            "name": ""
+          },
+          {
+            "type": "sbsys-db-fieldrule",
+            "field": "SagsPart.PartType.Navn",
+            "operator": "eq",
+            "value": "Firma",
+            "name": ""
+          },
+          {
+            "type": "sbsys-db-fieldrule",
+            "field": "?Age?",
+            "operator": "gt",
+            "value": 365,
+            "name": "Sager der muligvis kan afsluttes"
+          }
+        ]
+      }
+    ]
+  }
+}

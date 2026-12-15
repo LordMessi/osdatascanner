@@ -1,0 +1,17 @@
+{
+  "id": "sbsys-default-security-group-fragment",
+  "adopt_pk": 9990200,
+  "name": "(SBSYS) Default security group fragment",
+  "description": "(SBSYS) Default security group fragment",
+  "categories": [],
+  "rule": {
+    "type": "sbsys-db-fieldrule",
+    "field": "SecuritySetID as SecuritySetSikkerhedsgrupper on SecuritySetID.Sikkerhedsgruppe.Navn",
+    "operator": "iin",
+    "value": [
+      "åben for alle",
+      "alle brugere"
+    ],
+    "name": ""
+  }
+}

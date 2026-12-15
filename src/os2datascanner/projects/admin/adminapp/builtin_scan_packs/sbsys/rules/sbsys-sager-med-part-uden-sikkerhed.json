@@ -1,0 +1,29 @@
+{
+  "id": "sbsys-sager-med-part-uden-sikkerhed",
+  "adopt_pk": 9990107,
+  "name": "(SBSYS) Sager med Part uden sikkerhed",
+  "description": "SBSYS-sager med en menneskelig sagspart, men som mangler beskyttelse.",
+  "categories": [
+    "danish",
+    "sbsys"
+  ],
+  "rule": {
+    "type": "and",
+    "components": [
+      {
+        "type": "sbsys-db-fieldrule",
+        "field": "ErBeskyttet",
+        "operator": "eq",
+        "value": false,
+        "name": ""
+      },
+      {
+        "type": "sbsys-db-fieldrule",
+        "field": "SagsPart.PartType.Navn",
+        "operator": "eq",
+        "value": "Person",
+        "name": "Sager med Part uden sikkerhed"
+      }
+    ]
+  }
+}

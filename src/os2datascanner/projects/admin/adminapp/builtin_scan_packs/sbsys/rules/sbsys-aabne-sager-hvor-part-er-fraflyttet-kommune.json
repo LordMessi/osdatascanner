@@ -1,0 +1,36 @@
+{
+  "id": "sbsys-aabne-sager-hvor-part-er-fraflyttet-kommune",
+  "adopt_pk": 9990106,
+  "name": "(SBSYS) Åbne sager hvor part er fraflyttet kommune",
+  "description": "SBSYS-sager med sagspart og aktiv tilstand, men hvor sagsparten er flyttet fra kommunen.",
+  "categories": [
+    "danish",
+    "sbsys"
+  ],
+  "rule": {
+    "type": "and",
+    "components": [
+      {
+        "type": "sbsys-db-fieldrule",
+        "field": "SagsStatus.SagsTilstand.Navn",
+        "operator": "eq",
+        "value": "Aktiv",
+        "name": ""
+      },
+      {
+        "type": "sbsys-db-fieldrule",
+        "field": "SagsPart.PartType.Navn",
+        "operator": "eq",
+        "value": "Person",
+        "name": ""
+      },
+      {
+        "type": "sbsys-db-fieldrule",
+        "field": "SagsPart.Part as Person.KommuneID",
+        "operator": "neq",
+        "value": "&KommuneID",
+        "name": "Åbne sager hvor part er fraflyttet kommune"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "dk-cpr",
+  "adopt_pk": 8880100,
+  "name": "CPR regel",
+  "description": "Denne regel finder alle gyldige CPR-numre.",
+  "categories": [
+    "number_id",
+    "danish"
+  ],
+  "rule": {
+    "type": "cpr",
+    "modulus_11": true,
+    "ignore_irrelevant": true,
+    "examine_context": true,
+    "exceptions": "",
+    "surrounding_exceptions": ""
+  }
+}

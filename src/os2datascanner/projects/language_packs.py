@@ -1,0 +1,290 @@
+# Part of the OSdatascanner system, copyright © 2014-2026 Magenta ApS.
+# This Source Code Form is subject to the terms of the Mozilla Public License,
+# v. 2.0. If a copy of the MPL was not distributed with this file, you can
+# obtain one at http://mozilla.org/MPL/2.0/.
+
+"""Language packs (T26): more languages, installed from a file instead of a new image.
+
+A pack is a zip file with a manifest, its signature and translation catalogs (.po files) for
+one language. It is data, never code: nothing in a pack is run, and only .po files named in
+the signed manifest are taken. Before anything is installed:
+
+- the manifest's Ed25519 signature must match one of the operator's public keys
+  (LANGUAGE_PACK_PUBLIC_KEYS); a key inside a pack is never trusted;
+- every file must be in the manifest with the right SHA-256, and nothing else may be there;
+- the zip file is read within limits (no paths outside the pack, no links, sizes capped);
+- each catalog must compile with `msgfmt --check`, and every translation must keep its
+  original's placeholders and may not add `<`, `>` or `&`: some translations reach the page
+  unescaped ({% blocktrans %}, JavaScript), so a pack could otherwise inject HTML;
+- the language may not be one that comes with OSdatascanner, so a pack can't replace
+  translations that were reviewed with the code.
+
+Installed packs live in LANGUAGE_PACK_DIR (writable and kept between restarts; the admin and
+report modules must share it). The admin module installs and removes them, which is audited;
+both modules pick them up when they start (apply_to_settings), so they must be restarted."""
+
+import gettext
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+
+import structlog
+
+from . import pack_files
+from .pack_files import MANIFEST, SIGNATURE, PackError  # noqa: F401 (used by the command)
+
+logger = structlog.get_logger("language_packs")
+
+FORMAT = 1
+INSTALLED = "installed.json"
+# Which catalogs each module reads, and the catalogs a pack may hold
+MODULE_CATALOGS = {
+    "admin": ("admin", "core", "grants", "shared"),
+    "report": ("report", "core", "grants", "shared"),
+}
+CATALOGS = ("admin", "report", "core", "grants", "shared")
+DOMAINS = ("django", "djangojs")
+
+MAX_PACK_BYTES = 25 * 1024 * 1024
+MAX_FILE_BYTES = 5 * 1024 * 1024
+MAX_FILES = 2 + len(CATALOGS) * len(DOMAINS)
+LANGUAGE_CODE = re.compile(r"^[a-z]{2,3}(-[a-z0-9]{2,8})?$")
+NAMED_PLACEHOLDER = re.compile(r"%\([^)]+\)[sdifr]|\{[A-Za-z_][A-Za-z0-9_]*\}")
+POSITIONAL_PLACEHOLDER = re.compile(r"%[sdifr]")
+
+
+@dataclass
+class Pack:
+    language: str
+    name: str
+    version: str
+    made_for: str
+    sha256: str
+    files: dict
+
+
+def _read_zip(path) -> dict[str, bytes]:
+    return pack_files.read_zip(path, max_files=MAX_FILES, max_file=MAX_FILE_BYTES,
+                               max_pack=MAX_PACK_BYTES)
+
+
+def _verify_signature(manifest: bytes, signature: bytes, configured_keys):
+    pack_files.verify_signature(manifest, signature, configured_keys, kind="language pack",
+                                setting="LANGUAGE_PACK_PUBLIC_KEYS")
+
+
+_text = pack_files.text
+
+
+def _read_manifest(data: bytes, builtin: set[str]) -> dict:
+    try:
+        manifest = json.loads(data.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as e:
+        raise PackError("the manifest is not valid JSON") from e
+    if not isinstance(manifest, dict) or manifest.get("format") != FORMAT:
+        raise PackError("unknown pack format")
+    language = manifest.get("language")
+    if not isinstance(language, str) or not LANGUAGE_CODE.match(language):
+        raise PackError("manifest: the language code is not valid")
+    if language in builtin or language.split("-")[0] in builtin:
+        raise PackError(f"{language} comes with OSdatascanner and can't be replaced by a pack")
+    files = manifest.get("files")
+    if not isinstance(files, dict) or not files:
+        raise PackError("manifest: no files")
+    for name, digest in files.items():
+        catalog, _, domain = name.partition("/")
+        if catalog not in CATALOGS or domain not in {f"{d}.po" for d in DOMAINS}:
+            raise PackError(f"manifest: file not allowed: {name!r}")
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise PackError(f"manifest: bad SHA-256 for {name!r}")
+    for field, limit in (("name", 50), ("version", 40), ("made_for", 40)):
+        manifest[field] = _text(manifest.get(field), field, limit)
+    return manifest
+
+
+def _compile(po: bytes, workdir: Path, name: str) -> bytes:
+    """Compiles one catalog with msgfmt, which also checks it. Returns the .mo file."""
+    source, target = workdir / "in.po", workdir / "out.mo"
+    source.write_bytes(po)
+    try:
+        result = subprocess.run(
+                ["msgfmt", "--check", "-o", str(target), str(source)],
+                capture_output=True, timeout=60, check=False)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise PackError(f"{name}: could not be checked with msgfmt") from e
+    if result.returncode != 0:
+        first = result.stderr.decode("utf-8", "replace").strip().splitlines()[:1]
+        raise PackError(f"{name}: not a valid catalog ({first[0] if first else 'msgfmt'})")
+    return target.read_bytes()
+
+
+def _named(text) -> set[str]:
+    return set(NAMED_PLACEHOLDER.findall(text))
+
+
+def _positional(text) -> int:
+    return len(POSITIONAL_PLACEHOLDER.findall(text.replace("%%", "")))
+
+
+def _check_translations(mo: bytes, name: str):
+    """Refuses translations that would break a page or put HTML into it."""
+    try:
+        catalog = gettext.GNUTranslations(io.BytesIO(mo))._catalog
+    except (OSError, UnicodeDecodeError) as e:
+        raise PackError(f"{name}: can't be read") from e
+    for key, translated in catalog.items():
+        original = key if isinstance(key, str) else key[0]
+        if not original:
+            continue  # the header
+        short = original[:60]
+        for char in "<>&":
+            if translated.count(char) > original.count(char):
+                raise PackError(f"{name}: a translation adds {char!r}: {short!r}")
+        if isinstance(key, tuple):
+            # Plural forms: Python's catalog doesn't keep the plural original, so msgfmt
+            # --check (which checks python-format entries) is what checks these
+            continue
+        if _named(translated) - _named(original):
+            raise PackError(f"{name}: a translation uses a placeholder its original doesn't "
+                            f"have: {short!r}")
+        if _positional(translated) != _positional(original):
+            raise PackError(f"{name}: a translation has a different number of %s "
+                            f"placeholders: {short!r}")
+
+
+def check_pack(path, configured_keys, builtin: set[str]) -> tuple[Pack, dict[str, bytes]]:
+    """Checks a pack file. Returns the pack and its compiled catalogs ({"core/django.mo":
+    bytes}), or raises PackError."""
+    files = _read_zip(path)
+    if MANIFEST not in files or SIGNATURE not in files:
+        raise PackError("the pack has no manifest or no signature")
+    _verify_signature(files[MANIFEST], files[SIGNATURE], configured_keys)
+    manifest = _read_manifest(files[MANIFEST], builtin)
+    pack_files.check_listed_files(files, manifest["files"])
+    compiled = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in sorted(manifest["files"]):
+            mo = _compile(files[name], Path(tmp), name)
+            _check_translations(mo, name)
+            compiled[name[:-3] + ".mo"] = mo
+    digest = pack_files.file_sha256(path)
+    pack = Pack(manifest["language"], manifest["name"], manifest["version"],
+                manifest["made_for"], digest, manifest["files"])
+    return pack, compiled
+
+
+# --- installing ----------------------------------------------------------------------------
+
+def _installed_path(directory) -> Path:
+    return Path(directory) / INSTALLED
+
+
+def installed(directory) -> list[dict]:
+    """The installed packs: [{"language", "name", "version", "made_for", "sha256"}]."""
+    if not directory:
+        return []
+    try:
+        data = json.loads(_installed_path(directory).read_text(encoding="utf-8"))
+        return [p for p in data if isinstance(p, dict) and LANGUAGE_CODE.match(
+                p.get("language", ""))]
+    except FileNotFoundError:
+        return []
+    except (OSError, ValueError):
+        logger.warning("could not read the installed language packs", directory=directory,
+                       exc_info=True)
+        return []
+
+
+def _write_installed(directory, packs: list[dict]):
+    target = _installed_path(directory)
+    tmp = target.with_suffix(".tmp")
+    tmp.write_text(json.dumps(packs, indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, target)
+
+
+def _catalog_dir(directory, catalog, language) -> Path:
+    # A LOCALE_PATHS entry is <directory>/catalogs/<catalog>; Django looks in
+    # <entry>/<language>/LC_MESSAGES/
+    return Path(directory) / "catalogs" / catalog / language.replace("-", "_")
+
+
+def install(pack: Pack, compiled: dict[str, bytes], directory, replace=False) -> bool:
+    """Installs a checked pack. Returns whether it replaced an installed one."""
+    if not directory:
+        raise PackError("LANGUAGE_PACK_DIR is not set")
+    packs = installed(directory)
+    existing = [p for p in packs if p["language"] == pack.language]
+    if existing and not replace:
+        raise PackError(f"a pack for {pack.language} is installed; replace it explicitly")
+    remove_files(directory, pack.language)
+    for name, mo in compiled.items():
+        catalog, _, filename = name.partition("/")
+        target = _catalog_dir(directory, catalog, pack.language) / "LC_MESSAGES"
+        target.mkdir(parents=True, exist_ok=True)
+        tmp = target / (filename + ".tmp")
+        tmp.write_bytes(mo)
+        os.replace(tmp, target / filename)
+    packs = [p for p in packs if p["language"] != pack.language] + [{
+        "language": pack.language, "name": pack.name, "version": pack.version,
+        "made_for": pack.made_for, "sha256": pack.sha256,
+        "installed_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}]
+    _write_installed(directory, packs)
+    return bool(existing)
+
+
+def remove_files(directory, language):
+    for catalog in CATALOGS:
+        shutil.rmtree(_catalog_dir(directory, catalog, language), ignore_errors=True)
+
+
+def remove(directory, language) -> dict | None:
+    """Removes an installed pack. Returns what was removed, or None."""
+    packs = installed(directory)
+    removed = next((p for p in packs if p["language"] == language), None)
+    if removed:
+        remove_files(directory, language)
+        _write_installed(directory, [p for p in packs if p["language"] != language])
+    return removed
+
+
+def builtin_languages(settings, directory) -> set[str]:
+    """The languages that come with OSdatascanner: English (the texts are written in it), the
+    configured ones and every language with a catalog in the image. Installed packs don't
+    count, so a pack can be replaced by a newer one."""
+    from_packs = {p["language"] for p in installed(directory)}
+    found = {"en"} | ({code for code, _name in settings.LANGUAGES} - from_packs)
+    pack_root = str(Path(directory) / "catalogs") if directory else None
+    for locale_path in settings.LOCALE_PATHS:
+        if pack_root and str(locale_path).startswith(pack_root):
+            continue
+        if os.path.isdir(locale_path):
+            found |= {d.replace("_", "-").lower() for d in os.listdir(locale_path)
+                      if os.path.isdir(os.path.join(locale_path, d))}
+    return found - from_packs
+
+
+# --- settings --------------------------------------------------------------------------------
+
+def apply_to_settings(settings: dict, module: str):
+    """Adds the installed packs' languages and catalogs to a module's settings. Called from
+    settings.py, so packs installed later need a restart. Never stops the module from
+    starting: a problem is logged and the packs are left out."""
+    directory = settings.get("LANGUAGE_PACK_DIR")
+    if not directory:
+        return
+    try:
+        packs = installed(directory)
+        builtin = {code for code, _name in settings.get("LANGUAGES", [])}
+        settings["LANGUAGES"] = list(settings.get("LANGUAGES", [])) + [
+            (p["language"], p["name"]) for p in packs if p["language"] not in builtin]
+        settings["LOCALE_PATHS"] = list(settings.get("LOCALE_PATHS", [])) + [
+            str(Path(directory) / "catalogs" / c) for c in MODULE_CATALOGS[module]]
+    except Exception:  # noqa: BLE001 - see the docstring
+        logger.exception("could not add the installed language packs")

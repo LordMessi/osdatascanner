@@ -1,0 +1,41 @@
+{
+  "id": "sbsys-dokumenter-med-cpr-uden-sikkerhed",
+  "adopt_pk": 9990108,
+  "name": "(SBSYS) Dokumenter med CPR uden sikkerhed",
+  "description": "Aktive SBSYS-sager med vedhæftede dokumenter med CPR-nummer i, som mangler beskyttelse.",
+  "categories": [
+    "danish",
+    "sbsys"
+  ],
+  "rule": {
+    "type": "and",
+    "components": [
+      {
+        "type": "sbsys-db-fieldrule",
+        "field": "SagsStatus.SagsTilstand.Navn",
+        "operator": "eq",
+        "value": "Aktiv",
+        "name": ""
+      },
+      {
+        "type": "or",
+        "components": [
+          {
+            "type": "sbsys-db-fieldrule",
+            "field": "ErBeskyttet",
+            "operator": "eq",
+            "value": false,
+            "name": ""
+          },
+          {
+            "!ref": 9990200
+          }
+        ]
+      },
+      {
+        "type": "cpr",
+        "name": "Dokumenter med CPR uden sikkerhed"
+      }
+    ]
+  }
+}

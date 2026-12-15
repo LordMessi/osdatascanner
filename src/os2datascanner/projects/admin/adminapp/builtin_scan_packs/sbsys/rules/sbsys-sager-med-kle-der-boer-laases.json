@@ -1,0 +1,41 @@
+{
+  "id": "sbsys-sager-med-kle-der-boer-laases",
+  "adopt_pk": 9990110,
+  "name": "(SBSYS) Sager med KLE der bør låses",
+  "description": "Der er fundet sager, der bør være låst, da de indeholder bestemte KLE-numre.",
+  "categories": [
+    "danish",
+    "sbsys"
+  ],
+  "rule": {
+    "type": "and",
+    "components": [
+      {
+        "type": "or",
+        "components": [
+          {
+            "type": "sbsys-db-fieldrule",
+            "field": "ErBeskyttet",
+            "operator": "eq",
+            "value": false,
+            "name": ""
+          },
+          {
+            "!ref": "9990200"
+          }
+        ]
+      },
+      {
+        "type": "sbsys-db-fieldrule",
+        "field": "SagsNummer.EmnePlanNummer.Nummer",
+        "operator": "in",
+        "value": [
+          "27.25.12",
+          "27.29.25",
+          "34.25.00"
+        ],
+        "name": "Sager med KLE der bør låses"
+      }
+    ]
+  }
+}
