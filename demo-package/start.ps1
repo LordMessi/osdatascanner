@@ -13,7 +13,7 @@ if ($context -notin "desktop-linux", "default") {
 docker info *> $null
 if ($LASTEXITCODE -ne 0) { throw "Docker Desktop is not running. Start it and try again." }
 
-foreach ($image in "osdatascanner-demo/admin:2026-12-16d", "osdatascanner-demo/report:2026-12-16d") {
+foreach ($image in "osdatascanner-demo/admin:2026-12-16e", "osdatascanner-demo/report:2026-12-16e") {
     docker image inspect $image *> $null
     if ($LASTEXITCODE -ne 0) {
         Write-Host "Loading the OSdatascanner images (about 1 GB, takes a few minutes)..."
