@@ -1,3 +1,5 @@
+# Demo only: the handle button lets the user choose a resolution status
+HANDLE_DROPDOWN = true
 # Demo only: language packs are kept in a shared volume; the admin module installs them, the
 # report module reads them. The key is the demo's language pack signing key, not a real one.
 LANGUAGE_PACK_DIR = "/language-packs"
