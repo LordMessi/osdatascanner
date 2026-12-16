@@ -2120,7 +2120,7 @@ $relative_table_width--admin: calc(100vw - #{$sidemenu_and_content});
 
     &--status {
       --base_width: 6.625rem; // Revert button
-      --chip_width: 13rem; // Max-width of the status chip
+      --chip_width: 9rem; // Max-width of the status chip: the longest status, cut with … beyond
 
       &.handle-dropdown {
         --base_width: 8.25rem; // Change-status dropdown button
@@ -2149,6 +2149,25 @@ $relative_table_width--admin: calc(100vw - #{$sidemenu_and_content});
       .td__flex-container,
       .button-group {
         flex-wrap: nowrap;
+      }
+
+      // The status in a slot of its own and the buttons against the right edge, so the
+      // buttons start at the same place on every row whatever the status says (T53)
+      .td__flex-container {
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .status {
+        flex: none;
+        max-width: var(--chip_width);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .button-group {
+        margin-left: auto;
       }
     }
   }

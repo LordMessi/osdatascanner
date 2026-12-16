@@ -4,6 +4,10 @@
 
 ### New in this release
 
+- Result lists use more of a wide screen in the clear look, and the handled lists line up their buttons on every row.
+- The scanning and language pack pages lay out their forms like the other admin forms.
+- The "Reveal debug buttons" link is removed from the result lists.
+
 - Withheld results can be filtered by user, and the results shown for one user released in one step.
 - Result rows show the probability, and the open, copy and delete buttons are icons next to "Handle", so rows stay compact.
 - The results lists show the whole path, wrapped between folders over up to two lines; "Show more" only appears for longer paths.

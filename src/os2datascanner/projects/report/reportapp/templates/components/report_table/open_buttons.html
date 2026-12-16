@@ -181,10 +181,4 @@ read out by screen readers. Clicks on them are recorded as before ("Opened for .
               hx-confirm="{% blocktrans %}You are about to delete the selected file. OSdatascanner cannot reverse this action. Are you sure?{% endblocktrans %}"><i class="material-symbols" aria-hidden="true">delete</i></button>
     </span>
   {% endif %}
-  {% if settings.DEBUG %}
-    <a href="{% url 'admin:os2datascanner_report_documentreport_change' document_report.pk %}"
-       class="__button button--debug btn-{{ document_report.pk|unlocalize }}">
-      Open in Django administration
-    </a>
-  {% endif %}
 </div>

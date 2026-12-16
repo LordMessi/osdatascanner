@@ -11,7 +11,7 @@
     {% include "components/common/main.html" with active_tab="packages" %}
 
     <div class="content">
-      <div class="content-header">
+      <div class="content-header content-header--back">
         <h1 class="page-title">{% trans "import"|capfirst %}: {{ kind.label }}</h1>
         <a class="button button--text-button" href="{% url "packages" %}">
           <span>{% trans "back to packages"|capfirst %}</span>
@@ -34,7 +34,7 @@
           {% elif error_text %}
             <p class="alert alert--warning" role="alert">{{ error_text }}</p>
           {% endif %}
-          <form method="post" enctype="multipart/form-data">
+          <form class="form" method="post" enctype="multipart/form-data">
             {% csrf_token %}
             <div class="form__group">
               <label class="required-form" for="pack-file">{% trans "pack file"|capfirst %}</label>

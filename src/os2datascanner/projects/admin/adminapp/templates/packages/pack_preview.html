@@ -11,7 +11,7 @@
     {% include "components/common/main.html" with active_tab="packages" %}
 
     <div class="content">
-      <div class="content-header">
+      <div class="content-header content-header--back">
         <h1 class="page-title">
           {% if kind.key == "scan" %}{% trans "try a text"|capfirst %}{% else %}{% trans "look up a text"|capfirst %}{% endif %}: {{ kind.label }}
         </h1>
@@ -41,7 +41,7 @@
           </p>
         </div>
         <div class="section__body">
-          <form method="post">
+          <form class="form" method="post">
             {% csrf_token %}
             {% if pending %}<input type="hidden" name="pending" value="{{ pending.pk }}">{% endif %}
             <div class="form__group">

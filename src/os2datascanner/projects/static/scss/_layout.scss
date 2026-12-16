@@ -240,3 +240,8 @@ body {
     }
   }
 }
+
+// A page whose header ends with a "Back to ..." button: room between that button and the page
+.content-header--back {
+  margin-bottom: 1.5rem;
+}

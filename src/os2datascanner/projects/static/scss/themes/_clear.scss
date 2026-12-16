@@ -621,6 +621,12 @@
     .content {
       max-width: 80rem;
       padding: 1.75rem 2rem 3rem;
+
+      // Pages with a table (the result lists, scanner jobs) use the width of a wide screen;
+      // still a limit, so lines on very wide screens don't get too long to read
+      &:has(.datatablex) {
+        max-width: 120rem;
+      }
     }
   }
 }

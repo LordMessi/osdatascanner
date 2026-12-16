@@ -11,7 +11,7 @@
     {% include "components/common/main.html" with active_tab="packages" %}
 
     <div class="content">
-      <div class="content-header">
+      <div class="content-header content-header--back">
         <h1 class="page-title">{% trans "test of a pack file"|capfirst %}: {{ pending.file_name|default:pending.sha256|truncatechars:60 }}</h1>
         <a class="button button--text-button" href="{% url "packages" %}">
           <span>{% trans "back to packages"|capfirst %}</span>
@@ -227,7 +227,7 @@
             {% if import_error %}
               <p class="alert alert--warning" role="alert">{% trans "The pack was not imported:" %} {{ import_error }}</p>
             {% endif %}
-            <form method="post">
+            <form class="form" method="post">
               {% csrf_token %}
               <div class="form__group">
                 <label class="required-form" for="pack-name">{% trans "name"|capfirst %}</label>
