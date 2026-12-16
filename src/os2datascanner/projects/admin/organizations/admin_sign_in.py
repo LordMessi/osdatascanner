@@ -45,7 +45,8 @@ def sign_in_user(provider, subject: str, *, username: str, first_name="", last_n
 
     Everything is audited, in one transaction: if the audit fails, nothing changes."""
     mappings = list(AdminGroupMapping.objects
-                    .filter(provider=provider, enabled=True,
+                    .filter(organization_id=provider.organization_id,
+                            directory=provider.kind, enabled=True,
                             group_id__in=[str(g) for g in matched_group_ids])
                     .prefetch_related("permission_groups"))
     if not mappings:

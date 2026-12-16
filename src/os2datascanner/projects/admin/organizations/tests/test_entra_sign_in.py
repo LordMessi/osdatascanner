@@ -292,15 +292,31 @@ class TestSetupPage:
 class TestMemberGroups:
 
     def mappings(self, nested, direct):
-        return ([mock.Mock(group_id=f"{i:08d}-0000-0000-0000-000000000000", include_nested=True)
+        return ([mock.Mock(group_id=f"{i:08d}-0000-0000-0000-000000000000", include_nested=True,
+                           gives_members=True, gives_owners=False)
                  for i in range(nested)]
                 + [mock.Mock(group_id=f"{i:08d}-1111-1111-1111-111111111111",
-                             include_nested=False) for i in range(direct)])
+                             include_nested=False, gives_members=True, gives_owners=False)
+                   for i in range(direct)])
+
+    @staticmethod
+    def security_groups(gc, **types):
+        """Every group looked up is a private security group, unless `types` maps its ID to
+        Graph's groupTypes/visibility for it."""
+        def get(path):
+            group_id = path.split("/")[1].split("?")[0]
+            body = {"id": group_id, "displayName": group_id, "securityEnabled": True}
+            body.update(types.get(group_id, {}))
+            response = mock.Mock()
+            response.json.return_value = body
+            return response
+        gc.get.side_effect = get
 
     def test_nested_in_batches_of_20_and_direct_from_member_of(self):
         provider = mock.Mock()
         mappings = self.mappings(nested=25, direct=2)
         gc = mock.Mock()
+        self.security_groups(gc)
         gc.post.return_value.json.side_effect = [
             {"value": [mappings[0].group_id]}, {"value": [mappings[24].group_id.upper()]}]
         gc.paginated_get.return_value = [{"id": mappings[25].group_id},
@@ -316,13 +332,47 @@ class TestMemberGroups:
 
     def test_no_direct_lookup_when_all_are_nested(self):
         gc = mock.Mock()
+        self.security_groups(gc)
         gc.post.return_value.json.return_value = {"value": []}
         with mock.patch.object(entra_sign_in, "GraphCaller", return_value=gc):
             entra_sign_in.member_groups(mock.Mock(), OID, self.mappings(nested=1, direct=0))
         gc.paginated_get.assert_not_called()
 
+    def test_microsoft_365_owners_count_when_the_mapping_says_so(self):
+        owners_only, members_only = self.mappings(nested=0, direct=2)
+        owners_only.gives_members, owners_only.gives_owners = False, True
+        gc = mock.Mock()
+        m365 = {"groupTypes": ["Unified"], "securityEnabled": False, "visibility": "Private"}
+        self.security_groups(gc, **{owners_only.group_id: m365, members_only.group_id: m365})
+        gc.paginated_get.side_effect = lambda path: (
+                [{"id": OID}] if path.startswith(f"groups/{owners_only.group_id}/owners")
+                else [])
+        with mock.patch.object(entra_sign_in, "GraphCaller", return_value=gc):
+            found = entra_sign_in.member_groups(mock.Mock(), OID, [owners_only, members_only])
+        assert found == {owners_only.group_id}
+
+    def test_public_groups_and_deleted_groups_give_nothing(self):
+        public, gone, fine = self.mappings(nested=0, direct=3)
+        gc = mock.Mock()
+        self.security_groups(gc, **{public.group_id: {
+                "groupTypes": ["Unified"], "securityEnabled": False, "visibility": "Public"}})
+        lookup = gc.get.side_effect
+
+        def get(path):
+            if gone.group_id in path:
+                error = requests.HTTPError()
+                error.response = mock.Mock(status_code=404)
+                raise error
+            return lookup(path)
+        gc.get.side_effect = get
+        gc.paginated_get.return_value = [{"id": g.group_id} for g in (public, gone, fine)]
+        with mock.patch.object(entra_sign_in, "GraphCaller", return_value=gc):
+            found = entra_sign_in.member_groups(mock.Mock(), OID, [public, gone, fine])
+        assert found == {fine.group_id}
+
     def test_graph_failure_is_a_sign_in_error(self):
         gc = mock.Mock()
+        self.security_groups(gc)
         gc.post.side_effect = requests.ConnectionError()
         with mock.patch.object(entra_sign_in, "GraphCaller", return_value=gc), \
              pytest.raises(SignInError):

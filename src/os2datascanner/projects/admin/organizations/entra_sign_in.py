@@ -218,30 +218,89 @@ def _signing_key(tenant_id, kid):
         return keys.get(kid)
 
 
+def _usable_groups(gc, mappings) -> dict:
+    """The mappings whose group can give roles, by group ID, with the group as Entra has it
+    now. A deleted group gives nothing, but the other mappings still work."""
+    from os2datascanner.projects.admin.import_services.msgraph_directory import (
+        GROUP_FIELDS, GroupInfo)
+    usable = {}
+    for mapping in mappings:
+        try:
+            response = gc.get(f"groups/{mapping.group_id}?$select={GROUP_FIELDS}")
+        except requests.HTTPError as e:
+            if e.response is not None and e.response.status_code == 404:
+                logger.warning("mapped group no longer exists; skipped at sign-in",
+                               group=mapping.group_id)
+                continue
+            raise
+        group = GroupInfo.from_json(response.json())
+        if group.is_public or not (group.is_security or group.is_m365):
+            logger.warning("mapped group can't give roles; skipped at sign-in",
+                           group=mapping.group_id, public=group.is_public)
+            continue
+        usable[mapping.group_id] = (mapping, group)
+    return usable
+
+
+def _owners_count(group) -> bool:
+    # Only a Microsoft 365 group that isn't dynamic has owners who can be given roles
+    return group.is_m365 and not group.is_dynamic
+
+
+def _by_membership(gc, oid, usable) -> set[str]:
+    """The groups that give the user their roles as a member."""
+    by_members = {g: (m, info) for g, (m, info) in usable.items()
+                  if not _owners_count(info) or m.gives_members}
+    nested = sorted(g for g, (m, info) in by_members.items()
+                    if m.include_nested and not info.is_m365)
+    direct = set(by_members) - set(nested)
+    found = set()
+    for i in range(0, len(nested), CHECK_BATCH):
+        response = gc.post(f"users/{oid}/checkMemberGroups",
+                           json={"groupIds": nested[i:i + CHECK_BATCH]})
+        found.update(str(g).lower() for g in response.json().get("value", []))
+    if direct:
+        for group in gc.paginated_get(
+                f"users/{oid}/memberOf/microsoft.graph.group?$select=id&$top=999"):
+            if str(group.get("id", "")).lower() in direct:
+                found.add(str(group["id"]).lower())
+    return found
+
+
+def _by_ownership(gc, oid, usable, found) -> set[str]:
+    """The Microsoft 365 groups that give the user their roles as an owner."""
+    owned = set()
+    for group_id, (mapping, info) in usable.items():
+        if group_id in found or not (_owners_count(info) and mapping.gives_owners):
+            continue
+        owners = gc.paginated_get(
+                f"groups/{group_id}/owners/microsoft.graph.user?$select=id&$top=999")
+        if any(str(o.get("id", "")).lower() == oid for o in owners):
+            owned.add(group_id)
+    return owned
+
+
 def member_groups(provider, oid: str, mappings) -> set[str]:
-    """Which of the mappings' groups the user is in, asked of Microsoft Graph with the
-    organisation's grant. Mappings with include_nested count membership through groups inside
-    the group (checkMemberGroups is transitive); the others only direct membership."""
+    """Which of the mappings' groups give the user their roles, asked of Microsoft Graph with
+    the organisation's grant.
+
+    Every mapped group is looked up first (T57): one that is gone, a public Microsoft 365
+    group (anyone can join) or one that is neither a security nor a Microsoft 365 group gives
+    nothing, even if it was fine when the mapping was saved. Security and dynamic groups give
+    their members: through groups inside the group too for mappings with include_nested
+    (checkMemberGroups is transitive), otherwise only direct members. A Microsoft 365 group
+    gives its members, its owners or both, as the mapping says."""
     grant = provider.graph_grant
     if grant is None:
         raise SignInError("no Microsoft Graph grant set up")
-    nested = sorted({m.group_id for m in mappings if m.include_nested})
-    direct = {m.group_id for m in mappings if not m.include_nested}
-    found = set()
+    oid = str(oid).lower()
     with requests.Session() as session:
         gc = GraphCaller(lambda: make_token(str(grant.app_id), str(grant.tenant_id),
                                             grant.client_secret), session)
         try:
-            for i in range(0, len(nested), CHECK_BATCH):
-                response = gc.post(f"users/{oid}/checkMemberGroups",
-                                   json={"groupIds": nested[i:i + CHECK_BATCH]})
-                found.update(str(g).lower() for g in response.json().get("value", []))
-            if direct:
-                for group in gc.paginated_get(
-                        f"users/{oid}/memberOf/microsoft.graph.group?$select=id&$top=999"):
-                    if str(group.get("id", "")).lower() in direct:
-                        found.add(str(group["id"]).lower())
-        except (requests.RequestException, ValueError) as e:
+            usable = _usable_groups(gc, mappings)
+            found = _by_membership(gc, oid, usable)
+            return found | _by_ownership(gc, oid, usable, found)
+        except (requests.RequestException, ValueError, KeyError) as e:
             # Fail closed: never fall back to earlier permissions
             raise SignInError("group membership can't be read from Microsoft Graph") from e
-    return found

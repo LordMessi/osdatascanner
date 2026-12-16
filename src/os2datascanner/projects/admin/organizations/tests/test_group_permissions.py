@@ -17,6 +17,7 @@ from requests import HTTPError, RequestException
 from ...audit.models import AuditEvent
 from ...core.models import ClientRole
 from ...core import roles
+from ...import_services.msgraph_directory import GroupInfo
 from .. import group_permissions as gp
 from ..models import (
     Account, AccountPermissionSource, AdminGroupMapping, AdminSignInKind, AdminSignInProvider)
@@ -39,8 +40,23 @@ def role(client, name, *codenames):
 
 
 class FakeDirectory:
-    def __init__(self, members=None, nested=None, fail=False):
+    """Groups are private security groups unless `groups` says otherwise (T57)."""
+    def __init__(self, members=None, nested=None, fail=False, groups=None, owners=None):
         self._members, self._nested, self.fail = members or {}, nested or {}, fail
+        self._groups, self._owners = groups or {}, owners or {}
+
+    def group(self, group_id):
+        if self.fail:
+            raise RequestException("nope")
+        if group_id in self._groups:
+            return self._groups[group_id]
+        return GroupInfo(id=group_id, name=group_id, is_m365=False, is_security=True,
+                         is_dynamic=False, is_public=False)
+
+    def owners(self, group_id):
+        if self.fail:
+            raise RequestException("nope")
+        return [{"id": i} for i in self._owners.get(group_id, [])]
 
     def members(self, group_id):
         if self.fail:
@@ -363,6 +379,99 @@ class TestActiveDirectoryGroupPermissions:
         run_ad_import(test_org, FakeKeycloak({KC_GROUP: []}))
         assert set(karen.permissions.values_list("codename", flat=True)) == {
             "view_sbsys_tab", "view_scannerjob_list"}
+
+
+def m365(group_id, *, public=False, dynamic=False):
+    return GroupInfo(id=group_id, name=group_id, is_m365=True, is_security=False,
+                     is_dynamic=dynamic, is_public=public)
+
+
+@pytest.mark.django_db
+class TestGroupKinds:
+    """Who in a group gets its roles, and which groups can't give any (T57)."""
+
+    def perms(self, account):
+        return set(account.permissions.values_list("codename", flat=True))
+
+    def withheld(self, org):
+        return role(org.client, "Withheld", "view_withheld_results")
+
+    @pytest.mark.parametrize("membership,karen,bo", [
+        ("members", True, False), ("owners", False, True), ("both", True, True)])
+    def test_microsoft_365_members_owners_or_both(self, test_org, provider, people,
+                                                  membership, karen, bo):
+        mapping = attach(provider, GROUP_A, self.withheld(test_org), nested=False)
+        mapping.group_kind, mapping.membership = "m365", membership
+        mapping.save()
+        run_import(test_org, FakeDirectory({GROUP_A: [OID_1]}, groups={GROUP_A: m365(GROUP_A)},
+                                           owners={GROUP_A: [OID_2]}))
+        k, b = people
+        assert ("view_withheld_results" in self.perms(k)) is karen
+        assert ("view_withheld_results" in self.perms(b)) is bo
+
+    def test_security_groups_never_give_owners(self, test_org, provider, people):
+        mapping = attach(provider, GROUP_A, self.withheld(test_org))
+        mapping.membership = "both"
+        mapping.save()
+        run_import(test_org, FakeDirectory({GROUP_A: [OID_1]}, owners={GROUP_A: [OID_2]}))
+        assert "view_withheld_results" not in self.perms(people[1])
+
+    def test_dynamic_microsoft_365_groups_give_members_only(self, test_org, provider, people):
+        mapping = attach(provider, GROUP_A, self.withheld(test_org), nested=False)
+        mapping.group_kind, mapping.membership = "dynamic", "both"
+        mapping.save()
+        run_import(test_org, FakeDirectory(
+                {GROUP_A: [OID_1]}, groups={GROUP_A: m365(GROUP_A, dynamic=True)},
+                owners={GROUP_A: [OID_2]}))
+        assert "view_withheld_results" in self.perms(people[0])
+        assert "view_withheld_results" not in self.perms(people[1])
+
+    def test_a_group_made_public_gives_nothing(self, test_org, provider, people):
+        mapping = attach(provider, GROUP_A, self.withheld(test_org), nested=False)
+        mapping.group_kind = "m365"
+        mapping.save()
+        run_import(test_org, FakeDirectory({GROUP_A: [OID_1]},
+                                           groups={GROUP_A: m365(GROUP_A, public=True)}))
+        assert "view_withheld_results" not in self.perms(people[0])
+
+    def test_distribution_lists_and_deleted_groups_give_nothing(self, test_org, provider,
+                                                                people):
+        withheld = self.withheld(test_org)
+        attach(provider, GROUP_A, withheld)
+        attach(provider, GROUP_B, withheld)
+        distribution = GroupInfo(id=GROUP_A, name="DL", is_m365=False, is_security=False,
+                                 is_dynamic=False, is_public=False)
+
+        class Gone(FakeDirectory):
+            def group(self, group_id):
+                return None if group_id == GROUP_B else super().group(group_id)
+
+        run_import(test_org, Gone({GROUP_A: [OID_1], GROUP_B: [OID_1]},
+                                  groups={GROUP_A: distribution}))
+        assert "view_withheld_results" not in self.perms(people[0])
+
+    def test_a_mapping_without_a_sign_in_provider_still_gives_report_permissions(
+            self, test_org, people):
+        mapping = AdminGroupMapping.objects.create(
+                organization=test_org, directory=AdminSignInKind.ENTRA, group_id=GROUP_A,
+                group_name="SG")
+        mapping.permission_groups.set([self.withheld(test_org)])
+        run_import(test_org, FakeDirectory({GROUP_A: [OID_1]}))
+        assert "view_withheld_results" in self.perms(people[0])
+
+
+@pytest.mark.django_db
+def test_migration_gives_existing_mappings_their_providers_organization(test_org, provider):
+    from django.apps import apps
+    migration = importlib.import_module(
+            "os2datascanner.projects.admin.organizations.migrations."
+            "0090_group_mapping_organization")
+    mapping = attach(provider, GROUP_A)
+    AdminGroupMapping.objects.filter(pk=mapping.pk).update(directory="")
+    migration.fill_in(apps, None)
+    mapping.refresh_from_db()
+    assert mapping.organization_id == test_org.pk
+    assert mapping.directory == AdminSignInKind.ENTRA
 
 
 @pytest.mark.django_db

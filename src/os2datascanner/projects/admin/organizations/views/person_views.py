@@ -27,7 +27,7 @@ from ...audit.views import VIEW_PERMISSION, visible_events
 from ...core import roles as role_rules
 from ...import_services.msgraph_roles import entra_managed
 from .. import group_permissions
-from ..models import Account, AdminGroupMapping, AdminIdentity, Alias, Position
+from ..models import Account, AdminIdentity, Alias, Position
 from .mixins import ClientAdminMixin
 
 # How many of the newest changes are shown
@@ -86,7 +86,7 @@ def admin_access(account) -> dict | None:
     if identity is None:
         return None
     user = identity.user
-    mappings = list(AdminGroupMapping.objects.filter(provider=identity.provider, enabled=True)
+    mappings = list(identity.provider.mappings().filter(enabled=True)
                     .prefetch_related("permission_groups"))
     roles = []
     for group in user.groups.prefetch_related("permissions__content_type").order_by("name"):

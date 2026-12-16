@@ -80,7 +80,8 @@ AUDITED_FIELDS = {
     # mapping gives is audited by audit_admin_group_mapping in signals.py.
     "AdminSignInProvider": ("organization_id", "kind", "enabled", "tenant_id", "client_id",
                             "graph_grant_id"),
-    "AdminGroupMapping": ("provider_id", "group_id", "group_name", "include_nested",
+    "AdminGroupMapping": ("organization_id", "directory", "provider_id", "group_id",
+                          "group_name", "group_kind", "membership", "include_nested",
                           "enabled"),
     "AdminIdentity": ("user_id", "provider_id", "subject"),
 }

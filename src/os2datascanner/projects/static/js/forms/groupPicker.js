@@ -25,6 +25,24 @@
     }
   }
 
+  // Linking roles to a group (T57): only a Microsoft 365 group (not a dynamic one) can give
+  // its owners the roles, and only a security group can hold other groups. The server
+  // decides again from the group itself when the form is saved.
+  function showRoleChoices(m365) {
+    document.querySelectorAll(".role-m365-only").forEach(function (part) {
+      part.hidden = !m365;
+    });
+    document.querySelectorAll(".role-security-only").forEach(function (part) {
+      part.hidden = m365;
+    });
+    if (!m365) {
+      var members = document.querySelector('input[name="membership"][value="members"]');
+      if (members) {
+        members.checked = true;
+      }
+    }
+  }
+
   function choose(picker, id, name) {
     document.getElementById(picker.dataset.idField).value = id;
     document.getElementById(picker.dataset.nameField).value = name;
@@ -44,6 +62,9 @@
       choose(pickerFor(result.dataset.picker), result.dataset.id, result.dataset.name);
       if (result.dataset.picker === "group") {
         showM365(result.dataset.m365 === "1");
+      }
+      if (result.dataset.picker === "role") {
+        showRoleChoices(result.dataset.m365 === "1" && result.dataset.dynamic !== "1");
       }
       return;
     }

@@ -64,6 +64,12 @@ class AdminSignInProvider(models.Model):
                                     name="one_admin_sign_in_per_kind"),
         ]
 
+    def mappings(self):
+        """The organisation's group mappings for this provider's directory, also those made
+        before the provider (T57)."""
+        return AdminGroupMapping.objects.filter(organization_id=self.organization_id,
+                                                directory=self.kind)
+
     def clean(self):
         super().clean()
         if self.kind == AdminSignInKind.ENTRA:
@@ -85,15 +91,47 @@ class AdminSignInProvider(models.Model):
         return f"{self.get_kind_display()} ({self.organization})"
 
 
+class GroupKind(models.TextChoices):
+    """What kind of group a mapping is for, as it was when the mapping was saved (T57). It is
+    checked again whenever the mapping is used."""
+    SECURITY = "security", _("security group")
+    DYNAMIC = "dynamic", _("dynamic group")
+    M365 = "m365", _("Microsoft 365 group")
+
+
+class Membership(models.TextChoices):
+    """Who in the group gets the roles (T57). Only a Microsoft 365 group has owners who can
+    choose; security and dynamic groups always give their members."""
+    MEMBERS = "members", _("members")
+    OWNERS = "owners", _("owners")
+    MEMBERS_AND_OWNERS = "both", _("members and owners")
+
+
 class AdminGroupMapping(models.Model):
-    """Members of a security group get these Django permission groups."""
+    """The people in a group get these roles (Django permission groups): admin permissions at
+    sign-in, report module permissions at the import.
+
+    A mapping belongs to an organisation and a directory (Entra ID or Active Directory). The
+    sign-in provider is optional (T57): roles can be linked to Entra groups before signing in
+    with Entra ID is set up; the report module permissions work at once, the admin ones once
+    sign-in is switched on."""
 
     uuid = models.UUIDField(primary_key=True, default=uuid4, editable=False)
-    provider = models.ForeignKey(AdminSignInProvider, on_delete=models.CASCADE,
+    organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.CASCADE,
+        related_name="group_mappings", verbose_name=_("organization"))
+    directory = models.CharField(max_length=16, choices=AdminSignInKind.choices,
+                                 default=AdminSignInKind.ENTRA, verbose_name=_("directory"))
+    provider = models.ForeignKey(AdminSignInProvider, on_delete=models.SET_NULL,
+                                 null=True, blank=True,
                                  related_name="group_mappings", verbose_name=_("provider"))
     # Entra ID: the group's object ID. Active Directory: the Keycloak group's ID.
     group_id = models.CharField(max_length=255, verbose_name=_("group ID"))
     group_name = models.CharField(max_length=255, verbose_name=_("group name"))
+    group_kind = models.CharField(max_length=16, choices=GroupKind.choices,
+                                  default=GroupKind.SECURITY, verbose_name=_("group type"))
+    membership = models.CharField(max_length=16, choices=Membership.choices,
+                                  default=Membership.MEMBERS, verbose_name=_("given to"))
     permission_groups = models.ManyToManyField(
         Group, related_name="+", verbose_name=_("permission groups"))
     # Decision D6: whether membership through a group inside this one counts
@@ -105,12 +143,28 @@ class AdminGroupMapping(models.Model):
         verbose_name = _("admin group mapping")
         verbose_name_plural = _("admin group mappings")
         constraints = [
-            models.UniqueConstraint(fields=["provider", "group_id"],
-                                    name="one_mapping_per_group"),
+            models.UniqueConstraint(fields=["organization", "directory", "group_id"],
+                                    name="one_mapping_per_group_and_directory"),
         ]
 
     def __str__(self):
         return self.group_name
+
+    def save(self, *args, **kwargs):
+        # Made for a sign-in provider (the sign-in page, and code from before T57): the
+        # organisation and directory are the provider's
+        if self.provider_id and not self.organization_id:
+            self.organization_id = self.provider.organization_id
+            self.directory = self.provider.kind
+        super().save(*args, **kwargs)
+
+    @property
+    def gives_members(self) -> bool:
+        return self.group_kind != GroupKind.M365 or self.membership != Membership.OWNERS
+
+    @property
+    def gives_owners(self) -> bool:
+        return self.group_kind == GroupKind.M365 and self.membership != Membership.MEMBERS
 
 
 def forbidden_permission_groups():

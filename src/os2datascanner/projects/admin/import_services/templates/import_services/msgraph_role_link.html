@@ -1,0 +1,68 @@
+{% extends 'organizations/base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}
+  {% trans "roles from a group"|capfirst %}
+{% endblock %}
+
+{% block content %}
+  <div class="content-header">
+    {% trans "roles from a group"|capfirst as here %}
+    {% include "import_services/fields/breadcrumb.html" with here=here %}
+    <h1 class="page-title">{{ here }}</h1>
+  </div>
+
+  {% include "components/form_fields/errors.html" %}
+
+  <form class="form" role="form" method="post">
+    {% csrf_token %}
+
+    <section class="data-form">
+      <fieldset class="form__fieldset">
+        <h3>{% trans "group"|capfirst %}</h3>
+        {% if link.pk %}
+          <p>
+            <strong>{{ link.group_name|default:link.group_id }}</strong>
+            <br><small class="description">{{ link.get_group_kind_display|capfirst }}</small>
+          </p>
+          <p class="description">{% trans "The group can't be changed. To give the roles through another group, link that group too." %}</p>
+          {{ form.group_id }}{{ form.group_name }}
+        {% else %}
+          {% trans "group" as picker_label %}
+          {% trans "Security groups, dynamic groups and private Microsoft 365 groups can give roles." as picker_help %}
+          {% include "import_services/msgraph_group_picker.html" with picker="role" id_field=form.group_id name_field=form.group_name label=picker_label help=picker_help required=True %}
+        {% endif %}
+      </fieldset>
+    </section>
+
+    <section class="data-form">
+      <fieldset class="form__fieldset">
+        <h3>{% trans "who gets the roles"|capfirst %}</h3>
+        <p class="description">
+          {% trans "Anyone who can change who is in the group decides who gets the roles. Use groups that few people can change." %}
+        </p>
+        <div class="role-m365-only" {% if link.group_kind != "m365" %}hidden{% endif %}>
+          {% include "components/form_fields/radio.html" with field=form.membership help=form.membership.help_text %}
+        </div>
+        <div class="role-security-only" {% if link.group_kind == "m365" %}hidden{% endif %}>
+          {% include "components/form_fields/checkbox.html" with field=form.include_nested %}
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="data-form">
+      <fieldset class="form__fieldset">
+        <h3>{% trans "roles"|capfirst %}</h3>
+        <p class="description">
+          {% trans "Only roles that give no more than you have yourself can be chosen." %}
+        </p>
+        {% include "import_services/msgraph_import_field_snippet.html" with field=form.permission_groups %}
+        {% include "components/form_fields/checkbox.html" with field=form.enabled %}
+      </fieldset>
+    </section>
+
+    {% include "components/form_fields/save.html" %}
+  </form>
+  <script src="{% static 'js/forms/groupPicker.js' %}"></script>
+{% endblock %}

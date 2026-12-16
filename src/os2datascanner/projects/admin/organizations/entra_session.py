@@ -103,7 +103,7 @@ class EntraSessionMiddleware:
             who = backend.person(provider, claims)
             if who["subject"] != data.get("subject", key):
                 raise SessionRevoked("the person behind the session changed")
-            mappings = list(provider.group_mappings.filter(enabled=True))
+            mappings = list(provider.mappings().filter(enabled=True))
             groups = backend.member_groups(provider, key, mappings)
             user = sign_in_user(
                 provider, who["subject"], username=who["username"],

@@ -51,7 +51,7 @@ def groups_in_use(organization) -> bool:
     """Whether the organisation gets permissions from security groups. Then permissions can't
     be given to a person directly: only through a role attached to a group."""
     return AdminGroupMapping.objects.filter(
-            provider__organization=organization, enabled=True).exists()
+            organization=organization, enabled=True).exists()
 
 
 def sources_by_account(accounts) -> dict:
@@ -114,8 +114,31 @@ def take_directly(account, permission) -> bool:
 
 
 def _mapping_members(directory, mapping):
-    return (directory.transitive_members(mapping.group_id) if mapping.include_nested
-            else directory.members(mapping.group_id))
+    """The users the mapping gives its roles to (T57). The group is looked up first: a group
+    that is gone, a public Microsoft 365 group (anyone can join) or one that is neither a
+    security nor a Microsoft 365 group gives nothing. Security and dynamic groups give their
+    members; a Microsoft 365 group its members, its owners or both, as the mapping says."""
+    group = directory.group(mapping.group_id)
+    if group is None:
+        logger.warning("mapped group no longer exists; it gives no permissions",
+                       group=mapping.group_id)
+        return []
+    if group.is_public:
+        logger.warning("mapped group is a public Microsoft 365 group; it gives no permissions",
+                       group=mapping.group_id)
+        return []
+    if not (group.is_security or group.is_m365):
+        logger.warning("mapped group is neither a security nor a Microsoft 365 group; it "
+                       "gives no permissions", group=mapping.group_id)
+        return []
+    owners_count = group.is_m365 and not group.is_dynamic
+    users = []
+    if not owners_count or mapping.gives_members:
+        users += (directory.transitive_members(mapping.group_id) if mapping.include_nested
+                  else directory.members(mapping.group_id))
+    if owners_count and mapping.gives_owners:
+        users += directory.owners(mapping.group_id)
+    return users
 
 
 def _wanted(organization, kind, member_ids) -> dict | None:
@@ -124,8 +147,7 @@ def _wanted(organization, kind, member_ids) -> dict | None:
     of the group's members. None if a group couldn't be read: then nothing is changed, rather
     than taking permissions away because of a failed lookup."""
     mappings = (AdminGroupMapping.objects
-                .filter(provider__organization=organization, provider__kind=kind,
-                        enabled=True)
+                .filter(organization=organization, directory=kind, enabled=True)
                 .prefetch_related("permission_groups"))
     report_pks = set(report_permissions().values_list("pk", flat=True))
     # Imported accounts carry their directory ID in imported_id: the Entra object ID, or the

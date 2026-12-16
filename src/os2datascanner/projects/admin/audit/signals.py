@@ -55,7 +55,9 @@ def _organization(instance):
             return instance.idp.realm.organization
         case "MSGraphGroupScope":
             return instance.configuration.organization
-        case "AdminGroupMapping" | "AdminIdentity":
+        case "AdminGroupMapping":
+            return instance.organization
+        case "AdminIdentity":
             return instance.provider.organization
         case _:
             # Accounts, units and import configurations
@@ -151,7 +153,7 @@ def audit_admin_group_mapping(sender, instance, action, pk_set, **kwargs):
     acting = current(default=UNATTRIBUTED)
     events = [PendingEvent(
             f"admin_group_mapping.permission_group_{what}", acting.actor,
-            organization=instance.provider.organization,
+            organization=instance.organization,
             target=organization_events.target_for(instance),
             changes={"permission_group": [None, g.name] if what == "granted"
                      else [g.name, None]},

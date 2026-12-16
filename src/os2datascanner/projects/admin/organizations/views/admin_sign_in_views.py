@@ -61,7 +61,7 @@ def can_change_provider(user, provider) -> bool:
     if provider._state.adding:
         return True
     return can_give(user, Group.objects.filter(
-        pk__in=provider.group_mappings.values("permission_groups")))
+        pk__in=provider.mappings().values("permission_groups")))
 
 
 class ManageAdminSignInMixin(LoginRequiredMixin, PermissionRequiredMixin):
@@ -71,7 +71,7 @@ class ManageAdminSignInMixin(LoginRequiredMixin, PermissionRequiredMixin):
 def _mappings_for(user):
     """Mappings in organisations the user administers."""
     return AdminGroupMapping.objects.filter(
-        provider__organization__in=Organization.objects.filter(
+        organization__in=Organization.objects.filter(
             UserWrapper(user).make_org_Q("uuid")))
 
 
@@ -154,8 +154,7 @@ class GroupMappingForm(forms.ModelForm):
             raise forms.ValidationError(_("This is not a valid object ID."))
         if not self.instance._state.adding:
             return group_id
-        if AdminGroupMapping.objects.filter(provider=self.provider,
-                                            group_id=group_id).exists():
+        if self.provider.mappings().filter(group_id=group_id).exists():
             raise forms.ValidationError(_("This group is already set up."))
         group = self._look_up(group_id)
         if group is None:
@@ -223,7 +222,7 @@ class ADGroupMappingForm(GroupMappingForm):
                                if g[3]}
             except (requests.RequestException, SignInError, ValueError):
                 self.groups = {}
-            taken = set(self.provider.group_mappings.values_list("group_id", flat=True))
+            taken = set(self.provider.mappings().values_list("group_id", flat=True))
             self.fields["group_id"].choices = [("", "---------")] + [
                 (g[0], g[2] or g[1]) for g in self.groups.values() if g[0] not in taken]
         else:
@@ -277,7 +276,7 @@ class AdminSignInView(ManageAdminSignInMixin, TemplateView):
         if saved:
             context.setdefault("mapping_form", MAPPING_FORMS[self.kind](
                 provider=self.provider, user=user))
-            mappings = list(self.provider.group_mappings.prefetch_related("permission_groups")
+            mappings = list(self.provider.mappings().prefetch_related("permission_groups")
                             .order_by("group_name"))
             for mapping in mappings:
                 mapping.can_change = can_give(user, mapping.permission_groups.all())
@@ -304,6 +303,8 @@ class AdminSignInView(ManageAdminSignInMixin, TemplateView):
             with transaction.atomic():
                 mapping = form.save(commit=False)
                 mapping.provider = self.provider
+                mapping.organization = self.organization
+                mapping.directory = self.kind
                 mapping.save()
                 form.save_m2m()
             messages.success(request, _("The group was added."))
@@ -351,18 +352,21 @@ class GroupMappingUpdateView(_OwnMappingMixin, UpdateView):
     template_name = "organizations/admin_group_mapping_edit.html"
 
     def get_form_class(self):
-        return MAPPING_FORMS[self.object.provider.kind]
+        return MAPPING_FORMS[self.object.directory]
 
     def get_form_kwargs(self):
-        return {**super().get_form_kwargs(), "provider": self.object.provider,
-                "user": self.request.user}
+        # Links made on the Entra groups page before sign-in was set up have no provider of
+        # their own: they are edited with the organisation's provider for their directory
+        provider = (self.object.provider
+                    or _provider(self.object.organization, self.object.directory))
+        return {**super().get_form_kwargs(), "provider": provider, "user": self.request.user}
 
     def form_valid(self, form):
         with transaction.atomic():
             return super().form_valid(form)
 
     def get_success_url(self):
-        return _setup_url(self.object.provider)
+        return _setup_url(self.object)
 
 
 class GroupMappingDeleteView(_OwnMappingMixin, DeleteView):
@@ -374,10 +378,10 @@ class GroupMappingDeleteView(_OwnMappingMixin, DeleteView):
             return super().form_valid(form)
 
     def get_success_url(self):
-        return _setup_url(self.object.provider)
+        return _setup_url(self.object)
 
 
-def _setup_url(provider):
-    name = ("admin-sign-in-ad" if provider.kind == AdminSignInKind.ACTIVE_DIRECTORY
+def _setup_url(mapping):
+    name = ("admin-sign-in-ad" if mapping.directory == AdminSignInKind.ACTIVE_DIRECTORY
             else "admin-sign-in")
-    return reverse(name, args=[provider.organization_id])
+    return reverse(name, args=[mapping.organization_id])

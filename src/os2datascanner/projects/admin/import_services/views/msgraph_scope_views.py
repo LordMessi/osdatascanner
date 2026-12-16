@@ -34,16 +34,19 @@ from ..models.msgraph_group_scope import GroupType, ScopeKind
 from ..msgraph_preview import directory_for, hand_made_roles, person_row, preview, unit_rows
 from ..msgraph_summary import describe_change, describe_finding
 from ..msgraph_roles import remove_hand_made
+from ...core.roles import can_give
+from ...organizations.models import AdminGroupMapping, AdminSignInKind, AdminSignInProvider
 from .msgraph_scope_forms import (
-        GroupChecker, GroupScopeForm, MSGraphScopeSettingsForm, RuleScopeForm)
+        GroupChecker, GroupScopeForm, MSGraphScopeSettingsForm, RoleLinkForm, RuleScopeForm)
 
 logger = structlog.get_logger("import_services")
 
 CHANGE = "import_services.change_msgraphconfiguration"
 VIEW = "import_services.view_msgraphconfiguration"
+MANAGE_SIGN_IN = "organizations.change_adminsigninprovider"
 SEARCH_MIN_LENGTH = 2
 SEARCH_LIMIT = 25
-PICKERS = ("group", "leader", "dpo", "universal_dpo")
+PICKERS = ("group", "leader", "dpo", "universal_dpo", "role")
 
 
 class _ConfigView(PermissionRequiredMixin, OrgRestrictedMixin, SingleObjectMixin, View):
@@ -69,10 +72,22 @@ class MSGraphScopeView(_ConfigView):
 
     def get(self, request, *args, **kwargs):
         scopes = self.object.scopes.all()
+        organization = self.object.organization
+        links = list(AdminGroupMapping.objects.filter(
+                organization=organization, directory=AdminSignInKind.ENTRA)
+                .prefetch_related("permission_groups").order_by("group_name"))
+        user = request.user
+        for link in links:
+            link.can_change = can_give(user, link.permission_groups.all())
         return render(request, self.template_name, self.context(
                 groups=[s for s in scopes if s.kind == ScopeKind.GROUP],
                 rules=[s for s in scopes if s.kind == ScopeKind.RULE],
-                selected=self.object.scope_mode == ScopeMode.SELECTED))
+                selected=self.object.scope_mode == ScopeMode.SELECTED,
+                role_links=links,
+                can_link_roles=user.has_perm(MANAGE_SIGN_IN),
+                entra_sign_in=AdminSignInProvider.objects.filter(
+                        organization=organization, kind=AdminSignInKind.ENTRA,
+                        enabled=True).exists()))
 
 
 class MSGraphScopeSettingsView(_ConfigView):
@@ -236,3 +251,73 @@ class MSGraphRemoveHandMadeView(_ConfigView):
             messages.success(request, _("%(count)d hand-made roles were removed.")
                              % {"count": count})
         return redirect("msgraph-preview", pk=self.object.pk)
+
+
+class _RoleLinkView(_ConfigView):
+    """Links roles to Entra groups (T57). Giving roles is managing permissions, so it needs
+    the permission to manage admin sign-in too, and the user can only give roles that give no
+    more than they have themselves ("only what you have", as on the roles page)."""
+    template_name = "import_services/msgraph_role_link.html"
+    permission_required = (CHANGE, MANAGE_SIGN_IN)
+
+    def link(self):
+        raise NotImplementedError
+
+    def _form(self, data=None, checker=None):
+        return RoleLinkForm(data, instance=self.link(), config=self.object,
+                            checker=checker or GroupChecker(self.object),
+                            user=self.request.user)
+
+    def get(self, request, *args, **kwargs):
+        return render(request, self.template_name, self.context(form=self._form(),
+                                                                link=self.link()))
+
+    def post(self, request, *args, **kwargs):
+        checker = GroupChecker(self.object)
+        try:
+            form = self._form(request.POST, checker)
+            valid = form.is_valid()
+        finally:
+            checker.close()
+        if not valid:
+            return render(request, self.template_name, self.context(form=form,
+                                                                    link=self.link()))
+        with transaction.atomic():
+            form.save()
+        messages.success(request, _("The roles were linked to the group."))
+        return redirect("msgraph-scope", pk=self.object.pk)
+
+
+def _own_link(view, pk):
+    link = get_object_or_404(AdminGroupMapping, pk=pk,
+                             organization=view.object.organization,
+                             directory=AdminSignInKind.ENTRA)
+    if not can_give(view.request.user, link.permission_groups.all()):
+        raise PermissionDenied
+    return link
+
+
+class MSGraphRoleLinkAddView(_RoleLinkView):
+    def link(self):
+        return AdminGroupMapping(organization=self.object.organization,
+                                 directory=AdminSignInKind.ENTRA)
+
+
+class MSGraphRoleLinkEditView(_RoleLinkView):
+    def link(self):
+        if not hasattr(self, "_link"):
+            self._link = _own_link(self, self.kwargs["link"])
+        return self._link
+
+
+class MSGraphRoleLinkDeleteView(_ConfigView):
+    permission_required = (CHANGE, MANAGE_SIGN_IN)
+
+    def post(self, request, *args, **kwargs):
+        link = _own_link(self, self.kwargs["link"])
+        with transaction.atomic():
+            link.delete()
+        messages.success(request, _("The group no longer gives the roles. People keep the "
+                                    "admin permissions until they sign in again, and the "
+                                    "report module permissions until the next import."))
+        return redirect("msgraph-scope", pk=self.object.pk)

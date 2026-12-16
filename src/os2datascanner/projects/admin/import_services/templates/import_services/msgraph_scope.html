@@ -172,5 +172,96 @@
       </div>
     </div>
   </section>
+  <section class="section" aria-labelledby="role-links">
+    <div class="section__header">
+      <div class="aside">
+        <h2 class="page-title" id="role-links">{% trans "roles from groups"|capfirst %}</h2>
+        {% if can_link_roles %}
+          <a class="button button--cta-button button--icon-text-button"
+             href="{% url 'msgraph-role-link-add' config.pk %}">
+            <svg class="icon button__plus-icon">
+              <use xlink:href="{% static 'svg/symbol-defs.svg' %}#icon-plus"></use>
+            </svg>
+            <span>{% trans "link roles to a group"|capfirst %}</span>
+          </a>
+        {% endif %}
+      </div>
+      <p class="description">
+        {% trans "The people in a group get its roles: report module permissions at the next import, admin module permissions when they sign in with Entra ID. Security and dynamic groups give their members; a Microsoft 365 group its members, its owners or both. Public Microsoft 365 groups can't give roles, as anyone can join them." %}
+      </p>
+      {% if not entra_sign_in %}
+        <p class="description">
+          {% trans "Signing in to the admin module with Entra ID isn't switched on, so for now only the roles' report module permissions are given." %}
+          <a href="{% url 'admin-sign-in' organization.pk %}">{% trans "admin sign-in"|capfirst %}</a>
+        </p>
+      {% endif %}
+    </div>
+    <div class="section__body">
+      <div class="datatablex__card-container">
+        <div class="datatablex__wrapper">
+          <table class="datatablex">
+            <thead>
+              <tr class="datatablex__row table-topbar">
+                <th class="column">{% trans "group"|capfirst %}</th>
+                <th class="column">{% trans "given to"|capfirst %}</th>
+                <th class="column">{% trans "roles"|capfirst %}</th>
+                <th class="column">{% trans "status"|capfirst %}</th>
+                <th class="column column--actions">{% trans "action"|capfirst %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for link in role_links %}
+                <tr class="datatablex__row">
+                  <td class="column">
+                    {{ link.group_name|default:link.group_id }}
+                    <br><small class="description">{{ link.get_group_kind_display|capfirst }}</small>
+                  </td>
+                  <td class="column">
+                    {% if link.group_kind == "m365" %}{{ link.get_membership_display|capfirst }}{% else %}{% trans "members"|capfirst %}{% endif %}
+                    {% if link.include_nested and link.group_kind != "m365" %}<br><small class="description">{% trans "also through nested groups" %}</small>{% endif %}
+                  </td>
+                  <td class="column">
+                    {% for role in link.permission_groups.all %}<span class="category tag">{{ role.name }}</span>{% endfor %}
+                  </td>
+                  <td class="column">
+                    <span class="status-dot{% if link.enabled %} status-dot--on{% endif %}">
+                      {% if link.enabled %}{% trans "switched on"|capfirst %}{% else %}{% trans "switched off"|capfirst %}{% endif %}
+                    </span>
+                  </td>
+                  <td class="column column--actions">
+                    {% if can_link_roles and link.can_change %}
+                      <div class="action-wrapper button-group">
+                        <a href="{% url 'msgraph-role-link-edit' config.pk link.pk %}"
+                           class="button button--icon-button"
+                           aria-label="{% trans "edit"|capfirst %}"
+                           title="{% trans "edit"|capfirst %}">
+                          <i class="material-symbols" aria-hidden="true">edit</i>
+                        </a>
+                        <form method="post"
+                              action="{% url 'msgraph-role-link-delete' config.pk link.pk %}"
+                              data-confirm="{% trans "Stop giving these roles through this group?" %}">
+                          {% csrf_token %}
+                          <button type="submit"
+                                  class="button button--icon-button"
+                                  aria-label="{% trans "remove" %}"
+                                  title="{% trans "remove" %}">
+                            <i class="material-symbols" aria-hidden="true">delete_forever</i>
+                          </button>
+                        </form>
+                      </div>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% empty %}
+                <tr class="datatablex__row">
+                  <td class="nothing_found_row" colspan="5">{% trans "No roles are linked to groups." %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
   <script src="{% static 'js/forms/groupPicker.js' %}"></script>
 {% endblock %}

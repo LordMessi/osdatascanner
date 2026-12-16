@@ -20,7 +20,6 @@ If Keycloak returns no picture for anyone, the attribute is probably not coming 
 (mapper missing, or the realm hides unmanaged attributes), so no picture is removed."""
 
 import base64
-import binascii
 import hashlib
 
 import structlog
@@ -60,7 +59,7 @@ def _decode(value: str) -> bytes:
         raise PhotoError("the picture is too large")
     try:
         return base64.b64decode(value, validate=True)
-    except (binascii.Error, ValueError) as e:
+    except ValueError as e:  # binascii.Error is a ValueError
         raise PhotoError("the picture is not valid base64") from e
 
 

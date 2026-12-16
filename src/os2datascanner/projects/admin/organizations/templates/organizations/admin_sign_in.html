@@ -88,6 +88,14 @@
                 {{ mapping.group_name }}
                 <br>
                 <span class="text-grey">{{ mapping.group_id }}</span>
+                {% if mapping.group_kind == "m365" %}
+                  {# Linked on the Entra groups page (T57) #}
+                  <br>
+                  <span class="text-grey">{% trans "Microsoft 365 group" %}: {{ mapping.get_membership_display }}</span>
+                {% elif mapping.group_kind == "dynamic" %}
+                  <br>
+                  <span class="text-grey">{{ mapping.get_group_kind_display|capfirst }}</span>
+                {% endif %}
               </td>
               <td>
                 {% for group in mapping.permission_groups.all %}

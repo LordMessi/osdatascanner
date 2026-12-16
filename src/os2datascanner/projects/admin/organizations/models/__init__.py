@@ -12,6 +12,7 @@ from .position import Position, PositionSerializer, GroupRelation, RoleSource  #
 from .syncedpermission import SyncedPermission  # noqa
 from .grant_extra import GrantExtra  # noqa
 from .admin_sign_in import (  # noqa
-    AdminSignInKind, AdminSignInProvider, AdminGroupMapping, AdminIdentity)
+    AdminSignInKind, AdminSignInProvider, AdminGroupMapping, AdminIdentity, GroupKind,
+    Membership)
 from .account_permission_source import (  # noqa
     AccountPermissionSource, PermissionSourceKind)

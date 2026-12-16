@@ -111,7 +111,7 @@ class EntraSignInCallbackView(View):
                                                    pending, _callback_uri(request, self.kind))
             key = backend.user_key(claims)
             who = backend.person(provider, claims)
-            mappings = list(provider.group_mappings.filter(enabled=True))
+            mappings = list(provider.mappings().filter(enabled=True))
             groups = backend.member_groups(provider, key, mappings)
             user = sign_in_user(
                 provider, who["subject"],

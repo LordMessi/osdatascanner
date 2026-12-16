@@ -15,6 +15,7 @@
           data-id="{{ group.id }}"
           data-name="{{ group.name }}"
           data-m365="{{ group.is_m365|yesno:"1,0" }}"
+          data-dynamic="{{ group.is_dynamic|yesno:"1,0" }}"
           {% if gives_role and group.is_public %}disabled title="{% trans "A public group can't give a role: anyone can join it." %}"{% endif %}>
           <span>{{ group.name }}</span>
           <small>
