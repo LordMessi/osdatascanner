@@ -240,3 +240,5 @@ Priority order agreed so far: T4, T7, T3 → T1, T2 → T6 → T5.
   on timeouts (e.g. "OAuth 2.0 timeout … enforced for Keycloak") covers only the token request,
   not the Admin API calls in T4.
 - 2026-12-09 — Added T1–T8 from the initial review of the Keycloak and Entra/Graph import code.
+
+- 2026-12-16 — T45–T49 committed and pushed (721ad578, b626baa7); demo package rebuilt with images 2026-12-16 and tested.

@@ -2025,3 +2025,22 @@ automatic baseline.
 - New rule categories `health` and `absence` (models/rules.py, CATEGORIES in scan_packs.py), translated into da, de, fr, sv, nb, ro, el, hr, nl, tr. No migration.
 - All 18 country scanning packs go to version 1.1.0 with `<cc>-health` and `<cc>-absence` rules: hand-written word lists in 16 languages, case-insensitive, start of word with any ending. Words with an everyday double meaning are left out or only matched in a phrase; each rule has a no_match sample for one.
 - Tests: every pack has one rule per new category; both categories are allowed and translated; Sweden tests now name se-personnummer. docs/scanning-packs.md and CHANGELOG updated. Commit fa8420f2.
+
+## 2026-12-16 — Demo package rebuilt (images 2026-12-16)
+
+- **Added** `tools/build-demo-package.sh` (runs on the test VM): tags the current images as
+  `osdatascanner-demo/admin|report:DATE`, copies the demo databases, migrates the copies with the
+  new images, makes every password unusable, dumps them, saves the images and writes SHA256SUMS.
+  The running demo is not changed.
+- **Changed** in `C:\osds\demo-package`: image tags 2026-12-16 in docker-compose.yml, start.ps1 and
+  fix-cookies.ps1; `SCAN_PACK_PUBLIC_KEYS` with the demo pack key in config/admin.toml; README
+  (version date and commit, how to update from the 10 December copy with reset.ps1, the test
+  user's new roles, a "New since 10 December" list); new images and dumps; SHA256SUMS.
+- **Changed** on the demo: Germany, Hungary, Netherlands and Sweden packs rebuilt from source at
+  1.1.0 (health and absence words) and installed with `--replace` (audited; audit_verify OK).
+- **Checked** the package on the VM under another project name and ports: all five containers
+  up, audit chains OK, six packs listed, ux-review has employee/manager/DPO in Økonomi with Bent
+  Nielsen as leader, no usable passwords in either dump; sign-in with a password set as
+  set-password.ps1 does works in both modules; the report start page shows four cards and each
+  card's link opens. Test copy removed.
+- **Note** T31 research session stopped on its usage limit after pushing fa8420f2.
