@@ -71,6 +71,18 @@
           <span class="width">{% trans "User profile" %}</span>
         </a>
       </li>
+      <li class="navi__klar-only navi__collapse">
+        {# Collapses the menu to its icons and back, remembered in this browser (T54) #}
+        <button type="button"
+                data-menu-collapse
+                aria-controls="sidemenu"
+                aria-expanded="true"
+                data-label-collapse="{% trans "Collapse menu" %}"
+                data-label-expand="{% trans "Expand menu" %}">
+          <svg class="navi__collapse-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M17.59 18 19 16.59 14.42 12 19 7.41 17.59 6l-6 6zM11 18l1.41-1.41L7.83 12l4.58-4.59L11 6l-6 6z"/></svg>
+          <span class="width" data-menu-label>{% trans "Collapse menu" %}</span>
+        </button>
+      </li>
       <li class="theme-toggle">
         {# Cycles between the operating system's theme, light and dark (T17) #}
         <button type="button"
