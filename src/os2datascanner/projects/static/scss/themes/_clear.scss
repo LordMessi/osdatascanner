@@ -696,30 +696,49 @@
     }
   }
 
+  // One line under the name: type of data, source, scanner job, when found (T53). It is cut
+  // short rather than wrapping, so every row has the same small height.
   .result-meta {
-    margin-top: 0.375rem;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: 0.125rem;
     font-size: 0.8125rem;
     line-height: 1.4;
-    white-space: normal;
+    white-space: nowrap;
 
-    &__rules {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem;
-      margin-bottom: 0.25rem;
+    .result-chip {
+      flex: none;
     }
 
     &__line {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
       color: var(--clear-muted);
     }
+  }
 
-    &__context {
-      margin-top: 0.25rem;
-      color: var(--color-text-secondary);
-      font-family: var(--font-family-monospace, monospace);
-      font-size: 0.75rem;
-      overflow-wrap: anywhere;
+  // Compact result rows (T53): small gaps inside the name and path cells, and no space for
+  // the row's link area when it has nothing to show
+  .results-table {
+    .column--name .td-content__container,
+    .column--path .td-content__container {
+      gap: 0.125rem;
     }
+
+    .table-ui__container:not(:has(*)) {
+      display: none;
+    }
+  }
+
+  // The version under the page instead of fixed over the table's corner (T53)
+  .subtle_footer {
+    position: static;
+    z-index: auto;
+    padding: 0.5rem 1rem 0.75rem;
+    text-align: right;
   }
 
   .result-chip {

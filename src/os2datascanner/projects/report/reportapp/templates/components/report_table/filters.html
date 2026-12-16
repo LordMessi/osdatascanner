@@ -3,198 +3,171 @@
 {% load i18n l10n %}
 {% load handle_extras %}
 
+{% comment %}
+The bar above the results (T53): search and sort, the filters in one row, and the filters in
+use as chips that each remove one filter. Each filter's choices are counted without that
+filter, so another value can be chosen without clearing it first. SBSYS lists have their own
+query and only offer the scan filter.
+{% endcomment %}
 <div class="content-body">
   <form id="filter_form"
         name='filter_form'
+        class="result-filters"
         hx-target=".content"
         hx-select=".content"
         hx-get="{{ request.path }}"
         hx-swap="outerHTML"
+        hx-push-url="true"
         hx-trigger="change, submit, input changed delay:600ms from:#result-search"
         hx-include="[id='dropdown_options']"
         hx-indicator="#report-page-indicator">
     <input type="hidden" name="order_by" id="order_by" value="{{ order_by }}" />
     <input type="hidden" name="order" id="order" value="{{ order }}" />
 
-    <div class="filtering-UI__wrapper">
-      {# Search (T48): the location and the scanner job's name, case ignored. SBSYS lists
-         have their own query and don't offer it. #}
+    <div class="result-filters__top">
       {% if not "/sbsys" in request.path %}
-      <div class="result-search">
-        <label for="result-search" class="match_filtering_label">{% trans "Search" %}</label>
-        <div class="result-search__row">
+        <div class="result-search">
+          <label for="result-search" class="result-filters__label">{% trans "Search" %}</label>
           <input type="search"
                  id="result-search"
                  name="q"
                  value="{{ search }}"
                  maxlength="200"
                  autocomplete="off"
+                 aria-describedby="result-search-hint"
                  placeholder="{% trans "File name, path, mailbox or scanner job" %}">
-          {% if filters_active %}
-            <a class="result-search__clear" href="{{ request.path }}">{% trans "Clear all filters" %}</a>
-          {% endif %}
+          <span id="result-search-hint" class="result-filters__hint">{% trans "Searches names, paths, mailboxes and scanner jobs, not what the files contain." %}</span>
         </div>
-      </div>
+
+        <div class="result-filters__field">
+          <label for="result-sort" class="result-filters__label">{% trans "Sort by" %}</label>
+          {# No name: choosing sets the order fields above, which the list reads #}
+          <select id="result-sort"
+                  autocomplete="off"
+                  onchange="var o = this.selectedOptions[0]; if (o.dataset.orderBy) { this.form.elements.order_by.value = o.dataset.orderBy; this.form.elements.order.value = o.dataset.order; }">
+            {% if not chosen_sort %}
+              <option value="" selected disabled>{% trans "As sorted in the table" %}</option>
+            {% endif %}
+            {% for value, sort_order_by, sort_order, label in sort_choices %}
+              <option value="{{ value }}"
+                      data-order-by="{{ sort_order_by }}"
+                      data-order="{{ sort_order }}"
+                      {% if chosen_sort == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
       {% endif %}
-      <div class="filtering-UI__body">
-        {% if not "/sbsys" in request.path %}
-          <div id="source_type_filter">
-            <div class="dropdown__wrapper">
-              <div class="dropdown__label">
-                <label for="source-types" class="match_filtering_label">{% trans "Source Type" %}</label>
-
-                <button type="button"
-                        class="match_filtering_clear_button"
-                        name="clear_source_type"
-                        hx-trigger="click"
-                        hx-get="{{ request.path }}"
-                        hx-swap="outerHTML"
-                        hx-target=".content"
-                        hx-select=".content"
-                        hx-include="[id='filter_form'], [id='dropdown_options']"
-                        hx-params="not source_type"
-                        hx-indicator="#report-page-indicator">{% trans "Clear" %}</button>
-              </div>
-
-              <div class="match_filtering dropdown">
-                <select name="source_type"
-                        id="source_type"
-                        autocomplete="off"
-                        {% if chosen_source_type != "all" %}disabled{% endif %}>
-                  <option value="all"
-                          {% if chosen_source_type == "all" %}selected="selected"{% endif %}>
-                    {% trans "All source types" %}
-                  </option>
-
-                  {% for source_type in source_type_choices %}
-                    <option value="{{ source_type.source_type }}"
-                            {% if chosen_source_type == source_type.source_type %}selected="selected"{% endif %}>
-                      {% find_scan_type source_type.source_type %}
-                      ({{ source_type.total }})
-                    </option>
-                  {% endfor %}
-                </select>
-                {% if chosen_source_type != "all" %}<input name="source_type" hidden value={{ chosen_source_type }}>{% endif %}
-              </div>
-            </div>
-          </div>
-
-          {% if "/handled" in request.path %}
-            <div>
-              <div class="dropdown__wrapper">
-                <div class="dropdown__label">
-                  <label for="resolution_status" class="match_filtering_label">{% trans "Resolution Status" %}</label>
-
-                  <button type="button"
-                          class="match_filtering_clear_button"
-                          name="clear_resolution_status"
-                          hx-trigger="click"
-                          hx-get="{{ request.path }}"
-                          hx-swap="outerHTML"
-                          hx-target=".content"
-                          hx-select=".content"
-                          hx-include="[id='filter_form'], [id='dropdown_options']"
-                          hx-params="not resolution_status"
-                          hx-indicator="#report-page-indicator">{% trans "Clear" %}</button>
-                </div>
-
-                <div class="match_filtering dropdown">
-                  <select name="resolution_status" id="resolution_status" autocomplete="off">
-                    <option value="all"
-                            {% if chosen_resolution_status == "all" %}selected="selected"{% endif %}>
-                      {% trans "All resolution statuses" %}
-                    </option>
-
-                    {% for method in resolution_status_choices %}
-                      <option value="{{ method.resolution_status|stringformat:'i' }}"
-                              {% if chosen_resolution_status == method.resolution_status|stringformat:"i" %}selected="selected"{% endif %}>
-                        {{ method.resolution_label }} ({{ method.total }})
-                      </option>
-                    {% endfor %}
-                  </select>
-                </div>
-              </div>
-            </div>
-          {% endif %}
-        {% endif %}
-        <div>
-          <div class="dropdown__wrapper">
-            <div class="dropdown__label">
-              <label for="scannerjobs" class="match_filtering_label">{% trans "Scan" %}</label>
-
-              <button type="button"
-                      class="match_filtering_clear_button"
-                      name="clear_scannerjob"
-                      hx-trigger="click"
-                      hx-get="{{ request.path }}"
-                      hx-swap="outerHTML"
-                      hx-target=".content"
-                      hx-select=".content"
-                      hx-include="[id='filter_form'], [id='dropdown_options']"
-                      hx-params="not scannerjob"
-                      hx-indicator="#report-page-indicator">{% trans "Clear" %}</button>
-            </div>
-
-            <div class="match_filtering dropdown">
-              <select name="scannerjob"
-                      id="scannerjobs"
-                      autocomplete="off"
-                      {% if chosen_scannerjob != "all" %}disabled{% endif %}>
-                <option value="all"
-                        {% if chosen_scannerjob == "all" %}selected="selected"{% endif %}>
-                  {% trans "All scannerjobs" %}
-                </option>
-
-                {% for scan in scannerjob_choices %}
-                  <option value="{{ scan.scanner_pk|unlocalize }}"
-                          {% if chosen_scannerjob == scan.scanner_pk|stringformat:"i" %}selected="selected"{% endif %}>
-                    {{ scan.scanner_name }} ({{ scan.total }})
-                  </option>
-                {% endfor %}
-              </select>
-
-              {% if chosen_scannerjob != "all" %}<input name="scannerjob" hidden value={{ chosen_scannerjob }}>{% endif %}
-
-            </div>
-          </div>
-        </div>
-
-        {# When the result was found (T48) #}
-        {% if not "/sbsys" in request.path %}
-        <div>
-          <div class="dropdown__wrapper">
-            <div class="dropdown__label">
-              <label for="found" class="match_filtering_label">{% trans "Found" %}</label>
-            </div>
-            <div class="match_filtering dropdown">
-              <select name="found" id="found" autocomplete="off">
-                <option value="all" {% if chosen_found == "all" %}selected="selected"{% endif %}>{% trans "Any time" %}</option>
-                {% for value, label in found_choices %}
-                  <option value="{{ value }}" {% if chosen_found == value %}selected="selected"{% endif %}>{{ label }}</option>
-                {% endfor %}
-              </select>
-            </div>
-          </div>
-        </div>
-        {% endif %}
-
-      </div>
 
       {% if retention_policy or view.type == "personal" %}
-        <div class="filtering-UI__footer">
-          <div class="checkbox_wrapper checkbox-group">
-            {% if retention_policy %}
-              {% blocktranslate asvar retention_label %} Include results, that are less than {{ retention_days }} days old {% endblocktranslate %}
-              {% include "components/filter/filter_checkbox.html" with name="retention" value=retention label=retention_label %}
-            {% endif %}
+        <div class="result-filters__options checkbox-group">
+          {% if retention_policy %}
+            {% blocktranslate asvar retention_label %} Include results, that are less than {{ retention_days }} days old {% endblocktranslate %}
+            {% include "components/filter/filter_checkbox.html" with name="retention" value=retention label=retention_label %}
+          {% endif %}
 
-            {% if view.type == "personal" %}
-              {% blocktranslate asvar include_shared_label %}Include results from shared mailboxes{% endblocktranslate %}
-              {% include "components/filter/filter_checkbox.html" with name="include-shared" value=include_shared label=include_shared_label %}
-            {% endif %}
-          </div>
+          {% if view.type == "personal" %}
+            {% blocktranslate asvar include_shared_label %}Include results from shared mailboxes{% endblocktranslate %}
+            {% include "components/filter/filter_checkbox.html" with name="include-shared" value=include_shared label=include_shared_label %}
+          {% endif %}
         </div>
       {% endif %}
     </div>
+
+    <div class="result-filters__row">
+      {% if not "/sbsys" in request.path %}
+        <div class="result-filters__field">
+          <label for="source_type" class="result-filters__label">{% trans "Source Type" %}</label>
+          <select name="source_type" id="source_type" autocomplete="off">
+            <option value="all" {% if chosen_source_type == "all" %}selected{% endif %}>{% trans "All source types" %}</option>
+            {% for source_type in source_type_choices %}
+              <option value="{{ source_type.source_type }}"
+                      {% if chosen_source_type == source_type.source_type %}selected{% endif %}>
+                {% find_scan_type source_type.source_type %} ({{ source_type.total }})
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+
+      <div class="result-filters__field">
+        <label for="scannerjobs" class="result-filters__label">{% trans "Scan" %}</label>
+        <select name="scannerjob" id="scannerjobs" autocomplete="off">
+          <option value="all" {% if chosen_scannerjob == "all" %}selected{% endif %}>{% trans "All scannerjobs" %}</option>
+          {% for scan in scannerjob_choices %}
+            <option value="{{ scan.scanner_pk|unlocalize }}"
+                    {% if chosen_scannerjob == scan.scanner_pk|stringformat:"i" %}selected{% endif %}>
+              {{ scan.scanner_name }} ({{ scan.total }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      {% if not "/sbsys" in request.path %}
+        <div class="result-filters__field">
+          <label for="rule" class="result-filters__label">{% trans "Type of data" %}</label>
+          <select name="rule" id="rule" autocomplete="off">
+            <option value="all" {% if chosen_rule == "all" %}selected{% endif %}>{% trans "All types of data" %}</option>
+            {% for rule_name, total in rule_choices %}
+              <option value="{{ rule_name }}" {% if chosen_rule == rule_name %}selected{% endif %}>{{ rule_name }} ({{ total }})</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="result-filters__field">
+          <label for="found" class="result-filters__label">{% trans "Found" %}</label>
+          <select name="found" id="found" autocomplete="off">
+            <option value="all" {% if chosen_found == "all" %}selected{% endif %}>{% trans "Any time" %}</option>
+            {% for value, label in found_choices %}
+              <option value="{{ value }}" {% if chosen_found == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        {% if "/handled" in request.path %}
+          <div class="result-filters__field">
+            <label for="resolution_status" class="result-filters__label">{% trans "Resolution Status" %}</label>
+            <select name="resolution_status" id="resolution_status" autocomplete="off">
+              <option value="all" {% if chosen_resolution_status == "all" %}selected{% endif %}>{% trans "All resolution statuses" %}</option>
+              {% for method in resolution_status_choices %}
+                <option value="{{ method.resolution_status|stringformat:'i' }}"
+                        {% if chosen_resolution_status == method.resolution_status|stringformat:"i" %}selected{% endif %}>
+                  {{ method.resolution_label }} ({{ method.total }})
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+        {% endif %}
+      {% endif %}
+
+    </div>
+
+    {% if active_filters %}
+      <div class="result-filters__active" aria-label="{% trans "Active filters" %}" role="group">
+        <span class="result-filters__label">{% trans "Active filters" %}</span>
+        {% for chip in active_filters %}
+          <a class="filter-chip"
+             href="{{ chip.remove_url }}"
+             hx-get="{{ chip.remove_url }}"
+             hx-target=".content"
+             hx-select=".content"
+             hx-swap="outerHTML"
+             hx-push-url="true"
+             hx-indicator="#report-page-indicator"
+             aria-label="{% blocktrans with label=chip.label value=chip.value %}Remove filter: {{ label }} {{ value }}{% endblocktrans %}">
+            <span class="filter-chip__label">{{ chip.label }}:</span>
+            <span>{{ chip.value }}</span>
+            <i class="material-symbols" aria-hidden="true">close</i>
+          </a>
+        {% endfor %}
+        <a class="result-filters__clear"
+           href="{{ clear_filters_url }}"
+           hx-get="{{ clear_filters_url }}"
+           hx-target=".content"
+           hx-select=".content"
+           hx-swap="outerHTML"
+           hx-push-url="true"
+           hx-indicator="#report-page-indicator">{% trans "Clear all filters" %}</a>
+      </div>
+    {% endif %}
   </form>
 </div>

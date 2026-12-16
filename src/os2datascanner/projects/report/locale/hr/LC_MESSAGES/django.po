@@ -2864,3 +2864,36 @@ msgstr "Prije više od 30 dana"
 
 msgid "More than 90 days ago"
 msgstr "Prije više od 90 dana"
+
+msgid "Searches names, paths, mailboxes and scanner jobs, not what the files contain."
+msgstr "Pretražuje nazive, putanje, poštanske sandučiće i poslove skeniranja, a ne sadržaj datoteka."
+
+msgid "Sort by"
+msgstr "Poredaj po"
+
+msgid "As sorted in the table"
+msgstr "Kako je poredano u tablici"
+
+msgid "Newest found first"
+msgstr "Najnovije pronađeni prvi"
+
+msgid "Oldest found first"
+msgstr "Najstarije pronađeni prvi"
+
+msgid "Most matches first"
+msgstr "Najviše podudaranja prvo"
+
+msgid "Path, A to Z"
+msgstr "Putanja, od A do Ž"
+
+msgid "Type of data"
+msgstr "Vrsta podataka"
+
+msgid "All types of data"
+msgstr "Sve vrste podataka"
+
+msgid "Active filters"
+msgstr "Aktivni filtri"
+
+msgid "Remove filter: %(label)s %(value)s"
+msgstr "Ukloni filtar: %(label)s %(value)s"

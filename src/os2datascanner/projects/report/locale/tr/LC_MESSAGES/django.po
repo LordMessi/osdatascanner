@@ -2855,3 +2855,36 @@ msgstr "30 günden önce"
 
 msgid "More than 90 days ago"
 msgstr "90 günden önce"
+
+msgid "Searches names, paths, mailboxes and scanner jobs, not what the files contain."
+msgstr "Adlarda, yollarda, posta kutularında ve tarama işlerinde arar, dosyaların içeriğinde aramaz."
+
+msgid "Sort by"
+msgstr "Sıralama"
+
+msgid "As sorted in the table"
+msgstr "Tablodaki sıralama"
+
+msgid "Newest found first"
+msgstr "En son bulunanlar önce"
+
+msgid "Oldest found first"
+msgstr "En eski bulunanlar önce"
+
+msgid "Most matches first"
+msgstr "En çok eşleşme önce"
+
+msgid "Path, A to Z"
+msgstr "Yol, A'dan Z'ye"
+
+msgid "Type of data"
+msgstr "Veri türü"
+
+msgid "All types of data"
+msgstr "Tüm veri türleri"
+
+msgid "Active filters"
+msgstr "Etkin filtreler"
+
+msgid "Remove filter: %(label)s %(value)s"
+msgstr "Filtreyi kaldır: %(label)s %(value)s"

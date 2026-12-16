@@ -276,3 +276,14 @@ Each entry links to its task ID in `TASKS.md`.
   instead of them, after a restart; untranslated texts still come from the built-in ones.
 - An upgrade with newer built-in translations makes the pack unused again, shown on the
   Packages page.
+
+## T53 — Results lists that are easy to work with (2026-12-16)
+
+- Search and "Sort by" on one line; filters in one row: source type, scanner job, type of data
+  (new), found, and resolution status on the handled list.
+- Filters in use shown as removable chips, with "Clear all filters"; the address follows the
+  filters, so a view can be bookmarked or shared.
+- Any filter can be changed directly; choices show how many results each value would give.
+- "Klar" look: compact rows (about half the height), newest first, 20 per page.
+- Fixes: printed template comment, "Unrecognized scan type" for local folders, version number over
+  the table, unreadable profile initials.

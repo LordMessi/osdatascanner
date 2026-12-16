@@ -115,7 +115,8 @@ def get_deviations(cr: ContainerReport) -> list[str]:
 @register.simple_tag
 def find_scan_type(type_label):
     match type_label:
-        case "smbc" | "dropbox" | "googledrive" | "googleshareddrive":
+        # "file" is a folder on the scanning server itself (T53: it showed as unrecognised)
+        case "file" | "smbc" | "dropbox" | "googledrive" | "googleshareddrive":
             return _("File")
         case "msgraph-files":
             return _("Microsoft 365 File")

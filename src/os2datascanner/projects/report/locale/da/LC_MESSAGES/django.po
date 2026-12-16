@@ -3010,3 +3010,36 @@ msgstr "For mere end 30 dage siden"
 
 msgid "More than 90 days ago"
 msgstr "For mere end 90 dage siden"
+
+msgid "Searches names, paths, mailboxes and scanner jobs, not what the files contain."
+msgstr "Søger i navne, stier, postkasser og scannerjobs, ikke i filernes indhold."
+
+msgid "Sort by"
+msgstr "Sortér efter"
+
+msgid "As sorted in the table"
+msgstr "Som sorteret i tabellen"
+
+msgid "Newest found first"
+msgstr "Senest fundet først"
+
+msgid "Oldest found first"
+msgstr "Ældst fundet først"
+
+msgid "Most matches first"
+msgstr "Flest match først"
+
+msgid "Path, A to Z"
+msgstr "Sti, A til Å"
+
+msgid "Type of data"
+msgstr "Type af data"
+
+msgid "All types of data"
+msgstr "Alle typer data"
+
+msgid "Active filters"
+msgstr "Aktive filtre"
+
+msgid "Remove filter: %(label)s %(value)s"
+msgstr "Fjern filter: %(label)s %(value)s"

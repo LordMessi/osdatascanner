@@ -4,6 +4,23 @@
 
 ### New in this release
 
+- **The results lists are easier to work with.** Above the list, search and sorting sit on one
+  line ("Newest found first", "Oldest found first", "Most matches first", "Path, A to Z"), with
+  a note on what the search covers. The filters sit in one row, including a new "Type of data"
+  filter by the rule that found the result. The filters in use are shown as chips that each
+  remove one filter, with "Clear all filters" next to them, and the address changes with them,
+  so a filtered list can be bookmarked. A filter's choices are counted without that filter
+  itself, so another source type or scanner job can be chosen without clearing the first one.
+  In the "Klar" look the rows are about half as tall: the type of data, source, scanner job and
+  date are on one line under the name, and the matches in context show when the row is opened.
+  The "Klar" look also lists the newest results first and 20 per page; the classic look keeps
+  its order and 10 per page.
+- Fixed: a code comment was printed above the search field; results from a folder on the
+  scanning server were labelled "Unrecognized scan type"; the version number was drawn over the
+  table's corner in the "Klar" look; the initials in the profile badge were hard to read
+  (white on light colours, now dark text, with two of the colours lightened a little).
+
+
 - A language pack can update a language that comes with OSdatascanner, if its version is
   newer than the built-in translations'. It is then used instead of them in both modules;
   texts it doesn't translate still come from them. If an upgrade brings newer built-in

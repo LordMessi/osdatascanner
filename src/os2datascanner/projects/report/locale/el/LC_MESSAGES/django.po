@@ -2866,3 +2866,36 @@ msgstr "Πριν από περισσότερες από 30 ημέρες"
 
 msgid "More than 90 days ago"
 msgstr "Πριν από περισσότερες από 90 ημέρες"
+
+msgid "Searches names, paths, mailboxes and scanner jobs, not what the files contain."
+msgstr "Αναζητά σε ονόματα, διαδρομές, γραμματοκιβώτια και εργασίες σάρωσης, όχι στο περιεχόμενο των αρχείων."
+
+msgid "Sort by"
+msgstr "Ταξινόμηση κατά"
+
+msgid "As sorted in the table"
+msgstr "Όπως ταξινομήθηκε στον πίνακα"
+
+msgid "Newest found first"
+msgstr "Πρώτα τα πιο πρόσφατα"
+
+msgid "Oldest found first"
+msgstr "Πρώτα τα παλαιότερα"
+
+msgid "Most matches first"
+msgstr "Πρώτα όσα έχουν τις περισσότερες αντιστοιχίσεις"
+
+msgid "Path, A to Z"
+msgstr "Διαδρομή, Α έως Ω"
+
+msgid "Type of data"
+msgstr "Είδος δεδομένων"
+
+msgid "All types of data"
+msgstr "Όλα τα είδη δεδομένων"
+
+msgid "Active filters"
+msgstr "Ενεργά φίλτρα"
+
+msgid "Remove filter: %(label)s %(value)s"
+msgstr "Αφαίρεση φίλτρου: %(label)s %(value)s"

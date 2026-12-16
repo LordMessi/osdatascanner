@@ -13,6 +13,7 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.core.paginator import Paginator, EmptyPage
+from django.db import connection
 from django.db.models import Count, Min, Q
 from django.http import Http404, HttpResponseForbidden
 from django.utils.translation import gettext_lazy as _, ngettext
@@ -66,6 +67,66 @@ def filter_found(reports, period):
     return reports
 
 
+RULE_NAME_MAX_LENGTH = 200
+"""A "Type of data" filter value longer than this is cut (T53)."""
+
+SORT_CHOICES = {
+    "found-newest": ("created_timestamp", "descending"),
+    "found-oldest": ("created_timestamp", "ascending"),
+    "matches-most": ("number_of_matches", "descending"),
+    "path": ("sort_key", "ascending"),
+}
+"""The "Sort by" choices above the results (T53): (order_by, order)."""
+
+FILTER_KEYS = ("q", "found", "scannerjob", "source_type", "resolution_status", "rule")
+"""The request parameters that narrow the results down; "Clear all" removes them (T53)."""
+
+SORT_LABELS = {
+    "found-newest": _("Newest found first"),
+    "found-oldest": _("Oldest found first"),
+    "matches-most": _("Most matches first"),
+    "path": _("Path, A to Z"),
+}
+
+CLEAR_PAGE_SIZE = 20
+"""Results per page in the "Klar" look when none is chosen (T53); the classic look keeps 10."""
+
+
+def filter_rule(reports, name):
+    """Results with matches from the rule of that name (the "Type of data" filter, T53).
+    Uses JSON containment on the rule's name only: the match values stored next to it hold
+    the unmasked numbers and are never searched."""
+    name = (name or "").strip()[:RULE_NAME_MAX_LENGTH]
+    if not name:
+        return reports
+    return reports.filter(raw_matches__contains={"matches": [{"rule": {"name": name}}]})
+
+
+def rule_counts(reports):
+    """[(rule name, number of results)] for the named rules with shown matches in these
+    results, by name (T53). One query; rules without a name (made up from their settings) and
+    rules whose matches aren't shown are left out, as in the list itself."""
+    ids_sql, params = reports.order_by().values("pk").query.sql_with_params()
+    table = DocumentReport._meta.db_table
+    sql = f"""
+        SELECT frag->'rule'->>'name' AS name, count(DISTINCT d.id)
+          FROM {table} d
+         CROSS JOIN LATERAL jsonb_array_elements(
+               CASE WHEN jsonb_typeof(d.raw_matches->'matches') = 'array'
+                    THEN d.raw_matches->'matches' ELSE '[]'::jsonb END) AS frag
+         WHERE d.id IN ({ids_sql})
+           AND coalesce(frag->'rule'->>'name', '') <> ''
+           AND frag->'rule'->>'type' = ANY(%s)
+           AND coalesce(frag->'rule'->>'synthetic', 'false') <> 'true'
+           AND jsonb_typeof(frag->'matches') = 'array'
+           AND jsonb_array_length(frag->'matches') > 0
+         GROUP BY 1
+         ORDER BY 1"""
+    with connection.cursor() as cursor:
+        cursor.execute(sql, [*params, list(RENDERABLE_RULES)])
+        return [(name, total) for name, total in cursor.fetchall()]
+
+
 class EmptyPagePaginator(Paginator):
     def validate_number(self, number):
         try:
@@ -103,9 +164,23 @@ class ReportView(LoginRequiredMixin, ListView):
             logger.warning("unexpected error in ReportView.get_queryset_base", exc_info=True)
             return DocumentReport.objects.none()
 
+    def clear_look(self):
+        """Whether the organisation uses the "Klar" look (T34), which has its own defaults."""
+        if not hasattr(self, "_clear_look"):
+            self._clear_look = report_branding(self.request).get("ui_theme") == "clear"
+        return self._clear_look
+
+    def default_order(self):
+        """(order_by, order) when the request doesn't choose one: newest found first in the
+        "Klar" look (T53), the path in the classic look as before."""
+        return (("created_timestamp", "descending") if self.clear_look()
+                else ("sort_key", "ascending"))
+
     def get_queryset(self):
         reports = self.get_base_queryset()
         reports = self.apply_get_param_filters(self.request, self.org, reports)
+        if "order_by" not in self.request.GET and self.clear_look():
+            reports = reports.order_by("-created_timestamp", "pk")
 
         # The scanner job's name and when the result was found are shown in the "Klar" look (T34)
         return reports.select_related("scanner_job").only(
@@ -163,6 +238,8 @@ class ReportView(LoginRequiredMixin, ListView):
                     reports = search_reports(reports, value)
                 case "found":
                     reports = filter_found(reports, value)
+                case "rule":
+                    reports = filter_rule(reports, value)
                 case _:
                     # Unknown param
                     pass
@@ -300,17 +377,30 @@ class ReportView(LoginRequiredMixin, ListView):
 
         return context
 
-    def add_form_context(self, context):
-        # A scanner job value that isn't a number is ignored, as in the list itself (T48)
-        chosen = self.request.GET.get('scannerjob')
-        scannerjob_filter = (Q(scanner_job__scanner_pk=int(chosen))
-                             if chosen and chosen.isdigit() else Q())
+    def reports_without(self, *keys):
+        """The results with every filter applied except these (T53). A filter's choices are
+        counted this way, so another value can be chosen without clearing it first."""
+        get = self.request.GET.copy()
+        for key in keys:
+            get.pop(key, None)
+        request = type("FilterRequest", (), {"GET": get})
+        return self.apply_get_param_filters(request, self.org, self.get_base_queryset())
 
+    def without_param_url(self, *keys):
+        """This list's address without these parameters, and back on page 1 (T53)."""
+        get = self.request.GET.copy()
+        for key in (*keys, "page"):
+            get.pop(key, None)
+        query = get.urlencode()
+        return f"{self.request.path}?{query}" if query else self.request.path
+
+    def add_form_context(self, context):
         # Aggregate counts from DocumentReport queryset.
         # DR PK's must be distinct, because one person can have multiple alias relations, to the
         # same result: Think UPN and Email.
+        # Counted without the scanner job filter itself, so another job can be chosen (T53)
         scanner_counts = (
-            self.object_list.filter(
+            self.reports_without("scannerjob").filter(
                 scanner_job__organization_id=self.org.pk
             )
             .values('scanner_job_id').order_by()
@@ -352,19 +442,23 @@ class ReportView(LoginRequiredMixin, ListView):
         ]
         context['filters_active'] = any(
             self.request.GET.get(key, 'all') not in ('all', '')
-            for key in ('q', 'found', 'scannerjob', 'source_type', 'resolution_status'))
+            for key in FILTER_KEYS)
 
-        context['source_type_choices'] = self.object_list.order_by("source_type").values(
-            "source_type"
-        ).annotate(
-            total=Count("pk", filter=scannerjob_filter, distinct=True),
+        # Each filter's choices are counted without that filter, so another value can be
+        # chosen straight away (T53)
+        context['source_type_choices'] = self.reports_without("source_type").order_by(
+            "source_type").values("source_type").annotate(
+            total=Count("pk", distinct=True),
         ).values("source_type", "total")
         context['chosen_source_type'] = self.request.GET.get('source_type', 'all')
 
-        resolution_status = self.object_list.values(
+        # The "Type of data" filter (T53)
+        context['rule_choices'] = rule_counts(self.reports_without("rule"))
+        context['chosen_rule'] = (self.request.GET.get('rule') or 'all')[:RULE_NAME_MAX_LENGTH]
+
+        resolution_status = self.reports_without("resolution_status").values(
                 'resolution_status').annotate(
-                total=Count('pk', distinct=True,
-                            filter=scannerjob_filter),
+                total=Count('pk', distinct=True),
                 ).values('resolution_status', 'total',
                          ).order_by(
                 'resolution_status')
@@ -377,14 +471,60 @@ class ReportView(LoginRequiredMixin, ListView):
         context['resolution_status_choices'] = resolution_status
         context['chosen_resolution_status'] = self.request.GET.get('resolution_status', 'all')
 
-        context['paginate_by'] = int(self.request.GET.get('paginate_by', self.paginate_by))
+        context['paginate_by'] = int(self.get_paginate_by(self.object_list))
         context['paginate_by_options'] = self.paginate_by_options
 
-        if report_branding(self.request).get("ui_theme") == "clear":
+        if self.clear_look():
             context["results_summary"] = self.results_summary()
 
-        context['order_by'] = self.request.GET.get('order_by', 'sort_key')
-        context['order'] = self.request.GET.get('order', 'ascending')
+        default_order_by, default_order = self.default_order()
+        context['order_by'] = self.request.GET.get('order_by', default_order_by)
+        context['order'] = self.request.GET.get('order', default_order)
+
+        # "Sort by" above the results (T53): the choice matching the current order, if any
+        context['sort_choices'] = [
+            (value, order_by, order, SORT_LABELS[value])
+            for value, (order_by, order) in SORT_CHOICES.items()]
+        context['chosen_sort'] = next(
+            (value for value, (order_by, order) in SORT_CHOICES.items()
+             if (order_by, order) == (context['order_by'], context['order'])), "")
+
+        context['active_filters'] = self.active_filters(context)
+        context['clear_filters_url'] = self.without_param_url(*FILTER_KEYS)
+
+    def active_filters(self, context):
+        """The filters in use, each with the address without it, shown as chips (T53)."""
+        # The template tags import this module, so this import can't be at the top
+        from ..templatetags.handle_extras import find_scan_type
+
+        get = self.request.GET
+        chips = []
+
+        def add(key, label, value):
+            if value:
+                chips.append({"key": key, "label": label, "value": value,
+                              "remove_url": self.without_param_url(key)})
+
+        if context['search']:
+            add("q", _("Search"), f"“{context['search']}”")
+        if context['chosen_source_type'] != "all":
+            add("source_type", _("Source Type"), find_scan_type(context['chosen_source_type']))
+        if context['chosen_scannerjob'] != "all":
+            job = next((s.scanner_name for s in context['scannerjob_choices']
+                        if str(s.scanner_pk) == context['chosen_scannerjob']), None)
+            add("scannerjob", _("Scan"), job or context['chosen_scannerjob'])
+        if context['chosen_rule'] != "all":
+            add("rule", _("Type of data"), context['chosen_rule'])
+        if context['chosen_found'] != "all":
+            add("found", _("Found"), dict(context['found_choices']).get(context['chosen_found']))
+        status = get.get('resolution_status', 'all')
+        if status != "all" and status.isdigit():
+            try:
+                add("resolution_status", _("Resolution Status"),
+                    DocumentReport.ResolutionChoices(int(status)).label)
+            except ValueError:
+                pass
+        return chips
 
     def results_summary(self):
         """The figures above the results in the "Klar" look (T34), for the results shown
@@ -403,8 +543,9 @@ class ReportView(LoginRequiredMixin, ListView):
 
     def get_paginate_by(self, queryset):
         # Overrides get_paginate_by to allow changing it in the template
-        # as url param paginate_by=xx
-        return self.request.GET.get('paginate_by', self.paginate_by)
+        # as url param paginate_by=xx. The "Klar" look shows more per page by default (T53).
+        default = CLEAR_PAGE_SIZE if self.clear_look() else self.paginate_by
+        return self.request.GET.get('paginate_by', default)
 
 
 class UserReportView(ReportView):

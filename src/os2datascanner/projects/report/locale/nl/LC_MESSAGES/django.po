@@ -2863,3 +2863,36 @@ msgstr "Meer dan 30 dagen geleden"
 
 msgid "More than 90 days ago"
 msgstr "Meer dan 90 dagen geleden"
+
+msgid "Searches names, paths, mailboxes and scanner jobs, not what the files contain."
+msgstr "Zoekt in namen, paden, postvakken en scantaken, niet in de inhoud van de bestanden."
+
+msgid "Sort by"
+msgstr "Sorteren op"
+
+msgid "As sorted in the table"
+msgstr "Zoals gesorteerd in de tabel"
+
+msgid "Newest found first"
+msgstr "Laatst gevonden eerst"
+
+msgid "Oldest found first"
+msgstr "Oudst gevonden eerst"
+
+msgid "Most matches first"
+msgstr "Meeste overeenkomsten eerst"
+
+msgid "Path, A to Z"
+msgstr "Pad, A tot Z"
+
+msgid "Type of data"
+msgstr "Soort gegevens"
+
+msgid "All types of data"
+msgstr "Alle soorten gegevens"
+
+msgid "Active filters"
+msgstr "Actieve filters"
+
+msgid "Remove filter: %(label)s %(value)s"
+msgstr "Filter verwijderen: %(label)s %(value)s"

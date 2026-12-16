@@ -2141,3 +2141,39 @@ automatic baseline.
   be made owner-only). The start-up step copies it into its own volume, owned by the admin
   module's user with mode 0600 (folder 0700), mounted read-only. The audit.W001 warning is gone;
   audit_verify OK on all chains. No reset needed: a plain start.ps1 picks it up.
+
+## 2026-12-16 — Demo user for screenshots
+
+- Test VM demo, report module only: new demo user `ux-screenshots` (Account + Django user), same
+  roles as ux-review (employee, leader, DPO in Økonomi), same three withheld-results
+  permissions, own e-mail alias linked to ux-review's 65 results. Password random, kept only in
+  a 0600 file in the VM user's home folder. Made at the user's request so screenshots can be
+  taken while they're away. The demo's report module has no audit log of its own (organisation
+  changes normally come from the admin module), so this entry is the record.
+- Screenshots of the results list taken with headless Edge (1440×900, scale 2).
+
+## 2026-12-16 — T53 results lists redesign
+
+- `report/reportapp/views/report_views.py`: `filter_rule` (JSON containment on the rule name only;
+  the stored match values hold unmasked numbers and are never searched), `rule_counts` (one SQL
+  query over `jsonb_array_elements`, named and shown rules only), `SORT_CHOICES`/`SORT_LABELS`,
+  `FILTER_KEYS`, `reports_without` (each filter's choices counted without that filter),
+  `without_param_url`, `active_filters` (chips), `clear_filters_url`; "Klar" look: newest found
+  first and 20 per page when the request chooses nothing (classic unchanged). Removed the
+  scanner-job count filter that only mattered with the old locked selects.
+- `templatetags/handle_extras.py`: `find_scan_type("file")` is "File" (was "Unrecognized").
+- `components/report_table/filters.html` rewritten: search + sort + options on top, filters in one
+  row, chips + clear all; no more locked selects or per-filter "Clear" buttons; `hx-push-url`.
+- `row_base.html`: "Klar" rows on one meta line, no excerpt (shown when opened); the multi-line
+  `{# #}` comments (printed as text) replaced with `{% comment %}`.
+- SCSS: `_filters.scss` (`.result-filters`, `.filter-chip`, `.result-search`), `themes/_clear.scss`
+  (one-line meta, compact cells, static version footer), `_user.scss` (initials #111);
+  `core_organizational_structure/models/account.py` two purples lightened so #111 gives ≥4.5:1.
+- 11 new texts in the 10 report languages; built-in language versions to 2026.12.16.2.
+- Tests: new `report/tests/test_results_list_ux.py` (type-of-data filter and that it never
+  matches stored values, choices without own filter, unlocked selects, chips and their links,
+  escaping, classic and "Klar" defaults, sort choice, no printed comments in any report
+  template, file label, Danish texts, initials contrast); `test_result_search.py` follows the
+  renamed "Clear all" class.
+- Checked in the demo (1440×900): rows 74 px (were about 160), contrast check clean in
+  classic/Klar × light/dark with filters and an opened row, apart from the badge, now fixed.

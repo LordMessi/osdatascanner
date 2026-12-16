@@ -150,7 +150,9 @@ class Account(models.Model):
 
     @cached_property
     def initials_color(self):
-        colors = ['#BA7EBB', '#A161AE', '#B69DC9', '#7E6FA8', '#9D9EC9',
+        # Shown behind dark initials: each colour gives at least 4.5:1 with #111 (T53; two
+        # purples were lightened a little for it)
+        colors = ['#BA7EBB', '#A86BB5', '#B69DC9', '#8B7DB3', '#9D9EC9',
                   '#309D9D', '#60C6C3', '#75CFBE', '#53C193', '#309D82']
 
         return colors[int(self.pk) % 10]

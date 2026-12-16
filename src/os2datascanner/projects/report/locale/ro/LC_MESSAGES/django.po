@@ -2874,3 +2874,36 @@ msgstr "Acum mai mult de 30 de zile"
 
 msgid "More than 90 days ago"
 msgstr "Acum mai mult de 90 de zile"
+
+msgid "Searches names, paths, mailboxes and scanner jobs, not what the files contain."
+msgstr "Caută în nume, căi, cutii poștale și lucrări de scanare, nu în conținutul fișierelor."
+
+msgid "Sort by"
+msgstr "Sortare după"
+
+msgid "As sorted in the table"
+msgstr "Ca în tabel"
+
+msgid "Newest found first"
+msgstr "Cele mai recent găsite întâi"
+
+msgid "Oldest found first"
+msgstr "Cele mai vechi găsite întâi"
+
+msgid "Most matches first"
+msgstr "Cele mai multe potriviri întâi"
+
+msgid "Path, A to Z"
+msgstr "Cale, de la A la Z"
+
+msgid "Type of data"
+msgstr "Tipul datelor"
+
+msgid "All types of data"
+msgstr "Toate tipurile de date"
+
+msgid "Active filters"
+msgstr "Filtre active"
+
+msgid "Remove filter: %(label)s %(value)s"
+msgstr "Eliminați filtrul: %(label)s %(value)s"

@@ -2864,3 +2864,36 @@ msgstr "Vor mehr als 30 Tagen"
 
 msgid "More than 90 days ago"
 msgstr "Vor mehr als 90 Tagen"
+
+msgid "Searches names, paths, mailboxes and scanner jobs, not what the files contain."
+msgstr "Durchsucht Namen, Pfade, Postfächer und Scannerjobs, nicht den Inhalt der Dateien."
+
+msgid "Sort by"
+msgstr "Sortieren nach"
+
+msgid "As sorted in the table"
+msgstr "Wie in der Tabelle sortiert"
+
+msgid "Newest found first"
+msgstr "Zuletzt gefunden zuerst"
+
+msgid "Oldest found first"
+msgstr "Zuerst gefunden zuerst"
+
+msgid "Most matches first"
+msgstr "Meiste Treffer zuerst"
+
+msgid "Path, A to Z"
+msgstr "Pfad, A bis Z"
+
+msgid "Type of data"
+msgstr "Art der Daten"
+
+msgid "All types of data"
+msgstr "Alle Arten von Daten"
+
+msgid "Active filters"
+msgstr "Aktive Filter"
+
+msgid "Remove filter: %(label)s %(value)s"
+msgstr "Filter entfernen: %(label)s %(value)s"

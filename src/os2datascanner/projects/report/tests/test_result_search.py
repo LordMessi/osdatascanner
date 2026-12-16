@@ -60,9 +60,9 @@ class TestSearch:
     def test_clear_all_shown_only_with_a_filter(self, client, drizzt, two_reports):  # noqa: F811
         client.force_login(drizzt.user)
         _, response = listed(client)
-        assert 'class="result-search__clear"' not in response.content.decode()
+        assert 'class="result-filters__clear"' not in response.content.decode()
         _, response = listed(client, q="tome")
-        assert 'class="result-search__clear"' in response.content.decode()
+        assert 'class="result-filters__clear"' in response.content.decode()
 
 
 @pytest.mark.django_db

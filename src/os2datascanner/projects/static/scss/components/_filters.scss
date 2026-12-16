@@ -299,30 +299,134 @@ span.text-highlight {
   background-color: var(--color-primary-light);
 }
 
-// Search in the results list (T48): the same look as the other search fields, with the
-// theme's text colour so it reads in light and dark
-.result-search {
+// The bar above the results (T48, T53): search and sort on top, the filters in one row, and
+// the filters in use as chips. Only the theme's colour variables, so it reads in light and dark.
+.result-filters {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  margin: 0.5rem 0 1.5rem;
 
+  &__top,
   &__row {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
+    align-items: flex-end;
+    gap: 0.75rem 1rem;
   }
 
+  // Labels on one line and the fields under them, with the search's hint below it
+  &__top {
+    align-items: flex-start;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+
+    select {
+      min-width: 11rem;
+      max-width: 18rem;
+      padding: 0.5rem 2rem 0.5rem 0.625rem;
+      font-size: 0.9rem;
+      color: var(--color-text-main);
+      background-color: var(--color-widget-bg);
+      border: 1px solid rgba(var(--rgb-ink), 0.25);
+      border-radius: var(--border-radius-small);
+    }
+
+    select:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 1px;
+    }
+  }
+
+  &__label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-text-main);
+  }
+
+  &__hint {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+  }
+
+  &__options {
+    flex-direction: row;
+    gap: 0.75rem;
+    // Level with the fields, under the height of a label
+    margin: 1.4rem 0 0 auto;
+
+    .ds-checkbox {
+      border: 1px solid rgba(var(--rgb-ink), 0.15);
+      border-radius: var(--border-radius-small);
+      padding: 0.5rem 0.625rem;
+      margin: 0;
+      line-height: 1;
+      font-size: 0.9rem;
+    }
+  }
+
+  &__active {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__clear {
+    margin-left: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-primary-dark-fg, var(--color-primary));
+    text-decoration: underline;
+  }
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.375rem 0.25rem 0.625rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-main);
+  background-color: var(--color-widget-bg);
+  border: 1px solid rgba(var(--rgb-ink), 0.25);
+  border-radius: 999px;
+  text-decoration: none;
+
+  &__label {
+    color: var(--color-text-secondary);
+  }
+
+  .material-symbols {
+    font-size: 1rem;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-primary);
+  }
+}
+
+.result-search {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  flex: 1 1 24rem;
+  max-width: 40rem;
+
   input[type="search"] {
-    width: 32rem;
-    max-width: 100%;
+    width: 100%;
     background-color: var(--color-widget-bg);
     color: var(--color-text-main);
     border: none !important;
-    box-shadow: inset 0 0 0 1px rgba(var(--rgb-ink), 0.2);
+    box-shadow: inset 0 0 0 1px rgba(var(--rgb-ink), 0.25);
     border-radius: var(--border-radius-small);
-    font-size: 1rem;
-    padding: 0.75rem;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.75rem;
     transition: var(--transition-default);
 
     &::placeholder {
@@ -334,10 +438,5 @@ span.text-highlight {
       box-shadow: inset 0 0 0 2px var(--color-primary);
       outline: none;
     }
-  }
-
-  &__clear {
-    color: var(--color-primary);
-    font-weight: bold;
   }
 }
