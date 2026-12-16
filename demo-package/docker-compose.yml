@@ -36,7 +36,7 @@ services:
   # a volume that only the admin module's user can read: a file shared from Windows can't be
   # given owner-only permissions.
   language-packs-init:
-    image: osdatascanner-demo/admin:2026-12-16c
+    image: osdatascanner-demo/admin:2026-12-16d
     user: root
     entrypoint: ""
     command: >-
@@ -50,7 +50,7 @@ services:
       - audit-key:/keys
 
   admin:
-    image: osdatascanner-demo/admin:2026-12-16c
+    image: osdatascanner-demo/admin:2026-12-16d
     environment:
       OS2DS_ADMIN_USER_CONFIG_PATH: /config/admin.toml
       OS2DS_ENGINE_USER_CONFIG_PATH: /config/engine.toml
@@ -75,7 +75,7 @@ services:
       language-packs-init: {condition: service_completed_successfully}
 
   report:
-    image: osdatascanner-demo/report:2026-12-16c
+    image: osdatascanner-demo/report:2026-12-16d
     environment:
       OS2DS_REPORT_USER_CONFIG_PATH: /config/report.toml
       OS2DS_ENGINE_USER_CONFIG_PATH: /config/engine.toml
@@ -98,7 +98,7 @@ services:
 
   # Receives organisations, people and settings from the admin module, as in a real installation
   report-events:
-    image: osdatascanner-demo/report:2026-12-16c
+    image: osdatascanner-demo/report:2026-12-16d
     environment:
       OS2DS_REPORT_USER_CONFIG_PATH: /config/report.toml
       OS2DS_ENGINE_USER_CONFIG_PATH: /config/engine.toml

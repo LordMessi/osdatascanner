@@ -54,7 +54,7 @@ The old images can be removed afterwards to free about 2 GB per version. Docker 
 image" for a version you never loaded; that's fine:
 
 ```powershell
-docker image rm osdatascanner-demo/admin:2026-12-10 osdatascanner-demo/report:2026-12-10 osdatascanner-demo/admin:2026-12-16 osdatascanner-demo/report:2026-12-16
+docker image rm osdatascanner-demo/admin:2026-12-10 osdatascanner-demo/report:2026-12-10 osdatascanner-demo/admin:2026-12-16 osdatascanner-demo/report:2026-12-16 osdatascanner-demo/admin:2026-12-16b osdatascanner-demo/report:2026-12-16b osdatascanner-demo/admin:2026-12-16c osdatascanner-demo/report:2026-12-16c
 ```
 
 | Module | Address on this PC | From other machines |

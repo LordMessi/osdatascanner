@@ -2203,3 +2203,5 @@ automatic baseline.
 - Withheld page header: buttons side by side (_layout.scss); the release icon is hidden from screen readers.
 - 3 new texts in all 10 languages; locale_versions.json updated.
 - Tests: TestRowLayout (5), test_withheld_by_user.py (10). Lint clean.
+
+- 2026-12-16: Demo package rebuilt as 2026-12-16d with the compact result rows, probability and withheld-per-user changes (T53), plus the demo's withheld and handled examples. Tested on a copy: both modules start, 85 results (12 withheld, 8 handled).
