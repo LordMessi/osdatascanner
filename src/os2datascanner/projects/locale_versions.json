@@ -1,42 +1,42 @@
 {
   "da": {
-    "version": "2026.12.16.2",
-    "sha256": "979e988c996146879e7c9115aaf19a826106e65b58b5baa2c960058a4dedd682"
+    "version": "2026.12.16.3",
+    "sha256": "b4c1d139ec92dab4f1532c949c3efbed0d6c32ae7476e51d7a097745b9305383"
   },
   "de": {
-    "version": "2026.12.16.2",
-    "sha256": "a94c56244a14fd1ad8c52718aae5642900ff37165c38465e6edabfe15932ca58"
+    "version": "2026.12.16.3",
+    "sha256": "0a7e7168416c8d7d281f07ad1e7db56e203e9089e17ece4cc7c57bcf8b9f1c7c"
   },
   "el": {
-    "version": "2026.12.16.2",
-    "sha256": "eae0c8e700fdb8e1a43caf12383a7f116018dd6370ed44d3d4addc5c82124e5f"
+    "version": "2026.12.16.3",
+    "sha256": "98add8e4b44b41661920aaf569698258a79f90eb1164f8139d5a82b12c54e81d"
   },
   "fr": {
-    "version": "2026.12.16.2",
-    "sha256": "8684a84f1eb05a0cc0d3930f188fc4f20b85b1b210bd5d0bd862c81d7e9650c0"
+    "version": "2026.12.16.3",
+    "sha256": "57b4a0551adb56e6abf890f9741f0e7d8a3bb81ca09e014062623571a0cadb72"
   },
   "hr": {
-    "version": "2026.12.16.2",
-    "sha256": "1dcce5dd2a5961e51a43fcf95b33940814e342c6a8970a52c0e5e3ef12188a99"
+    "version": "2026.12.16.3",
+    "sha256": "be4227fb712d934fb11a8aabe7ed72546fd787c1de7854b8ab5cdb10fc1848e9"
   },
   "nb": {
-    "version": "2026.12.16.2",
-    "sha256": "25fda32664c408f0f4d57035dd66014206a2de87d9cb329fe6ef52aff6695555"
+    "version": "2026.12.16.3",
+    "sha256": "8b8c608f5cdae54f1061cfd02a14e776baa86d51bec3db49f8d61fc38dd0a48f"
   },
   "nl": {
-    "version": "2026.12.16.2",
-    "sha256": "256dc86e9de62e3b5d7a553361f3f83f971e0533c98fa3dbe8611097acaf0641"
+    "version": "2026.12.16.3",
+    "sha256": "ef5aa103a853ddf8ea397758422c0ad348ee78c3d66800fc799fe83fb8f641e4"
   },
   "ro": {
-    "version": "2026.12.16.2",
-    "sha256": "e63456a3a671ab57352853cd07fef8c244a81f72c0a04ffcbdbbae058b8601a1"
+    "version": "2026.12.16.3",
+    "sha256": "b46ef9ed7e487d413f9804b774475b679888a4c7402be73b73153e32748ecb4e"
   },
   "sv": {
-    "version": "2026.12.16.2",
-    "sha256": "b434e74b5f5f322f7cbbdf9cec378c62b2027ced4527254551c960f100e191af"
+    "version": "2026.12.16.3",
+    "sha256": "f75c042f054ec115c74f525531eea24f3974f6f6a20c3b707ab7b97081309ba7"
   },
   "tr": {
-    "version": "2026.12.16.2",
-    "sha256": "40471e90bac1fe8239e6e8dd6a93deff2ece7ffb5e2e823cf7950c91c6bace65"
+    "version": "2026.12.16.3",
+    "sha256": "32a4affcc961cd25b26e4e4a8aa7a593443e5adc9d636d9333939eed0d21da11"
   }
 }

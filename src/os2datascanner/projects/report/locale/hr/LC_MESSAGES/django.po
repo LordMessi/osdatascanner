@@ -2897,3 +2897,18 @@ msgstr "Aktivni filtri"
 
 msgid "Remove filter: %(label)s %(value)s"
 msgstr "Ukloni filtar: %(label)s %(value)s"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All users"
+msgstr "Svi korisnici"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the %(count)s result shown"
+msgid_plural "Release the %(count)s results shown"
+msgstr[0] "Objavi %(count)s prikazani rezultat"
+msgstr[1] "Objavi %(count)s prikazana rezultata"
+msgstr[2] "Objavi %(count)s prikazanih rezultata"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed."
+msgstr "Objaviti prikazane rezultate korisnicima kojima pripadaju? Rezultati podijeljeni s drugim korisnicima objavljuju se i njima. Ova se radnja ne može poništiti."

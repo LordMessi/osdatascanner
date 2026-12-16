@@ -25,7 +25,12 @@
         <div class="td-content__container">
           <div class="tooltip">
             <div class="overflow-ellipsis">
-              <strong data-tooltip-text>{{ document_report.matches.handle.presentation_name }}</strong>
+              {% comment %}A web page is named by its last part; its whole address is in the path column{% endcomment %}
+              {% with full_name=document_report.matches.handle.presentation_name %}
+                <strong class="result-name" title="{{ full_name }}" data-tooltip-text>
+                  {% if type == "web" %}{{ document_report.matches.handle.name|default:full_name }}{% else %}{{ full_name }}{% endif %}
+                </strong>
+              {% endwith %}
             </div>
           </div>
 
@@ -40,8 +45,12 @@
                 {% for count, rule_name in counts %}<span class="result-chip">{{ rule_name }}</span>{% endfor %}
               {% endwith %}
               <span class="result-meta__line">
-                {% find_scan_type type %}
-                {% if document_report.scanner_job %}· {{ document_report.scanner_job.scanner_name }}{% endif %}
+                {% find_scan_type type as type_label %}
+                {{ type_label }}
+                {% comment %}The scanner job only when it isn't named like the source type{% endcomment %}
+                {% if document_report.scanner_job and document_report.scanner_job.scanner_name|lower != type_label|lower %}
+                  · {{ document_report.scanner_job.scanner_name }}
+                {% endif %}
                 {% if document_report.created_timestamp %}
                   · {% blocktrans with date=document_report.created_timestamp|naturalday:"j. M" %}found {{ date }}{% endblocktrans %}
                 {% endif %}
@@ -50,181 +59,10 @@
           {% endif %}
 
           <div class="table-ui__container">
-            {% if document_report.last_opened_time or document_report.matches.handle|present_url or type == 'smbc' or type != 'ews' and type != 'msgraph-mail' and document_report.matches.handle|find_file_folder %}
-              <div class="hit-link">
-                <div class="button-group"
-                     name='open-button'
-                     hx-post="{% url 'open-match' document_report.pk|unlocalize %}"
-                     hx-push-url="false"
-                     hx-swap="none"
-                     hx-trigger="click target:.btn-{{ document_report.pk|unlocalize }}"
-                     hx-indicator="#report-page-indicator">
-
-                  {% if document_report.matches.handle|present_url %}
-                    <a href="{{ document_report.matches.handle|present_url }}"
-                       class="button button--text-button btn-{{ document_report.pk|unlocalize }}"
-                       target="_blank"
-                       rel="noopener">{% trans "Open" %}</a>
-                  {% endif %}
-
-                  {% comment %}
-                  For SMBC, there's only a subtle difference in "Open" vs "Open folder".
-                  Open folder: Opens folder in file explorer
-                  Open: Opens folder in file explorer and highlights chosen file.
-                  Hence, having both seem redundant and the behaviour of "Open" seems preferable.
-                  {% endcomment %}
-                  {% if document_report.matches.handle|find_file_folder and not type == 'smbc' %}
-                    <a href="{{ document_report.matches.handle|find_file_folder }}"
-                       class="button button--text-button btn-{{ document_report.pk|unlocalize }}"
-                       target="_blank"
-                       rel="noopener">{% trans "Open folder" %}</a>
-                  {% endif %}
-
-                  {% if show_msgraph_email_delete_button and type == 'msgraph-mail' %}
-                    <span class="delete-mail">
-                      <button class="button button--deletion-button"
-                              id="{{ document_report.pk }}"
-                              name='delete-mail'
-                              title="{% trans 'Deletes email from your mailbox' %}"
-                              hx-post="{% url 'delete-mail' document_report.pk|unlocalize %}"
-                              hx-push-url="false"
-                              hx-swap="none"
-                              hx-trigger="click"
-                              hx-indicator="closest tr"
-                              hx-confirm="{% blocktrans %}You are about to delete selected email from your mailbox. OSdatascanner cannot reverse this action. Are you sure?{% endblocktrans %}">
-                        {% trans "Delete" %}
-                      </button>
-                    </span>
-                  {% endif %}
-
-                  {% if show_msgraph_file_delete_button and type == 'msgraph-files' %}
-                    <span class="delete-file">
-                      <button class="button button--deletion-button"
-                              id="{{ document_report.pk }}"
-                              name='delete-file'
-                              title="{% trans 'Deletes file from your online drive' %}"
-                              hx-post="{% url 'delete-file' document_report.pk|unlocalize %}"
-                              hx-push-url="false"
-                              hx-swap="none"
-                              hx-trigger="click"
-                              hx-indicator="closest tr"
-                              hx-confirm="{% blocktrans %}You are about to delete selected file from your online drive. OSdatascanner cannot reverse this action. Are you sure?{% endblocktrans %}">
-                        {% trans "Delete" %}
-                      </button>
-                    </span>
-                  {% endif %}
-
-                  {% if show_smb_delete_button and type == 'smbc' %}
-                    <span class="delete-smb-file">
-                      <button class="button button--deletion-button"
-                              type="button"
-                              id="{{ document_report.pk }}"
-                              name='delete-smb-file'
-                              title="{% trans 'Deletes file from the shared drive' %}"
-                              hx-post="{% url 'delete-smb-file' document_report.pk %}"
-                              hx-push-url="false"
-                              hx-swap="none"
-                              hx-trigger="click"
-                              hx-indicator="closest tr"
-                              hx-confirm="{% blocktrans %}You are about to delete the selected file from your shared drive. OSdatascanner cannot reverse this action. Are you sure?{% endblocktrans %}">
-                        {% trans "Delete" %}
-                      </button>
-                    </span>
-                  {% endif %}
-                  {% if show_ews_delete_button and type == 'ews' %}
-                    <span class="delete-ews-mail">
-                      <button class="button button--deletion-button"
-                              type="button"
-                              id="{{ document_report.pk }}"
-                              name='delete-ews-mail'
-                              title="{% trans 'Deletes mail from Exchange server' %}"
-                              hx-post="{% url 'delete-ews-mail' document_report.pk %}"
-                              hx-push-url="false"
-                              hx-swap="none"
-                              hx-trigger="click"
-                              hx-indicator="closest tr"
-                              hx-confirm="{% blocktrans %}You are about to delete the selected mail from your Exchange server. OSdatascanner cannot reverse this action. Are you sure?{% endblocktrans %}">
-                        {% trans "Delete" %}
-                      </button>
-                    </span>
-                  {% endif %}
-                  {% if show_ews_calendar_delete_button and type == 'ews-calendar' %}
-                    <span class="delete-ews-calendar">
-                      <button class="button button--deletion-button"
-                              type="button"
-                              id="{{ document_report.pk }}"
-                              name='delete-ews-calendar'
-                              title="{% trans 'Deletes calendar event from Exchange server' %}"
-                              hx-post="{% url 'delete-ews-calendar' document_report.pk %}"
-                              hx-push-url="false"
-                              hx-swap="none"
-                              hx-trigger="click"
-                              hx-indicator="closest tr"
-                              hx-confirm="{% blocktrans %}You are about to delete the selected calendar event from your Exchange server. OSdatascanner cannot reverse this action. Are you sure?{% endblocktrans %}">
-                        {% trans "Delete" %}
-                      </button>
-                    </span>
-                  {% endif %}
-                  {% if show_msgraph_calendar_delete_button and type == 'msgraph-calendar' %}
-                    <span class="delete-msgraph-calendar">
-                      <button class="button button--deletion-button"
-                              type="button"
-                              id="{{ document_report.pk }}"
-                              name='delete-msgraph-calendar'
-                              title="{% trans 'Deletes calendar event from Outlook' %}"
-                              hx-post="{% url 'delete-msgraph-calendar' document_report.pk %}"
-                              hx-push-url="false"
-                              hx-swap="none"
-                              hx-trigger="click"
-                              hx-indicator="closest tr"
-                              hx-confirm="{% blocktrans %}You are about to delete the selected calendar event from Outlook. OSdatascanner cannot reverse this action. Are you sure?{% endblocktrans %}">
-                        {% trans "Delete" %}
-                      </button>
-                    </span>
-                  {% endif %}
-                  {% if show_gmail_delete_button and type == 'gmail' %}
-                    <span class="delete-gmail">
-                      <button class="button button--deletion-button"
-                              type="button"
-                              id="{{ document_report.pk }}"
-                              name='delete-gmail'
-                              title="{% trans 'Deletes mail from Gmail' %}"
-                              hx-post="{% url 'delete-gmail' document_report.pk %}"
-                              hx-push-url="false"
-                              hx-swap="none"
-                              hx-trigger="click"
-                              hx-indicator="closest tr"
-                              hx-confirm="{% blocktrans %}You are about to delete the selected mail. OSdatascanner cannot reverse this action. Are you sure?{% endblocktrans %}">
-                        {% trans "Delete" %}
-                      </button>
-                    </span>
-                  {% endif %}
-                  {% if show_gdrive_delete_button and type == 'googledrive' or show_gdrive_delete_button and type == 'googleshareddrive' %}
-                    <span class="delete-gdrive">
-                      <button class="button button--deletion-button"
-                              type="button"
-                              id="{{ document_report.pk }}"
-                              name='delete-gdrive'
-                              title="{% trans 'Deletes file from Google drive' %}"
-                              hx-post="{% url 'delete-gdrive' document_report.pk %}"
-                              hx-push-url="false"
-                              hx-swap="none"
-                              hx-trigger="click"
-                              hx-indicator="closest tr"
-                              hx-confirm="{% blocktrans %}You are about to delete the selected file. OSdatascanner cannot reverse this action. Are you sure?{% endblocktrans %}">
-                        {% trans "Delete" %}
-                      </button>
-                    </span>
-                  {% endif %}
-                </div>
-
-                {% if document_report.last_opened_time %}
-                  {% with document_report.last_opened_time|naturaltime as time_since %}
-                    <div class="last-opened">{% trans "Opened for" %} {{ time_since }}</div>
-                  {% endwith %}
-                {% endif %}
-
-              </div>
+            {% if document_report.last_opened_time %}
+              {% with document_report.last_opened_time|naturaltime as time_since %}
+                <div class="last-opened">{% trans "Opened for" %} {{ time_since }}</div>
+              {% endwith %}
             {% endif %}
 
             {% if settings.ALLOW_SHOW_ERRORS and document_report.problem %}
@@ -253,6 +91,12 @@
               {% endwith %}
             </span>
           </div>
+          {% comment %}How likely the result is a real find, without opening the row (T53){% endcomment %}
+          {% if document_report.probability %}
+            <div class="result-probability" title="{% trans "Probability" %}">
+              {% include "components/report_table/probability.html" with match=document_report %}
+            </div>
+          {% endif %}
         </div>
       </td>
 
@@ -275,7 +119,8 @@
         <div class="td-content__container">
           <div class="expandable-content">
             <div id="info-{{ document_report.pk|unlocalize }}" class="overflow-ellipsis">
-              {% with place=document_report.matches.handle.presentation_place %}
+              {% if type == "web" %}{% firstof document_report.matches.handle.presentation_name as place %}{% else %}{% firstof document_report.matches.handle.presentation_place as place %}{% endif %}
+              {% with place=place %}
                 <span class="result-path" title="{{ place }}">{{ place|break_at_separators }}</span>
               {% endwith %}
 
@@ -285,46 +130,6 @@
                       aria-controls="info-{{ document_report.pk|unlocalize }}"
                       data-label-collapsed="{% trans "show more"|capfirst %}"
                       data-label-expanded="{% trans "show less"|capfirst %}">{% trans "show more"|capfirst %}</button>
-            </div>
-          </div>
-
-          <div class="hit-link">
-            <div class="button-group"
-                 name='open-button'
-                 hx-post="{% url 'open-match' document_report.pk|unlocalize %}"
-                 hx-push-url="false"
-                 hx-swap="none"
-                 hx-trigger="click target:.btn-{{ document_report.pk|unlocalize }}"
-                 hx-indicator="#report-page-indicator">
-
-              {% if type == 'smbc' %}
-                <button type="button"
-                        class="button button--text-button btn-{{ document_report.pk|unlocalize }}"
-                        data-clipboard-text="{{ document_report.matches.handle|find_parent:type|present_folder }}">
-                  {% trans "Copy folder path" %}
-                </button>
-
-                <button type="button"
-                        class="button button--text-button btn-{{ document_report.pk|unlocalize }}"
-                        data-clipboard-text="{{ document_report.matches.handle|find_parent:type|present }}">
-                  {% trans "Copy path" %}
-                </button>
-              {% endif %}
-
-              {% if type == 'web' %}
-                <button type="button"
-                        class="button button--text-button btn-{{ document_report.pk|unlocalize }}"
-                        data-clipboard-text="{{ document_report.matches.handle|find_parent:type|present_url }}">
-                  {% trans "Copy link" %}
-                </button>
-              {% endif %}
-
-              {% if settings.DEBUG %}
-                <a href="{% url 'admin:os2datascanner_report_documentreport_change' document_report.pk %}"
-                   class="__button button--debug btn-{{ document_report.pk|unlocalize }}">
-                  Open in Django administration
-                </a>
-              {% endif %}
             </div>
           </div>
         </div>

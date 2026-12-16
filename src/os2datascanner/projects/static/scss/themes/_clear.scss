@@ -701,6 +701,9 @@
   .result-meta {
     display: flex;
     flex-wrap: nowrap;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden; // never runs into the next column (T53)
     align-items: center;
     gap: 0.375rem;
     margin-top: 0.125rem;

@@ -2183,3 +2183,23 @@ automatic baseline.
 - Fixed: every row's path had the same id (`info-`), so "Show more" pointed at the wrong row for screen readers; ids now use the result's number.
 - tableBehavior.js: overflow is measured by height for paths. _datatable.scss: path styles.
 - Tests: TestPathColumn (breaks, escaping, unique ids). Lint clean. Contrast clean in all four looks/themes.
+
+## 2026-12-16 — T53 follow-up: compact result rows, probability, withheld results per user
+- New report_table/open_buttons.html: "Open", "Open folder", "Copy path", "Copy folder path", "Copy link" and the delete
+  buttons are icon buttons in the actions column (aria-label and tooltip), included by actions_unhandled.html and
+  actions_handled.html, so every list (personal, remediator, withheld, handled) gets them. Removed from the name and path cells.
+- row_base.html: probability shown under the match count; names over up to two lines with the full name as tooltip;
+  web results named by their page, with the full address as the path; the meta line leaves out the scanner job when it is
+  named like the source type and is cut with "…".
+- Probability badges: darker red and dark text on orange (were 3.9:1 and 1.9:1, below 4.5:1).
+- Icon font: added folder_copy, folder_open, link, open_in_new (compileicons).
+- Withheld lists (unhandled and handled): new "User" filter (`user`, account id; filter_user/user_counts) with counts,
+  shown as a chip. With a user chosen, "Release the N results shown" releases exactly the filtered results, worked
+  out again on the server from the filters (withheld_reports + apply_get_param_filters); needs
+  distribute_withheld_results; refuses without a user. Release by scanner job now also checks the organisation.
+  Releases are logged with who, which jobs or filters and how many.
+- rule_counts: a filter that can match nothing (edited link) no longer gives an error page.
+- Status badge on the handled lists: the text colour follows the theme (was 1.2:1 in the classic dark theme).
+- Withheld page header: buttons side by side (_layout.scss); the release icon is hidden from screen readers.
+- 3 new texts in all 10 languages; locale_versions.json updated.
+- Tests: TestRowLayout (5), test_withheld_by_user.py (10). Lint clean.

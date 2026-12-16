@@ -290,3 +290,9 @@ Each entry links to its task ID in `TASKS.md`.
 
 ## T53 follow-up — Whole path visible
 - The "Sti" column shows the whole path, wrapped between folders, instead of cutting it and showing "Vis mere" on every row.
+
+## T53 follow-up — Compact rows and withheld results per user
+- Open, copy and delete are small icon buttons next to "Håndtér", so rows are two lines high again.
+- The probability shows on every row without opening it.
+- Long names use two lines; web results are named by their page.
+- "Tilbageholdt": filter by user, and release just that user's results with one button.

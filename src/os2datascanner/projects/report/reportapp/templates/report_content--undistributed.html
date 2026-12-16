@@ -11,12 +11,37 @@
       {% if not results_summary %}{{ page_obj.paginator.count }} {% trans "results" %}{% endif %}
     </div>
     <div class="content-header__right">
+      {% if perms.organizations.distribute_withheld_results and release_shown_count %}
+        {% comment %}
+        With a user chosen: release exactly the results the list shows, on every page. The
+        filters are sent along and the results are worked out again on the server.
+        {% endcomment %}
+        <button type="button"
+                class="button button--cta-button button--icon-text-button"
+                id="release-shown"
+                name="release-shown"
+                hx-post="{% url 'distribute' %}"
+                hx-vals='{"release-shown": "1", "filters": "{{ release_shown_filters|escapejs }}"}'
+                hx-confirm="{% trans "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed." %}"
+                hx-target="this"
+                hx-swap="afterend"
+                hx-push-url="false">
+          <i class="material-symbols" aria-hidden="true">call_split</i>
+          <span>
+            {% blocktrans trimmed count count=release_shown_count %}
+              Release the {{ count }} result shown
+            {% plural %}
+              Release the {{ count }} results shown
+            {% endblocktrans %}
+          </span>
+        </button>
+      {% endif %}
       {% if perms.organizations.distribute_withheld_results %}
         <button type="button"
                 class="button button--cta-button button--icon-text-button"
                 id="open-distribute-modal"
                 data-open-modal="distribute-results-modal">
-          <i id="call_split" class="material-symbols">call_split</i>
+          <i class="material-symbols" aria-hidden="true">call_split</i>
           <span>{% trans "distribute results"|capfirst %}</span>
         </button>
       {% endif %}

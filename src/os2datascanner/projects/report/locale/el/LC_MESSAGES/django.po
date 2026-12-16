@@ -2899,3 +2899,17 @@ msgstr "Ενεργά φίλτρα"
 
 msgid "Remove filter: %(label)s %(value)s"
 msgstr "Αφαίρεση φίλτρου: %(label)s %(value)s"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All users"
+msgstr "Όλοι οι χρήστες"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the %(count)s result shown"
+msgid_plural "Release the %(count)s results shown"
+msgstr[0] "Αποδέσμευση του %(count)s εμφανιζόμενου αποτελέσματος"
+msgstr[1] "Αποδέσμευση των %(count)s εμφανιζόμενων αποτελεσμάτων"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed."
+msgstr "Αποδέσμευση των εμφανιζόμενων αποτελεσμάτων στους χρήστες στους οποίους ανήκουν; Τα αποτελέσματα που μοιράζονται με άλλους χρήστες αποδεσμεύονται και σε αυτούς. Η ενέργεια δεν μπορεί να αναιρεθεί."

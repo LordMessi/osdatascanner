@@ -113,6 +113,19 @@ query and only offer the scan filter.
           </select>
         </div>
 
+        {% if user_choices is not None %}
+          {% comment %}Withheld lists only: whose results to see, and release{% endcomment %}
+          <div class="result-filters__field">
+            <label for="user" class="result-filters__label">{% trans "User" %}</label>
+            <select name="user" id="user" autocomplete="off">
+              <option value="all" {% if chosen_user == "all" %}selected{% endif %}>{% trans "All users" %}</option>
+              {% for value, label, total in user_choices %}
+                <option value="{{ value }}" {% if chosen_user == value %}selected{% endif %}>{{ label }} ({{ total }})</option>
+              {% endfor %}
+            </select>
+          </div>
+        {% endif %}
+
         <div class="result-filters__field">
           <label for="found" class="result-filters__label">{% trans "Found" %}</label>
           <select name="found" id="found" autocomplete="off">

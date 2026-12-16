@@ -3043,3 +3043,17 @@ msgstr "Aktive filtre"
 
 msgid "Remove filter: %(label)s %(value)s"
 msgstr "Fjern filter: %(label)s %(value)s"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All users"
+msgstr "Alle brugere"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the %(count)s result shown"
+msgid_plural "Release the %(count)s results shown"
+msgstr[0] "Frigiv det %(count)s viste resultat"
+msgstr[1] "Frigiv de %(count)s viste resultater"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed."
+msgstr "Frigiv de viste resultater til de brugere, de tilhører? Resultater, der deles med andre brugere, frigives også til dem. Handlingen kan ikke fortrydes."

@@ -4,6 +4,8 @@
 
 ### New in this release
 
+- Withheld results can be filtered by user, and the results shown for one user released in one step.
+- Result rows show the probability, and the open, copy and delete buttons are icons next to "Handle", so rows stay compact.
 - The results lists show the whole path, wrapped between folders over up to two lines; "Show more" only appears for longer paths.
 
 - **The results lists are easier to work with.** Above the list, search and sorting sit on one

@@ -2888,3 +2888,17 @@ msgstr "Etkin filtreler"
 
 msgid "Remove filter: %(label)s %(value)s"
 msgstr "Filtreyi kaldır: %(label)s %(value)s"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All users"
+msgstr "Tüm kullanıcılar"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the %(count)s result shown"
+msgid_plural "Release the %(count)s results shown"
+msgstr[0] "Gösterilen %(count)s sonucu yayınla"
+msgstr[1] "Gösterilen %(count)s sonucu yayınla"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed."
+msgstr "Gösterilen sonuçlar ait oldukları kullanıcılara yayınlansın mı? Diğer kullanıcılarla paylaşılan sonuçlar onlara da yayınlanır. Bu işlem geri alınamaz."

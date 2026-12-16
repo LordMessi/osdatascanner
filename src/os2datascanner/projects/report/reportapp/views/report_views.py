@@ -5,6 +5,7 @@
 # obtain one at http://mozilla.org/MPL/2.0/.
 
 import structlog
+import uuid
 
 from datetime import timedelta
 from django.conf import settings
@@ -12,10 +13,11 @@ from django.contrib import messages
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.core.exceptions import EmptyResultSet
 from django.core.paginator import Paginator, EmptyPage
 from django.db import connection
 from django.db.models import Count, Min, Q
-from django.http import Http404, HttpResponseForbidden
+from django.http import Http404, HttpResponseForbidden, QueryDict
 from django.utils.translation import gettext_lazy as _, ngettext
 from django.views.generic import ListView, DetailView
 
@@ -78,7 +80,7 @@ SORT_CHOICES = {
 }
 """The "Sort by" choices above the results (T53): (order_by, order)."""
 
-FILTER_KEYS = ("q", "found", "scannerjob", "source_type", "resolution_status", "rule")
+FILTER_KEYS = ("q", "found", "scannerjob", "source_type", "resolution_status", "rule", "user")
 """The request parameters that narrow the results down; "Clear all" removes them (T53)."""
 
 SORT_LABELS = {
@@ -102,11 +104,55 @@ def filter_rule(reports, name):
     return reports.filter(raw_matches__contains={"matches": [{"rule": {"name": name}}]})
 
 
+def filter_user(reports, value):
+    """Results that belong to the account with this id (the withheld lists' "User" filter).
+    A value that isn't an account id (an edited link) gives no results."""
+    try:
+        account_id = uuid.UUID(str(value))
+    except ValueError:
+        return reports.none()
+    return reports.filter(pk__in=DocumentReport.objects.filter(
+        alias_relations__account_id=account_id).values("pk"))
+
+
+def user_counts(reports):
+    """[(account id, name, number of results)] for the accounts these results belong to,
+    by name: the choices of the withheld lists' "User" filter. One query."""
+    rows = (reports.order_by()
+            .filter(alias_relations__account__isnull=False)
+            .values("alias_relations__account_id", "alias_relations__account__first_name",
+                    "alias_relations__account__last_name", "alias_relations__account__username")
+            .annotate(total=Count("pk", distinct=True)))
+    choices = []
+    for row in rows:
+        name = " ".join(filter(None, (row["alias_relations__account__first_name"],
+                                      row["alias_relations__account__last_name"])))
+        username = row["alias_relations__account__username"]
+        label = f"{name} ({username})" if name and username else name or username
+        choices.append((str(row["alias_relations__account_id"]), label, row["total"]))
+    return sorted(choices, key=lambda choice: choice[1].lower())
+
+
+def withheld_reports(org, handled=False):
+    """The withheld results of an organisation: shown only to those allowed to see withheld
+    results until they are released. SBSYS results have their own list."""
+    return DocumentReport.objects.filter(
+        scanner_job__organization=org,
+        only_notify_superadmin=True,
+        number_of_matches__gte=1,
+        resolution_status__isnull=not handled,
+    ).exclude(source_type=ReportView.SBSYS_SOURCE)
+
+
 def rule_counts(reports):
     """[(rule name, number of results)] for the named rules with shown matches in these
     results, by name (T53). One query; rules without a name (made up from their settings) and
     rules whose matches aren't shown are left out, as in the list itself."""
-    ids_sql, params = reports.order_by().values("pk").query.sql_with_params()
+    try:
+        ids_sql, params = reports.order_by().values("pk").query.sql_with_params()
+    except EmptyResultSet:
+        # A filter that can't match anything, such as an edited link
+        return []
     table = DocumentReport._meta.db_table
     sql = f"""
         SELECT frag->'rule'->>'name' AS name, count(DISTINCT d.id)
@@ -240,6 +286,8 @@ class ReportView(LoginRequiredMixin, ListView):
                     reports = filter_found(reports, value)
                 case "rule":
                     reports = filter_rule(reports, value)
+                case "user":
+                    reports = filter_user(reports, value)
                 case _:
                     # Unknown param
                     pass
@@ -605,15 +653,7 @@ class UndistributedView(PermissionRequiredMixin, ReportView):
         try:
             acct = self.request.user.account
             self.org = acct.organization
-
-            reports = DocumentReport.objects.filter(
-                scanner_job__organization=self.org,
-                only_notify_superadmin=True,
-                number_of_matches__gte=1,
-                resolution_status__isnull=not self.handled,
-            )
-
-            return reports.exclude(source_type=self.SBSYS_SOURCE)
+            return withheld_reports(self.org, self.handled)
 
         except Account.DoesNotExist:
             logger.warning("unexpected error in UndistributedView.get_queryset_base", exc_info=True)
@@ -622,6 +662,21 @@ class UndistributedView(PermissionRequiredMixin, ReportView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['undistributed_scannerjobs'] = self.scannerjob_filters
+
+        # The "User" filter: whose withheld results to see, and release
+        context['user_choices'] = user_counts(self.reports_without("user"))
+        chosen_user = self.request.GET.get('user', 'all')
+        context['chosen_user'] = chosen_user
+        if chosen_user != 'all':
+            name = next((label for value, label, _total in context['user_choices']
+                         if value == chosen_user), None)
+            context['active_filters'].append({
+                "key": "user", "label": _("User"), "value": name or chosen_user,
+                "remove_url": self.without_param_url("user")})
+            # Release exactly the results shown (all pages), with the same filters
+            if not self.handled:
+                context['release_shown_count'] = context['paginator'].count
+                context['release_shown_filters'] = self.request.GET.urlencode()
 
         context["show_smb_delete_button"] = False
         context["show_smb_mass_delete_button"] = False
@@ -817,10 +872,21 @@ class DistributeMatchesView(HTMXEndpointView, PermissionRequiredMixin, ListView)
     permission_required = "organizations.distribute_withheld_results"
 
     def get_queryset(self):
-        qs = super().get_queryset()
+        org = self.request.user.account.organization
+        if "release-shown" in self.request.POST:
+            # "Release the results shown" on a withheld list filtered by user: the same
+            # results that list shows, worked out again here from its filters
+            filters = QueryDict(self.request.POST.get("filters", ""))
+            if filters.get("user", "all") == "all":
+                return DocumentReport.objects.none()
+            request = type("FilterRequest", (), {"GET": filters})
+            return ReportView.apply_get_param_filters(
+                request, org, withheld_reports(org)).order_by()
         scanner_job_pks = self.request.POST.getlist('distribute-to')
-        qs = qs.filter(scanner_job__in=scanner_job_pks, only_notify_superadmin=True)
-        return qs
+        # Only the organisation's own scanner jobs
+        return super().get_queryset().filter(
+            scanner_job__in=scanner_job_pks, scanner_job__organization=org,
+            only_notify_superadmin=True)
 
     def handle_no_permission(self):
         # LoginRequiredMixin also routes here; only handle authenticated users lacking the
@@ -842,9 +908,16 @@ class DistributeMatchesView(HTMXEndpointView, PermissionRequiredMixin, ListView)
         response = super().post(request, *args, **kwargs)
         object_list = self.get_queryset()
 
-        update_output = object_list.update(only_notify_superadmin=False)
+        # A filtered queryset can't be updated directly when it joins other tables
+        update_output = DocumentReport.objects.filter(
+            pk__in=list(object_list.values_list("pk", flat=True))).update(
+            only_notify_superadmin=False)
 
-        logger.info(f"Updated DocumetReport objects: {update_output}")
+        logger.info("withheld results released", released=update_output,
+                    by=str(request.user.account.pk),
+                    scanner_jobs=request.POST.getlist('distribute-to'),
+                    filters=request.POST.get("filters", "") if "release-shown" in request.POST
+                    else None)
 
         if update_output:
             messages.add_message(

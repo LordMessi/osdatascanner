@@ -2907,3 +2907,18 @@ msgstr "Filtre active"
 
 msgid "Remove filter: %(label)s %(value)s"
 msgstr "Eliminați filtrul: %(label)s %(value)s"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All users"
+msgstr "Toți utilizatorii"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the %(count)s result shown"
+msgid_plural "Release the %(count)s results shown"
+msgstr[0] "Eliberează %(count)s rezultat afișat"
+msgstr[1] "Eliberează cele %(count)s rezultate afișate"
+msgstr[2] "Eliberează cele %(count)s de rezultate afișate"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed."
+msgstr "Eliberați rezultatele afișate către utilizatorii cărora le aparțin? Rezultatele partajate cu alți utilizatori sunt eliberate și către aceștia. Această acțiune nu poate fi anulată."

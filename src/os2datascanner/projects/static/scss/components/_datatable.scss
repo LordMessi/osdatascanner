@@ -399,12 +399,15 @@
   padding: 0.5rem;
   margin: -0.6rem 0;
 
+  // Readable in both themes (T53): white on the error red was 3.9:1 and white on orange 1.9:1,
+  // below the 4.5:1 needed for this small text. A darker red, and dark text on orange.
   &--red {
-    background-color: var(--color-error);
+    background-color: #c62828;
   }
 
   &--orange {
     background-color: var(--color-problem);
+    color: #111;
   }
 
   &--green {
@@ -1929,6 +1932,52 @@ $relative_table_width--admin: calc(100vw - #{$sidemenu_and_content});
       width: 6.25rem; // 100px, fits the width of the th text.
     }
 
+    &--set-status,
+    &--status {
+      --open_width: 4.75rem; // two 2.125rem icon buttons and their gap: most rows have two
+
+      // A fixed slot, so "Handle" lines up on every row whatever icons a row has
+      .result-open {
+        display: flex;
+        flex: none;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        gap: 0.25rem;
+        min-width: var(--open_width);
+      }
+    }
+
+    &--matchcount {
+      // How likely the result is a real find, under the number of matches (T53)
+      .result-probability {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 0.25rem;
+        font-size: 0.8125rem;
+      }
+    }
+
+    &--name {
+      // Names wrap over up to two lines instead of being cut on one (T53)
+      .tooltip .overflow-ellipsis {
+        @media (min-width: $break-lg) {
+          white-space: normal;
+        }
+      }
+
+      .result-name {
+        overflow-wrap: anywhere;
+
+        @media (min-width: $break-lg) {
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+          line-clamp: 2;
+          overflow: hidden;
+        }
+      }
+    }
+
     &--path {
       // The path wraps between folders over up to two lines instead of being cut on one,
       // so "Show more" is only needed for really long paths
@@ -2051,7 +2100,8 @@ $relative_table_width--admin: calc(100vw - #{$sidemenu_and_content});
         --base_width: 10.875rem; // 8.25rem handle dropdown + 2.625rem more actions button
       }
 
-      width: calc(var(--base_width) + var(--datatable-cell-padding));
+      // Room for the open/copy icons in front of the handle buttons (T53)
+      width: calc(var(--base_width) + var(--open_width) + var(--datatable-cell-padding));
 
       .button-group {
         flex-wrap: nowrap;
@@ -2077,14 +2127,16 @@ $relative_table_width--admin: calc(100vw - #{$sidemenu_and_content});
       }
 
       width: calc(
-        var(--base_width) + var(--chip_width) + 0.5rem +
+        var(--base_width) + var(--chip_width) + 0.5rem + var(--open_width) +
           var(--datatable-cell-padding)
       );
 
       .status {
+        // The text colour follows the theme: the fixed dark blue was unreadable on the dark
+        // theme's badge (1.2:1, T53)
         @include pill-variant(
           var(--color-primary-lightest),
-          var(--color-primary-dark)
+          var(--color-primary-dark-fg)
         );
 
         padding: 0.5rem 1rem;

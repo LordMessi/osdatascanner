@@ -249,3 +249,60 @@ class TestPathColumn:
         assert ids and len(ids) == len(set(ids))
         assert 'id="info-"' not in page
         assert 'class="result-path"' in page
+
+
+def row_cells(page):
+    """The name, path and actions cells of the first result row."""
+    row = page[page.index("<tr data-type="):]
+    row = row[:row.index('class="datatablex__row datatablex__row--expanded')]
+
+    def cell(name):
+        start = row[row.index(f'<td class="column column--{name}'):]
+        return start[:start.index("\n      </td>")]
+    return cell("name"), cell("path"), cell("set-status")
+
+
+@pytest.mark.django_db
+class TestRowLayout:
+    def test_open_buttons_are_icons_in_the_actions_cell(self, client, egon_account, reports):
+        client.force_login(egon_account.user)
+        _, response = listed(client, source_type="web")
+        name, path, actions = row_cells(response.content.decode())
+        assert 'class="button-group result-open"' in actions
+        assert "hit-link" not in name and "hit-link" not in path
+        assert "button--text-button" not in name + path
+        # Every icon button has a name for screen readers and a tooltip
+        for button in re.findall(r"<(?:a|button)\b[^>]*button--icon-button[^>]*>", actions):
+            assert "aria-label=" in button or "title=" in button, button
+
+    def test_probability_is_shown_on_the_row(self, client, egon_account, reports):
+        DocumentReport.objects.update(probability=0.86)
+        client.force_login(egon_account.user)
+        _, response = listed(client)
+        page = response.content.decode()
+        assert page.count('class="result-probability"') == len(reports)
+        assert "probability--red" in page and "86%" in page
+
+    def test_no_probability_without_one(self, client, egon_account, reports):
+        DocumentReport.objects.update(probability=0)
+        client.force_login(egon_account.user)
+        _, response = listed(client)
+        assert 'class="result-probability"' not in response.content.decode()
+
+    def test_name_has_its_full_text_as_tooltip(self, client, egon_account, reports):
+        client.force_login(egon_account.user)
+        _, response = listed(client)
+        name, _, _ = row_cells(response.content.decode())
+        assert re.search(r'<strong class="result-name" title="[^"]+"', name)
+
+    def test_job_named_like_the_source_type_is_not_repeated(
+            self, client, egon_account, reports, clear_look):
+        report = reports.filter(source_type="smbc").first()
+        label = str(find_scan_type(report.matches.handle.source.type_label))
+        report.scanner_job.scanner_name = label
+        report.scanner_job.save()
+        client.force_login(egon_account.user)
+        _, response = listed(client, source_type="smbc")
+        line = re.search(r'class="result-meta__line">(.*?)</span>',
+                         response.content.decode(), re.S).group(1)
+        assert " ".join(line.split()).count(label) == 1

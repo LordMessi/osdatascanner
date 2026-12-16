@@ -2886,3 +2886,17 @@ msgstr "Aktiva filter"
 
 msgid "Remove filter: %(label)s %(value)s"
 msgstr "Ta bort filter: %(label)s %(value)s"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All users"
+msgstr "Alla användare"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the %(count)s result shown"
+msgid_plural "Release the %(count)s results shown"
+msgstr[0] "Släpp det %(count)s visade resultatet"
+msgstr[1] "Släpp de %(count)s visade resultaten"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed."
+msgstr "Släppa de visade resultaten till de användare de tillhör? Resultat som delas med andra användare släpps även till dem. Åtgärden kan inte ångras."

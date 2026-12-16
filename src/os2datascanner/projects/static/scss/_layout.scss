@@ -112,6 +112,11 @@ body {
 
   &__right {
     margin-top: 1em;
+    // Several buttons sit side by side, and wrap on narrow screens (T53)
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
   }
 }
 
