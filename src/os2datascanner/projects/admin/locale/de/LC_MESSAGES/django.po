@@ -8248,3 +8248,15 @@ msgstr "Das Berichtsmodul hat noch nicht vermerkt, welche Sprachpakete es anbiet
 
 msgid "Whether the report module offers the installed language packs can't be checked here: %(setting)s is not set."
 msgstr "Ob das Berichtsmodul die installierten Sprachpakete anbietet, kann hier nicht geprüft werden: %(setting)s ist nicht gesetzt."
+
+msgid "Replaces the built-in translations (version %(version)s)."
+msgstr "Ersetzt die mitgelieferten Übersetzungen (Version %(version)s)."
+
+msgid "Not used: the built-in translations (version %(version)s) are newer."
+msgstr "Nicht verwendet: Die mitgelieferten Übersetzungen (Version %(version)s) sind neuer."
+
+msgid "It replaces the translations that come with OSdatascanner (version %(version)s). Texts it doesn't translate still come from them. If an upgrade brings newer built-in translations, the pack is no longer used."
+msgstr "Es ersetzt die mit OSdatascanner gelieferten Übersetzungen (Version %(version)s). Texte, die es nicht übersetzt, kommen weiterhin von dort. Bringt ein Upgrade neuere mitgelieferte Übersetzungen, wird das Paket nicht mehr verwendet."
+
+msgid "The pack translates texts that the built-in translations translate differently. The pack's translations are used instead."
+msgstr "Das Paket übersetzt Texte, die die mitgelieferten Übersetzungen anders übersetzen. Stattdessen werden die Übersetzungen des Pakets verwendet."

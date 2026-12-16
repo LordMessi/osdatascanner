@@ -178,7 +178,21 @@ def _installed_messages(directory, language) -> dict[str, dict[str, str]]:
     found = {}
     for catalog in lp.CATALOGS:
         for domain in lp.DOMAINS:
-            path = lp._catalog_dir(directory, catalog, language) / "LC_MESSAGES" / f"{domain}.mo"
+            for folder in lp._catalog_dirs(directory, catalog, language):
+                path = folder / "LC_MESSAGES" / f"{domain}.mo"
+                if path.is_file():
+                    found[f"{catalog}/{domain}.mo"] = _catalog_messages(path.read_bytes())
+    return found
+
+
+def _builtin_messages(language) -> dict[str, dict[str, str]]:
+    """The translations that come with OSdatascanner for a language, as the image has them."""
+    from os2datascanner.projects.locale_versions import PROJECTS
+    found = {}
+    for catalog in lp.CATALOGS:
+        for domain in lp.DOMAINS:
+            path = (PROJECTS / catalog / "locale" / language.replace("-", "_") / "LC_MESSAGES"
+                    / f"{domain}.mo")
             if path.is_file():
                 found[f"{catalog}/{domain}.mo"] = _catalog_messages(path.read_bytes())
     return found
@@ -199,27 +213,34 @@ def test_language_pack(data: bytes) -> dict:
     installed = next((p for p in lp.installed(directory) if p["language"] == pack.language),
                      None)
     upgrade, overlaps = {}, []
-    if installed:
-        before = _installed_messages(directory, pack.language)
+    if installed or pack.replaces:
+        # Compared with the installed pack, or else with the built-in translations it replaces
+        before = (_installed_messages(directory, pack.language) if installed
+                  else _builtin_messages(pack.language))
+        compared_with = installed["name"] if installed else ""
         added = changed = removed = 0
         for name in set(catalogs) | set(before):
             new, old = catalogs.get(name, {}), before.get(name, {})
             added += len(set(new) - set(old))
-            removed += len(set(old) - set(new))
+            # Built-in texts a replacing pack lacks are still translated by the built-in ones
+            removed += len(set(old) - set(new)) if installed else 0
             for msgid in set(new) & set(old):
                 if new[msgid] != old[msgid]:
                     changed += 1
                     if len(overlaps) < MAX_LISTED:
                         overlaps.append({"catalog": name, "msgid": msgid[:200],
                                          "installed": old[msgid][:200], "new": new[msgid][:200],
-                                         "pack": installed["name"]})
-        upgrade = {"installed_version": installed["version"], "name": installed["name"],
-                   "added": added, "changed": changed, "removed": removed}
+                                         "pack": compared_with})
+        upgrade = {"added": added, "changed": changed, "removed": removed}
+        if installed:
+            upgrade |= {"installed_version": installed["version"], "name": installed["name"]}
+        else:
+            upgrade |= {"builtin_version": pack.replaces}
     return {
         "ok": True, "identifier": pack.language, "language": pack.language, "name": pack.name,
         "version": pack.version, "made_for": pack.made_for, "sha256": pack.sha256,
         "catalogs": {name: len(messages) for name, messages in sorted(catalogs.items())},
-        "upgrade": upgrade, "overlaps": overlaps,
+        "upgrade": upgrade, "overlaps": overlaps, "replaces": pack.replaces,
     }
 
 
@@ -303,7 +324,8 @@ def _install_language(data: bytes, name, replace, actor):
         lp.install(pack, compiled, directory, replace=replace, name=name, file=data)
         _record("language_pack.replaced" if replace else "language_pack.installed", actor,
                 ("language_pack", pack.language, name),
-                {"version": pack.version, "made_for": pack.made_for, "sha256": pack.sha256})
+                {"version": pack.version, "made_for": pack.made_for, "sha256": pack.sha256}
+                | ({"replaces_builtin": pack.replaces} if pack.replaces else {}))
     except Exception:
         # No language pack change without its audit event (see the language_pack command)
         lp.restore(directory, pack.language, saved)

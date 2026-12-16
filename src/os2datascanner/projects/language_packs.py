@@ -16,8 +16,10 @@ the signed manifest are taken. Before anything is installed:
 - each catalog must compile with `msgfmt --check`, and every translation must keep its
   original's placeholders and may not add `<`, `>` or `&`: some translations reach the page
   unescaped ({% blocktrans %}, JavaScript), so a pack could otherwise inject HTML;
-- the language may not be one that comes with OSdatascanner, so a pack can't replace
-  translations that were reviewed with the code.
+- a pack for a language that comes with OSdatascanner must have a newer version than the
+  built-in translations (locale_versions.json): it is then used instead of them, and texts it
+  doesn't translate still come from them. If an upgrade brings newer built-in translations,
+  the pack is no longer used. English has no translations and can't have a pack.
 
 Installed packs live in LANGUAGE_PACK_DIR (writable and kept between restarts; the admin and
 report modules must share it). The admin module installs and removes them, which is audited;
@@ -39,7 +41,7 @@ from pathlib import Path
 
 import structlog
 
-from . import pack_files
+from . import locale_versions, pack_files
 from .pack_files import MANIFEST, SIGNATURE, PackError  # noqa: F401 (used by the command)
 
 logger = structlog.get_logger("language_packs")
@@ -70,6 +72,8 @@ class Pack:
     made_for: str
     sha256: str
     files: dict
+    # The version of the built-in translations this pack replaces; empty for other languages
+    replaces: str = ""
 
 
 def _read_zip(path) -> dict[str, bytes]:
@@ -95,8 +99,6 @@ def _read_manifest(data: bytes, builtin: set[str]) -> dict:
     language = manifest.get("language")
     if not isinstance(language, str) or not LANGUAGE_CODE.match(language):
         raise PackError("manifest: the language code is not valid")
-    if language in builtin or language.split("-")[0] in builtin:
-        raise PackError(f"{language} comes with OSdatascanner and can't be replaced by a pack")
     files = manifest.get("files")
     if not isinstance(files, dict) or not files:
         raise PackError("manifest: no files")
@@ -108,7 +110,44 @@ def _read_manifest(data: bytes, builtin: set[str]) -> dict:
             raise PackError(f"manifest: bad SHA-256 for {name!r}")
     for field, limit in (("name", 50), ("version", 40), ("made_for", 40)):
         manifest[field] = _text(manifest.get(field), field, limit)
+    manifest["replaces"] = ""
+    if language in builtin or language.split("-")[0] in builtin:
+        manifest["replaces"] = _newer_than_builtin(language, manifest["version"])
     return manifest
+
+
+def _dated_no_later_than_tomorrow(parts) -> bool:
+    """Whether a version starts with a real date that isn't in the future (a day's slack for
+    time zones). Otherwise a pack versioned 9999.1 would stay newer than every release, and
+    corrected built-in translations would never be shown."""
+    from datetime import date, timedelta
+    if not parts or len(parts) < 3:
+        return False
+    try:
+        made = date(*parts[:3])
+    except ValueError:
+        return False
+    return made <= date.today() + timedelta(days=1)
+
+
+def _newer_than_builtin(language, version) -> str:
+    """Returns the version of the built-in translations a pack may replace, or raises
+    PackError if it may not."""
+    builtin = locale_versions.builtin_version(language)
+    if builtin is None or locale_versions.parse(builtin) is None:
+        raise PackError(f"{language} comes with OSdatascanner and can't be replaced by a pack")
+    if locale_versions.parse(version) is None:
+        raise PackError(f"{language} comes with OSdatascanner (version {builtin}); a pack that "
+                        f"replaces it needs a version of numbers separated by dots, not "
+                        f"{version!r}")
+    if locale_versions.parse(version) <= locale_versions.parse(builtin):
+        raise PackError(f"{language} comes with OSdatascanner in version {builtin}; this pack "
+                        f"is version {version}, so it isn't newer")
+    if not _dated_no_later_than_tomorrow(locale_versions.parse(version)):
+        raise PackError(f"{language} comes with OSdatascanner; a pack that replaces it needs "
+                        f"a version that starts with the date it was made (YYYY.MM.DD), not in "
+                        f"the future, not {version!r}")
+    return builtin
 
 
 def _compile(po: bytes, workdir: Path, name: str) -> bytes:
@@ -178,7 +217,7 @@ def check_pack(path, configured_keys, builtin: set[str]) -> tuple[Pack, dict[str
             compiled[name[:-3] + ".mo"] = mo
     digest = pack_files.file_sha256(path)
     pack = Pack(manifest["language"], manifest["name"], manifest["version"],
-                manifest["made_for"], digest, manifest["files"])
+                manifest["made_for"], digest, manifest["files"], manifest["replaces"])
     return pack, compiled
 
 
@@ -215,6 +254,21 @@ def _catalog_dir(directory, catalog, language) -> Path:
     # A LOCALE_PATHS entry is <directory>/catalogs/<catalog>; Django looks in
     # <entry>/<language>/LC_MESSAGES/
     return Path(directory) / "catalogs" / catalog / language.replace("-", "_")
+
+
+def _override_root(directory, catalog, language) -> Path:
+    # A pack that replaces built-in translations has a LOCALE_PATHS entry of its own, put
+    # before the built-in ones only while the pack is newer: <directory>/override/<language>/
+    # <catalog>, holding <language>/LC_MESSAGES/
+    return Path(directory) / "override" / language.replace("-", "_") / catalog
+
+
+def _override_dir(directory, catalog, language) -> Path:
+    return _override_root(directory, catalog, language) / language.replace("-", "_")
+
+
+def _catalog_dirs(directory, catalog, language) -> tuple[Path, Path]:
+    return _catalog_dir(directory, catalog, language), _override_dir(directory, catalog, language)
 
 
 def _file_path(directory, language) -> Path:
@@ -258,9 +312,10 @@ def install(pack: Pack, compiled: dict[str, bytes], directory, replace=False, na
         tmp = target.with_suffix(".tmp")
         tmp.write_bytes(file)
         os.replace(tmp, target)
+    place = _override_dir if pack.replaces else _catalog_dir
     for name, mo in compiled.items():
         catalog, _, filename = name.partition("/")
-        target = _catalog_dir(directory, catalog, pack.language) / "LC_MESSAGES"
+        target = place(directory, catalog, pack.language) / "LC_MESSAGES"
         target.mkdir(parents=True, exist_ok=True)
         tmp = target / (filename + ".tmp")
         tmp.write_bytes(mo)
@@ -268,14 +323,16 @@ def install(pack: Pack, compiled: dict[str, bytes], directory, replace=False, na
     packs = [p for p in packs if p["language"] != pack.language] + [{
         "language": pack.language, "name": chosen, "version": pack.version,
         "made_for": pack.made_for, "sha256": pack.sha256,
-        "installed_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}]
+        "installed_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        | ({"replaces": pack.replaces} if pack.replaces else {})]
     _write_installed(directory, packs)
     return bool(existing)
 
 
 def remove_files(directory, language):
     for catalog in CATALOGS:
-        shutil.rmtree(_catalog_dir(directory, catalog, language), ignore_errors=True)
+        for folder in _catalog_dirs(directory, catalog, language):
+            shutil.rmtree(folder, ignore_errors=True)
     _file_path(directory, language).unlink(missing_ok=True)
 
 
@@ -298,9 +355,10 @@ def snapshot(directory, language) -> Path:
     if _installed_path(directory).exists():
         shutil.copy2(_installed_path(directory), saved / INSTALLED)
     for catalog in CATALOGS:
-        source = _catalog_dir(directory, catalog, language)
-        if source.exists():
-            shutil.copytree(source, saved / "catalogs" / catalog)
+        for kind, source in zip(("catalogs", "override"),
+                                _catalog_dirs(directory, catalog, language)):
+            if source.exists():
+                shutil.copytree(source, saved / kind / catalog)
     if _file_path(directory, language).is_file():
         shutil.copy2(_file_path(directory, language), saved / "pack.zip")
     return saved
@@ -314,10 +372,11 @@ def restore(directory, language, saved: Path):
         else:
             _installed_path(directory).unlink(missing_ok=True)
         for catalog in CATALOGS:
-            target = _catalog_dir(directory, catalog, language)
-            shutil.rmtree(target, ignore_errors=True)
-            if (saved / "catalogs" / catalog).exists():
-                shutil.copytree(saved / "catalogs" / catalog, target)
+            for kind, target in zip(("catalogs", "override"),
+                                    _catalog_dirs(directory, catalog, language)):
+                shutil.rmtree(target, ignore_errors=True)
+                if (saved / kind / catalog).exists():
+                    shutil.copytree(saved / kind / catalog, target)
         _file_path(directory, language).unlink(missing_ok=True)
         if (saved / "pack.zip").exists():
             _file_path(directory, language).parent.mkdir(parents=True, exist_ok=True)
@@ -326,20 +385,41 @@ def restore(directory, language, saved: Path):
         shutil.rmtree(saved, ignore_errors=True)
 
 
-def builtin_languages(settings, directory) -> set[str]:
-    """The languages that come with OSdatascanner: English (the texts are written in it), the
-    configured ones and every language with a catalog in the image. Installed packs don't
-    count, so a pack can be replaced by a newer one."""
-    from_packs = {p["language"] for p in installed(directory)}
-    found = {"en"} | ({code for code, _name in settings.LANGUAGES} - from_packs)
-    pack_root = str(Path(directory) / "catalogs") if directory else None
-    for locale_path in settings.LOCALE_PATHS:
+def _image_languages(locale_paths, directory) -> set[str]:
+    """The languages with catalogs in the image: every LOCALE_PATHS folder outside the pack
+    folder."""
+    pack_root = str(Path(directory)) if directory else None
+    found = set()
+    for locale_path in locale_paths:
         if pack_root and str(locale_path).startswith(pack_root):
             continue
         if os.path.isdir(locale_path):
             found |= {d.replace("_", "-").lower() for d in os.listdir(locale_path)
                       if os.path.isdir(os.path.join(locale_path, d))}
-    return found - from_packs
+    return found
+
+
+def builtin_languages(settings, directory) -> set[str]:
+    """The languages that come with OSdatascanner: English (the texts are written in it), the
+    configured ones and every language with a catalog in the image. A pack for one of them must
+    be newer than the built-in translations. Languages offered only because a pack is
+    installed don't count, so such a pack can be replaced by a newer one."""
+    image = _image_languages(settings.LOCALE_PATHS, directory)
+    only_from_packs = {p["language"] for p in installed(directory)} - image
+    return {"en"} | image | ({code for code, _name in settings.LANGUAGES} - only_from_packs)
+
+
+def replaces_builtin(pack: dict, image_languages: set[str]) -> str | None:
+    """For an installed pack of a built-in language: "used" if it is newer than the built-in
+    translations, "older" if they are now newer (after an upgrade). None for other packs."""
+    language = pack.get("language", "")
+    if language not in image_languages and language.split("-")[0] not in image_languages:
+        return None
+    builtin = locale_versions.parse(locale_versions.builtin_version(language) or "")
+    version = locale_versions.parse(pack.get("version", ""))
+    if pack.get("replaces") and builtin and version and version > builtin:
+        return "used"
+    return "older"
 
 
 # --- settings --------------------------------------------------------------------------------
@@ -355,9 +435,24 @@ def apply_to_settings(settings: dict, module: str):
     try:
         packs = installed(directory)
         builtin = {code for code, _name in settings.get("LANGUAGES", [])}
+        image = _image_languages(settings.get("LOCALE_PATHS", []), directory)
+        # Packs that replace built-in translations come first, so their texts win; texts they
+        # don't have still come from the built-in catalogs after them
+        override = []
+        for p in packs:
+            if p.get("replaces") and p["language"] not in image:
+                # The image no longer has the language: the pack is an ordinary one again
+                override += [str(_override_root(directory, c, p["language"]))
+                             for c in MODULE_CATALOGS[module]]
+            elif replaces_builtin(p, image) == "used":
+                override += [str(_override_root(directory, c, p["language"]))
+                             for c in MODULE_CATALOGS[module]]
+            elif replaces_builtin(p, image) == "older":
+                logger.info("language pack not used: the built-in translations are newer",
+                            language=p["language"], version=p.get("version"))
         settings["LANGUAGES"] = list(settings.get("LANGUAGES", [])) + [
             (p["language"], p["name"]) for p in packs if p["language"] not in builtin]
-        settings["LOCALE_PATHS"] = list(settings.get("LOCALE_PATHS", [])) + [
+        settings["LOCALE_PATHS"] = override + list(settings.get("LOCALE_PATHS", [])) + [
             str(Path(directory) / "catalogs" / c) for c in MODULE_CATALOGS[module]]
         _LOADED[module] = fingerprint(packs)
     except Exception:  # noqa: BLE001 - see the docstring

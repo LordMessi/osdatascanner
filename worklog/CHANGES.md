@@ -2111,3 +2111,20 @@ automatic baseline.
   removed without breaking the audit chain); `.gitignore` keeps both out. Checked for internal
   names and addresses: none. Not committed: the VM helper scripts in C:\osds\tools (tied to the
   test VM; sync-worklog.py lists the internal names it hides).
+
+## 2026-12-16 — T52: newer language packs replace built-in translations
+
+- New `projects/locale_versions.py` + `locale_versions.json`: a version per built-in language
+  (date-based) and a SHA-256 of its .po files; `update` command; a test fails if stale.
+  First record 2026.12.16, then 2026.12.16.1 after this change's own new texts.
+- `language_packs.py`: a pack for a built-in language is accepted only if its version is newer
+  (numbers compared one by one); installed to `override/<language>/<catalog>`; put before the
+  built-in LOCALE_PATHS only while newer; `builtin_languages` and snapshot/restore/remove
+  updated. English can't have a pack.
+- Command and import record `replaces_builtin` in the audit event; the command prints it.
+- Import test compares with the built-in translations (changed/added; nothing counted as
+  removed). Packages page notes "Replaces the built-in translations (version …)" or "Not used".
+- 4 new texts in all 10 languages. Docs: docs/language-packs.md "Updating a built-in language",
+  language-packs/README.md. Tests: test_language_pack_builtin.py.
+- Security follow-up (user approved): a replacing pack's version must start with a real date
+  no later than tomorrow, so a signer can't pin a pack above every future release (9999.1).

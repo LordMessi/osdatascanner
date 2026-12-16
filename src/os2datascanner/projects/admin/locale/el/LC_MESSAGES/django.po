@@ -8249,3 +8249,15 @@ msgstr "Η μονάδα αναφορών δεν έχει καταγράψει α
 
 msgid "Whether the report module offers the installed language packs can't be checked here: %(setting)s is not set."
 msgstr "Δεν μπορεί να ελεγχθεί εδώ αν η μονάδα αναφορών προσφέρει τα εγκατεστημένα πακέτα γλωσσών: το %(setting)s δεν έχει οριστεί."
+
+msgid "Replaces the built-in translations (version %(version)s)."
+msgstr "Αντικαθιστά τις ενσωματωμένες μεταφράσεις (έκδοση %(version)s)."
+
+msgid "Not used: the built-in translations (version %(version)s) are newer."
+msgstr "Δεν χρησιμοποιείται: οι ενσωματωμένες μεταφράσεις (έκδοση %(version)s) είναι νεότερες."
+
+msgid "It replaces the translations that come with OSdatascanner (version %(version)s). Texts it doesn't translate still come from them. If an upgrade brings newer built-in translations, the pack is no longer used."
+msgstr "Αντικαθιστά τις μεταφράσεις που συνοδεύουν το OSdatascanner (έκδοση %(version)s). Τα κείμενα που δεν μεταφράζει εξακολουθούν να προέρχονται από αυτές. Αν μια αναβάθμιση φέρει νεότερες ενσωματωμένες μεταφράσεις, το πακέτο δεν χρησιμοποιείται πλέον."
+
+msgid "The pack translates texts that the built-in translations translate differently. The pack's translations are used instead."
+msgstr "Το πακέτο μεταφράζει κείμενα που οι ενσωματωμένες μεταφράσεις μεταφράζουν διαφορετικά. Χρησιμοποιούνται οι μεταφράσεις του πακέτου."

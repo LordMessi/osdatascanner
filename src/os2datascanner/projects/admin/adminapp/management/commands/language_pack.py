@@ -40,7 +40,9 @@ def _record(action, pack: dict):
     with transaction.atomic():
         record(action, actor=Actor.system(ACTOR_NAME),
                target=Target("language_pack", pack["language"], pack.get("name", "")),
-               changes={k: pack.get(k, "") for k in ("version", "made_for", "sha256")})
+               changes={k: pack.get(k, "") for k in ("version", "made_for", "sha256")}
+               | ({"replaces_builtin": pack["replaces_builtin"]}
+                  if pack.get("replaces_builtin") else {}))
 
 
 def _load_private_key(path):
@@ -105,8 +107,9 @@ class Command(BaseCommand):
         if not packs:
             self.stdout.write("No language packs are installed.")
         for p in packs:
+            note = f"\treplaces built-in {p['replaces']}" if p.get("replaces") else ""
             self.stdout.write(f"{p['language']}\t{p['name']}\t{p['version']}\t"
-                              f"made for {p['made_for']}\t{p['sha256'][:16]}")
+                              f"made for {p['made_for']}\t{p['sha256'][:16]}{note}")
 
     def _install(self, file, replace, name=None, **options):
         directory = self._directory()
@@ -130,12 +133,17 @@ class Command(BaseCommand):
                        if p["language"] == pack.language), pack.name)
         record = {"language": pack.language, "name": chosen, "version": pack.version,
                   "made_for": pack.made_for, "sha256": pack.sha256}
+        if pack.replaces:
+            record["replaces_builtin"] = pack.replaces
         self._audited(directory, pack.language, saved, "installed", lambda: _record(
                 "language_pack.replaced" if replaced else "language_pack.installed", record))
         if pack.made_for != __version__:
             self.stdout.write(self.style.WARNING(
                     f"The pack was made for OSdatascanner {pack.made_for}, this is "
                     f"{__version__}: newer texts are shown in English."))
+        if pack.replaces:
+            self.stdout.write(f"It replaces the built-in {pack.language} translations "
+                              f"(version {pack.replaces}); texts it lacks still come from them.")
         self.stdout.write(self.style.SUCCESS(
                 f"Installed {pack.name} ({pack.language}) {pack.version}. Restart the admin "
                 "and report modules to offer it."))

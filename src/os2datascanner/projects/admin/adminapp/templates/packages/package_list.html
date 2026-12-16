@@ -115,7 +115,16 @@
                               {{ pack.name }}
                             {% endif %}
                           </td>
-                          <td class="column">{{ pack.version }}</td>
+                          <td class="column">
+                            {{ pack.version }}
+                            {% if pack.builtin_state == "used" %}
+                              <br>
+                              <small class="text-grey">{% blocktrans with version=pack.builtin_version %}Replaces the built-in translations (version {{ version }}).{% endblocktrans %}</small>
+                            {% elif pack.builtin_state == "older" %}
+                              <br>
+                              <small class="text-grey">{% blocktrans with version=pack.builtin_version %}Not used: the built-in translations (version {{ version }}) are newer.{% endblocktrans %}</small>
+                            {% endif %}
+                          </td>
                           <td class="column">
                             OSdatascanner {{ pack.made_for }}
                             {% if not pack.made_for_this_version %}

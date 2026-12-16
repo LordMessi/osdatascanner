@@ -269,3 +269,10 @@ Each entry links to its task ID in `TASKS.md`.
   is installed, replaced or removed, and stops saying it once they've restarted.
 - **New** (T51) Signed language packs for all ten built-in languages, and a script to rebuild
   them with your own key (`language-packs/` in the source).
+
+## Added 2026-12-16 — Updating built-in languages with packs (T52)
+
+- A signed language pack with a newer version than a built-in language's translations is used
+  instead of them, after a restart; untranslated texts still come from the built-in ones.
+- An upgrade with newer built-in translations makes the pack unused again, shown on the
+  Packages page.

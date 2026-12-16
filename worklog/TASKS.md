@@ -58,6 +58,7 @@ Priority order agreed so far: T4, T7, T3 → T1, T2 → T6 → T5.
 | T49 | Done 2026-12-15 | Admin / packs (T42 follow-up) | Pack file documentation readable from the admin (Packages page), with downloadable example files: one language pack and one scanning pack | Examples are unsigned/marked as examples, so they can't be imported as trusted; docs page is static, superuser/package permission like the Packages page |
 | T50 | Done 2026-12-16 | Admin / packs | Packages page says which modules still need a restart after a language pack change (admin from memory, report via optional `LANGUAGE_PACK_STATUS_DIR`) | Report keeps read-only access to packs; it writes only its own status file in a separate folder; unknown never shown as current |
 | T51 | Done 2026-12-16 | Language packs | Signed language packs for every built-in language, with a build script, in `language-packs/` | Signed with the demo key only; built-in languages can't be replaced by packs, so they install only where the image lacks the language |
+| T52 | Done 2026-12-16 | Language packs | A pack for a built-in language replaces the built-in translations when its version is newer (versions in locale_versions.json, guarded by a test); not used once an upgrade brings newer ones; Packages page and import test say so | Signature and all pack checks still apply; English can't be replaced; the version must be a date not in the future; the replaced built-in version is in the audit event; removing the pack restores the built-in texts |
 
 ## History
 

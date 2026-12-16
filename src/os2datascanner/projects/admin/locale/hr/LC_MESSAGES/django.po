@@ -8215,3 +8215,15 @@ msgstr "Modul izvješća još nije zabilježio koje jezične pakete nudi. Ponovn
 
 msgid "Whether the report module offers the installed language packs can't be checked here: %(setting)s is not set."
 msgstr "Ovdje se ne može provjeriti nudi li modul izvješća instalirane jezične pakete: %(setting)s nije postavljen."
+
+msgid "Replaces the built-in translations (version %(version)s)."
+msgstr "Zamjenjuje ugrađene prijevode (verzija %(version)s)."
+
+msgid "Not used: the built-in translations (version %(version)s) are newer."
+msgstr "Ne koristi se: ugrađeni prijevodi (verzija %(version)s) noviji su."
+
+msgid "It replaces the translations that come with OSdatascanner (version %(version)s). Texts it doesn't translate still come from them. If an upgrade brings newer built-in translations, the pack is no longer used."
+msgstr "Zamjenjuje prijevode koji dolaze s OSdatascannerom (verzija %(version)s). Tekstovi koje ne prevodi i dalje dolaze odande. Ako nadogradnja donese novije ugrađene prijevode, paket se više ne koristi."
+
+msgid "The pack translates texts that the built-in translations translate differently. The pack's translations are used instead."
+msgstr "Paket prevodi tekstove koje ugrađeni prijevodi prevode drukčije. Umjesto njih koriste se prijevodi paketa."

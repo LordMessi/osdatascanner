@@ -8246,3 +8246,15 @@ msgstr "Modulul de rapoarte nu a înregistrat încă pachetele de limbă pe care
 
 msgid "Whether the report module offers the installed language packs can't be checked here: %(setting)s is not set."
 msgstr "Nu se poate verifica aici dacă modulul de rapoarte oferă pachetele de limbă instalate: %(setting)s nu este setat."
+
+msgid "Replaces the built-in translations (version %(version)s)."
+msgstr "Înlocuiește traducerile incluse (versiunea %(version)s)."
+
+msgid "Not used: the built-in translations (version %(version)s) are newer."
+msgstr "Nu este folosit: traducerile incluse (versiunea %(version)s) sunt mai noi."
+
+msgid "It replaces the translations that come with OSdatascanner (version %(version)s). Texts it doesn't translate still come from them. If an upgrade brings newer built-in translations, the pack is no longer used."
+msgstr "Înlocuiește traducerile incluse în OSdatascanner (versiunea %(version)s). Textele pe care nu le traduce vin în continuare de acolo. Dacă o actualizare aduce traduceri incluse mai noi, pachetul nu mai este folosit."
+
+msgid "The pack translates texts that the built-in translations translate differently. The pack's translations are used instead."
+msgstr "Pachetul traduce texte pe care traducerile incluse le traduc altfel. Se folosesc în schimb traducerile pachetului."

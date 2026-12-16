@@ -30,6 +30,10 @@ class InstalledPack:
     installed_at: str = ""
     # Whether the signed file it came from is kept, so it can be exported (T42)
     exportable: bool = False
+    # For a language pack of a built-in language: "used" (it is newer than the built-in
+    # translations) or "older" (they are newer now, so it isn't used), and their version
+    builtin_state: str = ""
+    builtin_version: str = ""
 
     @property
     def installed(self) -> datetime | None:
@@ -71,11 +75,16 @@ class KindStatus:
 
 
 def _language_packs(directory) -> list[InstalledPack]:
-    from .language_packs import installed, original_file
+    from django.conf import settings
+    from .language_packs import _image_languages, installed, original_file, replaces_builtin
+    from .locale_versions import builtin_version
+    image = _image_languages(settings.LOCALE_PATHS, directory)
     return [InstalledPack(code=p["language"], name=p["name"], version=p["version"],
                           made_for=p["made_for"], sha256=p["sha256"],
                           installed_at=p.get("installed_at", ""),
-                          exportable=original_file(directory, p["language"]) is not None)
+                          exportable=original_file(directory, p["language"]) is not None,
+                          builtin_state=replaces_builtin(p, image) or "",
+                          builtin_version=builtin_version(p["language"]) or "")
             for p in installed(directory)]
 
 

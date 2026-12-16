@@ -1,0 +1,42 @@
+{
+  "da": {
+    "version": "2026.12.16.1",
+    "sha256": "6414e88c4f8cf9f10a04c3562fe264cdb39144b0e08770f2babf8cdab72f610b"
+  },
+  "de": {
+    "version": "2026.12.16.1",
+    "sha256": "4fc462c37dc265f1c160d8d724345579ff1b1b9d44af6b4fe540e04ecbe7ac47"
+  },
+  "el": {
+    "version": "2026.12.16.1",
+    "sha256": "221a695076978bf78f61fbdf67c075fdb3e32a1feab7b3285441157c49050a0d"
+  },
+  "fr": {
+    "version": "2026.12.16.1",
+    "sha256": "dd4994818f9fde67e86cc3f1e1c5ef9725f9c631a81e6e9c0b3f2b7eb3d1861a"
+  },
+  "hr": {
+    "version": "2026.12.16.1",
+    "sha256": "8e5ca767670be49809495f78409bf74ef21e702008fd3520558bf0ea59e6c572"
+  },
+  "nb": {
+    "version": "2026.12.16.1",
+    "sha256": "cd8202707e44d7bea0a1046b8a264595c20b8b60cde3de884bb54b72a55ed8d2"
+  },
+  "nl": {
+    "version": "2026.12.16.1",
+    "sha256": "e8df0c8925522e9bd3350e30a253cd86ad94cf276ac43dff778a6e218e7ab7d8"
+  },
+  "ro": {
+    "version": "2026.12.16.1",
+    "sha256": "eb04956dc5ea7a11af1653148c58d3af15ae73f6941131f76f08dee9a948fe18"
+  },
+  "sv": {
+    "version": "2026.12.16.1",
+    "sha256": "3b779b313891692758d5d1fee91cce792d2a10805615728547565b9a0c66af84"
+  },
+  "tr": {
+    "version": "2026.12.16.1",
+    "sha256": "51239054252b57101a0c8162176d379d219b34af64a590238c840967043f51d6"
+  }
+}

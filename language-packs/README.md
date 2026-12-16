@@ -35,12 +35,16 @@ Don't trust that key in a real installation. Build the packs again with your own
 
 ## Where they can be installed
 
-A pack can't replace a language that comes with the installation's image: translations that
-ship with the code were reviewed with it, so the import test refuses them ("comes with
-OSdatascanner and can't be replaced by a pack"). These packs are therefore for installations
-whose image doesn't include the language, for example an image built with fewer languages.
-Each file passed the same checks an import makes (signature, `msgfmt --check`, placeholders
-kept, no added HTML) on an installation without the language.
+On an installation whose image doesn't include the language, for example an image built with
+fewer languages, these packs add it. Each file passed the same checks an import makes
+(signature, `msgfmt --check`, placeholders kept, no added HTML) on such an installation.
+
+On an installation whose image has the language, a pack is only accepted if its version is
+newer than the built-in translations' (see "Updating a built-in language" in
+`docs/language-packs.md`). These files are built from the same translations as the image, so
+they are never newer there: the import test says so ("isn't newer"). To update a built-in
+language, build a pack with corrected `.po` files and a version newer than the one in
+`src/os2datascanner/projects/locale_versions.json`, for example today's date.
 
 ## Building them again
 

@@ -8201,3 +8201,15 @@ msgstr "Rapportmodulen har ennå ikke registrert hvilke språkpakker den tilbyr.
 
 msgid "Whether the report module offers the installed language packs can't be checked here: %(setting)s is not set."
 msgstr "Om rapportmodulen tilbyr de installerte språkpakkene, kan ikke kontrolleres her: %(setting)s er ikke angitt."
+
+msgid "Replaces the built-in translations (version %(version)s)."
+msgstr "Erstatter de innebygde oversettelsene (versjon %(version)s)."
+
+msgid "Not used: the built-in translations (version %(version)s) are newer."
+msgstr "Brukes ikke: de innebygde oversettelsene (versjon %(version)s) er nyere."
+
+msgid "It replaces the translations that come with OSdatascanner (version %(version)s). Texts it doesn't translate still come from them. If an upgrade brings newer built-in translations, the pack is no longer used."
+msgstr "Den erstatter oversettelsene som følger med OSdatascanner (versjon %(version)s). Tekster den ikke oversetter, kommer fortsatt derfra. Hvis en oppgradering gir nyere innebygde oversettelser, brukes ikke pakken lenger."
+
+msgid "The pack translates texts that the built-in translations translate differently. The pack's translations are used instead."
+msgstr "Pakken oversetter tekster som de innebygde oversettelsene oversetter annerledes. Pakkens oversettelser brukes i stedet."

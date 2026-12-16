@@ -4,6 +4,14 @@
 
 ### New in this release
 
+- A language pack can update a language that comes with OSdatascanner, if its version is
+  newer than the built-in translations'. It is then used instead of them in both modules;
+  texts it doesn't translate still come from them. If an upgrade brings newer built-in
+  translations, the pack is no longer used, and the Packages page says so. Each built-in
+  language's version is kept in `locale_versions.json`, and a test makes sure it's updated
+  when the translations change. Existing installations: nothing changes until such a pack is
+  installed.
+
 - **Restart notice for language packs.** After a language pack is installed, replaced or
   removed, the Packages page says which modules still have to be restarted before they offer
   it, and the notice goes away once they have. The admin module checks itself; the report

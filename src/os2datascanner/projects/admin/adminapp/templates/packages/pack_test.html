@@ -111,7 +111,11 @@
             <h2 id="test-upgrade">{% trans "what the import changes"|capfirst %}</h2>
             {% if report.upgrade %}
               <p class="description">
-                {% blocktrans with name=report.upgrade.name version=report.upgrade.installed_version %}It replaces the installed {{ name }} {{ version }}.{% endblocktrans %}
+                {% if report.upgrade.name %}
+                  {% blocktrans with name=report.upgrade.name version=report.upgrade.installed_version %}It replaces the installed {{ name }} {{ version }}.{% endblocktrans %}
+                {% else %}
+                  {% blocktrans with version=report.upgrade.builtin_version %}It replaces the translations that come with OSdatascanner (version {{ version }}). Texts it doesn't translate still come from them. If an upgrade brings newer built-in translations, the pack is no longer used.{% endblocktrans %}
+                {% endif %}
               </p>
               {% if kind.key == "scan" %}
                 <ul class="description">
@@ -140,8 +144,10 @@
               <p class="alert alert--warning" role="status">
                 {% if kind.key == "scan" %}
                   {% trans "Some of the pack's rules find the same things as other rules. Scanner jobs that use both report such findings twice." %}
-                {% else %}
+                {% elif report.upgrade.name %}
                   {% trans "The pack translates texts that the installed pack for this language translates differently. The new translations replace the old ones." %}
+                {% else %}
+                  {% trans "The pack translates texts that the built-in translations translate differently. The pack's translations are used instead." %}
                 {% endif %}
               </p>
             {% else %}

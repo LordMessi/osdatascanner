@@ -8203,3 +8203,15 @@ msgstr "Rapor modülü hangi dil paketlerini sunduğunu henüz kaydetmedi. Bunu 
 
 msgid "Whether the report module offers the installed language packs can't be checked here: %(setting)s is not set."
 msgstr "Rapor modülünün yüklü dil paketlerini sunup sunmadığı burada denetlenemez: %(setting)s ayarlanmamış."
+
+msgid "Replaces the built-in translations (version %(version)s)."
+msgstr "Yerleşik çevirilerin yerini alır (sürüm %(version)s)."
+
+msgid "Not used: the built-in translations (version %(version)s) are newer."
+msgstr "Kullanılmıyor: yerleşik çeviriler (sürüm %(version)s) daha yeni."
+
+msgid "It replaces the translations that come with OSdatascanner (version %(version)s). Texts it doesn't translate still come from them. If an upgrade brings newer built-in translations, the pack is no longer used."
+msgstr "OSdatascanner ile gelen çevirilerin yerini alır (sürüm %(version)s). Çevirmediği metinler yine onlardan gelir. Bir yükseltme daha yeni yerleşik çeviriler getirirse paket artık kullanılmaz."
+
+msgid "The pack translates texts that the built-in translations translate differently. The pack's translations are used instead."
+msgstr "Paket, yerleşik çevirilerin farklı çevirdiği metinleri çevirir. Bunların yerine paketin çevirileri kullanılır."

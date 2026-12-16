@@ -2,7 +2,8 @@
 
 A language pack adds a language to the admin and report modules without a new image. It is a
 zip file with translation catalogs (`.po` files) for one language, a manifest and a signature.
-Languages that come with OSdatascanner can't be replaced by a pack.
+A pack can also update a language that comes with OSdatascanner, if it is newer (see
+[Updating a built-in language](#updating-a-built-in-language)).
 
 ## Turning them on
 
@@ -61,9 +62,52 @@ A pack is installed only if all of these hold, otherwise nothing is changed:
 - no translation adds `<`, `>` or `&`, or a placeholder (`%(name)s`, `{name}`) its original
   doesn't have, or changes the number of `%s` placeholders. Some translations are shown
   without escaping, so this keeps a pack from putting HTML or scripts into the pages;
-- the language isn't one that comes with OSdatascanner.
+- for a language that comes with OSdatascanner: the pack's version is newer than the built-in
+  translations' and starts with a date that isn't in the future (English, which has no
+  translations, can never have a pack).
 
 Nothing in a pack is ever run.
+
+## Updating a built-in language
+
+Each language that comes with OSdatascanner has a version, kept in
+`src/os2datascanner/projects/locale_versions.json`: the date its translations last changed
+(`2026.12.16`, then `2026.12.16.1` and so on for more changes the same day). The Packages page
+shows it, and so does the import test.
+
+A pack for such a language is accepted only if its version is newer. Versions are numbers
+separated by dots and compared number by number. The version must start with the date the
+pack was made (`YYYY.MM.DD`, optionally `.1`, `.2` …), and that date may not be in the future
+(a day's slack is allowed for time zones). Otherwise a pack versioned `9999.1` would stay
+newer than every release, and corrected built-in translations would never be shown. A version
+like `1.0` or `beta` is refused for a built-in language.
+
+An accepted pack is used **instead of** the built-in translations, in both modules, after the
+usual restart:
+
+- texts the pack translates are shown as the pack has them;
+- texts it doesn't translate still come from the built-in translations, so a pack with a few
+  corrections is enough;
+- the language keeps its place and name in the language menu.
+
+The import test lists the translations the pack changes compared with the built-in ones, and
+the texts it adds. The audit event records the built-in version it replaced
+(`replaces_builtin`).
+
+If a later upgrade brings built-in translations with a newer version than the pack's, the pack
+is no longer used: the built-in translations are newer. The Packages page then says "Not used:
+the built-in translations (version …) are newer", and the log says so at start. Remove the
+pack, or install a newer one. Removing a pack always brings the built-in translations back.
+
+Such packs are kept apart from the others in the pack folder (`override/<language>/`), so a
+module only puts them before its own translations while they are newer.
+
+For developers: when the `.po` files change, the record must be updated in the same change, or
+a test fails (`test_the_record_matches_the_translation_files`):
+
+```
+python -m os2datascanner.projects.locale_versions update
+```
 
 ## Making a pack
 
