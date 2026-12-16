@@ -301,3 +301,7 @@ Each entry links to its task ID in `TASKS.md`.
 
 - 2026-12-16 (T55): A test text that hits every text rule of every scanning pack, for Packages > Try a text or a test scan.
 - 2026-12-16 (T54): The left menu can be collapsed to its icons, with the text shown on hover; remembered in the browser.
+
+- 2026-12-16 (T58): Danish absence ("Fravær") and health ("Helbredsoplysninger") rules in the built-in Denmark pack.
+- 2026-12-16 (T56): Test a single rule with a pasted text, and see what it finds and why.
+- 2026-12-16 (T57): Link roles to Entra groups: members of security and dynamic groups; members, owners or both of Microsoft 365 groups.

@@ -4,6 +4,17 @@
 
 ### New in this release
 
+- Roles can be linked to Entra groups on "Groups and roles from Entra": security and dynamic
+  groups give their members the roles, a Microsoft 365 group its members, its owners or both.
+  Public Microsoft 365 groups can't give roles. The upgrade keeps existing group links working.
+
+- Any rule can be tested with a pasted text from its page, showing what it finds and why. The text
+  is not stored.
+
+- The left menu can be collapsed to its icons in every look but Classic, and stays as it was left.
+
+- The built-in Denmark scanning pack (1.3.0) adds Danish absence and health rules; the upgrade adds them, and they are only used where they are chosen in a scanner job.
+
 - Result lists: the column headings stay right under the toolbar while scrolling, with no result row between them.
 
 - A test text that every text rule of every scanning pack finds: `docs/scanning-packs-test-text.txt`.
