@@ -202,6 +202,10 @@ _LOCALE_PATHS = [
 # keys, base64) are installed. See docs/language-packs.md.
 LANGUAGE_PACK_DIR = ""
 LANGUAGE_PACK_PUBLIC_KEYS = []
+# Optional: a folder both modules can write to (the same path in both). When it starts, the
+# report module records there which language packs it offers, so the admin module's Packages
+# page can tell when the report module still needs a restart. Empty: that can't be checked.
+LANGUAGE_PACK_STATUS_DIR = ""
 _LANGUAGES = [
     ["da", "Danish"],
 ]

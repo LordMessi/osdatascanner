@@ -295,6 +295,10 @@ _LOCALE_PATHS = [
 # keys, base64) are installed. See docs/language-packs.md.
 LANGUAGE_PACK_DIR = ""
 LANGUAGE_PACK_PUBLIC_KEYS = []
+# Optional: a folder both modules can write to (the same path in both). When it starts, the
+# report module records there which language packs it offers, so the admin module's Packages
+# page can tell when the report module still needs a restart. Empty: that can't be checked.
+LANGUAGE_PACK_STATUS_DIR = ""
 # Scanning packs (T39): detection rules, for example a country's national ID numbers,
 # installed with `django-admin scan_pack install`. Only packs signed with one of these Ed25519
 # public keys (base64) are installed; they are separate from the language pack keys, so a key

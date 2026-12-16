@@ -8231,3 +8231,18 @@ msgstr "Pachete instalate"
 
 msgid "Packages"
 msgstr "Pachete"
+
+msgid "Restart the admin and report modules to offer the language packs that are installed now."
+msgstr "Reporniți modulele de administrare și de rapoarte pentru a oferi pachetele de limbă instalate acum."
+
+msgid "Restart the admin module to offer the language packs that are installed now."
+msgstr "Reporniți modulul de administrare pentru a oferi pachetele de limbă instalate acum."
+
+msgid "Restart the report module to offer the language packs that are installed now."
+msgstr "Reporniți modulul de rapoarte pentru a oferi pachetele de limbă instalate acum."
+
+msgid "The report module hasn't recorded which language packs it offers yet. Restart it once so it can."
+msgstr "Modulul de rapoarte nu a înregistrat încă pachetele de limbă pe care le oferă. Reporniți-l o dată pentru a putea face acest lucru."
+
+msgid "Whether the report module offers the installed language packs can't be checked here: %(setting)s is not set."
+msgstr "Nu se poate verifica aici dacă modulul de rapoarte oferă pachetele de limbă instalate: %(setting)s nu este setat."

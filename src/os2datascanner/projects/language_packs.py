@@ -29,7 +29,9 @@ import json
 import os
 import re
 import shutil
+import socket
 import subprocess
+import sys
 import tempfile
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -349,6 +351,7 @@ def apply_to_settings(settings: dict, module: str):
     directory = settings.get("LANGUAGE_PACK_DIR")
     if not directory:
         return
+    _LOADED[module] = []
     try:
         packs = installed(directory)
         builtin = {code for code, _name in settings.get("LANGUAGES", [])}
@@ -356,5 +359,82 @@ def apply_to_settings(settings: dict, module: str):
             (p["language"], p["name"]) for p in packs if p["language"] not in builtin]
         settings["LOCALE_PATHS"] = list(settings.get("LOCALE_PATHS", [])) + [
             str(Path(directory) / "catalogs" / c) for c in MODULE_CATALOGS[module]]
+        _LOADED[module] = fingerprint(packs)
     except Exception:  # noqa: BLE001 - see the docstring
         logger.exception("could not add the installed language packs")
+
+
+# --- restart notice --------------------------------------------------------------------------
+# A module only offers the packs that were installed when it started. To tell administrators
+# when a restart is still needed, each module remembers what it loaded: the admin module in
+# memory (the Packages page runs in it), the report module in a small status file in
+# LANGUAGE_PACK_STATUS_DIR, a folder both modules can write to. The report module can't write
+# to LANGUAGE_PACK_DIR, so a pack can't be changed from there. Without the status folder the
+# report module's state is unknown, and the notice says so.
+
+# What this process loaded: {module: fingerprint}, set by apply_to_settings
+_LOADED: dict[str, list] = {}
+STATUS_FILE = "{module}.json"
+
+
+def fingerprint(packs) -> list:
+    """What identifies a set of installed packs: each language with its version and file."""
+    return sorted([p.get("language", ""), p.get("version", ""), p.get("sha256", "")]
+                  for p in packs)
+
+
+def _is_web_process() -> bool:
+    """Whether this process serves pages. Management commands such as event_collector load
+    the settings too, but their start says nothing about the pages people see."""
+    program = os.path.basename(sys.argv[0]) if sys.argv else ""
+    if program in ("manage.py", "django-admin"):
+        return len(sys.argv) > 1 and sys.argv[1] == "runserver"
+    return "pytest" not in program
+
+
+def record_loaded(settings, module: str):
+    """Writes what this module loaded to its status file, if there is a status folder. Called
+    when a web process starts; never stops it from starting."""
+    status_dir = getattr(settings, "LANGUAGE_PACK_STATUS_DIR", "")
+    if not status_dir or not getattr(settings, "LANGUAGE_PACK_DIR", "") or \
+            module not in _LOADED or not _is_web_process():
+        return
+    try:
+        target = Path(status_dir) / STATUS_FILE.format(module=module)
+        tmp = target.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps({
+            "module": module,
+            "host": socket.gethostname(),
+            "started": datetime.now(timezone.utc).isoformat(),
+            "packs": _LOADED[module],
+        }), encoding="utf-8")
+        os.replace(tmp, target)
+    except OSError:
+        logger.warning("could not record the loaded language packs", status_dir=status_dir,
+                       exc_info=True)
+
+
+def _recorded(status_dir, module) -> list | None:
+    try:
+        data = json.loads((Path(status_dir) / STATUS_FILE.format(module=module))
+                          .read_text(encoding="utf-8"))
+        return data["packs"] if isinstance(data.get("packs"), list) else None
+    except (OSError, ValueError, KeyError, AttributeError):
+        return None
+
+
+def restart_status(settings) -> dict | None:
+    """Which modules still run with other language packs than the installed ones. None when
+    language packs are off. "admin" is True or False; "report" is True, False or None
+    (unknown: no status folder, or the report module hasn't recorded anything yet)."""
+    directory = getattr(settings, "LANGUAGE_PACK_DIR", "")
+    if not directory:
+        return None
+    current = fingerprint(installed(directory))
+    status_dir = getattr(settings, "LANGUAGE_PACK_STATUS_DIR", "")
+    report = _recorded(status_dir, "report") if status_dir else None
+    return {
+        "admin": _LOADED.get("admin") == current,
+        "report": None if report is None else report == current,
+        "status_dir": bool(status_dir),
+    }

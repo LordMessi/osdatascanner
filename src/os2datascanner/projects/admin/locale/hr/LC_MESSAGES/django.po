@@ -8200,3 +8200,18 @@ msgstr "Instalirani paketi"
 
 msgid "Packages"
 msgstr "Paketi"
+
+msgid "Restart the admin and report modules to offer the language packs that are installed now."
+msgstr "Ponovno pokrenite administracijski modul i modul izvješća kako bi nudili sada instalirane jezične pakete."
+
+msgid "Restart the admin module to offer the language packs that are installed now."
+msgstr "Ponovno pokrenite administracijski modul kako bi nudio sada instalirane jezične pakete."
+
+msgid "Restart the report module to offer the language packs that are installed now."
+msgstr "Ponovno pokrenite modul izvješća kako bi nudio sada instalirane jezične pakete."
+
+msgid "The report module hasn't recorded which language packs it offers yet. Restart it once so it can."
+msgstr "Modul izvješća još nije zabilježio koje jezične pakete nudi. Ponovno ga pokrenite jednom kako bi to mogao."
+
+msgid "Whether the report module offers the installed language packs can't be checked here: %(setting)s is not set."
+msgstr "Ovdje se ne može provjeriti nudi li modul izvješća instalirane jezične pakete: %(setting)s nije postavljen."

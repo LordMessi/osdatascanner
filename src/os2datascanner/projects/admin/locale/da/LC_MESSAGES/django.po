@@ -8303,3 +8303,18 @@ msgstr "Installerede pakker"
 
 msgid "Packages"
 msgstr "Pakker"
+
+msgid "Restart the admin and report modules to offer the language packs that are installed now."
+msgstr "Genstart administrations- og rapportmodulet, så de tilbyder de sprogpakker, der er installeret nu."
+
+msgid "Restart the admin module to offer the language packs that are installed now."
+msgstr "Genstart administrationsmodulet, så det tilbyder de sprogpakker, der er installeret nu."
+
+msgid "Restart the report module to offer the language packs that are installed now."
+msgstr "Genstart rapportmodulet, så det tilbyder de sprogpakker, der er installeret nu."
+
+msgid "The report module hasn't recorded which language packs it offers yet. Restart it once so it can."
+msgstr "Rapportmodulet har endnu ikke registreret, hvilke sprogpakker det tilbyder. Genstart det én gang, så det kan."
+
+msgid "Whether the report module offers the installed language packs can't be checked here: %(setting)s is not set."
+msgstr "Om rapportmodulet tilbyder de installerede sprogpakker, kan ikke kontrolleres her: %(setting)s er ikke angivet."

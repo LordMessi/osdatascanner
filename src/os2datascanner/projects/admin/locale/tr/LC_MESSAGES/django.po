@@ -8188,3 +8188,18 @@ msgstr "Yüklü paketler"
 
 msgid "Packages"
 msgstr "Paketler"
+
+msgid "Restart the admin and report modules to offer the language packs that are installed now."
+msgstr "Şu anda yüklü dil paketlerini sunmaları için yönetim ve rapor modüllerini yeniden başlatın."
+
+msgid "Restart the admin module to offer the language packs that are installed now."
+msgstr "Şu anda yüklü dil paketlerini sunması için yönetim modülünü yeniden başlatın."
+
+msgid "Restart the report module to offer the language packs that are installed now."
+msgstr "Şu anda yüklü dil paketlerini sunması için rapor modülünü yeniden başlatın."
+
+msgid "The report module hasn't recorded which language packs it offers yet. Restart it once so it can."
+msgstr "Rapor modülü hangi dil paketlerini sunduğunu henüz kaydetmedi. Bunu yapabilmesi için bir kez yeniden başlatın."
+
+msgid "Whether the report module offers the installed language packs can't be checked here: %(setting)s is not set."
+msgstr "Rapor modülünün yüklü dil paketlerini sunup sunmadığı burada denetlenemez: %(setting)s ayarlanmamış."

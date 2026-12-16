@@ -31,6 +31,22 @@ django-admin language_pack remove es
 ```
 
 Then restart the admin and report modules: the new language is offered after the restart.
+Until both have restarted, the *Packages* page says which of them still needs it. The admin
+module knows what it loaded itself. To check the report module too, give both modules a small
+shared folder that the report module can write to:
+
+```toml
+LANGUAGE_PACK_STATUS_DIR = "/language-pack-status"   # the same folder in both modules
+```
+
+When the report module starts, it writes there which packs it offers (`report.json`); the admin
+module only needs to read it. Without this folder the page asks you to restart both modules and
+says the report module can't be checked. With several copies of the report module, the copy
+that started last is the one checked.
+
+Signed packs for the languages that come with OSdatascanner are in `language-packs/` in the
+source tree, with the script that builds them. They can only be installed where the image
+doesn't include the language.
 Installing, replacing and removing are recorded in the audit log ("Language pack installed",
 "replaced", "removed") with the pack's version and SHA-256.
 

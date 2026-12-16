@@ -8233,3 +8233,18 @@ msgstr "Installierte Pakete"
 
 msgid "Packages"
 msgstr "Pakete"
+
+msgid "Restart the admin and report modules to offer the language packs that are installed now."
+msgstr "Starten Sie das Admin- und das Berichtsmodul neu, damit sie die jetzt installierten Sprachpakete anbieten."
+
+msgid "Restart the admin module to offer the language packs that are installed now."
+msgstr "Starten Sie das Admin-Modul neu, damit es die jetzt installierten Sprachpakete anbietet."
+
+msgid "Restart the report module to offer the language packs that are installed now."
+msgstr "Starten Sie das Berichtsmodul neu, damit es die jetzt installierten Sprachpakete anbietet."
+
+msgid "The report module hasn't recorded which language packs it offers yet. Restart it once so it can."
+msgstr "Das Berichtsmodul hat noch nicht vermerkt, welche Sprachpakete es anbietet. Starten Sie es einmal neu, damit es das kann."
+
+msgid "Whether the report module offers the installed language packs can't be checked here: %(setting)s is not set."
+msgstr "Ob das Berichtsmodul die installierten Sprachpakete anbietet, kann hier nicht geprüft werden: %(setting)s ist nicht gesetzt."

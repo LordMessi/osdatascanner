@@ -21,6 +21,7 @@ from django.views import View
 from django.views.generic import TemplateView
 
 from os2datascanner import __version__
+from os2datascanner.projects import language_packs
 from os2datascanner.projects.pack_files import PackError
 from os2datascanner.projects.packs import KINDS, all_statuses
 
@@ -49,6 +50,7 @@ class PackageListView(SuperuserMixin, TemplateView):
         context["active_tab"] = "packages"
         context["statuses"] = all_statuses(settings)
         context["osds_version"] = __version__
+        context["restart"] = language_packs.restart_status(settings)
         return context
 
 

@@ -23,3 +23,8 @@ class ReportappConfig(AppConfig):
     def ready(self) -> None:
         pre_migrate.connect(refuse_migrate_unless_owner, sender=self)
         post_migrate.connect(grant_row_access_after_migrate, sender=self)
+        # Tells the admin module's Packages page which language packs this module offers, so
+        # it can say when a restart is still needed
+        from django.conf import settings
+        from os2datascanner.projects.language_packs import record_loaded
+        record_loaded(settings, "report")

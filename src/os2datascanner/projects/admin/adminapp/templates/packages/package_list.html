@@ -31,6 +31,25 @@
           {% if request.GET.imported %}
             <p class="alert alert--success" role="status">{% trans "The pack was imported." %}</p>
           {% endif %}
+          {# Restart notice: a module only offers the language packs installed when it started #}
+          {% if restart %}
+            {% if not restart.admin and restart.report is False %}
+              <p class="alert alert--warning" role="status">{% trans "Restart the admin and report modules to offer the language packs that are installed now." %}</p>
+            {% elif not restart.admin and restart.report %}
+              <p class="alert alert--warning" role="status">{% trans "Restart the admin module to offer the language packs that are installed now." %}</p>
+            {% elif not restart.admin %}
+              <p class="alert alert--warning" role="status">{% trans "Restart the admin and report modules to offer the language packs that are installed now." %}</p>
+            {% elif restart.report is False %}
+              <p class="alert alert--warning" role="status">{% trans "Restart the report module to offer the language packs that are installed now." %}</p>
+            {% endif %}
+            {% if restart.report is None %}
+              {% if restart.status_dir %}
+                <p class="description">{% trans "The report module hasn't recorded which language packs it offers yet. Restart it once so it can." %}</p>
+              {% else %}
+                <p class="description">{% blocktrans with setting="LANGUAGE_PACK_STATUS_DIR" %}Whether the report module offers the installed language packs can't be checked here: {{ setting }} is not set.{% endblocktrans %}</p>
+              {% endif %}
+            {% endif %}
+          {% endif %}
         </div>
       </section>
 

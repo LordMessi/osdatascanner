@@ -8234,3 +8234,18 @@ msgstr "Εγκατεστημένα πακέτα"
 
 msgid "Packages"
 msgstr "Πακέτα"
+
+msgid "Restart the admin and report modules to offer the language packs that are installed now."
+msgstr "Επανεκκινήστε τις μονάδες διαχείρισης και αναφορών, ώστε να προσφέρουν τα πακέτα γλωσσών που είναι εγκατεστημένα τώρα."
+
+msgid "Restart the admin module to offer the language packs that are installed now."
+msgstr "Επανεκκινήστε τη μονάδα διαχείρισης, ώστε να προσφέρει τα πακέτα γλωσσών που είναι εγκατεστημένα τώρα."
+
+msgid "Restart the report module to offer the language packs that are installed now."
+msgstr "Επανεκκινήστε τη μονάδα αναφορών, ώστε να προσφέρει τα πακέτα γλωσσών που είναι εγκατεστημένα τώρα."
+
+msgid "The report module hasn't recorded which language packs it offers yet. Restart it once so it can."
+msgstr "Η μονάδα αναφορών δεν έχει καταγράψει ακόμη ποια πακέτα γλωσσών προσφέρει. Επανεκκινήστε την μία φορά, ώστε να μπορεί."
+
+msgid "Whether the report module offers the installed language packs can't be checked here: %(setting)s is not set."
+msgstr "Δεν μπορεί να ελεγχθεί εδώ αν η μονάδα αναφορών προσφέρει τα εγκατεστημένα πακέτα γλωσσών: το %(setting)s δεν έχει οριστεί."
