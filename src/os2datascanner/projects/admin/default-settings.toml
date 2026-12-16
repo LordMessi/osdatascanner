@@ -288,7 +288,7 @@ _LOCALE_PATHS = [
 # needs no translation files (the texts are written in English). With more than one language,
 # users get a language menu, and their browser's language is used until they choose one. Add
 # ["en", "English"] to offer English.
-# Language packs (T26): more languages, installed with `install_language_pack` in the admin
+# Language packs (T26): more languages, installed with `language_pack install` in the admin
 # module instead of a new image. LANGUAGE_PACK_DIR must be writable by the admin module, kept
 # between restarts and shared with the report module (the same path in both); empty turns
 # language packs off. Only packs signed with one of LANGUAGE_PACK_PUBLIC_KEYS (Ed25519 public

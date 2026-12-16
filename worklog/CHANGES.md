@@ -2047,3 +2047,25 @@ automatic baseline.
 - **Added** `tools/set-demo-password.sh` (on the test VM as `~/set-demo-password.sh`): sets a demo
   user's password in the report or admin module, asking for it without showing it; checked with
   a user name that doesn't exist.
+
+## 2026-12-16 — Language packs switched on in the demo and the package
+
+- **Added** a demo language pack signing key (`demo-langpack.pem` in the VM's demo keys folder;
+  public key `yhmqHMFV2T9LGDPwDajrA74EwJBMFDRB0pwoqOqB0Rk=`), separate from the scanning pack key.
+- **Changed** on the VM demo: volume `osds-language-packs` (owned by the admin user), mounted
+  writable in osds-admin-view and read-only in osds-report-view (`tools/restart-demo.sh`);
+  `LANGUAGE_PACK_DIR` and `LANGUAGE_PACK_PUBLIC_KEYS` at the top of view.toml and
+  report-view.toml (copies kept as `*.bak-langpack`).
+- **Changed** in the package: volume `language-packs` with a one-off `language-packs-init`
+  service that hands it to the admin user (a new volume belongs to root), mounted writable in
+  admin and read-only in report; both settings in config/admin.toml and config/report.toml;
+  `examples/is-1.0.zip` (the built-in Icelandic example, signed with the demo key); README section
+  "Trying a language pack"; SHA256SUMS includes the example.
+- **Fixed** the settings comments in both modules named a command that doesn't exist
+  (`install_language_pack`); it is `language_pack install`.
+- **Checked** on the VM demo: the admin reports "No language packs are installed" instead of
+  "turned off"; the example passes the import test (signature OK, 3 texts) without being
+  installed; the report module cannot write to the folder. In a throwaway copy of the package:
+  the init step ran, the pack installed, after a restart both modules list `is`, and an admin page
+  rendered with `lang="is"`, "Reglur" and Íslenska in the menu. Copy removed; nothing installed on
+  the demo, so the user can try it.
