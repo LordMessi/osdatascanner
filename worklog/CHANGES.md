@@ -2137,3 +2137,7 @@ automatic baseline.
   fix-cookies.ps1, SHA256SUMS). Tested as a separate copy: both modules up, 6 scanning packs,
   no usable passwords, checksums OK. Updating the other PC: copy the whole folder, then stop,
   reset and start.
+- Demo package: the audit key is no longer shared straight from the Windows folder (which can't
+  be made owner-only). The start-up step copies it into its own volume, owned by the admin
+  module's user with mode 0600 (folder 0700), mounted read-only. The audit.W001 warning is gone;
+  audit_verify OK on all chains. No reset needed: a plain start.ps1 picks it up.

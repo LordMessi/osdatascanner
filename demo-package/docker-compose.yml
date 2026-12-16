@@ -32,15 +32,22 @@ services:
       retries: 30
 
   # Hands the language pack folder to the admin module's user and the status folder to the
-  # report module's user (a new volume belongs to root)
+  # report module's user (a new volume belongs to root). Also copies the demo audit key into
+  # a volume that only the admin module's user can read: a file shared from Windows can't be
+  # given owner-only permissions.
   language-packs-init:
     image: osdatascanner-demo/admin:2026-12-16c
     user: root
     entrypoint: ""
-    command: sh -c "chown 63020:63020 /language-packs && chown 63040:63040 /language-pack-status"
+    command: >-
+      sh -c "chown 63020:63020 /language-packs && chown 63040:63040 /language-pack-status &&
+             cp /demo-key/audit.key /keys/audit.key &&
+             chown -R 63020:63020 /keys && chmod 700 /keys && chmod 600 /keys/audit.key"
     volumes:
       - language-packs:/language-packs
       - language-pack-status:/language-pack-status
+      - ./demo/audit.key:/demo-key/audit.key:ro
+      - audit-key:/keys
 
   admin:
     image: osdatascanner-demo/admin:2026-12-16c
@@ -53,7 +60,7 @@ services:
       - ./config/engine.toml:/config/engine.toml:ro
       - ./demo/t9_fake.py:/demo/t9_fake.py:ro
       - ./demo/t9_demo_asgi.py:/demo/t9_demo_asgi.py:ro
-      - ./demo/audit.key:/keys/audit.key:ro
+      - audit-key:/keys:ro
       - language-packs:/language-packs
       - language-pack-status:/language-pack-status:ro
     # The demo replaces Microsoft Entra with a made-up directory (demo/t9_fake.py)
@@ -105,5 +112,6 @@ services:
 
 volumes:
   pgdata:
+  audit-key:
   language-packs:
   language-pack-status:
