@@ -262,3 +262,10 @@ Each entry links to its task ID in `TASKS.md`.
 - **Fixed:** an edited results address with a bad scanner job number no longer gives an
   error page.
 - The Packages page links to the pack file documentation and to example packs.
+
+## 2026-12-16 — Language packs
+
+- **New** (T50) The Packages page says which modules still need a restart after a language pack
+  is installed, replaced or removed, and stops saying it once they've restarted.
+- **New** (T51) Signed language packs for all ten built-in languages, and a script to rebuild
+  them with your own key (`language-packs/` in the source).

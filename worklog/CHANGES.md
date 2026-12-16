@@ -2069,3 +2069,27 @@ automatic baseline.
   the init step ran, the pack installed, after a restart both modules list `is`, and an admin page
   rendered with `lang="is"`, "Reglur" and Íslenska in the menu. Copy removed; nothing installed on
   the demo, so the user can try it.
+
+## 2026-12-16 — T50 Restart notice for language packs; T51 built-in languages as packs
+
+- **Added** (T50) `language_packs.py`: `apply_to_settings` remembers what each process loaded
+  (`fingerprint`: language, version, SHA-256); `record_loaded` writes the report module's set to
+  `LANGUAGE_PACK_STATUS_DIR/report.json` when a web process starts (not for management commands,
+  atomic write, errors only logged); `restart_status` compares with `installed.json`.
+  Report `ReportappConfig.ready` calls `record_loaded`. New optional setting
+  `LANGUAGE_PACK_STATUS_DIR` in both modules (empty by default: existing installations are
+  unchanged and the page says the report module can't be checked).
+- **Added** (T50) the notice on the Packages page: which modules to restart (both, admin, or
+  report), or that the report module hasn't recorded yet. 5 texts × 10 languages. Tests
+  `test_language_pack_restart.py`; `docs/language-packs.md` updated.
+- **Security** (T50): the report module still can't write to the pack folder; it only writes
+  its own status file in a separate folder, which the admin module only reads. A broken or
+  missing status file counts as "unknown", never as "current".
+- **Added** (T51) `language-packs/` in the repository: `build.sh` (builds a pack per language from
+  the source's locale folders, in the admin module) and signed packs (demo key) for da, de, el,
+  fr, hr, nb, nl, ro, sv and tr, version 2026.12.16, with README and SHA256SUMS. Each passed the
+  full import check (signature, msgfmt, placeholders, no added HTML) as on an installation
+  without the language; our own images refuse them, as built-in languages can't be replaced.
+- **Changed** demo: volume `osds-language-pack-status` (report writes, admin reads) and the
+  setting in both modules; `restart-demo.sh` mounts it. The sync to the VM had replaced the
+  folder the running demo containers had mounted, so commands in them failed until the restart.

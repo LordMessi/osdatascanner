@@ -56,6 +56,8 @@ Priority order agreed so far: T4, T7, T3 → T1, T2 → T6 → T5.
 | T47 | Done 2026-12-15 | Report / start page | Overview start page after login: own results to handle (count, age, sources); leader cards for own units, DPO card for the organisation, withheld results for those allowed; each card links on. Results list one click away (user's choice) | Only what the user's roles already allow; aggregates, not result contents |
 | T48 | Done 2026-12-15 | Report / results | Make it possible to search, filter and in general work with the findings in the report (user: "instead of a poor experience"): search, filters, sorting, bulk handling, clearer result view | Only results the user may already see; search terms not stored or logged; bulk actions use the same handling and audit paths as single ones |
 | T49 | Done 2026-12-15 | Admin / packs (T42 follow-up) | Pack file documentation readable from the admin (Packages page), with downloadable example files: one language pack and one scanning pack | Examples are unsigned/marked as examples, so they can't be imported as trusted; docs page is static, superuser/package permission like the Packages page |
+| T50 | Done 2026-12-16 | Admin / packs | Packages page says which modules still need a restart after a language pack change (admin from memory, report via optional `LANGUAGE_PACK_STATUS_DIR`) | Report keeps read-only access to packs; it writes only its own status file in a separate folder; unknown never shown as current |
+| T51 | Done 2026-12-16 | Language packs | Signed language packs for every built-in language, with a build script, in `language-packs/` | Signed with the demo key only; built-in languages can't be replaced by packs, so they install only where the image lacks the language |
 
 ## History
 
@@ -242,3 +244,5 @@ Priority order agreed so far: T4, T7, T3 → T1, T2 → T6 → T5.
 - 2026-12-09 — Added T1–T8 from the initial review of the Keycloak and Entra/Graph import code.
 
 - 2026-12-16 — T45–T49 committed and pushed (721ad578, b626baa7); demo package rebuilt with images 2026-12-16 and tested.
+
+- 2026-12-16 — T50 (restart notice) and T51 (built-in languages as packs) done at the user's request.

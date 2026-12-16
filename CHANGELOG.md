@@ -4,6 +4,17 @@
 
 ### New in this release
 
+- **Restart notice for language packs.** After a language pack is installed, replaced or
+  removed, the Packages page says which modules still have to be restarted before they offer
+  it, and the notice goes away once they have. The admin module checks itself; the report
+  module is checked through the new, optional `LANGUAGE_PACK_STATUS_DIR`, a folder both modules
+  share, where the report module records which packs it offers when it starts. Without that
+  folder the page asks for both restarts and says the report module can't be checked.
+- **Language packs for the built-in languages.** `language-packs/` holds a signed pack for each
+  language with translations in the source (Danish, German, Greek, French, Croatian,
+  Norwegian, Dutch, Romanian, Swedish, Turkish), signed with the demo key, and `build.sh` to
+  build them again with your own key. They install only where the image doesn't include the
+  language.
 - **Search and filter results.** The results lists (own results, remediator and withheld)
   have a search field that finds results by file name, path, mailbox or address, and by
   scanner job name, case ignored, as you type. A new **Found** filter shows results found in
