@@ -1,0 +1,5 @@
+# Shell scripts run in Linux containers: always LF, also in a Windows checkout
+*.sh text eol=lf
+# The demo key is read byte for byte
+*.key binary
+*.zip binary
