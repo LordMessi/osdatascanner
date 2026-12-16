@@ -10,6 +10,7 @@ The rule throughout is "only what you have yourself": a user can only put permis
 into a role, and can only change, delete or hand out a role that gives no more than they hold.
 Superusers hold everything. Access to all clients (core.view_client) is never offered."""
 
+from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group, Permission
 from django.db.models import Q
@@ -175,6 +176,22 @@ def local_users(client):
             .filter(administrator_for__client=client, is_superuser=False,
                     admin_identity__isnull=True)
             .order_by("username"))
+
+
+def role_label(group) -> str:
+    """A role's name as people know it. A client's own role is stored as a Django group named
+    "client: role" so it is unique; the client is already known where the role is shown."""
+    try:
+        return group.client_role.name
+    except ClientRole.DoesNotExist:
+        return group.name
+
+
+class RoleChoiceField(forms.ModelMultipleChoiceField):
+    """Chooses roles, shown by their own names."""
+
+    def label_from_instance(self, obj):
+        return role_label(obj)
 
 
 def group_name(client, name: str) -> str:

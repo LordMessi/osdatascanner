@@ -1,0 +1,24 @@
+{% comment %}A multiple-choice field as a list of checkboxes, styled like the other admin forms.{% endcomment %}
+<div class="form__group{% if field.errors %} has-error{% endif %}">
+  <label {% if required %}class="required-form"{% endif %}>{{ field.label|capfirst }}</label>
+  {% for option in field %}
+    <div class="ds-checkbox">
+      <input type="checkbox"
+             id="{{ option.id_for_label }}"
+             name="{{ field.html_name }}"
+             value="{{ option.data.value }}"
+             {% if option.data.selected %}checked="checked"{% endif %}
+             {% if field.field.disabled %}disabled{% endif %}>
+      <label for="{{ option.id_for_label }}">{{ option.choice_label }}</label>
+    </div>
+  {% empty %}
+    <p class="description">{{ empty }}</p>
+  {% endfor %}
+  {% if help or field.help_text %}
+    <span class="form__help-text">
+      {% if field.help_text %}{{ field.help_text }}{% endif %}
+      {% if help %}{{ help }}{% endif %}
+    </span>
+  {% endif %}
+  {% if field.errors %}{{ field.errors }}{% endif %}
+</div>

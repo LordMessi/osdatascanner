@@ -145,8 +145,8 @@ def realm_groups(provider):
 def group(provider, group_id):
     """One group of the realm, or None."""
     try:
-        return _realm(provider).make_caller().get(
-            f"/groups/{group_id}", check=False).json() or None
+        response = _realm(provider).make_caller().get(f"/groups/{group_id}")
+        return response.json() or None if response.status_code == 200 else None
     except (requests.RequestException, ValueError):
         return None
 

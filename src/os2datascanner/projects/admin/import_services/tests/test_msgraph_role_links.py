@@ -91,6 +91,15 @@ class TestRoleLinks:
         page = client.get(reverse("msgraph-role-link-add", kwargs={"pk": config.pk}))
         assert 'data-picker="role"' in page.content.decode()
 
+    def test_roles_are_shown_by_their_own_names(self, client, linker, config, withheld):
+        client.force_login(linker)
+        content = client.get(reverse("msgraph-role-link-add",
+                                     kwargs={"pk": config.pk})).content.decode()
+        # The role's name only: the client prefix of its Django group isn't shown
+        assert ">Withheld</label>" in content
+        assert withheld.name not in content
+        assert 'class="ds-checkbox"' in content
+
     def test_a_microsoft_365_group_can_give_its_owners(self, client, linker, config,
                                                        withheld):
         client.force_login(linker)

@@ -31,7 +31,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import DeleteView, TemplateView, UpdateView
 
 from os2datascanner.projects.grants.models import GraphGrant
-from ...core.roles import can_give
+from ...core.roles import RoleChoiceField, can_give
 from ...import_services.msgraph_directory import is_valid_id
 from ...import_services.msgraph_preview import directory_for
 from ..models import AdminGroupMapping, AdminSignInKind, AdminSignInProvider, Organization
@@ -51,7 +51,7 @@ def givable_groups(user, client):
     never another client's, and only those giving no more than the user holds."""
     groups = (Group.objects.exclude(pk__in=forbidden_permission_groups())
               .filter(Q(client_role__isnull=True) | Q(client_role__client=client))
-              .order_by("name"))
+              .select_related("client_role").order_by("name"))
     if user.is_superuser:
         return groups
     return groups.filter(pk__in=[g.pk for g in groups if can_give(user, [g])])
@@ -138,6 +138,7 @@ class GroupMappingForm(forms.ModelForm):
                                 "get its permissions."),
         }
         widgets = {"permission_groups": forms.CheckboxSelectMultiple}
+        field_classes = {"permission_groups": RoleChoiceField}
 
     def __init__(self, *args, provider, user, **kwargs):
         super().__init__(*args, **kwargs)
@@ -276,7 +277,8 @@ class AdminSignInView(ManageAdminSignInMixin, TemplateView):
         if saved:
             context.setdefault("mapping_form", MAPPING_FORMS[self.kind](
                 provider=self.provider, user=user))
-            mappings = list(self.provider.mappings().prefetch_related("permission_groups")
+            mappings = list(self.provider.mappings()
+                            .prefetch_related("permission_groups__client_role")
                             .order_by("group_name"))
             for mapping in mappings:
                 mapping.can_change = can_give(user, mapping.permission_groups.all())

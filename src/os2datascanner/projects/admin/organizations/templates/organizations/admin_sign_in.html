@@ -1,5 +1,6 @@
 {% extends 'organizations/base.html' %}
 {% load i18n %}
+{% load role_tags %}
 
 {% block title %}
   {% if is_ad %}{% trans "Sign in with Active Directory" %}{% else %}{% trans "Sign in with Microsoft" %}{% endif %}
@@ -99,7 +100,7 @@
               </td>
               <td>
                 {% for group in mapping.permission_groups.all %}
-                  {{ group.name }}{% if not forloop.last %},{% endif %}
+                  {{ group|role_name }}{% if not forloop.last %},{% endif %}
                 {% empty %}
                   <span class="text-grey">{% trans "None" %}</span>
                 {% endfor %}
@@ -149,7 +150,11 @@
         <fieldset class="form__fieldset">
           <div class="form__group">
             {% for field in mapping_form %}
-              {% include 'import_services/msgraph_import_field_snippet.html' %}
+              {% if field.name == "permission_groups" %}
+                {% include "components/form_fields/checkbox_list.html" %}
+              {% else %}
+                {% include 'import_services/msgraph_import_field_snippet.html' %}
+              {% endif %}
             {% endfor %}
           </div>
         </fieldset>

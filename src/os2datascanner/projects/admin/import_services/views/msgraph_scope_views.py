@@ -75,7 +75,7 @@ class MSGraphScopeView(_ConfigView):
         organization = self.object.organization
         links = list(AdminGroupMapping.objects.filter(
                 organization=organization, directory=AdminSignInKind.ENTRA)
-                .prefetch_related("permission_groups").order_by("group_name"))
+                .prefetch_related("permission_groups__client_role").order_by("group_name"))
         user = request.user
         for link in links:
             link.can_change = can_give(user, link.permission_groups.all())

@@ -93,7 +93,7 @@ def admin_access(account) -> dict | None:
         sources = [m.group_name or m.group_id for m in mappings
                    if group in m.permission_groups.all()]
         roles.append({
-            "name": getattr(getattr(group, "client_role", None), "name", group.name),
+            "name": role_rules.role_label(group),
             "groups": sources,
             "permissions": sorted(str(role_rules.LABELS.get(role_rules.permission_name(p),
                                                             p.name))

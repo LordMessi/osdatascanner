@@ -173,3 +173,16 @@ class TestSignInMappings:
         shared = Group.objects.create(name="delt")
         offered = set(givable_groups(superuser, test_org.client))
         assert own.group in offered and shared in offered and other.group not in offered
+
+
+@pytest.mark.django_db
+class TestRoleLabel:
+    def test_a_clients_role_is_shown_by_its_own_name(self, test_org):
+        from ..roles import role_label
+        group = make_role(test_org.client, "Auditors").group
+        assert group.name.endswith(": Auditors") and role_label(group) == "Auditors"
+
+    def test_a_shared_group_keeps_its_name(self):
+        from django.contrib.auth.models import Group
+        from ..roles import role_label
+        assert role_label(Group.objects.create(name="Shared")) == "Shared"

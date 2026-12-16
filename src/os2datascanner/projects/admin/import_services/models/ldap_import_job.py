@@ -85,10 +85,13 @@ class LDAPImportJob(BackgroundJob):
     def _apply_group_permissions(self):
         from ...organizations.group_permissions import (
                 apply_group_permissions, wanted_from_keycloak_groups)
+        from ...organizations.ad_group_names import refresh_ad_group_names
         from ...organizations.models import AdminSignInKind
 
         self.status = "Giving report permissions from security groups..."
         self.save()
+        # Links keep Keycloak's group ID; their names, shown on pages, follow AD's
+        refresh_ad_group_names(self.realm.organization, self.realm)
         wanted = wanted_from_keycloak_groups(self.realm.organization, self.realm)
         if wanted is not None:
             changed = apply_group_permissions(self.realm.organization, wanted,

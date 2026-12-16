@@ -18,6 +18,7 @@ from django.core.validators import validate_email
 from django.utils.translation import gettext_lazy as _
 from requests import RequestException
 
+from ...core.roles import RoleChoiceField
 from ...organizations.models import (
         AdminGroupMapping, AdminSignInKind, AdminSignInProvider, GroupKind, Membership)
 from ..models.msgraph_configuration import MSGraphConfiguration
@@ -292,6 +293,7 @@ class RoleLinkForm(forms.ModelForm):
         }
         widgets = {"permission_groups": forms.CheckboxSelectMultiple,
                    "membership": forms.RadioSelect}
+        field_classes = {"permission_groups": RoleChoiceField}
 
     def __init__(self, *args, config: MSGraphConfiguration, checker: GroupChecker, user,
                  **kwargs):

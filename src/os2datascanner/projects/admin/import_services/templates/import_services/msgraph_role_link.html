@@ -57,7 +57,7 @@
         <p class="description">
           {% trans "Only roles that give no more than you have yourself can be chosen." %}
         </p>
-        {% include "import_services/msgraph_import_field_snippet.html" with field=form.permission_groups %}
+        {% include "components/form_fields/checkbox_list.html" with field=form.permission_groups %}
         {% include "components/form_fields/checkbox.html" with field=form.enabled %}
       </fieldset>
     </section>

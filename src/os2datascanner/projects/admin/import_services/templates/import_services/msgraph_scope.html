@@ -1,6 +1,7 @@
 {% extends 'organizations/base.html' %}
 {% load i18n %}
 {% load static %}
+{% load role_tags %}
 
 {% block title %}
   {% trans "groups and roles from Entra"|capfirst %}
@@ -221,7 +222,7 @@
                     {% if link.include_nested and link.group_kind != "m365" %}<br><small class="description">{% trans "also through nested groups" %}</small>{% endif %}
                   </td>
                   <td class="column">
-                    {% for role in link.permission_groups.all %}<span class="category tag">{{ role.name }}</span>{% endfor %}
+                    {% for role in link.permission_groups.all %}<span class="category tag">{{ role|role_name }}</span>{% endfor %}
                   </td>
                   <td class="column">
                     <span class="status-dot{% if link.enabled %} status-dot--on{% endif %}">

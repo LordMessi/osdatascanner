@@ -9,7 +9,10 @@
   Public Microsoft 365 groups can't give roles. The upgrade keeps existing group links working.
 
 - Entra groups chosen anywhere are kept by their object ID, so a group renamed in Entra keeps
-  working. Each Entra import updates the stored names of the chosen groups.
+  working. Each Entra import updates the stored names of the chosen groups, and each AD import
+  does the same for AD groups that give roles.
+- Roles are shown by their own name when they are chosen or listed, without the customer name in
+  front.
 
 - Any rule can be tested with a pasted text from its page, showing what it finds and why. The text
   is not stored.

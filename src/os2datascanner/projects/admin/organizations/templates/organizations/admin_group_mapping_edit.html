@@ -17,7 +17,11 @@
       <fieldset class="form__fieldset">
         <div class="form__group">
           {% for field in form %}
-            {% include 'import_services/msgraph_import_field_snippet.html' %}
+            {% if field.name == "permission_groups" %}
+              {% include "components/form_fields/checkbox_list.html" %}
+            {% else %}
+              {% include 'import_services/msgraph_import_field_snippet.html' %}
+            {% endif %}
           {% endfor %}
         </div>
       </fieldset>
