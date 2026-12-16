@@ -2128,3 +2128,12 @@ automatic baseline.
   language-packs/README.md. Tests: test_language_pack_builtin.py.
 - Security follow-up (user approved): a replacing pack's version must start with a real date
   no later than tomorrow, so a signer can't pin a pack above every future release (9999.1).
+
+## 2026-12-16 — Demo and offline package rebuilt with T52
+
+- Demo on the test VM rebuilt from commit bff4c601 (built-in languages at 2026.12.16.1, newer
+  language packs can replace built-in translations) and restarted.
+- Offline package: new images and databases, tag 2026-12-16c (docker-compose.yml, start.ps1,
+  fix-cookies.ps1, SHA256SUMS). Tested as a separate copy: both modules up, 6 scanning packs,
+  no usable passwords, checksums OK. Updating the other PC: copy the whole folder, then stop,
+  reset and start.

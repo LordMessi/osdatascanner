@@ -11,7 +11,7 @@ if ($context -notin @("desktop-linux", "default")) {
 }
 
 foreach ($module in "admin", "report") {
-    $image = "osdatascanner-demo/${module}:2026-12-16b"
+    $image = "osdatascanner-demo/${module}:2026-12-16c"
     docker image inspect $image *> $null
     if ($LASTEXITCODE -ne 0) {
         Write-Error "$image is not loaded. Run .\start.ps1 first."

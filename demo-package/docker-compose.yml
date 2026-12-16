@@ -34,7 +34,7 @@ services:
   # Hands the language pack folder to the admin module's user and the status folder to the
   # report module's user (a new volume belongs to root)
   language-packs-init:
-    image: osdatascanner-demo/admin:2026-12-16b
+    image: osdatascanner-demo/admin:2026-12-16c
     user: root
     entrypoint: ""
     command: sh -c "chown 63020:63020 /language-packs && chown 63040:63040 /language-pack-status"
@@ -43,7 +43,7 @@ services:
       - language-pack-status:/language-pack-status
 
   admin:
-    image: osdatascanner-demo/admin:2026-12-16b
+    image: osdatascanner-demo/admin:2026-12-16c
     environment:
       OS2DS_ADMIN_USER_CONFIG_PATH: /config/admin.toml
       OS2DS_ENGINE_USER_CONFIG_PATH: /config/engine.toml
@@ -68,7 +68,7 @@ services:
       language-packs-init: {condition: service_completed_successfully}
 
   report:
-    image: osdatascanner-demo/report:2026-12-16b
+    image: osdatascanner-demo/report:2026-12-16c
     environment:
       OS2DS_REPORT_USER_CONFIG_PATH: /config/report.toml
       OS2DS_ENGINE_USER_CONFIG_PATH: /config/engine.toml
@@ -91,7 +91,7 @@ services:
 
   # Receives organisations, people and settings from the admin module, as in a real installation
   report-events:
-    image: osdatascanner-demo/report:2026-12-16b
+    image: osdatascanner-demo/report:2026-12-16c
     environment:
       OS2DS_REPORT_USER_CONFIG_PATH: /config/report.toml
       OS2DS_ENGINE_USER_CONFIG_PATH: /config/engine.toml
