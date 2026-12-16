@@ -2044,3 +2044,6 @@ automatic baseline.
   set-password.ps1 does works in both modules; the report start page shows four cards and each
   card's link opens. Test copy removed.
 - **Note** T31 research session stopped on its usage limit after pushing fa8420f2.
+- **Added** `tools/set-demo-password.sh` (on the test VM as `~/set-demo-password.sh`): sets a demo
+  user's password in the report or admin module, asking for it without showing it; checked with
+  a user name that doesn't exist.
