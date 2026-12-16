@@ -1,0 +1,78 @@
+// ***** START PAGES (T46, T47) *****
+// Status cards on the admin and report start pages. Each card is one link to its page.
+
+.overview-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.overview-card {
+  margin: 0;
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    height: 100%;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-neutral-200);
+    border-left: 0.35rem solid var(--color-checkmark-fg, #4a9d86);
+    border-radius: var(--border-radius-widget, 0.5rem);
+    background-color: var(--color-widget-bg);
+    color: var(--color-text-main);
+    text-decoration: none;
+    transition: var(--transition-default);
+
+    &:hover,
+    &:focus-visible {
+      box-shadow: var(--box-shadow-widget);
+      color: var(--color-text-main);
+      text-decoration: none;
+    }
+  }
+
+  &--warning &__link {
+    border-left-color: #f39c12;
+  }
+
+  &--error &__link {
+    border-left-color: var(--color-error-fg, #e24e4e);
+  }
+
+  &__title {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+  }
+
+  &__value {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.1;
+  }
+
+  &__state {
+    font-weight: bold;
+  }
+
+  &__line {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  &__more {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: var(--color-primary-fg);
+    font-size: 0.9rem;
+  }
+
+  &__link:hover &__more,
+  &__link:focus-visible &__more {
+    text-decoration: underline;
+  }
+}

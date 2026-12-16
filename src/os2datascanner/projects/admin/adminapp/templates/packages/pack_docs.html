@@ -1,0 +1,43 @@
+{% extends "components/common/base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "How pack files work" %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="packages" %}
+
+    <div class="content">
+      <div class="content-header">
+        <div class="aside">
+          <h1 class="page-title">{% trans "How pack files work" %}</h1>
+          <a class="button button--text-button" href="{% url "packages" %}">
+            <span>{% trans "back to packages"|capfirst %}</span>
+          </a>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section__header">
+          <p class="description">
+            {% trans "This page is in English. Start from an example: unpack it, change it, and build and sign it as its README file describes." %}
+          </p>
+          <p>
+            <a class="button button--outline-button" href="{% url "pack_example" "scan" %}" download>
+              <span>{% trans "Example scanning pack (source)" %}</span>
+            </a>
+            <a class="button button--outline-button" href="{% url "pack_example" "language" %}" download>
+              <span>{% trans "Example language pack (source)" %}</span>
+            </a>
+          </p>
+        </div>
+        <article class="pack-docs" lang="en">
+          {{ document }}
+        </article>
+      </section>
+    </div>
+  </main>
+{% endblock body %}

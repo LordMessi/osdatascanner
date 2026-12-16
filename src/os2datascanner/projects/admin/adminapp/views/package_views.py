@@ -7,10 +7,16 @@
 exporting and trying them (T42). Only for superusers: packages change the whole installation.
 See os2datascanner.projects.packs and adminapp.pack_import."""
 
+import io
+import re
+import zipfile
+from pathlib import Path
+
 from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect
+from django.utils.safestring import mark_safe
 from django.views import View
 from django.views.generic import TemplateView
 
@@ -152,3 +158,49 @@ class PackPreviewView(SuperuserMixin, TemplateView):
             pack_import._record(f"{kind}_pack.previewed", actor_for_request(request),
                                 (f"{kind}_pack", "", ""), {"characters": len(text)})
         return self.render_to_response(context)
+
+
+# How pack files work, and example pack sources to start from (T49)
+EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "pack_examples"
+DOCS_URL = "https://github.com/LordMessi/osdatascanner/blob/main/docs/"
+EXAMPLES = {"scan": ("scanning", "example-scanning-pack-source.zip"),
+            "language": ("language", "example-language-pack-source.zip")}
+
+
+class PackDocsView(SuperuserMixin, TemplateView):
+    """docs/pack-files.md, shown in the admin. The page is rendered without raw HTML, so the
+    file can only add text, tables, lists and code."""
+
+    template_name = "packages/pack_docs.html"
+
+    def get_context_data(self, **kwargs):
+        from markdown_it import MarkdownIt
+
+        context = super().get_context_data(**kwargs)
+        text = (EXAMPLES_DIR / "pack-files.md").read_text(encoding="utf-8")
+        renderer = MarkdownIt("commonmark", {"html": False}).enable("table")
+        html = renderer.render(text)
+        # Links to the other documentation pages go to the published repository
+        html = re.sub(r'href="([a-z0-9-]+\.md)(#[a-z0-9-]*)?"',
+                      lambda m: f'href="{DOCS_URL}{m.group(1)}{m.group(2) or ""}"', html)
+        context["document"] = mark_safe(html)  # nosec: raw HTML is off in the renderer
+        return context
+
+
+class PackExampleView(SuperuserMixin, View):
+    """An example pack's source folder as a zip file. It is not a pack: it must be built and
+    signed before it can be imported."""
+
+    def get(self, request, kind):
+        if kind not in EXAMPLES:
+            raise Http404()
+        folder, file_name = EXAMPLES[kind]
+        root = EXAMPLES_DIR / folder
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+            for path in sorted(root.rglob("*")):
+                if path.is_file():
+                    archive.write(path, path.relative_to(root).as_posix())
+        response = HttpResponse(buffer.getvalue(), content_type="application/zip")
+        response["Content-Disposition"] = f'attachment; filename="{file_name}"'
+        return response

@@ -56,14 +56,14 @@ class TestScannerTypeChoice:
         assert response.status_code == 302
         assert response.url == reverse("all_scanners")
         # The menu's "Scannerjob" link
-        assert clear_client.get(reverse("index")).url == reverse("all_scanners")
+        assert clear_client.get(reverse("scanner_list")).url == reverse("all_scanners")
 
     def test_choosing_a_type_replaces_all(self, clear_client):
         clear_client.get(reverse("all_scanners") + "?choose")
         response = clear_client.get(reverse("filescanners") + "?choose")
         assert response.status_code == 200
         assert clear_client.session[SCANNER_LIST_CHOICE] == "file"
-        assert clear_client.get(reverse("index")).url == reverse("filescanners")
+        assert clear_client.get(reverse("scanner_list")).url == reverse("filescanners")
 
     def test_search_is_not_redirected(self, clear_client):
         clear_client.get(reverse("all_scanners") + "?choose")
@@ -78,12 +78,15 @@ class TestScannerTypeChoice:
         response = client.get(reverse("webscanners"))
         assert response.status_code == 200
         assert "scanner_counts" not in response.context
-        assert client.get(reverse("index")).url == reverse("webscanners")
+        assert client.get(reverse("scanner_list")).url == reverse("webscanners")
 
-    def test_add_menu_lists_types(self, clear_client):
+    def test_add_button_starts_the_wizard(self, clear_client):
+        # Since T45 the kinds of source are chosen on the wizard's first page
         content = clear_client.get(reverse("all_scanners")).content.decode()
-        assert reverse("webscanner_add") in content
-        assert reverse("filescanner_add") in content
+        assert reverse("scanner_new") in content
+        wizard = clear_client.get(reverse("scanner_new")).content.decode()
+        assert reverse("webscanner_add") in wizard
+        assert reverse("filescanner_add") in wizard
 
     def test_only_own_organisation_counted(self, client, user_admin, clear_org, web_scanner,
                                            other_org, basic_rule):

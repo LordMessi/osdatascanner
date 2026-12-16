@@ -25,6 +25,8 @@ from os2datascanner.projects.admin import settings
 from .views.api import JSONAPIView
 from .views.utils.middleware import track_notification
 from .views.views import GuideView, DialogSuccess
+from .views.scanner_wizard_views import ScannerTypeChoiceView
+from .views.overview_views import OverviewView
 
 import inspect
 from .views import (exchangescanner_views, filescanner_views, dropboxscanner_views,
@@ -41,8 +43,9 @@ from .views.rule_views import (RuleList, CustomRuleCreate,
 from .views.scanner_views import (AllScannersView, RemovedScannersView, RecreateScannerView,
                                   DeleteRemovedScannerView)
 from .views.user_error_log_views import UserErrorLogView, UserErrorLogCSVView
-from .views.package_views import (PackageListView, PackExportView, PackImportView,
-                                  PackPreviewView, PackTestView)
+from .views.package_views import (PackageListView, PackDocsView, PackExampleView,
+                                  PackExportView, PackImportView, PackPreviewView,
+                                  PackTestView)
 from .views.scan_pack_views import ScanPackDetailView, ScanPackListView
 from .views.status_views import (StatusOverview, StatusCompletedView, StatusCompletedCSVView,
                                  StatusDelete, StatusCancel, StatusTimeline)
@@ -76,7 +79,10 @@ logger = get_logger(__name__)
 
 urlpatterns = [
     # App URLs
-    re_path(r'^$', IndexView.as_view(), name='index'),
+    # The start page (T46); the scanner job list the menu's "Scannerjob" opens
+    re_path(r'^$', OverviewView.as_view(), name='index'),
+    path('scanners/', IndexView.as_view(), name='scanner_list'),
+    path('scanners/new/', ScannerTypeChoiceView.as_view(), name='scanner_new'),
     re_path(r'^api/openapi.yaml$', TemplateView.as_view(
         template_name="openapi.yaml", content_type="application/yaml"),
         name="json-api"),
@@ -93,6 +99,8 @@ urlpatterns = [
             StatusTimeline.as_view(), name='status-timeline'),
     re_path(r'^error-log/$', UserErrorLogView.as_view(), name='error-log'),
     path('packages/', PackageListView.as_view(), name='packages'),
+    path('packages/docs/', PackDocsView.as_view(), name='pack_docs'),
+    path('packages/examples/<str:kind>/', PackExampleView.as_view(), name='pack_example'),
     path('packages/<str:kind>/import/', PackImportView.as_view(), name='pack_import'),
     path('packages/tested/<int:pk>/', PackTestView.as_view(), name='pack_test'),
     path('packages/<str:kind>/<str:identifier>/export/', PackExportView.as_view(),

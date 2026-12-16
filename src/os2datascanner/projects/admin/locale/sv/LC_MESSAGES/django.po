@@ -8026,3 +8026,168 @@ msgstr "skanningspaket påslagna"
 
 msgid "type statistics"
 msgstr "typstatistik"
+
+msgid "Websites, with the documents they link to."
+msgstr "Webbplatser, med de dokument de länkar till."
+
+msgid "File shares on the network (SMB)."
+msgstr "Filresurser i nätverket (SMB)."
+
+msgid "Mailboxes on an Exchange server."
+msgstr "Brevlådor på en Exchange-server."
+
+msgid "Calendars on an Exchange server."
+msgstr "Kalendrar på en Exchange-server."
+
+msgid "Files in Dropbox."
+msgstr "Filer i Dropbox."
+
+msgid "Files in users' Google Drive."
+msgstr "Filer i användarnas Google Drive."
+
+msgid "Files in Google shared drives."
+msgstr "Filer i delade Google-enheter."
+
+msgid "Mailboxes in Gmail."
+msgstr "Brevlådor i Gmail."
+
+msgid "Mailboxes in Microsoft 365."
+msgstr "Brevlådor i Microsoft 365."
+
+msgid "Files in OneDrive and SharePoint in Microsoft 365."
+msgstr "Filer i OneDrive och SharePoint i Microsoft 365."
+
+msgid "Calendars in Microsoft 365."
+msgstr "Kalendrar i Microsoft 365."
+
+msgid "Files shared in Microsoft Teams."
+msgstr "Filer som delats i Microsoft Teams."
+
+msgid "Chosen SharePoint sites in Microsoft 365."
+msgstr "Valda SharePoint-webbplatser i Microsoft 365."
+
+msgid "Cases in the SBSYS case system."
+msgstr "Ärenden i ärendesystemet SBSYS."
+
+msgid "Name and connection"
+msgstr "Namn och anslutning"
+
+msgid "What to scan"
+msgstr "Vad som ska skannas"
+
+msgid "Schedule and options"
+msgstr "Schema och alternativ"
+
+msgid "Review and save"
+msgstr "Granska och spara"
+
+msgid "Source type"
+msgstr "Källtyp"
+
+msgid "steps"
+msgstr "steg"
+
+msgid "Not filled in"
+msgstr "Inte ifyllt"
+
+msgid "Filled in (hidden)"
+msgstr "Ifyllt (dolt)"
+
+msgid "Check the scanner job below. Use Back, or a step at the top, to change something."
+msgstr "Kontrollera skanningsjobbet nedan. Använd Tillbaka, eller ett steg högst upp, för att ändra något."
+
+msgid "Back"
+msgstr "Tillbaka"
+
+msgid "What do you want to scan?"
+msgstr "Vad vill du skanna?"
+
+msgid "Choose the kind of source. The next steps ask only for what that kind needs."
+msgstr "Välj typ av källa. Nästa steg frågar bara efter det som den typen behöver."
+
+msgid "No kinds of source are switched on in this installation."
+msgstr "Inga källtyper är påslagna i den här installationen."
+
+msgid "How pack files work"
+msgstr "Så fungerar paketfiler"
+
+msgid "Example scanning pack (source)"
+msgstr "Exempel på skanningspaket (källa)"
+
+msgid "Example language pack (source)"
+msgstr "Exempel på språkpaket (källa)"
+
+msgid "This page is in English. Start from an example: unpack it, change it, and build and sign it as its README file describes."
+msgstr "Den här sidan är på engelska. Börja med ett exempel: packa upp det, ändra det och bygg och signera det enligt dess README-fil."
+
+msgid "Overview"
+msgstr "Översikt"
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Saker som behöver uppmärksamhet: %(count)s. Varje kort länkar till sidan med detaljerna."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Inget behöver uppmärksamhet just nu. Varje kort länkar till sidan med detaljerna."
+
+msgid "Something failed"
+msgstr "Något misslyckades"
+
+msgid "Needs attention"
+msgstr "Behöver uppmärksamhet"
+
+msgid "Scans running now"
+msgstr "Skanningar som pågår nu"
+
+msgid "Scans finished in the last 7 days"
+msgstr "Skanningar avslutade de senaste 7 dagarna"
+
+msgid "With errors: %(count)d"
+msgstr "Med fel: %(count)d"
+
+msgid "Not verified: %(count)d"
+msgstr "Inte verifierade: %(count)d"
+
+msgid "Without a schedule: %(count)d"
+msgstr "Utan schema: %(count)d"
+
+msgid "Expired: %(count)d"
+msgstr "Utgångna: %(count)d"
+
+msgid "Expire within 30 days: %(count)d"
+msgstr "Går ut inom 30 dagar: %(count)d"
+
+msgid "Microsoft 365 connections"
+msgstr "Microsoft 365-anslutningar"
+
+msgid "Connections"
+msgstr "Anslutningar"
+
+msgid "Last import: %(when)s"
+msgstr "Senaste import: %(when)s"
+
+msgid "Failed: %(count)d"
+msgstr "Misslyckade: %(count)d"
+
+msgid "User imports in the last 30 days"
+msgstr "Användarimporter de senaste 30 dagarna"
+
+msgid "New errors in the error log"
+msgstr "Nya fel i felloggen"
+
+msgid "The audit log has not been checked yet."
+msgstr "Granskningsloggen har inte kontrollerats ännu."
+
+msgid "Last checked: %(when)s"
+msgstr "Senast kontrollerad: %(when)s"
+
+msgid "The last check found problems."
+msgstr "Den senaste kontrollen hittade problem."
+
+msgid "Audit events in the last 24 hours"
+msgstr "Granskningshändelser de senaste 24 timmarna"
+
+msgid "Installed packs"
+msgstr "Installerade paket"
+
+msgid "Packages"
+msgstr "Paket"

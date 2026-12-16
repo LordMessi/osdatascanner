@@ -46,7 +46,11 @@
         </h1>
       </div>
 
-      <form class="form form--new"
+      <div class="scanner-form-layout{% if view.edit %} scanner-form-layout--side{% endif %}">
+      {% include "components/scanner/scanner_form_steps.html" %}
+
+      <form class="form form--new{% if not view.edit %} form--wizard{% endif %}"
+            id="scanner-form"
             method="post"
             action="{{ request.path }}"
             {% if form.is_multipart %}enctype="multipart/form-data"{% endif %}>
@@ -68,17 +72,39 @@
           {% endblocktranslate %}
         {% endif %}
 
-        <div class="form__footer">
+        {% if not view.edit %}
+          <div class="card" data-wizard-step="review" hidden>
+            <div class="card__body">
+              <h3>{% trans "Review and save" %}</h3>
+              <p class="description">{% trans "Check the scanner job below. Use Back, or a step at the top, to change something." %}</p>
+              <dl class="wizard-review" id="wizard-review"></dl>
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="form__footer wizard-buttons">
+          {% if not view.edit %}
+            <button type="button" class="button button--outline-button" data-wizard-back hidden>
+              <span>{% trans "Back" %}</span>
+            </button>
+            <button type="button" class="button button--cta-button" data-wizard-next hidden>
+              <span>{% trans "Next" %}</span>
+            </button>
+          {% endif %}
           {% with label=label tooltip=tooltip %}
             <button class="button button--cta-button"
+                    type="submit"
+                    data-wizard-save
                     aria-label="{{ tooltip }}"
                     title="{{ tooltip }}">{{ label }}</button>
           {% endwith %}
         </div>
       </form>
+      </div>
 
       {# Grant modals from the "+" buttons are loaded in here, outside the scanner form: #}
       <div id="grant-modal-slot"></div>
     </div>
   </div>
+  <script src="{% static "js/scannerjob/wizard.js" %}"></script>
 {% endblock body %}

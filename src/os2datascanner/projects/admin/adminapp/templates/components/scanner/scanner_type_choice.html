@@ -1,0 +1,61 @@
+{% extends "components/common/base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "Create new scannerjob" %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="home" %}
+
+    <div class="content">
+      <div class="content-header">
+        <h1 class="page-title">{% trans "Create new scannerjob" %}</h1>
+      </div>
+
+      <nav class="wizard-steps" aria-label="{% trans "steps"|capfirst %}">
+        <ol class="wizard-steps__list">
+          <li class="wizard-steps__item wizard-steps__item--current" aria-current="step">
+            <span class="wizard-steps__link">
+              <span class="wizard-steps__number" aria-hidden="true">1</span>
+              <span class="wizard-steps__label">{% trans "Source type" %}</span>
+            </span>
+          </li>
+          {% for label in step_labels %}
+            <li class="wizard-steps__item">
+              <span class="wizard-steps__link">
+                <span class="wizard-steps__number" aria-hidden="true">{{ forloop.counter|add:1 }}</span>
+                <span class="wizard-steps__label">{{ label }}</span>
+              </span>
+            </li>
+          {% endfor %}
+        </ol>
+      </nav>
+
+      <section class="section">
+        <div class="section__header">
+          <h2>{% trans "What do you want to scan?" %}</h2>
+          <p class="description">{% trans "Choose the kind of source. The next steps ask only for what that kind needs." %}</p>
+        </div>
+
+        {% if scanner_types %}
+          <ul class="source-types">
+            {% for scanner_type in scanner_types %}
+              <li>
+                <a class="source-types__choice" href="{{ scanner_type.url }}"
+                   data-scanner-type="{{ scanner_type.type }}">
+                  <span class="source-types__name">{{ scanner_type.name }}</span>
+                  <span class="source-types__description">{{ scanner_type.description }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>{% trans "No kinds of source are switched on in this installation." %}</p>
+        {% endif %}
+      </section>
+    </div>
+  </main>
+{% endblock body %}

@@ -36,6 +36,11 @@ A pack's source is a folder with `pack.json` (the manifest without `format`, `ki
 `made_for` and `files`, which the build adds) and its files; the packs that OSdatascanner's
 developers maintain are in `src/os2datascanner/projects/admin/adminapp/scan_pack_sources/`.
 
+The **Packages** page in the admin module shows this page under *How pack files work*, and
+has two examples to start from: the source of a scanning pack with one rule, and the source
+of a language pack with a few Icelandic texts. Each has a README file that says how to build
+and sign it.
+
 Packs are signed outside OSdatascanner, on a machine that holds the private key. The server
 never has a private key, so a pack can't be changed and re-signed in the browser. Make and
 sign packs with:

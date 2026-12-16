@@ -329,3 +329,13 @@
     left: -1.2em !important;
   }
 }
+
+// The organisational unit tree marks the highlighted unit on its label (above). The general
+// select2 highlight (white on blue) used to win on the row behind it and left the dark label
+// on blue at 3.5:1 (T45 contrast check), so the tree's row stays unhighlighted
+.s2-to-tree.select2-container.select2-container--default
+  .select2-results
+  li.select2-results__option.select2-results__option--highlighted {
+  background-color: transparent;
+  color: inherit;
+}

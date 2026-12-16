@@ -11,6 +11,7 @@ gunicorn[gevent]
 click
 google-api-python-client
 more_itertools
+markdown-it-py  # the pack file documentation in the admin (T49)
 pika>=1.2.0
 rich
 sortedcontainers

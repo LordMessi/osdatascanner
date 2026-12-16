@@ -2,7 +2,7 @@
 
 {% load i18n l10n static %}
 
-<div class="card">
+<div class="card"{% block card_attributes %}{% endblock %}>
   {% block card_header %}{% endblock %}
 
   <div class="card__body"

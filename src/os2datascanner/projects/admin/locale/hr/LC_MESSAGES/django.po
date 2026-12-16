@@ -8035,3 +8035,168 @@ msgstr "uključeni paketi za skeniranje"
 
 msgid "type statistics"
 msgstr "statistika po vrsti"
+
+msgid "Websites, with the documents they link to."
+msgstr "Web-stranice, s dokumentima na koje upućuju."
+
+msgid "File shares on the network (SMB)."
+msgstr "Dijeljene mape na mreži (SMB)."
+
+msgid "Mailboxes on an Exchange server."
+msgstr "Poštanski sandučići na Exchange poslužitelju."
+
+msgid "Calendars on an Exchange server."
+msgstr "Kalendari na Exchange poslužitelju."
+
+msgid "Files in Dropbox."
+msgstr "Datoteke u Dropboxu."
+
+msgid "Files in users' Google Drive."
+msgstr "Datoteke na Google disku korisnika."
+
+msgid "Files in Google shared drives."
+msgstr "Datoteke na dijeljenim Google diskovima."
+
+msgid "Mailboxes in Gmail."
+msgstr "Poštanski sandučići u Gmailu."
+
+msgid "Mailboxes in Microsoft 365."
+msgstr "Poštanski sandučići u Microsoft 365."
+
+msgid "Files in OneDrive and SharePoint in Microsoft 365."
+msgstr "Datoteke u OneDriveu i SharePointu u Microsoft 365."
+
+msgid "Calendars in Microsoft 365."
+msgstr "Kalendari u Microsoft 365."
+
+msgid "Files shared in Microsoft Teams."
+msgstr "Datoteke dijeljene u Microsoft Teamsu."
+
+msgid "Chosen SharePoint sites in Microsoft 365."
+msgstr "Odabrana SharePoint mjesta u Microsoft 365."
+
+msgid "Cases in the SBSYS case system."
+msgstr "Predmeti u sustavu za upravljanje predmetima SBSYS."
+
+msgid "Name and connection"
+msgstr "Naziv i veza"
+
+msgid "What to scan"
+msgstr "Što skenirati"
+
+msgid "Schedule and options"
+msgstr "Raspored i mogućnosti"
+
+msgid "Review and save"
+msgstr "Pregled i spremanje"
+
+msgid "Source type"
+msgstr "Vrsta izvora"
+
+msgid "steps"
+msgstr "koraci"
+
+msgid "Not filled in"
+msgstr "Nije ispunjeno"
+
+msgid "Filled in (hidden)"
+msgstr "Ispunjeno (skriveno)"
+
+msgid "Check the scanner job below. Use Back, or a step at the top, to change something."
+msgstr "Provjerite posao skeniranja ispod. Upotrijebite Natrag ili korak na vrhu da nešto promijenite."
+
+msgid "Back"
+msgstr "Natrag"
+
+msgid "What do you want to scan?"
+msgstr "Što želite skenirati?"
+
+msgid "Choose the kind of source. The next steps ask only for what that kind needs."
+msgstr "Odaberite vrstu izvora. Sljedeći koraci traže samo ono što ta vrsta treba."
+
+msgid "No kinds of source are switched on in this installation."
+msgstr "Nijedna vrsta izvora nije uključena u ovoj instalaciji."
+
+msgid "How pack files work"
+msgstr "Kako funkcioniraju datoteke paketa"
+
+msgid "Example scanning pack (source)"
+msgstr "Primjer paketa za skeniranje (izvor)"
+
+msgid "Example language pack (source)"
+msgstr "Primjer jezičnog paketa (izvor)"
+
+msgid "This page is in English. Start from an example: unpack it, change it, and build and sign it as its README file describes."
+msgstr "Ova je stranica na engleskom. Krenite od primjera: raspakirajte ga, izmijenite te ga izgradite i potpišite kako opisuje njegova datoteka README."
+
+msgid "Overview"
+msgstr "Pregled"
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Stavke koje traže pozornost: %(count)s. Svaka kartica vodi na stranicu s pojedinostima."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Trenutačno ništa ne traži pozornost. Svaka kartica vodi na stranicu s pojedinostima."
+
+msgid "Something failed"
+msgstr "Nešto nije uspjelo"
+
+msgid "Needs attention"
+msgstr "Traži pozornost"
+
+msgid "Scans running now"
+msgstr "Skeniranja u tijeku"
+
+msgid "Scans finished in the last 7 days"
+msgstr "Skeniranja završena u zadnjih 7 dana"
+
+msgid "With errors: %(count)d"
+msgstr "S pogreškama: %(count)d"
+
+msgid "Not verified: %(count)d"
+msgstr "Nije potvrđeno: %(count)d"
+
+msgid "Without a schedule: %(count)d"
+msgstr "Bez rasporeda: %(count)d"
+
+msgid "Expired: %(count)d"
+msgstr "Istekle: %(count)d"
+
+msgid "Expire within 30 days: %(count)d"
+msgstr "Istječu u roku od 30 dana: %(count)d"
+
+msgid "Microsoft 365 connections"
+msgstr "Microsoft 365 veze"
+
+msgid "Connections"
+msgstr "Veze"
+
+msgid "Last import: %(when)s"
+msgstr "Zadnji uvoz: %(when)s"
+
+msgid "Failed: %(count)d"
+msgstr "Neuspjelo: %(count)d"
+
+msgid "User imports in the last 30 days"
+msgstr "Uvozi korisnika u zadnjih 30 dana"
+
+msgid "New errors in the error log"
+msgstr "Nove pogreške u zapisniku pogrešaka"
+
+msgid "The audit log has not been checked yet."
+msgstr "Revizijski zapisnik još nije provjeren."
+
+msgid "Last checked: %(when)s"
+msgstr "Zadnja provjera: %(when)s"
+
+msgid "The last check found problems."
+msgstr "Zadnja provjera pronašla je probleme."
+
+msgid "Audit events in the last 24 hours"
+msgstr "Revizijski događaji u zadnja 24 sata"
+
+msgid "Installed packs"
+msgstr "Instalirani paketi"
+
+msgid "Packages"
+msgstr "Paketi"

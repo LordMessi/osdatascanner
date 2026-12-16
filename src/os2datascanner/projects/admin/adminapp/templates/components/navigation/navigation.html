@@ -4,6 +4,13 @@
 <nav class="navi">
   <ul>
     {% if user.is_authenticated %}
+      <li>
+        <a href="{% url "index" %}"
+           class="{% if active_tab == 'overview' %}active{% endif %}">
+          {% include "components/svg-icons/bar_chart.svg" %}
+          <span class="width">{% trans "Overview" %}</span>
+        </a>
+      </li>
       {# Group headings, shown only in the "Klar" look (T34) #}
       <li class="navi__heading" role="presentation">{% translate "Scanning" context "menu group" %}</li>
       <li>
@@ -14,7 +21,7 @@
         </a>
       </li>
       <li>
-        <a href="{% url "index" %}"
+        <a href="{% url "scanner_list" %}"
            class="{% if active_tab == 'home' %}active{% endif %}">
           {% include "components/svg-icons/work.svg" %}
           <span class="width">{% trans "Scannerjob" %}</span>

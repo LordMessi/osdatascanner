@@ -8023,3 +8023,168 @@ msgstr "açılmış tarama paketleri"
 
 msgid "type statistics"
 msgstr "tür istatistikleri"
+
+msgid "Websites, with the documents they link to."
+msgstr "Web siteleri ve bağlantı verdikleri belgeler."
+
+msgid "File shares on the network (SMB)."
+msgstr "Ağdaki dosya paylaşımları (SMB)."
+
+msgid "Mailboxes on an Exchange server."
+msgstr "Bir Exchange sunucusundaki posta kutuları."
+
+msgid "Calendars on an Exchange server."
+msgstr "Bir Exchange sunucusundaki takvimler."
+
+msgid "Files in Dropbox."
+msgstr "Dropbox'taki dosyalar."
+
+msgid "Files in users' Google Drive."
+msgstr "Kullanıcıların Google Drive'ındaki dosyalar."
+
+msgid "Files in Google shared drives."
+msgstr "Google ortak drive'larındaki dosyalar."
+
+msgid "Mailboxes in Gmail."
+msgstr "Gmail'deki posta kutuları."
+
+msgid "Mailboxes in Microsoft 365."
+msgstr "Microsoft 365'teki posta kutuları."
+
+msgid "Files in OneDrive and SharePoint in Microsoft 365."
+msgstr "Microsoft 365'te OneDrive ve SharePoint'teki dosyalar."
+
+msgid "Calendars in Microsoft 365."
+msgstr "Microsoft 365'teki takvimler."
+
+msgid "Files shared in Microsoft Teams."
+msgstr "Microsoft Teams'te paylaşılan dosyalar."
+
+msgid "Chosen SharePoint sites in Microsoft 365."
+msgstr "Microsoft 365'te seçilen SharePoint siteleri."
+
+msgid "Cases in the SBSYS case system."
+msgstr "SBSYS dosya sistemindeki dosyalar."
+
+msgid "Name and connection"
+msgstr "Ad ve bağlantı"
+
+msgid "What to scan"
+msgstr "Neyin taranacağı"
+
+msgid "Schedule and options"
+msgstr "Zamanlama ve seçenekler"
+
+msgid "Review and save"
+msgstr "Gözden geçir ve kaydet"
+
+msgid "Source type"
+msgstr "Kaynak türü"
+
+msgid "steps"
+msgstr "adımlar"
+
+msgid "Not filled in"
+msgstr "Doldurulmadı"
+
+msgid "Filled in (hidden)"
+msgstr "Dolduruldu (gizli)"
+
+msgid "Check the scanner job below. Use Back, or a step at the top, to change something."
+msgstr "Aşağıdaki tarama işini kontrol edin. Bir şeyi değiştirmek için Geri'yi veya üstteki bir adımı kullanın."
+
+msgid "Back"
+msgstr "Geri"
+
+msgid "What do you want to scan?"
+msgstr "Neyi taramak istiyorsunuz?"
+
+msgid "Choose the kind of source. The next steps ask only for what that kind needs."
+msgstr "Kaynak türünü seçin. Sonraki adımlar yalnızca bu türün ihtiyaç duyduğunu sorar."
+
+msgid "No kinds of source are switched on in this installation."
+msgstr "Bu kurulumda hiçbir kaynak türü açık değil."
+
+msgid "How pack files work"
+msgstr "Paket dosyaları nasıl çalışır"
+
+msgid "Example scanning pack (source)"
+msgstr "Örnek tarama paketi (kaynak)"
+
+msgid "Example language pack (source)"
+msgstr "Örnek dil paketi (kaynak)"
+
+msgid "This page is in English. Start from an example: unpack it, change it, and build and sign it as its README file describes."
+msgstr "Bu sayfa İngilizcedir. Bir örnekle başlayın: açın, değiştirin ve README dosyasında açıklandığı gibi derleyip imzalayın."
+
+msgid "Overview"
+msgstr "Genel bakış"
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Dikkat gerektiren konular: %(count)s. Her kart ayrıntıların olduğu sayfaya gider."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Şu anda dikkat gerektiren bir şey yok. Her kart ayrıntıların olduğu sayfaya gider."
+
+msgid "Something failed"
+msgstr "Bir şey başarısız oldu"
+
+msgid "Needs attention"
+msgstr "Dikkat gerektiriyor"
+
+msgid "Scans running now"
+msgstr "Şu anda çalışan taramalar"
+
+msgid "Scans finished in the last 7 days"
+msgstr "Son 7 günde biten taramalar"
+
+msgid "With errors: %(count)d"
+msgstr "Hatalı: %(count)d"
+
+msgid "Not verified: %(count)d"
+msgstr "Doğrulanmamış: %(count)d"
+
+msgid "Without a schedule: %(count)d"
+msgstr "Zamanlaması olmayan: %(count)d"
+
+msgid "Expired: %(count)d"
+msgstr "Süresi dolmuş: %(count)d"
+
+msgid "Expire within 30 days: %(count)d"
+msgstr "30 gün içinde dolacak: %(count)d"
+
+msgid "Microsoft 365 connections"
+msgstr "Microsoft 365 bağlantıları"
+
+msgid "Connections"
+msgstr "Bağlantılar"
+
+msgid "Last import: %(when)s"
+msgstr "Son içe aktarma: %(when)s"
+
+msgid "Failed: %(count)d"
+msgstr "Başarısız: %(count)d"
+
+msgid "User imports in the last 30 days"
+msgstr "Son 30 gündeki kullanıcı içe aktarmaları"
+
+msgid "New errors in the error log"
+msgstr "Hata günlüğündeki yeni hatalar"
+
+msgid "The audit log has not been checked yet."
+msgstr "Denetim günlüğü henüz kontrol edilmedi."
+
+msgid "Last checked: %(when)s"
+msgstr "Son kontrol: %(when)s"
+
+msgid "The last check found problems."
+msgstr "Son kontrol sorunlar buldu."
+
+msgid "Audit events in the last 24 hours"
+msgstr "Son 24 saatteki denetim olayları"
+
+msgid "Installed packs"
+msgstr "Yüklü paketler"
+
+msgid "Packages"
+msgstr "Paketler"

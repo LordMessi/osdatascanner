@@ -70,6 +70,8 @@
 @import "components/tags";
 @import "components/scan-packs";
 @import "components/select2-theme";
+@import "components/wizard";
+@import "components/overview";
 
 // The "Klar" look (T34): last, so that it wins over the components
 @import "themes/clear";

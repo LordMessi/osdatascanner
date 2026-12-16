@@ -1,0 +1,55 @@
+{% load i18n %}
+
+{# The steps of a scanner job (T45). New jobs: the wizard shows one step at a time (js/scannerjob/wizard.js). #}
+{# Editing: the same list links to each part of the single-page form. Steps with nothing to fill in are hidden. #}
+<nav class="wizard-steps{% if view.edit %} wizard-steps--jump{% endif %}"
+     data-wizard-steps
+     aria-label="{% trans "steps"|capfirst %}"
+     data-text-yes="{% trans "Yes" %}"
+     data-text-no="{% trans "No" %}"
+     data-text-empty="{% trans "Not filled in" %}"
+     data-text-secret="{% trans "Filled in (hidden)" %}"
+     data-text-required="{% trans "This field is required." %}">
+  <ol class="wizard-steps__list">
+    {% if not view.edit %}
+      <li class="wizard-steps__item wizard-steps__item--done" data-step="type">
+        <a class="wizard-steps__link" href="{% url "scanner_new" %}">
+          <span class="wizard-steps__number" aria-hidden="true">1</span>
+          <span class="wizard-steps__label">{% trans "Source type" %}: {{ scanner_model.verbose_name }}</span>
+        </a>
+      </li>
+    {% endif %}
+    <li class="wizard-steps__item" data-step="connection">
+      <a class="wizard-steps__link" href="#step-connection">
+        <span class="wizard-steps__number" aria-hidden="true"></span>
+        <span class="wizard-steps__label">{% trans "Name and connection" %}</span>
+      </a>
+    </li>
+    <li class="wizard-steps__item" data-step="scope">
+      <a class="wizard-steps__link" href="#step-scope">
+        <span class="wizard-steps__number" aria-hidden="true"></span>
+        <span class="wizard-steps__label">{% trans "What to scan" %}</span>
+      </a>
+    </li>
+    <li class="wizard-steps__item" data-step="rules">
+      <a class="wizard-steps__link" href="#step-rules">
+        <span class="wizard-steps__number" aria-hidden="true"></span>
+        <span class="wizard-steps__label">{% trans "Rules" %}</span>
+      </a>
+    </li>
+    <li class="wizard-steps__item" data-step="options">
+      <a class="wizard-steps__link" href="#step-options">
+        <span class="wizard-steps__number" aria-hidden="true"></span>
+        <span class="wizard-steps__label">{% trans "Schedule and options" %}</span>
+      </a>
+    </li>
+    {% if not view.edit %}
+      <li class="wizard-steps__item" data-step="review">
+        <a class="wizard-steps__link" href="#step-review">
+          <span class="wizard-steps__number" aria-hidden="true"></span>
+          <span class="wizard-steps__label">{% trans "Review and save" %}</span>
+        </a>
+      </li>
+    {% endif %}
+  </ol>
+</nav>

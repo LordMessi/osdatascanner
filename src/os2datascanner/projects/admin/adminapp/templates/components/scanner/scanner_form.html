@@ -154,8 +154,12 @@
         </div>
       {% endif %}
 
-      <form class="form" role="form" method="post" enctype="multipart/form-data">
-        <section class="data-form">
+      <div class="scanner-form-layout{% if view.edit %} scanner-form-layout--side{% endif %}">
+      {% include "components/scanner/scanner_form_steps.html" %}
+
+      <form class="form{% if not view.edit %} form--wizard{% endif %}" role="form" method="post"
+            enctype="multipart/form-data" id="scanner-form">
+        <section class="data-form" data-wizard-step="connection">
           {% csrf_token %}
 
           <fieldset class="form__fieldset">
@@ -195,7 +199,7 @@
           </fieldset>
         </section>
 
-        <section class="data-form">
+        <section class="data-form" data-wizard-step="connection">
           {% if not view.type == 'sbsys' %}
             <fieldset class="form__fieldset">
               {% if form.sitemap %}
@@ -404,7 +408,7 @@
         </section>
 
         {% if form.userlist and form.org_units %}
-          <section class="data-form">
+          <section class="data-form" data-wizard-step="scope">
             <fieldset class="form__fieldset">
               <h3 class="required-form">{% trans "add users"|capfirst %}</h3>
               <p class="information">{% trans "select users from"|capfirst %}</p>
@@ -491,7 +495,7 @@
         {% endif %}
 
         {% if not form.userlist and form.org_units %}
-          <section class="data-form">
+          <section class="data-form" data-wizard-step="scope">
             <fieldset class="form__fieldset">
               <h3 class="required-form">{% trans "add accounts"|capfirst %}</h3>
               <p class="description">
@@ -533,7 +537,7 @@
         {% endif %}
 
         {% if form.sharepoint_sites %}
-          <section class="data-form">
+          <section class="data-form" data-wizard-step="scope">
             <fieldset class="form__fieldset">
               <h3>{% trans "add SharePoint Sites"|capfirst %}</h3>
               <div id="scanner_sharepoint_sites_container"
@@ -566,7 +570,7 @@
           </section>
         {% endif %}
 
-        <section class="data-form">
+        <section class="data-form" data-wizard-step="options">
           <fieldset class="form__fieldset">
             <h3>{% trans "Scanner settings" %}</h3>
             <div class="form__group">
@@ -680,7 +684,7 @@
         </section>
 
         {% if possible_remediators or universal_remediators %}
-          <section class="data-form">
+          <section class="data-form" data-wizard-step="options">
             <fieldset class="form__fieldset">
               <h3>{% trans "Remediators" %}</h3>
               {% if possible_remediators %}
@@ -717,7 +721,7 @@
           </section>
         {% endif %}
 
-        <section class="data-form">
+        <section class="data-form" data-wizard-step="options">
           <fieldset class="form__fieldset">
             <h3>{% trans "Contacts" %}</h3>
             <div id="contacts_container" class="dropdown-group form__group">
@@ -736,13 +740,15 @@
           </fieldset>
         </section>
 
+        <div data-wizard-step="rules">
         {% include "components/rules/rule_selector.html" with rule=form.rule required="True" selector_id="rule" component_title="Add rule" changed_id="changed_rule" %}
 
         {% if form.pack_choices %}
           {% include "components/scanner/scan_pack_choice_section.html" with field=form.pack_choices %}
         {% endif %}
+        </div>
 
-        <section class="data-form">
+        <section class="data-form" data-wizard-step="options">
           <fieldset class="form__fieldset">
             <h3>{% trans "Schedule scan" %}</h3>
 
@@ -772,21 +778,42 @@
           </fieldset>
         </section>
 
+        {% if not view.edit %}
+          <section class="data-form" data-wizard-step="review" hidden>
+            <fieldset class="form__fieldset">
+              <h3>{% trans "Review and save" %}</h3>
+              <p class="description">{% trans "Check the scanner job below. Use Back, or a step at the top, to change something." %}</p>
+              <dl class="wizard-review" id="wizard-review"></dl>
+            </fieldset>
+          </section>
+        {% endif %}
+
         <div class="content-footer">
-          <div class="form__group">
+          <div class="form__group wizard-buttons">
+            {% if not view.edit %}
+              <button type="button" class="button button--outline-button" data-wizard-back hidden>
+                <span>{% trans "Back" %}</span>
+              </button>
+              <button type="button" class="button button--cta-button" data-wizard-next hidden>
+                <span>{% trans "Next" %}</span>
+              </button>
+            {% endif %}
             <button type="submit"
                     class="button button--cta-button"
                     aria-label="{% trans "Save changes" %}"
                     title="{% trans "Save changes" %}"
-                    name="save">
+                    name="save"
+                    data-wizard-save>
               <span>{% trans "Save changes" %}</span>
             </button>
           </div>
         </div>
       </form>
+      </div>
 
       {# Grant modals from the "+" buttons are loaded in here, outside the scanner form: #}
       <div id="grant-modal-slot"></div>
     </div>
   </div>
+  <script src="{% static 'js/scannerjob/wizard.js' %}"></script>
 {% endblock body %}

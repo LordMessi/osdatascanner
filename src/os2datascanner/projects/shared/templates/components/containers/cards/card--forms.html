@@ -6,6 +6,8 @@
 
 {% load i18n l10n static %}
 
+{% block card_attributes %}{% if group.step %} data-wizard-step="{{ group.step }}"{% endif %}{% endblock %}
+
 {% block card_body %}
   {% include "components/forms/form__fieldset.html" with title=group.title items=group.items nested=False %}
 

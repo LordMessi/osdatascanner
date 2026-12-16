@@ -8,22 +8,18 @@
 
 {% block aside_extra %}
   {% if perms.os2datascanner.add_scanner and view.type == "all" %}
-    {# All scanner types: choose which type to add #}
-    <details class="row-menu row-menu--add">
-      <summary class="button button--cta-button button--icon-text-button">
+    {# All scanner types: the wizard starts by choosing the kind of source (T45) #}
+    <div class="btn">
+      <a href="{% url "scanner_new" %}"
+         class="button button--cta-button button--icon-text-button"
+         aria-label="{% trans "Add scannerjob" %}"
+         title="{% trans "Add scannerjob" %}">
         <svg class="icon button__plus-icon">
           <use xlink:href="/static/svg/symbol-defs.svg#icon-plus"></use>
         </svg>
         <span>{% trans "Add scannerjob" %}</span>
-      </summary>
-      <div class="row-menu__list">
-        {% for scanner_type in scanner_tabs %}
-          <a href="{{ scanner_type.get_create_url }}" class="button button--icon-button">
-            <span class="row-menu__label">{{ scanner_type.verbose_name }}</span>
-          </a>
-        {% endfor %}
-      </div>
-    </details>
+      </a>
+    </div>
   {% elif perms.os2datascanner.add_scanner %}
     <div class="btn">
       {% comment %} We should use a {% url %}-tag here, but cannot currently, since the

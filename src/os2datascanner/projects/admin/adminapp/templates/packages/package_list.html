@@ -21,6 +21,13 @@
           <p class="description">
             {% blocktrans %}Packages add to OSdatascanner without a new image. Import them here, or with a command in the admin module. A pack file is always tested before it is imported. The admin and report modules must be restarted to use a new language pack.{% endblocktrans %}
           </p>
+          <p class="description">
+            <a href="{% url "pack_docs" %}">{% trans "How pack files work" %}</a>
+            ·
+            <a href="{% url "pack_example" "scan" %}" download>{% trans "Example scanning pack (source)" %}</a>
+            ·
+            <a href="{% url "pack_example" "language" %}" download>{% trans "Example language pack (source)" %}</a>
+          </p>
           {% if request.GET.imported %}
             <p class="alert alert--success" role="status">{% trans "The pack was imported." %}</p>
           {% endif %}

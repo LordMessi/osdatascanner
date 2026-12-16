@@ -8021,3 +8021,168 @@ msgstr "skannepakker slått på"
 
 msgid "type statistics"
 msgstr "typestatistikk"
+
+msgid "Websites, with the documents they link to."
+msgstr "Nettsteder, med dokumentene de lenker til."
+
+msgid "File shares on the network (SMB)."
+msgstr "Delte mapper på nettverket (SMB)."
+
+msgid "Mailboxes on an Exchange server."
+msgstr "Postbokser på en Exchange-server."
+
+msgid "Calendars on an Exchange server."
+msgstr "Kalendere på en Exchange-server."
+
+msgid "Files in Dropbox."
+msgstr "Filer i Dropbox."
+
+msgid "Files in users' Google Drive."
+msgstr "Filer i brukernes Google Disk."
+
+msgid "Files in Google shared drives."
+msgstr "Filer i delte Google-disker."
+
+msgid "Mailboxes in Gmail."
+msgstr "Postbokser i Gmail."
+
+msgid "Mailboxes in Microsoft 365."
+msgstr "Postbokser i Microsoft 365."
+
+msgid "Files in OneDrive and SharePoint in Microsoft 365."
+msgstr "Filer i OneDrive og SharePoint i Microsoft 365."
+
+msgid "Calendars in Microsoft 365."
+msgstr "Kalendere i Microsoft 365."
+
+msgid "Files shared in Microsoft Teams."
+msgstr "Filer delt i Microsoft Teams."
+
+msgid "Chosen SharePoint sites in Microsoft 365."
+msgstr "Valgte SharePoint-områder i Microsoft 365."
+
+msgid "Cases in the SBSYS case system."
+msgstr "Saker i saksbehandlingssystemet SBSYS."
+
+msgid "Name and connection"
+msgstr "Navn og tilkobling"
+
+msgid "What to scan"
+msgstr "Hva som skal skannes"
+
+msgid "Schedule and options"
+msgstr "Tidsplan og alternativer"
+
+msgid "Review and save"
+msgstr "Se over og lagre"
+
+msgid "Source type"
+msgstr "Kildetype"
+
+msgid "steps"
+msgstr "trinn"
+
+msgid "Not filled in"
+msgstr "Ikke fylt ut"
+
+msgid "Filled in (hidden)"
+msgstr "Fylt ut (skjult)"
+
+msgid "Check the scanner job below. Use Back, or a step at the top, to change something."
+msgstr "Kontroller skannejobben nedenfor. Bruk Tilbake, eller et trinn øverst, for å endre noe."
+
+msgid "Back"
+msgstr "Tilbake"
+
+msgid "What do you want to scan?"
+msgstr "Hva vil du skanne?"
+
+msgid "Choose the kind of source. The next steps ask only for what that kind needs."
+msgstr "Velg type kilde. De neste trinnene spør bare om det den typen trenger."
+
+msgid "No kinds of source are switched on in this installation."
+msgstr "Ingen kildetyper er slått på i denne installasjonen."
+
+msgid "How pack files work"
+msgstr "Slik fungerer pakkefiler"
+
+msgid "Example scanning pack (source)"
+msgstr "Eksempel på skannepakke (kilde)"
+
+msgid "Example language pack (source)"
+msgstr "Eksempel på språkpakke (kilde)"
+
+msgid "This page is in English. Start from an example: unpack it, change it, and build and sign it as its README file describes."
+msgstr "Denne siden er på engelsk. Start med et eksempel: pakk det ut, endre det, og bygg og signer det slik README-filen beskriver."
+
+msgid "Overview"
+msgstr "Oversikt"
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Ting som trenger oppmerksomhet: %(count)s. Hvert kort lenker til siden med detaljene."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Ingenting trenger oppmerksomhet akkurat nå. Hvert kort lenker til siden med detaljene."
+
+msgid "Something failed"
+msgstr "Noe mislyktes"
+
+msgid "Needs attention"
+msgstr "Trenger oppmerksomhet"
+
+msgid "Scans running now"
+msgstr "Skanninger som kjører nå"
+
+msgid "Scans finished in the last 7 days"
+msgstr "Skanninger fullført de siste 7 dagene"
+
+msgid "With errors: %(count)d"
+msgstr "Med feil: %(count)d"
+
+msgid "Not verified: %(count)d"
+msgstr "Ikke verifisert: %(count)d"
+
+msgid "Without a schedule: %(count)d"
+msgstr "Uten tidsplan: %(count)d"
+
+msgid "Expired: %(count)d"
+msgstr "Utløpt: %(count)d"
+
+msgid "Expire within 30 days: %(count)d"
+msgstr "Utløper innen 30 dager: %(count)d"
+
+msgid "Microsoft 365 connections"
+msgstr "Microsoft 365-tilkoblinger"
+
+msgid "Connections"
+msgstr "Tilkoblinger"
+
+msgid "Last import: %(when)s"
+msgstr "Siste import: %(when)s"
+
+msgid "Failed: %(count)d"
+msgstr "Mislyktes: %(count)d"
+
+msgid "User imports in the last 30 days"
+msgstr "Brukerimporter de siste 30 dagene"
+
+msgid "New errors in the error log"
+msgstr "Nye feil i feilloggen"
+
+msgid "The audit log has not been checked yet."
+msgstr "Revisjonsloggen er ikke kontrollert ennå."
+
+msgid "Last checked: %(when)s"
+msgstr "Sist kontrollert: %(when)s"
+
+msgid "The last check found problems."
+msgstr "Den siste kontrollen fant problemer."
+
+msgid "Audit events in the last 24 hours"
+msgstr "Revisjonshendelser de siste 24 timene"
+
+msgid "Installed packs"
+msgstr "Installerte pakker"
+
+msgid "Packages"
+msgstr "Pakker"

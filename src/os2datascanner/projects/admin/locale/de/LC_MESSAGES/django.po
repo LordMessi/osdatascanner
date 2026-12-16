@@ -8068,3 +8068,168 @@ msgstr "eingeschaltete Scanpakete"
 
 msgid "type statistics"
 msgstr "Typstatistik"
+
+msgid "Websites, with the documents they link to."
+msgstr "Websites, mit den Dokumenten, auf die sie verlinken."
+
+msgid "File shares on the network (SMB)."
+msgstr "Dateifreigaben im Netzwerk (SMB)."
+
+msgid "Mailboxes on an Exchange server."
+msgstr "Postfächer auf einem Exchange-Server."
+
+msgid "Calendars on an Exchange server."
+msgstr "Kalender auf einem Exchange-Server."
+
+msgid "Files in Dropbox."
+msgstr "Dateien in Dropbox."
+
+msgid "Files in users' Google Drive."
+msgstr "Dateien in Google Drive der Benutzer."
+
+msgid "Files in Google shared drives."
+msgstr "Dateien in geteilten Google-Ablagen."
+
+msgid "Mailboxes in Gmail."
+msgstr "Postfächer in Gmail."
+
+msgid "Mailboxes in Microsoft 365."
+msgstr "Postfächer in Microsoft 365."
+
+msgid "Files in OneDrive and SharePoint in Microsoft 365."
+msgstr "Dateien in OneDrive und SharePoint in Microsoft 365."
+
+msgid "Calendars in Microsoft 365."
+msgstr "Kalender in Microsoft 365."
+
+msgid "Files shared in Microsoft Teams."
+msgstr "In Microsoft Teams geteilte Dateien."
+
+msgid "Chosen SharePoint sites in Microsoft 365."
+msgstr "Ausgewählte SharePoint-Websites in Microsoft 365."
+
+msgid "Cases in the SBSYS case system."
+msgstr "Vorgänge im Vorgangssystem SBSYS."
+
+msgid "Name and connection"
+msgstr "Name und Verbindung"
+
+msgid "What to scan"
+msgstr "Was gescannt wird"
+
+msgid "Schedule and options"
+msgstr "Zeitplan und Optionen"
+
+msgid "Review and save"
+msgstr "Prüfen und speichern"
+
+msgid "Source type"
+msgstr "Quellentyp"
+
+msgid "steps"
+msgstr "Schritte"
+
+msgid "Not filled in"
+msgstr "Nicht ausgefüllt"
+
+msgid "Filled in (hidden)"
+msgstr "Ausgefüllt (verborgen)"
+
+msgid "Check the scanner job below. Use Back, or a step at the top, to change something."
+msgstr "Prüfen Sie den Scanauftrag unten. Mit Zurück oder einem Schritt oben können Sie etwas ändern."
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "What do you want to scan?"
+msgstr "Was möchten Sie scannen?"
+
+msgid "Choose the kind of source. The next steps ask only for what that kind needs."
+msgstr "Wählen Sie die Art der Quelle. Die nächsten Schritte fragen nur nach dem, was diese Art braucht."
+
+msgid "No kinds of source are switched on in this installation."
+msgstr "In dieser Installation sind keine Quellentypen eingeschaltet."
+
+msgid "How pack files work"
+msgstr "So funktionieren Paketdateien"
+
+msgid "Example scanning pack (source)"
+msgstr "Beispiel-Scanpaket (Quelle)"
+
+msgid "Example language pack (source)"
+msgstr "Beispiel-Sprachpaket (Quelle)"
+
+msgid "This page is in English. Start from an example: unpack it, change it, and build and sign it as its README file describes."
+msgstr "Diese Seite ist auf Englisch. Beginnen Sie mit einem Beispiel: entpacken, anpassen und so bauen und signieren, wie es die README-Datei beschreibt."
+
+msgid "Overview"
+msgstr "Übersicht"
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Dinge, die Aufmerksamkeit brauchen: %(count)s. Jede Karte führt zur Seite mit den Details."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Im Moment braucht nichts Aufmerksamkeit. Jede Karte führt zur Seite mit den Details."
+
+msgid "Something failed"
+msgstr "Etwas ist fehlgeschlagen"
+
+msgid "Needs attention"
+msgstr "Braucht Aufmerksamkeit"
+
+msgid "Scans running now"
+msgstr "Laufende Scans"
+
+msgid "Scans finished in the last 7 days"
+msgstr "In den letzten 7 Tagen beendete Scans"
+
+msgid "With errors: %(count)d"
+msgstr "Mit Fehlern: %(count)d"
+
+msgid "Not verified: %(count)d"
+msgstr "Nicht verifiziert: %(count)d"
+
+msgid "Without a schedule: %(count)d"
+msgstr "Ohne Zeitplan: %(count)d"
+
+msgid "Expired: %(count)d"
+msgstr "Abgelaufen: %(count)d"
+
+msgid "Expire within 30 days: %(count)d"
+msgstr "Laufen in 30 Tagen ab: %(count)d"
+
+msgid "Microsoft 365 connections"
+msgstr "Microsoft-365-Verbindungen"
+
+msgid "Connections"
+msgstr "Verbindungen"
+
+msgid "Last import: %(when)s"
+msgstr "Letzter Import: %(when)s"
+
+msgid "Failed: %(count)d"
+msgstr "Fehlgeschlagen: %(count)d"
+
+msgid "User imports in the last 30 days"
+msgstr "Benutzerimporte der letzten 30 Tage"
+
+msgid "New errors in the error log"
+msgstr "Neue Fehler im Fehlerprotokoll"
+
+msgid "The audit log has not been checked yet."
+msgstr "Das Audit-Protokoll wurde noch nicht geprüft."
+
+msgid "Last checked: %(when)s"
+msgstr "Zuletzt geprüft: %(when)s"
+
+msgid "The last check found problems."
+msgstr "Die letzte Prüfung hat Probleme gefunden."
+
+msgid "Audit events in the last 24 hours"
+msgstr "Audit-Ereignisse der letzten 24 Stunden"
+
+msgid "Installed packs"
+msgstr "Installierte Pakete"
+
+msgid "Packages"
+msgstr "Pakete"

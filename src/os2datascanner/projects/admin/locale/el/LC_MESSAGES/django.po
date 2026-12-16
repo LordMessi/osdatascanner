@@ -8069,3 +8069,168 @@ msgstr "ενεργοποιημένα πακέτα σάρωσης"
 
 msgid "type statistics"
 msgstr "στατιστικά τύπων"
+
+msgid "Websites, with the documents they link to."
+msgstr "Ιστότοποι, με τα έγγραφα στα οποία παραπέμπουν."
+
+msgid "File shares on the network (SMB)."
+msgstr "Κοινόχρηστοι φάκελοι στο δίκτυο (SMB)."
+
+msgid "Mailboxes on an Exchange server."
+msgstr "Γραμματοκιβώτια σε διακομιστή Exchange."
+
+msgid "Calendars on an Exchange server."
+msgstr "Ημερολόγια σε διακομιστή Exchange."
+
+msgid "Files in Dropbox."
+msgstr "Αρχεία στο Dropbox."
+
+msgid "Files in users' Google Drive."
+msgstr "Αρχεία στο Google Drive των χρηστών."
+
+msgid "Files in Google shared drives."
+msgstr "Αρχεία σε κοινόχρηστους δίσκους Google."
+
+msgid "Mailboxes in Gmail."
+msgstr "Γραμματοκιβώτια στο Gmail."
+
+msgid "Mailboxes in Microsoft 365."
+msgstr "Γραμματοκιβώτια στο Microsoft 365."
+
+msgid "Files in OneDrive and SharePoint in Microsoft 365."
+msgstr "Αρχεία στο OneDrive και στο SharePoint στο Microsoft 365."
+
+msgid "Calendars in Microsoft 365."
+msgstr "Ημερολόγια στο Microsoft 365."
+
+msgid "Files shared in Microsoft Teams."
+msgstr "Αρχεία κοινοποιημένα στο Microsoft Teams."
+
+msgid "Chosen SharePoint sites in Microsoft 365."
+msgstr "Επιλεγμένες τοποθεσίες SharePoint στο Microsoft 365."
+
+msgid "Cases in the SBSYS case system."
+msgstr "Υποθέσεις στο σύστημα διαχείρισης υποθέσεων SBSYS."
+
+msgid "Name and connection"
+msgstr "Όνομα και σύνδεση"
+
+msgid "What to scan"
+msgstr "Τι θα σαρωθεί"
+
+msgid "Schedule and options"
+msgstr "Χρονοπρογραμματισμός και επιλογές"
+
+msgid "Review and save"
+msgstr "Έλεγχος και αποθήκευση"
+
+msgid "Source type"
+msgstr "Τύπος πηγής"
+
+msgid "steps"
+msgstr "βήματα"
+
+msgid "Not filled in"
+msgstr "Δεν συμπληρώθηκε"
+
+msgid "Filled in (hidden)"
+msgstr "Συμπληρώθηκε (κρυφό)"
+
+msgid "Check the scanner job below. Use Back, or a step at the top, to change something."
+msgstr "Ελέγξτε την εργασία σάρωσης παρακάτω. Χρησιμοποιήστε το Πίσω ή ένα βήμα στην κορυφή για να αλλάξετε κάτι."
+
+msgid "Back"
+msgstr "Πίσω"
+
+msgid "What do you want to scan?"
+msgstr "Τι θέλετε να σαρώσετε;"
+
+msgid "Choose the kind of source. The next steps ask only for what that kind needs."
+msgstr "Επιλέξτε το είδος της πηγής. Τα επόμενα βήματα ζητούν μόνο ό,τι χρειάζεται αυτό το είδος."
+
+msgid "No kinds of source are switched on in this installation."
+msgstr "Κανένας τύπος πηγής δεν είναι ενεργοποιημένος σε αυτή την εγκατάσταση."
+
+msgid "How pack files work"
+msgstr "Πώς λειτουργούν τα αρχεία πακέτων"
+
+msgid "Example scanning pack (source)"
+msgstr "Παράδειγμα πακέτου σάρωσης (πηγή)"
+
+msgid "Example language pack (source)"
+msgstr "Παράδειγμα πακέτου γλώσσας (πηγή)"
+
+msgid "This page is in English. Start from an example: unpack it, change it, and build and sign it as its README file describes."
+msgstr "Αυτή η σελίδα είναι στα αγγλικά. Ξεκινήστε από ένα παράδειγμα: αποσυμπιέστε το, αλλάξτε το και δημιουργήστε και υπογράψτε το όπως περιγράφει το αρχείο README του."
+
+msgid "Overview"
+msgstr "Επισκόπηση"
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Θέματα που χρειάζονται προσοχή: %(count)s. Κάθε κάρτα οδηγεί στη σελίδα με τις λεπτομέρειες."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Τίποτα δεν χρειάζεται προσοχή αυτή τη στιγμή. Κάθε κάρτα οδηγεί στη σελίδα με τις λεπτομέρειες."
+
+msgid "Something failed"
+msgstr "Κάτι απέτυχε"
+
+msgid "Needs attention"
+msgstr "Χρειάζεται προσοχή"
+
+msgid "Scans running now"
+msgstr "Σαρώσεις σε εξέλιξη"
+
+msgid "Scans finished in the last 7 days"
+msgstr "Σαρώσεις που ολοκληρώθηκαν τις τελευταίες 7 ημέρες"
+
+msgid "With errors: %(count)d"
+msgstr "Με σφάλματα: %(count)d"
+
+msgid "Not verified: %(count)d"
+msgstr "Μη επαληθευμένες: %(count)d"
+
+msgid "Without a schedule: %(count)d"
+msgstr "Χωρίς χρονοπρογραμματισμό: %(count)d"
+
+msgid "Expired: %(count)d"
+msgstr "Έληξαν: %(count)d"
+
+msgid "Expire within 30 days: %(count)d"
+msgstr "Λήγουν εντός 30 ημερών: %(count)d"
+
+msgid "Microsoft 365 connections"
+msgstr "Συνδέσεις Microsoft 365"
+
+msgid "Connections"
+msgstr "Συνδέσεις"
+
+msgid "Last import: %(when)s"
+msgstr "Τελευταία εισαγωγή: %(when)s"
+
+msgid "Failed: %(count)d"
+msgstr "Απέτυχαν: %(count)d"
+
+msgid "User imports in the last 30 days"
+msgstr "Εισαγωγές χρηστών τις τελευταίες 30 ημέρες"
+
+msgid "New errors in the error log"
+msgstr "Νέα σφάλματα στο αρχείο σφαλμάτων"
+
+msgid "The audit log has not been checked yet."
+msgstr "Το αρχείο ελέγχου δεν έχει ελεγχθεί ακόμη."
+
+msgid "Last checked: %(when)s"
+msgstr "Τελευταίος έλεγχος: %(when)s"
+
+msgid "The last check found problems."
+msgstr "Ο τελευταίος έλεγχος βρήκε προβλήματα."
+
+msgid "Audit events in the last 24 hours"
+msgstr "Συμβάντα ελέγχου τις τελευταίες 24 ώρες"
+
+msgid "Installed packs"
+msgstr "Εγκατεστημένα πακέτα"
+
+msgid "Packages"
+msgstr "Πακέτα"

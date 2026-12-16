@@ -1,0 +1,53 @@
+{% extends "components/common/base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "Overview" %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="overview" %}
+
+    <div class="content">
+      <div class="content-header">
+        <h1 class="page-title">{% trans "Overview" %}</h1>
+      </div>
+
+      <section class="section">
+        <div class="section__header">
+          <p class="description">
+            {% if attention %}
+              {% blocktrans with count=attention|length trimmed %}
+                Things that need attention: {{ count }}. Each card links to the page with the details.
+              {% endblocktrans %}
+            {% else %}
+              {% trans "Nothing needs attention right now. Each card links to the page with the details." %}
+            {% endif %}
+          </p>
+        </div>
+
+        <ul class="overview-cards">
+          {% for card in cards %}
+            <li class="overview-card overview-card--{{ card.state }}" data-card="{{ card.key }}">
+              <a class="overview-card__link" href="{{ card.url }}">
+                <span class="overview-card__title">{{ card.title }}</span>
+                <span class="overview-card__value">{{ card.value }}</span>
+                {% if card.state != "ok" %}
+                  <span class="overview-card__state status-dot{% if card.state == "warning" %} status-dot--warning{% endif %}">
+                    {% if card.state == "error" %}{% trans "Something failed" %}{% else %}{% trans "Needs attention" %}{% endif %}
+                  </span>
+                {% endif %}
+                {% for line in card.lines %}
+                  <span class="overview-card__line">{{ line }}</span>
+                {% endfor %}
+                <span class="overview-card__more">{{ card.link_label }} →</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+  </main>
+{% endblock body %}

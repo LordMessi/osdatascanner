@@ -1,0 +1,11 @@
+{
+  "id": "example-employee-numbers",
+  "name": "Example: employee numbers",
+  "version": "1.0.0",
+  "sources": [
+    {
+      "title": "OSdatascanner documentation: pack files",
+      "url": "https://os2datascanner.readthedocs.io/"
+    }
+  ]
+}

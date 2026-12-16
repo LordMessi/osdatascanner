@@ -225,7 +225,7 @@ class TestScannerViewsMethods:
             monkeypatch.setattr(scanner_model, "enabled", lambda enabled=enabled: enabled)
 
         client.force_login(user_admin)
-        response = client.get(reverse_lazy("index"), follow=True)
+        response = client.get(reverse_lazy("scanner_list"), follow=True)
         if not any(enabled_scanners):
             # None of the scanners are enabled, there should not even be a "scanners_tab" context
             # object
@@ -436,7 +436,7 @@ class TestIndexView:
             print(scanner_model, scanner_model.enabled())
 
         client.force_login(user_admin)
-        response = client.get(reverse_lazy("index"))
+        response = client.get(reverse_lazy("scanner_list"))
 
         if not any(enabled_scanners):
             # No scanners are enabled -- raise an error!
@@ -444,7 +444,7 @@ class TestIndexView:
         else:
             # At least one scanner is enabled. We should be redirected
             assert response.status_code == 302
-            response = client.get(reverse_lazy("index"), follow=True)
+            response = client.get(reverse_lazy("scanner_list"), follow=True)
 
             expected_model_type = models[first_setting_index(enabled_scanners)].get_type()
 

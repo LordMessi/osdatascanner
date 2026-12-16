@@ -21,6 +21,10 @@
   &--on::before {
     background-color: var(--status-dot-on);
   }
+
+  &--warning::before {
+    background-color: #f39c12;
+  }
 }
 
 .switch {

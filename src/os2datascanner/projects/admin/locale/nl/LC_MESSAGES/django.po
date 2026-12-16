@@ -8051,3 +8051,168 @@ msgstr "ingeschakelde scanpakketten"
 
 msgid "type statistics"
 msgstr "typestatistieken"
+
+msgid "Websites, with the documents they link to."
+msgstr "Websites, met de documenten waarnaar ze linken."
+
+msgid "File shares on the network (SMB)."
+msgstr "Bestandsshares op het netwerk (SMB)."
+
+msgid "Mailboxes on an Exchange server."
+msgstr "Postvakken op een Exchange-server."
+
+msgid "Calendars on an Exchange server."
+msgstr "Agenda's op een Exchange-server."
+
+msgid "Files in Dropbox."
+msgstr "Bestanden in Dropbox."
+
+msgid "Files in users' Google Drive."
+msgstr "Bestanden in de Google Drive van gebruikers."
+
+msgid "Files in Google shared drives."
+msgstr "Bestanden in gedeelde Google-drives."
+
+msgid "Mailboxes in Gmail."
+msgstr "Postvakken in Gmail."
+
+msgid "Mailboxes in Microsoft 365."
+msgstr "Postvakken in Microsoft 365."
+
+msgid "Files in OneDrive and SharePoint in Microsoft 365."
+msgstr "Bestanden in OneDrive en SharePoint in Microsoft 365."
+
+msgid "Calendars in Microsoft 365."
+msgstr "Agenda's in Microsoft 365."
+
+msgid "Files shared in Microsoft Teams."
+msgstr "Bestanden gedeeld in Microsoft Teams."
+
+msgid "Chosen SharePoint sites in Microsoft 365."
+msgstr "Gekozen SharePoint-sites in Microsoft 365."
+
+msgid "Cases in the SBSYS case system."
+msgstr "Zaken in het zaaksysteem SBSYS."
+
+msgid "Name and connection"
+msgstr "Naam en verbinding"
+
+msgid "What to scan"
+msgstr "Wat te scannen"
+
+msgid "Schedule and options"
+msgstr "Planning en opties"
+
+msgid "Review and save"
+msgstr "Controleren en opslaan"
+
+msgid "Source type"
+msgstr "Brontype"
+
+msgid "steps"
+msgstr "stappen"
+
+msgid "Not filled in"
+msgstr "Niet ingevuld"
+
+msgid "Filled in (hidden)"
+msgstr "Ingevuld (verborgen)"
+
+msgid "Check the scanner job below. Use Back, or a step at the top, to change something."
+msgstr "Controleer de scantaak hieronder. Gebruik Terug, of een stap bovenaan, om iets te wijzigen."
+
+msgid "Back"
+msgstr "Terug"
+
+msgid "What do you want to scan?"
+msgstr "Wat wilt u scannen?"
+
+msgid "Choose the kind of source. The next steps ask only for what that kind needs."
+msgstr "Kies het soort bron. De volgende stappen vragen alleen wat dat soort nodig heeft."
+
+msgid "No kinds of source are switched on in this installation."
+msgstr "Er zijn geen brontypen ingeschakeld in deze installatie."
+
+msgid "How pack files work"
+msgstr "Hoe pakketbestanden werken"
+
+msgid "Example scanning pack (source)"
+msgstr "Voorbeeld van een scanpakket (bron)"
+
+msgid "Example language pack (source)"
+msgstr "Voorbeeld van een taalpakket (bron)"
+
+msgid "This page is in English. Start from an example: unpack it, change it, and build and sign it as its README file describes."
+msgstr "Deze pagina is in het Engels. Begin met een voorbeeld: pak het uit, pas het aan, en bouw en onderteken het zoals het README-bestand beschrijft."
+
+msgid "Overview"
+msgstr "Overzicht"
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Zaken die aandacht nodig hebben: %(count)s. Elke kaart linkt naar de pagina met de details."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Er is nu niets dat aandacht nodig heeft. Elke kaart linkt naar de pagina met de details."
+
+msgid "Something failed"
+msgstr "Er is iets mislukt"
+
+msgid "Needs attention"
+msgstr "Heeft aandacht nodig"
+
+msgid "Scans running now"
+msgstr "Scans die nu lopen"
+
+msgid "Scans finished in the last 7 days"
+msgstr "Scans voltooid in de afgelopen 7 dagen"
+
+msgid "With errors: %(count)d"
+msgstr "Met fouten: %(count)d"
+
+msgid "Not verified: %(count)d"
+msgstr "Niet geverifieerd: %(count)d"
+
+msgid "Without a schedule: %(count)d"
+msgstr "Zonder planning: %(count)d"
+
+msgid "Expired: %(count)d"
+msgstr "Verlopen: %(count)d"
+
+msgid "Expire within 30 days: %(count)d"
+msgstr "Verlopen binnen 30 dagen: %(count)d"
+
+msgid "Microsoft 365 connections"
+msgstr "Microsoft 365-verbindingen"
+
+msgid "Connections"
+msgstr "Verbindingen"
+
+msgid "Last import: %(when)s"
+msgstr "Laatste import: %(when)s"
+
+msgid "Failed: %(count)d"
+msgstr "Mislukt: %(count)d"
+
+msgid "User imports in the last 30 days"
+msgstr "Gebruikersimports in de afgelopen 30 dagen"
+
+msgid "New errors in the error log"
+msgstr "Nieuwe fouten in het foutenlogboek"
+
+msgid "The audit log has not been checked yet."
+msgstr "Het auditlogboek is nog niet gecontroleerd."
+
+msgid "Last checked: %(when)s"
+msgstr "Laatst gecontroleerd: %(when)s"
+
+msgid "The last check found problems."
+msgstr "De laatste controle heeft problemen gevonden."
+
+msgid "Audit events in the last 24 hours"
+msgstr "Auditgebeurtenissen in de afgelopen 24 uur"
+
+msgid "Installed packs"
+msgstr "Geïnstalleerde pakketten"
+
+msgid "Packages"
+msgstr "Pakketten"

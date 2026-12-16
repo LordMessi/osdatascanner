@@ -8066,3 +8066,168 @@ msgstr "pachete de scanare activate"
 
 msgid "type statistics"
 msgstr "statistici pe tip"
+
+msgid "Websites, with the documents they link to."
+msgstr "Site-uri web, cu documentele către care trimit."
+
+msgid "File shares on the network (SMB)."
+msgstr "Partajări de fișiere în rețea (SMB)."
+
+msgid "Mailboxes on an Exchange server."
+msgstr "Cutii poștale pe un server Exchange."
+
+msgid "Calendars on an Exchange server."
+msgstr "Calendare pe un server Exchange."
+
+msgid "Files in Dropbox."
+msgstr "Fișiere în Dropbox."
+
+msgid "Files in users' Google Drive."
+msgstr "Fișiere din Google Drive-ul utilizatorilor."
+
+msgid "Files in Google shared drives."
+msgstr "Fișiere din drive-urile partajate Google."
+
+msgid "Mailboxes in Gmail."
+msgstr "Cutii poștale în Gmail."
+
+msgid "Mailboxes in Microsoft 365."
+msgstr "Cutii poștale în Microsoft 365."
+
+msgid "Files in OneDrive and SharePoint in Microsoft 365."
+msgstr "Fișiere în OneDrive și SharePoint în Microsoft 365."
+
+msgid "Calendars in Microsoft 365."
+msgstr "Calendare în Microsoft 365."
+
+msgid "Files shared in Microsoft Teams."
+msgstr "Fișiere partajate în Microsoft Teams."
+
+msgid "Chosen SharePoint sites in Microsoft 365."
+msgstr "Site-uri SharePoint alese în Microsoft 365."
+
+msgid "Cases in the SBSYS case system."
+msgstr "Dosare în sistemul de gestionare a dosarelor SBSYS."
+
+msgid "Name and connection"
+msgstr "Nume și conexiune"
+
+msgid "What to scan"
+msgstr "Ce se scanează"
+
+msgid "Schedule and options"
+msgstr "Programare și opțiuni"
+
+msgid "Review and save"
+msgstr "Verificare și salvare"
+
+msgid "Source type"
+msgstr "Tip de sursă"
+
+msgid "steps"
+msgstr "pași"
+
+msgid "Not filled in"
+msgstr "Necompletat"
+
+msgid "Filled in (hidden)"
+msgstr "Completat (ascuns)"
+
+msgid "Check the scanner job below. Use Back, or a step at the top, to change something."
+msgstr "Verificați sarcina de scanare de mai jos. Folosiți Înapoi sau un pas de sus pentru a modifica ceva."
+
+msgid "Back"
+msgstr "Înapoi"
+
+msgid "What do you want to scan?"
+msgstr "Ce doriți să scanați?"
+
+msgid "Choose the kind of source. The next steps ask only for what that kind needs."
+msgstr "Alegeți tipul de sursă. Pașii următori cer doar ce are nevoie acel tip."
+
+msgid "No kinds of source are switched on in this installation."
+msgstr "Niciun tip de sursă nu este activat în această instalare."
+
+msgid "How pack files work"
+msgstr "Cum funcționează fișierele de pachet"
+
+msgid "Example scanning pack (source)"
+msgstr "Exemplu de pachet de scanare (sursă)"
+
+msgid "Example language pack (source)"
+msgstr "Exemplu de pachet de limbă (sursă)"
+
+msgid "This page is in English. Start from an example: unpack it, change it, and build and sign it as its README file describes."
+msgstr "Această pagină este în engleză. Porniți de la un exemplu: dezarhivați-l, modificați-l, apoi construiți-l și semnați-l așa cum descrie fișierul său README."
+
+msgid "Overview"
+msgstr "Prezentare generală"
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Lucruri care necesită atenție: %(count)s. Fiecare card duce la pagina cu detaliile."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Nimic nu necesită atenție acum. Fiecare card duce la pagina cu detaliile."
+
+msgid "Something failed"
+msgstr "Ceva a eșuat"
+
+msgid "Needs attention"
+msgstr "Necesită atenție"
+
+msgid "Scans running now"
+msgstr "Scanări în desfășurare"
+
+msgid "Scans finished in the last 7 days"
+msgstr "Scanări finalizate în ultimele 7 zile"
+
+msgid "With errors: %(count)d"
+msgstr "Cu erori: %(count)d"
+
+msgid "Not verified: %(count)d"
+msgstr "Neverificate: %(count)d"
+
+msgid "Without a schedule: %(count)d"
+msgstr "Fără programare: %(count)d"
+
+msgid "Expired: %(count)d"
+msgstr "Expirate: %(count)d"
+
+msgid "Expire within 30 days: %(count)d"
+msgstr "Expiră în 30 de zile: %(count)d"
+
+msgid "Microsoft 365 connections"
+msgstr "Conexiuni Microsoft 365"
+
+msgid "Connections"
+msgstr "Conexiuni"
+
+msgid "Last import: %(when)s"
+msgstr "Ultimul import: %(when)s"
+
+msgid "Failed: %(count)d"
+msgstr "Eșuate: %(count)d"
+
+msgid "User imports in the last 30 days"
+msgstr "Importuri de utilizatori în ultimele 30 de zile"
+
+msgid "New errors in the error log"
+msgstr "Erori noi în jurnalul de erori"
+
+msgid "The audit log has not been checked yet."
+msgstr "Jurnalul de audit nu a fost încă verificat."
+
+msgid "Last checked: %(when)s"
+msgstr "Ultima verificare: %(when)s"
+
+msgid "The last check found problems."
+msgstr "Ultima verificare a găsit probleme."
+
+msgid "Audit events in the last 24 hours"
+msgstr "Evenimente de audit în ultimele 24 de ore"
+
+msgid "Installed packs"
+msgstr "Pachete instalate"
+
+msgid "Packages"
+msgstr "Pachete"

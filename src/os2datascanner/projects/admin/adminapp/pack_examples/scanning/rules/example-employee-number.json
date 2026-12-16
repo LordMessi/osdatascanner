@@ -1,0 +1,14 @@
+{
+  "id": "example-employee-number",
+  "name": "Example: employee number",
+  "description": "An example rule: employee numbers written as EMP- and six digits, for example EMP-123456.",
+  "categories": ["number_id"],
+  "rule": {
+    "type": "regex",
+    "expression": "\\bEMP-\\d{6}\\b"
+  },
+  "samples": {
+    "match": ["Employee number: EMP-123456", "Ask EMP-000001 about it."],
+    "no_match": ["EMP-12345 has too few digits.", "XEMP-123456 is part of another word."]
+  }
+}

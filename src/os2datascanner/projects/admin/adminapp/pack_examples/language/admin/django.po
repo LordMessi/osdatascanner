@@ -1,0 +1,16 @@
+# Example language pack: Icelandic (is), with a few of the administration module's texts.
+# Texts that a pack doesn't translate are shown in English.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: is\n"
+"Plural-Forms: nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);\n"
+
+msgid "Rules"
+msgstr "Reglur"
+
+msgid "Back"
+msgstr "Til baka"
+
+msgid "Next"
+msgstr "Áfram"

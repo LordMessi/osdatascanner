@@ -311,6 +311,28 @@ class ScanScopeMixin(forms.Form):
         return cleaned_data
 
 
+def _field_names(items) -> set[str]:
+    names = set()
+    for item in items:
+        if item["type"] == "group":
+            names |= _field_names(item["items"])
+        else:
+            names.add(item["bf"].name)
+    return names
+
+
+def wizard_step(names: set[str]) -> str:
+    """The step of the new scanner job wizard (T45) that a group of fields belongs to."""
+    if names & {"rule", "pack_choices"}:
+        return "rules"
+    if names & {"schedule", "keep_false_positives", "contacts", "remediators",
+                "only_notify_superadmin", "only_notify_remediators"}:
+        return "options"
+    if names & {"scan_scope_mode", "org_units", "userlist", "sharepoint_sites"}:
+        return "scope"
+    return "connection"
+
+
 class ScannerForm(GroupingModelForm):
     remediators = forms.ModelMultipleChoiceField(
                     label=_("Remediators"),
@@ -453,3 +475,9 @@ class ScannerForm(GroupingModelForm):
         if "pack_choices" in self.cleaned_data:
             scan_pack_choice.save_choices(self.instance, self.cleaned_data["pack_choices"],
                                           self.actor or Actor.for_user(self.user))
+
+    def get_context(self):
+        context = super().get_context()
+        for group in context["groups"]:
+            group["step"] = wizard_step(_field_names(group["items"]))
+        return context

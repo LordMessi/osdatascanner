@@ -8069,3 +8069,168 @@ msgstr "packs d'analyse activés"
 
 msgid "type statistics"
 msgstr "statistiques par type"
+
+msgid "Websites, with the documents they link to."
+msgstr "Sites web, avec les documents vers lesquels ils renvoient."
+
+msgid "File shares on the network (SMB)."
+msgstr "Partages de fichiers sur le réseau (SMB)."
+
+msgid "Mailboxes on an Exchange server."
+msgstr "Boîtes aux lettres sur un serveur Exchange."
+
+msgid "Calendars on an Exchange server."
+msgstr "Calendriers sur un serveur Exchange."
+
+msgid "Files in Dropbox."
+msgstr "Fichiers dans Dropbox."
+
+msgid "Files in users' Google Drive."
+msgstr "Fichiers dans le Google Drive des utilisateurs."
+
+msgid "Files in Google shared drives."
+msgstr "Fichiers dans les Drive partagés Google."
+
+msgid "Mailboxes in Gmail."
+msgstr "Boîtes aux lettres dans Gmail."
+
+msgid "Mailboxes in Microsoft 365."
+msgstr "Boîtes aux lettres dans Microsoft 365."
+
+msgid "Files in OneDrive and SharePoint in Microsoft 365."
+msgstr "Fichiers dans OneDrive et SharePoint dans Microsoft 365."
+
+msgid "Calendars in Microsoft 365."
+msgstr "Calendriers dans Microsoft 365."
+
+msgid "Files shared in Microsoft Teams."
+msgstr "Fichiers partagés dans Microsoft Teams."
+
+msgid "Chosen SharePoint sites in Microsoft 365."
+msgstr "Sites SharePoint choisis dans Microsoft 365."
+
+msgid "Cases in the SBSYS case system."
+msgstr "Dossiers dans le système de gestion de dossiers SBSYS."
+
+msgid "Name and connection"
+msgstr "Nom et connexion"
+
+msgid "What to scan"
+msgstr "Que scanner"
+
+msgid "Schedule and options"
+msgstr "Planification et options"
+
+msgid "Review and save"
+msgstr "Vérifier et enregistrer"
+
+msgid "Source type"
+msgstr "Type de source"
+
+msgid "steps"
+msgstr "étapes"
+
+msgid "Not filled in"
+msgstr "Non renseigné"
+
+msgid "Filled in (hidden)"
+msgstr "Renseigné (masqué)"
+
+msgid "Check the scanner job below. Use Back, or a step at the top, to change something."
+msgstr "Vérifiez la tâche d'analyse ci-dessous. Utilisez Retour, ou une étape en haut, pour modifier quelque chose."
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "What do you want to scan?"
+msgstr "Que voulez-vous scanner ?"
+
+msgid "Choose the kind of source. The next steps ask only for what that kind needs."
+msgstr "Choisissez le type de source. Les étapes suivantes ne demandent que ce dont ce type a besoin."
+
+msgid "No kinds of source are switched on in this installation."
+msgstr "Aucun type de source n'est activé dans cette installation."
+
+msgid "How pack files work"
+msgstr "Fonctionnement des fichiers de pack"
+
+msgid "Example scanning pack (source)"
+msgstr "Exemple de pack d'analyse (source)"
+
+msgid "Example language pack (source)"
+msgstr "Exemple de pack de langue (source)"
+
+msgid "This page is in English. Start from an example: unpack it, change it, and build and sign it as its README file describes."
+msgstr "Cette page est en anglais. Partez d'un exemple : décompressez-le, modifiez-le, puis construisez-le et signez-le comme l'indique son fichier README."
+
+msgid "Overview"
+msgstr "Vue d'ensemble"
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Points qui demandent de l'attention : %(count)s. Chaque carte mène à la page avec les détails."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Rien ne demande d'attention pour le moment. Chaque carte mène à la page avec les détails."
+
+msgid "Something failed"
+msgstr "Un échec s'est produit"
+
+msgid "Needs attention"
+msgstr "Demande de l'attention"
+
+msgid "Scans running now"
+msgstr "Analyses en cours"
+
+msgid "Scans finished in the last 7 days"
+msgstr "Analyses terminées ces 7 derniers jours"
+
+msgid "With errors: %(count)d"
+msgstr "Avec erreurs : %(count)d"
+
+msgid "Not verified: %(count)d"
+msgstr "Non vérifiées : %(count)d"
+
+msgid "Without a schedule: %(count)d"
+msgstr "Sans planification : %(count)d"
+
+msgid "Expired: %(count)d"
+msgstr "Expirées : %(count)d"
+
+msgid "Expire within 30 days: %(count)d"
+msgstr "Expirent dans les 30 jours : %(count)d"
+
+msgid "Microsoft 365 connections"
+msgstr "Connexions Microsoft 365"
+
+msgid "Connections"
+msgstr "Connexions"
+
+msgid "Last import: %(when)s"
+msgstr "Dernière importation : %(when)s"
+
+msgid "Failed: %(count)d"
+msgstr "Échouées : %(count)d"
+
+msgid "User imports in the last 30 days"
+msgstr "Importations d'utilisateurs ces 30 derniers jours"
+
+msgid "New errors in the error log"
+msgstr "Nouvelles erreurs dans le journal des erreurs"
+
+msgid "The audit log has not been checked yet."
+msgstr "Le journal d'audit n'a pas encore été vérifié."
+
+msgid "Last checked: %(when)s"
+msgstr "Dernière vérification : %(when)s"
+
+msgid "The last check found problems."
+msgstr "La dernière vérification a trouvé des problèmes."
+
+msgid "Audit events in the last 24 hours"
+msgstr "Événements d'audit des dernières 24 heures"
+
+msgid "Installed packs"
+msgstr "Packs installés"
+
+msgid "Packages"
+msgstr "Paquets"
