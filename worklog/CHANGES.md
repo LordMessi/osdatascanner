@@ -2205,3 +2205,13 @@ automatic baseline.
 - Tests: TestRowLayout (5), test_withheld_by_user.py (10). Lint clean.
 
 - 2026-12-16: Demo package rebuilt as 2026-12-16d with the compact result rows, probability and withheld-per-user changes (T53), plus the demo's withheld and handled examples. Tested on a copy: both modules start, 85 results (12 withheld, 8 handled).
+
+- 2026-12-16 (T53, review fixes):
+  - Scanning/language pack pages (import, test, try a text, docs): the forms use the admin's form layout (label above a full-width field), and there is room under the "Back" button.
+  - Result lists, clear look: pages with a table may be up to 120rem wide instead of 80rem; other pages keep 80rem.
+  - Handled lists: the status sits in a 9rem slot and the buttons are aligned right, so they start at the same place on every row; the status column is 366 px instead of 430 px.
+  - Removed "Reveal debug buttons" and the hidden "Open in Django administration" link from the result lists (only shown with DEBUG on).
+  - Demo on the test VM: added the report event collector, so organisation settings changed in the admin module (such as the report module's look) reach the report module. Old queued admin changes were cleared first, and the admin database's report look for the demo organisation was set to match the report module's (clear).
+
+- 2026-12-16 (T55): docs/scanning-packs-test-text.txt, one text that all 60 text rules of the Denmark pack and the 18 country packs find, built from each rule's own match samples and checked against every rule (the SBSYS pack's 14 rules search the SBSYS case system, not text). Its CPR numbers are taken from upstream's own engine tests, so no new possibly real numbers are published; several are needed because the CPR rule ignores a lone valid number among many other 10-digit numbers. Demo: the 14 missing country packs were signed with the demo key and installed with scan_pack install (audited), so all 18 are installed.
+- 2026-12-16 (T54): collapsible left menu in both modules, in every look but Classic. Collapsed, only the icons show; each item's text shows beside it on hover or keyboard focus and can be clicked. Group headings become thin lines. The state is kept in the browser (localStorage, per module) and applied before the page is drawn. The texts stay readable to screen readers. New texts "Collapse menu" and "Expand menu" in all ten languages.

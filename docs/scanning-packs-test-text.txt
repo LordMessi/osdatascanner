@@ -1,0 +1,100 @@
+Test text for every scanning pack rule (made-up examples, no real people's data).
+Paste it into Packages > Try a text, or save it as a file and scan it.
+
+== Denmark ==
+Bankkontonumre: Kontonummer: 1234 0000000001
+CPR regel: Borgerens CPR-nummer er 220599-5008. Familiens øvrige CPR-numre: 150564-0701, 260153-0786, 220557-7451, 150643-2495, 141266-4872, 090616-1451, 080273-3941, 010182-4241.
+
+== Belgium ==
+Belgium: absence words: Jan heeft zich vandaag ziek gemeld.
+Belgium: health words: Zij heeft sinds vorig jaar epilepsie.
+Belgium: national register number: Rijksregisternummer: 99.12.31-001.97
+
+== Bulgaria ==
+Bulgaria: absence words: Колегата е в болничен до петък.
+Bulgaria: ЕГН: ЕГН: 9952311007
+Bulgaria: health words: Пациентът е с диагноза захарен диабет.
+
+== Croatia ==
+Croatia: absence words: Kolega je na bolovanju do petka.
+Croatia: health words: Pacijentici je dijagnosticiran dijabetes.
+Croatia: OIB: OIB: 12345678903
+
+== Czechia ==
+Czechia: absence words: Od pondělí je v pracovní neschopnosti.
+Czechia: health words: Pacient se léčí s rakovinou plic.
+Czechia: rodné číslo: Rodné číslo: 531231/1004
+
+== Finland ==
+Finland: absence words: Olen sairauslomalla perjantaihin asti.
+Finland: health words: Hänellä todettiin syöpä viime vuonna.
+Finland: henkilötunnus: Henkilötunnus: 311299A0029
+
+== France ==
+France: absence words: Elle est en arrêt maladie jusqu'au 12 mai.
+France: health words: Il suit une chimiothérapie depuis mars.
+France: NIR: N° de sécurité sociale : 1 21 12 77 131 232 50
+
+== Germany ==
+Germany: absence words: Herr Weber ist seit Montag krankgeschrieben.
+Germany: health words: Bei ihr wurde Diabetes festgestellt.
+Germany: Rentenversicherungsnummer: Versicherungsnummer 15 070649 C 103
+Germany: Steuer-ID: Steuer-ID: 86095742719
+
+== Hungary ==
+Hungary: absence words: Holnapig betegszabadságon vagyok.
+Hungary: tax ID: Adóazonosító jel: 8123456786
+Hungary: health words: Tavaly cukorbetegséget állapítottak meg nála.
+Hungary: personal number: Személyi azonosító: 39912311004
+Hungary: TAJ number: TAJ szám: 123456788
+
+== Italy ==
+Italy: absence words: La collega è in congedo di maternità.
+Italy: 11-digit codice fiscale: Codice fiscale 06363391001
+Italy: codice fiscale: Codice fiscale: RSSMRA80A01H501U
+Italy: health words: Al paziente è stato diagnosticato il diabete.
+
+== Lithuania ==
+Lithuania: absence words: Darbuotojas pateikė nedarbingumo pažymėjimą.
+Lithuania: asmens kodas: Asmens kodas: 59912311009
+Lithuania: health words: Jam diagnozuotas cukrinis diabetas.
+
+== Luxembourg ==
+Luxembourg: absence words: Elle est en arrêt maladie jusqu'au 12 mai.
+Luxembourg: health words: Il suit une chimiothérapie depuis mars.
+Luxembourg: national identification number: Matricule : 2099123110051
+
+== Netherlands ==
+Netherlands: absence words: Jan heeft zich vandaag ziek gemeld.
+Netherlands: BSN: BSN: 999990019
+Netherlands: health words: Zij heeft sinds vorig jaar epilepsie.
+
+== Norway ==
+Norway: absence words: Hun er sykmeldt ut uka.
+Norway: fødselsnummer: Fødselsnummer 31123999935
+Norway: health words: Han har hatt epilepsi siden barndommen.
+
+== Poland ==
+Poland: absence words: Pracownik przyniósł zwolnienie lekarskie.
+Poland: health words: U pacjenta zdiagnozowano cukrzycę typu 2.
+Poland: PESEL: PESEL: 99323110002
+
+== Slovakia ==
+Slovakia: absence words: Kolegyňa je na materskej dovolenke.
+Slovakia: health words: Lekár mu diagnostikoval cukrovku.
+Slovakia: rodné číslo: Rodné číslo: 536231/1009
+
+== Slovenia ==
+Slovenia: absence words: Sodelavka je na bolniški do petka.
+Slovenia: EMŠO: EMŠO: 3112099500100
+Slovenia: health words: Pri njem so odkrili sladkorno bolezen.
+
+== Spain ==
+Spain: absence words: Está de baja médica desde el lunes.
+Spain: DNI/NIE: DNI: 12345678Z
+Spain: health words: Le diagnosticaron diabetes el año pasado.
+
+== Sweden ==
+Sweden: absence words: Anna är sjukskriven hela veckan.
+Sweden: health words: Hon fick diagnosen bröstcancer i fjol.
+Sweden: personnummer: Personnummer: 19121212-1212

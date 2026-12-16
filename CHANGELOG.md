@@ -4,6 +4,8 @@
 
 ### New in this release
 
+- A test text that every text rule of every scanning pack finds: `docs/scanning-packs-test-text.txt`.
+
 - Result lists use more of a wide screen in the clear look, and the handled lists line up their buttons on every row.
 - The scanning and language pack pages lay out their forms like the other admin forms.
 - The "Reveal debug buttons" link is removed from the result lists.

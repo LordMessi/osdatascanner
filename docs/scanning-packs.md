@@ -114,6 +114,18 @@ default). They're marked "built in" on the pages.
    own rule, and a copy of a job gets the same choice. A pack's rules can also still be chosen
    as the job's own rule, like any other system rule.
 
+### Testing every rule at once
+
+[scanning-packs-test-text.txt](scanning-packs-test-text.txt) is one text that every text rule
+of the Denmark pack and the 18 country packs finds (60 rules). It is made from each rule's own
+`match` samples, and its CPR numbers are the ones upstream OSdatascanner's tests already use.
+Paste it into *Packages → Try a text* to see every installed pack's rules report it, or save it
+as a file in a scanned folder to test a whole scan. The SBSYS pack's rules search the SBSYS
+case system, not text, so no text finds them.
+
+The Danish CPR rule ignores a lone valid number among many other 10-digit numbers (it takes the
+text for a list of random numbers), so the text has several CPR numbers together.
+
 Other commands: `scan_pack list`, `scan_pack check FILE` (checks without installing),
 `scan_pack install FILE --replace` (a new version: rules are updated in place, so scanner jobs
 keep them), `scan_pack disable PACK --organization ...` and `scan_pack remove PACK`.

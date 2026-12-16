@@ -296,3 +296,8 @@ Each entry links to its task ID in `TASKS.md`.
 - The probability shows on every row without opening it.
 - Long names use two lines; web results are named by their page.
 - "Tilbageholdt": filter by user, and release just that user's results with one button.
+
+- 2026-12-16: Result lists use the width of wide screens; handled lists line up their buttons; the try-a-text and pack import pages have a proper form layout; the debug buttons are gone from the result lists.
+
+- 2026-12-16 (T55): A test text that hits every text rule of every scanning pack, for Packages > Try a text or a test scan.
+- 2026-12-16 (T54): The left menu can be collapsed to its icons, with the text shown on hover; remembered in the browser.
