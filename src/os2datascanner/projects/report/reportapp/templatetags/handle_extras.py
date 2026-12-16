@@ -4,12 +4,15 @@
 # obtain one at http://mozilla.org/MPL/2.0/.
 
 import os
+import re
 from dataclasses import replace
 from urllib.parse import urlsplit
 
 from django.apps import apps
 from django import template
 from django.conf import settings
+from django.utils.html import conditional_escape
+from django.utils.safestring import mark_safe
 
 from os2datascanner.engine2.model.core import Handle
 from os2datascanner.engine2.model.smbc import SMBCHandle
@@ -24,6 +27,17 @@ from django.utils.translation import gettext_lazy as _
 logger = structlog.get_logger("reportapp")
 
 register = template.Library()
+
+PATH_SEPARATORS = re.compile(r"([/\\])")
+
+
+@register.filter
+def break_at_separators(value):
+    """Escapes a path and lets the browser break the line after each slash
+    or backslash, so a long path wraps between folders instead of in the
+    middle of a name."""
+    escaped = str(conditional_escape(value if value is not None else ""))
+    return mark_safe(PATH_SEPARATORS.sub(r"\1<wbr>", escaped))
 
 
 @register.filter

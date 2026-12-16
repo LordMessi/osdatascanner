@@ -20,7 +20,7 @@ from os2datascanner.utils.system_utilities import time_now
 
 from ..organizations.models import Account
 from ..reportapp.models.documentreport import DocumentReport
-from ..reportapp.templatetags.handle_extras import find_scan_type
+from ..reportapp.templatetags.handle_extras import break_at_separators, find_scan_type
 from .test_utilities import create_reports_for, raw_matches_json_matched
 
 
@@ -227,3 +227,25 @@ def test_initials_are_readable_on_every_colour():
     for pk in range(10):
         colour = Account(pk=pk).initials_color
         assert contrast(colour, "#111111") >= 4.5, colour
+
+
+@pytest.mark.django_db
+class TestPathColumn:
+    def test_path_breaks_after_separators(self):
+        assert break_at_separators("/a/b") == "/<wbr>a/<wbr>b"
+        assert break_at_separators("\\\\srv\\share") == "\\<wbr>\\<wbr>srv\\<wbr>share"
+        assert break_at_separators(None) == ""
+
+    def test_path_is_escaped(self):
+        out = break_at_separators('/x/<script>"a"&</script>')
+        assert "<script>" not in out
+        assert out.startswith("/<wbr>x/<wbr>&lt;script&gt;&quot;a&quot;&amp;&lt;/<wbr>script&gt;")
+
+    def test_rows_have_their_own_ids(self, client, egon_account, reports):
+        client.force_login(egon_account.user)
+        _, response = listed(client)
+        page = response.content.decode()
+        ids = re.findall(r'id="(info-[^"]*)"', page)
+        assert ids and len(ids) == len(set(ids))
+        assert 'id="info-"' not in page
+        assert 'class="result-path"' in page

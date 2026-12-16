@@ -283,6 +283,19 @@ function hideTooltip(event) {
   }
 }
 
+// A path wraps over at most two lines, so it overflows when its text is taller than that;
+// other cells are cut on one line, so they overflow when the text is wider than the cell
+function isPathOverflowing(container) {
+  if (container.classList.contains("full-path")) {
+    return true;
+  }
+  const path = container.querySelector(".result-path");
+  if (path) {
+    return path.scrollHeight > path.clientHeight + 1;
+  }
+  return container.scrollWidth > container.clientWidth;
+}
+
 // Function to toggle visibility of "show-more" buttons based on screen size
 function toggleShowMoreButtons() {
   const pathContainers = document.querySelectorAll(".overflow-ellipsis");
@@ -292,8 +305,7 @@ function toggleShowMoreButtons() {
     const moreBtn = pathContainer.querySelector(".show-more");
     if (moreBtn) {
       // Check if the text is overflowing
-      const isOverflowing =
-        pathContainer.scrollWidth > pathContainer.clientWidth;
+      const isOverflowing = isPathOverflowing(pathContainer);
 
       // Show the button only if it's a large screen and the content is overflowing
       moreBtn.style.display = isLargeScreen && isOverflowing ? "block" : "none";
@@ -375,7 +387,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   function isContentOverflowing(element) {
-    return element.scrollWidth > element.clientWidth;
+    return isPathOverflowing(element);
   }
 
   function expandOverflowButton() {

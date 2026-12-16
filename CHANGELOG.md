@@ -4,6 +4,8 @@
 
 ### New in this release
 
+- The results lists show the whole path, wrapped between folders over up to two lines; "Show more" only appears for longer paths.
+
 - **The results lists are easier to work with.** Above the list, search and sorting sit on one
   line ("Newest found first", "Oldest found first", "Most matches first", "Path, A to Z"), with
   a note on what the search covers. The filters sit in one row, including a new "Type of data"

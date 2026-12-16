@@ -2177,3 +2177,9 @@ automatic baseline.
   renamed "Clear all" class.
 - Checked in the demo (1440×900): rows 74 px (were about 160), contrast check clean in
   classic/Klar × light/dark with filters and an opened row, apart from the badge, now fixed.
+
+## 2026-12-16 — T53 follow-up: whole path visible in the results lists
+- report row_base.html: the path wraps after each slash or backslash over up to two lines (new filter `break_at_separators`, escapes first), full path in a tooltip; "Show more" only appears for paths longer than two lines.
+- Fixed: every row's path had the same id (`info-`), so "Show more" pointed at the wrong row for screen readers; ids now use the result's number.
+- tableBehavior.js: overflow is measured by height for paths. _datatable.scss: path styles.
+- Tests: TestPathColumn (breaks, escaping, unique ids). Lint clean. Contrast clean in all four looks/themes.

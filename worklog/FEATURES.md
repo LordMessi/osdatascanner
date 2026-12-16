@@ -287,3 +287,6 @@ Each entry links to its task ID in `TASKS.md`.
 - "Klar" look: compact rows (about half the height), newest first, 20 per page.
 - Fixes: printed template comment, "Unrecognized scan type" for local folders, version number over
   the table, unreadable profile initials.
+
+## T53 follow-up — Whole path visible
+- The "Sti" column shows the whole path, wrapped between folders, instead of cutting it and showing "Vis mere" on every row.
