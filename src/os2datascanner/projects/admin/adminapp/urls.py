@@ -50,6 +50,7 @@ from .views.scan_pack_views import ScanPackDetailView, ScanPackListView
 from .views.status_views import (StatusOverview, StatusCompletedView, StatusCompletedCSVView,
                                  StatusDelete, StatusCancel, StatusTimeline)
 
+from .views.rule_try_views import RuleTryView
 from .views.miniscanner_views import MiniScanner, execute_mini_scan, CustomRuleCreateMiniscan
 
 from .views.scanner_views import (ScannerAskRun,
@@ -128,6 +129,7 @@ urlpatterns = [
     path('rules/packs/', ScanPackListView.as_view(), name='scan_packs'),
     path('rules/packs/<str:identifier>/', ScanPackDetailView.as_view(),
          name='scan_pack_detail'),
+    path('rules/<int:pk>/try/', RuleTryView.as_view(), name='rule_try'),
     re_path(r'^rules/custom/add/$', CustomRuleCreate.as_view(), name='customrule_add'),
     re_path(r'^rules/custom/(?P<pk>\d+)/$', CustomRuleUpdate.as_view(),
             name='customrule_update'),

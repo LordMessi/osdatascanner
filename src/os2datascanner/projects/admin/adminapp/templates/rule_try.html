@@ -1,0 +1,70 @@
+{% extends "components/common/base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "test the rule"|capfirst %}: {{ rule.name }}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="rules" %}
+
+    <div class="content">
+      <div class="content-header content-header--back">
+        <h1 class="page-title">{% trans "test the rule"|capfirst %}: {{ rule.name }}</h1>
+        {% if rule.scan_pack_id %}
+          <a class="button button--text-button" href="{% url "scan_pack_detail" rule.scan_pack_id %}">
+            <span>{% trans "back to the pack"|capfirst %}</span>
+          </a>
+        {% else %}
+          <a class="button button--text-button" href="{% url "rules" %}">
+            <span>{% trans "back to rules"|capfirst %}</span>
+          </a>
+        {% endif %}
+      </div>
+
+      <section class="section">
+        <div class="section__header">
+          {% if rule.description %}<p class="description">{{ rule.description }}</p>{% endif %}
+          <p class="description">
+            {% trans "Paste a text, for example an e-mail or part of a document, to see whether this rule would report it, and why." %}
+            {% trans "The text is not saved." %}
+          </p>
+        </div>
+        <div class="section__body">
+          <form class="form" method="post">
+            {% csrf_token %}
+            <div class="form__group">
+              <label class="required-form" for="rule-try-text">{% trans "text"|capfirst %}</label>
+              <textarea class="form-control" id="rule-try-text" name="text" rows="8" required>{{ text }}</textarea>
+            </div>
+            {% trans "Try the text" as submit_label %}
+            {% include "components/form_fields/save.html" with label=submit_label name="try" %}
+          </form>
+        </div>
+      </section>
+
+      {% if result %}
+        <section class="section" aria-labelledby="rule-try-result">
+          <div class="section__header">
+            <h2 id="rule-try-result">{% trans "result"|capfirst %}</h2>
+            {% if result.found %}
+              <p class="alert alert--warning" role="status">{% trans "The rule would report this text." %}</p>
+            {% elif result.error %}
+              <p class="alert alert--warning" role="status">{% include "packages/_rule_why.html" %}</p>
+            {% else %}
+              <p class="alert alert--success" role="status">{% trans "The rule would not report this text." %}</p>
+            {% endif %}
+          </div>
+          {% if result.candidates %}
+            <div class="section__body">
+              <h3>{% trans "what the rule found"|capfirst %}</h3>
+              {% include "packages/_rule_why.html" %}
+            </div>
+          {% endif %}
+        </section>
+      {% endif %}
+    </div>
+  </main>
+{% endblock %}

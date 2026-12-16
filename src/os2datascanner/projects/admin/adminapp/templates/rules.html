@@ -111,6 +111,8 @@
                             <div class="row-actions">
                               <a href="{% url "customrule_update" rule.pk %}"
                                  class="button button--outline-button button--text-button">{% trans "Edit" %}</a>
+                              <a href="{% url "rule_try" rule.pk %}"
+                                 class="button button--outline-button button--text-button">{% trans "test"|capfirst %}</a>
                               <form action="{% url 'customrule_delete' rule.pk %}"
                                     method="post"
                                     data-confirm="{% trans "Do you really want to delete this rule?" %}
@@ -132,6 +134,13 @@
                                aria-label="{% trans "edit"|capfirst %}"
                                title="{% trans "edit"|capfirst %} &quot;{{ rule.name }}&quot;">
                               <i id="edit" class="material-symbols">edit</i>
+                            </a>
+
+                            <a href="{% url "rule_try" rule.pk %}"
+                               class="button button--icon-button"
+                               aria-label="{% trans "test the rule"|capfirst %}"
+                               title="{% trans "test the rule"|capfirst %} &quot;{{ rule.name }}&quot;">
+                              <i class="material-symbols" aria-hidden="true">play_arrow</i>
                             </a>
 
                             <form action="{% url 'customrule_delete' rule.pk %}" method="post">

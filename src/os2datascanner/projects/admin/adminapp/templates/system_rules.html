@@ -124,7 +124,10 @@
                         </div>
                       </td>
 
-                      <td class="column column--name">{{ rule.name }}</td>
+                      <td class="column column--name">
+                        {{ rule.name }}
+                        <br><small><a class="rule-try-link" href="{% url "rule_try" rule.pk %}">{% trans "test the rule"|capfirst %}</a></small>
+                      </td>
 
                       <td class="column column--categories">
                         {% for category in rule.categories.all %}<span class="category tag">{{ category|capfirst }}</span>{% endfor %}

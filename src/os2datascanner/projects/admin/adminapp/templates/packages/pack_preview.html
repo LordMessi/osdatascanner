@@ -93,36 +93,7 @@
                             </span>
                           </td>
                           <td class="column">
-                            {% if result.error == "timeout" %}
-                              {% trans "The rule took too long on this text." %}
-                            {% elif result.error %}
-                              {% trans "The rule can't be read." %}
-                            {% endif %}
-                            <ul>
-                              {% for candidate in result.candidates %}
-                                <li>
-                                  <code>{{ candidate.text }}</code>
-                                  {% if candidate.check %}
-                                    —
-                                    {% if candidate.check_passed %}
-                                      {% blocktrans with check=candidate.check %}passes the check for {{ check }}{% endblocktrans %}
-                                    {% else %}
-                                      {% blocktrans with check=candidate.check %}matches the pattern but fails the check for {{ check }}{% endblocktrans %}
-                                    {% endif %}
-                                  {% else %}
-                                    — {% trans "matches the pattern" %}
-                                  {% endif %}
-                                  {% if candidate.context_needed %}
-                                    —
-                                    {% if candidate.context_words %}
-                                      {% trans "words nearby:" %} {{ candidate.context_words|join:", " }}
-                                    {% else %}
-                                      {% trans "none of the rule's words is nearby" %}
-                                    {% endif %}
-                                  {% endif %}
-                                </li>
-                              {% endfor %}
-                            </ul>
+                            {% include "packages/_rule_why.html" %}
                           </td>
                         </tr>
                       {% endif %}

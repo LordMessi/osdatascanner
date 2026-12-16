@@ -38,6 +38,7 @@ class Candidate:
     check_passed: bool | None = None
     context_words: list = field(default_factory=list)   # the words found near it
     context_needed: bool = False
+    via: str = ""              # the rule type that reported it, when not a pattern (T56)
 
 
 @dataclass
@@ -70,17 +71,21 @@ def _context(text, low, high, words, distance):
     return [w for w in words if w.casefold() in near]
 
 
+def _engine_candidates(leaf, kind, text) -> list[Candidate]:
+    """cpr, word lists and other built-in rule types: what the engine itself reports."""
+    try:
+        rule = E2Rule.from_json_object(leaf)
+        return [Candidate(m.get("match", ""), m.get("offset", 0), True, via=kind)
+                for m in (rule.match(text) or [])][:MAX_CANDIDATES]
+    except (KeyError, TypeError, ValueError):
+        return []
+
+
 def _explain_leaf(leaf, text) -> list[Candidate]:
     import regex
     kind = leaf.get("type")
     if kind not in ("regex", "checked-id"):
-        # cpr and other built-in rule types: what the engine itself reports
-        try:
-            rule = E2Rule.from_json_object(leaf)
-            return [Candidate(m.get("match", ""), m.get("offset", 0), True)
-                    for m in (rule.match(text) or [])][:MAX_CANDIDATES]
-        except (KeyError, TypeError, ValueError):
-            return []
+        return _engine_candidates(leaf, kind, text)
     compiled = regex.compile(leaf["expression"])
     words = leaf.get("context_words", [])
     distance = int(leaf.get("context_distance", 50))
