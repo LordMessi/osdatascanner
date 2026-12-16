@@ -1,0 +1,4 @@
+# Too large for GitHub (about 1 GB), and the demo databases hold network addresses from
+# the audit log: both come with the copy of the package that is handed out
+images/
+db/*.dump

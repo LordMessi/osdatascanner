@@ -1,0 +1,55 @@
+# Demo only: language packs are kept in a shared volume; the admin module installs them, the
+# report module reads them. The key is the demo's language pack signing key, not a real one.
+LANGUAGE_PACK_DIR = "/language-packs"
+LANGUAGE_PACK_PUBLIC_KEYS = ["yhmqHMFV2T9LGDPwDajrA74EwJBMFDRB0pwoqOqB0Rk="]
+# The report module records here which packs it offers, for the restart notice on Packages
+LANGUAGE_PACK_STATUS_DIR = "/language-pack-status"
+# Demo only: dummy keys, never use these values in a real installation
+SECRET_KEY = "DUMMYKEY(for testing)DUMMYKEY(for testing)"
+# Any host name or IP address: the demo can be opened from other machines. Forms work
+# because they are posted back to the same address the page came from.
+ALLOWED_HOSTS = ["*"]
+AUDIT_HMAC_KEY_FILE = "/keys/audit.key"
+# Demo only: the public key the demo's country scanning packs are signed with, so exported
+# packs can be tested and imported again on the Packages page
+SCAN_PACK_PUBLIC_KEYS = ["tNfFXTYhT8s+HpxHlNM746z19kj1eB5IA86XCZVMcfE="]
+DECRYPTION_HEX = "09b40bd0633d09e77da00a2397869da69e53850abf72c29aaa11c622c2525729"
+
+ENABLE_FILESCAN = true
+ENABLE_WEBSCAN = true
+ENABLE_EXCHANGESCAN = true
+ENABLE_EXCHANGECALENDARSCAN = true
+ENABLE_GOOGLEDRIVESCAN = true
+ENABLE_GMAILSCAN = true
+ENABLE_MSGRAPH_MAILSCAN = true
+ENABLE_MSGRAPH_FILESCAN = true
+ENABLE_MSGRAPH_CALENDARSCAN = true
+ENABLE_MSGRAPH_TEAMS_FILESCAN = true
+ENABLE_MSGRAPH_SHAREPOINTSCAN = true
+ENABLE_SBSYSSCAN = true
+ENABLE_DROPBOXSCAN = true
+
+_LANGUAGES = [["da", "Danish"], ["en", "English"], ["de", "German"], ["fr", "French"], ["sv", "Swedish"], ["nb", "Norwegian Bokmål"], ["ro", "Romanian"], ["el", "Greek"], ["hr", "Croatian"], ["nl", "Dutch"], ["tr", "Turkish"]]
+
+
+# Admin and report run on the same host (localhost) on different ports, and browsers share
+# cookies between ports. Each module therefore has its own cookie names, or logging in to one
+# would break the other ("CSRF token from POST incorrect").
+# CSRF_COOKIE_NAME is not in the default settings, so it must be listed here to be accepted
+__also__ = ["CSRF_COOKIE_NAME"]
+SESSION_COOKIE_NAME = "osds_admin_session"
+CSRF_COOKIE_NAME = "osds_admin_csrftoken"
+
+[DATABASES]
+
+    [DATABASES.default]
+    ENGINE = "django.db.backends.postgresql_psycopg2"
+    NAME = "osds_admin"
+    USER = "os2datascanner"
+    PASSWORD = "os2datascanner"
+    HOST = "postgres"
+
+[amqp]
+AMQP_HOST = "rabbitmq"
+AMQP_USER = "guest"
+AMQP_PWD = "guest"

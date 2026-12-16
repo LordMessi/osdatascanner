@@ -1,0 +1,37 @@
+# Demo only: language packs are kept in a shared volume; the admin module installs them, the
+# report module reads them. The key is the demo's language pack signing key, not a real one.
+LANGUAGE_PACK_DIR = "/language-packs"
+LANGUAGE_PACK_PUBLIC_KEYS = ["yhmqHMFV2T9LGDPwDajrA74EwJBMFDRB0pwoqOqB0Rk="]
+# The report module records here which packs it offers, for the restart notice on Packages
+LANGUAGE_PACK_STATUS_DIR = "/language-pack-status"
+# Demo only: dummy keys, never use these values in a real installation
+SECRET_KEY = "DUMMYKEY(for testing)DUMMYKEY(for testing)"
+DECRYPTION_HEX = "4b8930847cba7196a46ede3456fe33df564427a30910dd1ef9bc805f26559aeb"
+DEBUG = true
+# Any host name or IP address: the demo can be opened from other machines. Forms work
+# because they are posted back to the same address the page came from.
+ALLOWED_HOSTS = ["*"]
+_LANGUAGES = [["da", "Danish"], ["en", "English"], ["de", "German"], ["fr", "French"], ["sv", "Swedish"], ["nb", "Norwegian Bokmål"], ["ro", "Romanian"], ["el", "Greek"], ["hr", "Croatian"], ["nl", "Dutch"], ["tr", "Turkish"]]
+
+
+# Admin and report run on the same host (localhost) on different ports, and browsers share
+# cookies between ports. Each module therefore has its own cookie names, or logging in to one
+# would break the other ("CSRF token from POST incorrect").
+# CSRF_COOKIE_NAME is not in the default settings, so it must be listed here to be accepted
+__also__ = ["CSRF_COOKIE_NAME"]
+SESSION_COOKIE_NAME = "osds_report_session"
+CSRF_COOKIE_NAME = "osds_report_csrftoken"
+
+[DATABASES]
+
+    [DATABASES.default]
+    ENGINE = "django.db.backends.postgresql_psycopg2"
+    NAME = "osds_report"
+    USER = "os2datascanner"
+    PASSWORD = "os2datascanner"
+    HOST = "postgres"
+
+[amqp]
+AMQP_HOST = "rabbitmq"
+AMQP_USER = "guest"
+AMQP_PWD = "guest"

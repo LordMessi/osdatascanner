@@ -2093,3 +2093,21 @@ automatic baseline.
 - **Changed** demo: volume `osds-language-pack-status` (report writes, admin reads) and the
   setting in both modules; `restart-demo.sh` mounts it. The sync to the VM had replaced the
   folder the running demo containers had mounted, so commands in them failed until the restart.
+
+## 2026-12-16 — Demo package: images 2026-12-16b, status folder, into the repository
+
+- **Changed** package images rebuilt as `osdatascanner-demo/admin|report:2026-12-16b` (with T50),
+  new tag so start.ps1 loads them; docker-compose.yml, start.ps1 and fix-cookies.ps1 updated;
+  volume `language-pack-status` (report writes, admin reads), handed to the report user by
+  `language-packs-init`, which the report service now also waits for;
+  `LANGUAGE_PACK_STATUS_DIR` in both settings files; README (commit, older images to remove, the
+  restart notice, what the repository copy lacks); SHA256SUMS.
+- **Checked** in a throwaway copy: all containers up, report.json written at start; on the real
+  Packages page (signed in): installed and nothing restarted -> "Restart the admin and report
+  modules"; report restarted -> "Restart the admin module"; admin restarted -> no notice;
+  pack removed -> both again. Copy removed; old 2026-12-16 build removed from the VM.
+- **Added** `demo-package/` in the repository: the package without `images/` (about 1 GB) and
+  without `db/*.dump` (the admin dump holds two LAN addresses from the audit log, which can't be
+  removed without breaking the audit chain); `.gitignore` keeps both out. Checked for internal
+  names and addresses: none. Not committed: the VM helper scripts in C:\osds\tools (tied to the
+  test VM; sync-worklog.py lists the internal names it hides).

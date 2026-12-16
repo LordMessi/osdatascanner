@@ -1,0 +1,4 @@
+[amqp]
+AMQP_HOST = "rabbitmq"
+AMQP_USER = "guest"
+AMQP_PWD = "guest"

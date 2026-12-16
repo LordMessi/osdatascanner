@@ -1,0 +1,109 @@
+# OSdatascanner demo for Docker Desktop: admin and report module with demo data.
+# Start with start.ps1 (see README.md). Demo only: dummy keys, no TLS, not for production.
+# Every port listens on all network interfaces, and any host name is accepted.
+name: osdatascanner-demo
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: os2datascanner
+      POSTGRES_PASSWORD: os2datascanner
+      POSTGRES_DB: postgres
+    # Reachable from other machines too, for tools such as pgAdmin (user/password above)
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db:/dumps:ro
+      - ./config/restore-demo-data.sh:/docker-entrypoint-initdb.d/restore-demo-data.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U os2datascanner -d osds_report"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  rabbitmq:
+    image: rabbitmq:4.2-alpine
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+
+  # Hands the language pack folder to the admin module's user and the status folder to the
+  # report module's user (a new volume belongs to root)
+  language-packs-init:
+    image: osdatascanner-demo/admin:2026-12-16b
+    user: root
+    entrypoint: ""
+    command: sh -c "chown 63020:63020 /language-packs && chown 63040:63040 /language-pack-status"
+    volumes:
+      - language-packs:/language-packs
+      - language-pack-status:/language-pack-status
+
+  admin:
+    image: osdatascanner-demo/admin:2026-12-16b
+    environment:
+      OS2DS_ADMIN_USER_CONFIG_PATH: /config/admin.toml
+      OS2DS_ENGINE_USER_CONFIG_PATH: /config/engine.toml
+      DEMO_STAGE: "2"
+    volumes:
+      - ./config/admin.toml:/config/admin.toml:ro
+      - ./config/engine.toml:/config/engine.toml:ro
+      - ./demo/t9_fake.py:/demo/t9_fake.py:ro
+      - ./demo/t9_demo_asgi.py:/demo/t9_demo_asgi.py:ro
+      - ./demo/audit.key:/keys/audit.key:ro
+      - language-packs:/language-packs
+      - language-pack-status:/language-pack-status:ro
+    # The demo replaces Microsoft Entra with a made-up directory (demo/t9_fake.py)
+    command: >-
+      sh -c "python manage.py migrate --noinput &&
+             uvicorn --app-dir /demo --host 0.0.0.0 --port 5000 t9_demo_asgi:application"
+    ports:
+      - "8020:5000"
+    depends_on:
+      postgres: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+      language-packs-init: {condition: service_completed_successfully}
+
+  report:
+    image: osdatascanner-demo/report:2026-12-16b
+    environment:
+      OS2DS_REPORT_USER_CONFIG_PATH: /config/report.toml
+      OS2DS_ENGINE_USER_CONFIG_PATH: /config/engine.toml
+    volumes:
+      - ./config/report.toml:/config/report.toml:ro
+      - ./config/engine.toml:/config/engine.toml:ro
+      # Read-only: only the admin module installs language packs
+      - language-packs:/language-packs:ro
+      # Where the report module records which language packs it offers
+      - language-pack-status:/language-pack-status
+    command: >-
+      sh -c "python manage.py migrate --noinput &&
+             uvicorn --host 0.0.0.0 --port 5000 os2datascanner.projects.report.asgi:application"
+    ports:
+      - "8030:5000"
+    depends_on:
+      postgres: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+      language-packs-init: {condition: service_completed_successfully}
+
+  # Receives organisations, people and settings from the admin module, as in a real installation
+  report-events:
+    image: osdatascanner-demo/report:2026-12-16b
+    environment:
+      OS2DS_REPORT_USER_CONFIG_PATH: /config/report.toml
+      OS2DS_ENGINE_USER_CONFIG_PATH: /config/engine.toml
+    volumes:
+      - ./config/report.toml:/config/report.toml:ro
+      - ./config/engine.toml:/config/engine.toml:ro
+    command: python manage.py event_collector
+    restart: unless-stopped
+    depends_on:
+      report: {condition: service_started}
+
+volumes:
+  pgdata:
+  language-packs:
+  language-pack-status:
