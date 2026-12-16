@@ -8,6 +8,9 @@
   groups give their members the roles, a Microsoft 365 group its members, its owners or both.
   Public Microsoft 365 groups can't give roles. The upgrade keeps existing group links working.
 
+- Entra groups chosen anywhere are kept by their object ID, so a group renamed in Entra keeps
+  working. Each Entra import updates the stored names of the chosen groups.
+
 - Any rule can be tested with a pasted text from its page, showing what it finds and why. The text
   is not stored.
 

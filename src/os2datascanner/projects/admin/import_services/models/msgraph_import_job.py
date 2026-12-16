@@ -66,6 +66,7 @@ class MSGraphImportJob(BackgroundJob):
         from .msgraph_configuration import MSGraphConfiguration
         from ..msgraph_directory import Directory
         from ..msgraph_scope import build_plan, to_import_data
+        from ..msgraph_group_names import refresh_group_names
         from ..msgraph_summary import ImportSummary
         from ...organizations.msgraph_import_actions import (
                 GuardLimits, ImportGuardStop, perform_msgraph_import)
@@ -79,6 +80,8 @@ class MSGraphImportJob(BackgroundJob):
         with requests.Session() as session:
             directory = Directory(GraphCaller(self._make_token, session))
             plan = build_plan(config, directory, exclude_guests=self.exclude_guests)
+            # Groups are kept by object ID; their names, shown on pages, follow Entra's
+            refresh_group_names(self.organization, config, directory)
 
             self.status = "Fetching managers..."
             self.save()

@@ -305,3 +305,4 @@ Each entry links to its task ID in `TASKS.md`.
 - 2026-12-16 (T58): Danish absence ("Fravær") and health ("Helbredsoplysninger") rules in the built-in Denmark pack.
 - 2026-12-16 (T56): Test a single rule with a pasted text, and see what it finds and why.
 - 2026-12-16 (T57): Link roles to Entra groups: members of security and dynamic groups; members, owners or both of Microsoft 365 groups.
+- 2026-12-16 (T57): Entra groups are kept by object ID everywhere; renamed groups keep working and their names are updated at the next import.

@@ -306,6 +306,24 @@ class TestJob:
         assert roles(test_org, Role.EMPLOYEE) == {("anna", UNIT)}
         assert roles(test_org, Role.MANAGER) == {("lea", UNIT)}
 
+    def test_a_renamed_group_keeps_working_and_its_name_follows(self, job, test_org, config):
+        people = {UNIT: [user("anna")], LEADERS: [user("lea")]}
+        self.run(job, FakeDirectory([group(UNIT, "Sales"), group(LEADERS, "Leaders")], people))
+        unit = OrganizationalUnit.objects.get(organization=test_org, imported_id=UNIT)
+
+        self.run(job, FakeDirectory([group(UNIT, "Sales and service"),
+                                     group(LEADERS, "Sales leaders")], people))
+        # The same unit, found by the group's ID, with the new name; nobody lost a role
+        renamed = OrganizationalUnit.objects.get(organization=test_org, imported_id=UNIT)
+        assert renamed.pk == unit.pk and renamed.name == "Sales and service"
+        assert roles(test_org, Role.EMPLOYEE) == {("anna", UNIT)}
+        assert roles(test_org, Role.MANAGER) == {("lea", UNIT)}
+        entry = config.scopes.get(group_id=UNIT)
+        assert (entry.display_name, entry.leader_group_name) == ("Sales and service",
+                                                                 "Sales leaders")
+        assert AuditEvent.objects.filter(target_id=str(entry.pk),
+                                         changes__has_key="display_name").exists()
+
     def test_stopped_run_is_reported_and_confirmation_is_used_once(self, job, test_org,
                                                                    config):
         people = [user(f"user{i:02}") for i in range(20)]
