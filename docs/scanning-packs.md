@@ -117,7 +117,7 @@ default). They're marked "built in" on the pages.
 ### Testing every rule at once
 
 [scanning-packs-test-text.txt](scanning-packs-test-text.txt) is one text that every text rule
-of the Denmark pack and the 18 country packs finds (60 rules). It is made from each rule's own
+of the Denmark pack and the 18 country packs finds (62 rules). It is made from each rule's own
 `match` samples, and its CPR numbers are the ones upstream OSdatascanner's tests already use.
 Paste it into *Packages → Try a text* to see every installed pack's rules report it, or save it
 as a file in a scanned folder to test a whole scan. The SBSYS pack's rules search the SBSYS

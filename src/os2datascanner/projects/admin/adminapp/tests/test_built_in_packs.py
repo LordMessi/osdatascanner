@@ -69,7 +69,7 @@ class TestAfterMigrate:
                                        [])
         with pytest.raises(scan_packs.PackError, match="comes with OSdatascanner"):
             scan_packs.install(fake, ACTOR, replace=True)
-        assert ScanPack.objects.get(pk="denmark").version == "1.2.0"
+        assert ScanPack.objects.get(pk="denmark").version == "1.3.0"
 
 
 @pytest.mark.django_db
@@ -168,9 +168,9 @@ def test_the_pages_say_a_pack_is_built_in(client, superuser, test_org):
     from django.urls import reverse
     client.force_login(superuser)
     detail = client.get(reverse("scan_pack_detail", args=["denmark"])).content.decode()
-    assert "1.2.0 (indbygget)" in detail  # Danish is the default
+    assert "1.3.0 (indbygget)" in detail  # Danish is the default
     listing = client.get(reverse("scan_packs") + f"?selected_org={test_org.uuid}")
-    assert "1.2.0 (indbygget)" in listing.content.decode()
+    assert "1.3.0 (indbygget)" in listing.content.decode()
 
 
 @pytest.mark.django_db
@@ -209,7 +209,7 @@ class TestBankAccountNumbers:
         shutil.copytree(scan_packs.BUILT_IN_DIR, copy)
         (copy / "denmark" / "rules" / "dk-bankkonto.json").unlink()
         meta = copy / "denmark" / "pack.json"
-        meta.write_text(meta.read_text(encoding="utf-8").replace("1.2.0", "1.0.0"),
+        meta.write_text(meta.read_text(encoding="utf-8").replace("1.3.0", "1.0.0"),
                         encoding="utf-8")
         monkeypatch.setattr(scan_packs, "BUILT_IN_DIR", copy)
         sync()
@@ -217,7 +217,7 @@ class TestBankAccountNumbers:
 
         monkeypatch.undo()
         assert sync() == ["denmark"]
-        assert ScanPack.objects.get(pk="denmark").version == "1.2.0"
+        assert ScanPack.objects.get(pk="denmark").version == "1.3.0"
         assert Rule.objects.filter(scan_pack_id="denmark", scan_pack_rule="dk-bankkonto").exists()
         assert ScanPackActivation.objects.filter(pack_id="denmark", organization=test_org).exists()
 
@@ -227,3 +227,34 @@ class TestBankAccountNumbers:
         page = client.get(reverse("scan_pack_detail", args=["denmark"])).content.decode()
         assert "Disse numre har intet kontrolciffer" in page
         assert "registreringsnummer" in page
+
+
+@pytest.mark.django_db
+class TestAbsenceAndHealth:
+    """Denmark 1.3.0 adds Danish absence and health rules (T58)."""
+
+    def _try(self, name, text):
+        from ..pack_preview import explain_rule
+        rule = Rule.objects.get(scan_pack_id="denmark", scan_pack_rule=name)
+        found, candidates = explain_rule(rule.raw_rule, text)
+        return found, {c.text.lower() for c in candidates}
+
+    def test_absence_words_are_found(self):
+        found, words = self._try("dk-fravaer", "Hun er sygemeldt, og har lægeerklæring.")
+        assert found and words == {"sygemeldt", "lægeerklæring"}
+        assert self._try("dk-fravaer", "Mødet er flyttet til fredag.") == (False, set())
+
+    def test_health_uses_the_handbook_word_list_and_the_extra_words(self):
+        found, words = self._try("dk-helbred",
+                                 "Han har diabetes og er diagnosticeret med ADHD.")
+        assert found and {"diabetes", "adhd", "diagnosticeret"} <= words
+        assert self._try("dk-helbred", "Vi holder julefrokost på kontoret.") == (False, set())
+
+    def test_the_pack_page_explains_the_word_list(self, client, superuser):
+        import re
+        from django.urls import reverse
+        client.force_login(superuser)
+        page = client.get(reverse("scan_pack_detail", args=["denmark"])).content.decode()
+        assert "da_20211018_laegehaandbog_stikord" in page
+        # 1860 words, written with the page language's thousands separator or none
+        assert re.search(r"1[.,\u00a0 ]?860", page)

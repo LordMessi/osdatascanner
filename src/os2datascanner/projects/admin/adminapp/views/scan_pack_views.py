@@ -111,6 +111,15 @@ def describe_rule(node, depth=0, out=None) -> list[dict]:
                     distance=node.get("context_distance", 50))
     elif kind == "regex":
         step.update(expression=node.get("expression", ""))
+    elif kind == "ordered-wordlist":
+        # A word list that comes with OSdatascanner: how many words, and some of them
+        from os2datascanner.engine2.rules.wordlists import load_words
+        try:
+            words = sorted(set(load_words(node.get("dataset", ""))))
+        except (OSError, KeyError, ValueError):
+            words = []
+        step.update(dataset=node.get("dataset", ""), word_count=len(words),
+                    examples=words[::max(len(words) // 12, 1)][:12])
     out.append(step)
     if kind in ("and", "or"):
         for component in node.get("components") or []:

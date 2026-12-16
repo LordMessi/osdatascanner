@@ -4,6 +4,8 @@ Paste it into Packages > Try a text, or save it as a file and scan it.
 == Denmark ==
 Bankkontonumre: Kontonummer: 1234 0000000001
 CPR regel: Borgerens CPR-nummer er 220599-5008. Familiens øvrige CPR-numre: 150564-0701, 260153-0786, 220557-7451, 150643-2495, 141266-4872, 090616-1451, 080273-3941, 010182-4241.
+Fravær: Medarbejderen er sygemeldt resten af ugen.
+Helbredsoplysninger: Hun har haft epilepsi siden barndommen.
 
 == Belgium ==
 Belgium: absence words: Jan heeft zich vandaag ziek gemeld.

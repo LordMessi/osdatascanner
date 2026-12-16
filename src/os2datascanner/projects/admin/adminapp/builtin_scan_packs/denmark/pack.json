@@ -1,7 +1,7 @@
 {
   "id": "denmark",
   "name": "Denmark",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "country": "DK",
   "sources": [],
   "switch_on_at_upgrade": "all"

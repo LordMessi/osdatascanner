@@ -1,0 +1,27 @@
+{
+  "id": "dk-fravaer",
+  "name": "Fravær",
+  "description": "Ord, der ofte står i oplysninger om en persons fravær fra arbejdet: sygemelding, barsel, orlov, lægeerklæringer, sygefraværssamtaler og arbejdsskader. Et ord alene viser ikke, hvis fravær det drejer sig om, så fund skal tjekkes manuelt.",
+  "categories": [
+    "absence"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:sygemeld\\w*|raskmeld\\w*|syg(?:e)?fravær\\w*|sygedag\\w*|sygedagpenge\\w*|sygeorlov\\w*|langtidssyg\\w*|delvis\\s+sygemeld\\w*|lægeerklæring\\w*|mulighedserklæring\\w*|varighedserklæring\\w*|fraværssamtale\\w*|sygefraværssamtale\\w*|omsorgssamtale\\w*|fastholdelsesplan\\w*|§\\s*56-aftale\\w*|fridag\\s+ved\\s+barns\\s+sygdom|barns\\s+første\\s+sygedag|omsorgsdag\\w*|barsel\\w*|barselsorlov\\w*|fædreorlov\\w*|forældreorlov\\w*|graviditetsorlov\\w*|orlov\\s+uden\\s+løn|tjenestefri\\w*|arbejdsskade\\w*|arbejdsulykke\\w*|fleksjob\\w*|førtidspension\\w*)"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Medarbejderen er sygemeldt resten af ugen.",
+      "Hun går på barselsorlov fra 1. marts."
+    ],
+    "no_match": [
+      "Mødet er flyttet til fredag.",
+      "Kantinen holder lukket i dag."
+    ]
+  }
+}

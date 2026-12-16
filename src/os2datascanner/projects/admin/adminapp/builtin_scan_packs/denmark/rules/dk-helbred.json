@@ -1,0 +1,31 @@
+{
+  "id": "dk-helbred",
+  "name": "Helbredsoplysninger",
+  "description": "Ord, der ofte står i oplysninger om en persons helbred: sygdomme, diagnoser, behandling og graviditet. Bygger på emneordene fra Lægehåndbogen, som følger med OSdatascanner, plus nogle ofte brugte ord, der ikke står der. Et ord alene viser ikke, hvis helbred det drejer sig om, så fund skal tjekkes manuelt.",
+  "categories": [
+    "health"
+  ],
+  "rule": {
+    "type": "or",
+    "components": [
+      {
+        "type": "ordered-wordlist",
+        "dataset": "da_20211018_laegehaandbog_stikord"
+      },
+      {
+        "type": "regex",
+        "expression": "(?i)\\b(?:adhd|hiv|sklerose|dissemineret\\s+sklerose|sukkersyge|alkoholisme|alkoholmisbrug\\w*|stofmisbrug\\w*|misbrugsbehandling\\w*|psykiatrisk\\w*|diagnosticeret\\w*|patientjournal\\w*|epikrise\\w*|kemoterapi\\w*|stråleterapi\\w*|handicap\\w*|funktionsnedsættelse\\w*|blodprop\\w*|hjerneblødning\\w*|kræftbehandling\\w*)\\b"
+      }
+    ]
+  },
+  "samples": {
+    "match": [
+      "Hun har haft epilepsi siden barndommen.",
+      "Han er diagnosticeret med ADHD."
+    ],
+    "no_match": [
+      "Mødet er flyttet til fredag.",
+      "Vi holder julefrokost på kontoret."
+    ]
+  }
+}

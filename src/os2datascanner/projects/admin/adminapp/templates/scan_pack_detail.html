@@ -69,6 +69,7 @@
                         <div class="name__container">
                           <strong>{{ rule.name }}</strong>
                           <small>{{ rule.description }}</small>
+                          <small><a class="rule-try-link" href="{% url "rule_try" rule.pk %}">{% trans "test the rule"|capfirst %}</a></small>
                         </div>
                       </td>
                       <td class="column column--categories">
@@ -97,6 +98,9 @@
                               {% endif %}
                             {% elif step.kind == "regex" %}
                               {% trans "Text that matches the pattern:" %} <code>{{ step.expression }}</code>
+                            {% elif step.kind == "ordered-wordlist" %}
+                              {% blocktrans with dataset=step.dataset count=step.word_count %}A word from the word list {{ dataset }} ({{ count }} words), for example:{% endblocktrans %}
+                              {% for word in step.examples %}<code>{{ word }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}
                             {% elif step.kind == "cpr" %}
                               {% trans "Danish CPR numbers." %}
                             {% elif step.kind == "and" %}
