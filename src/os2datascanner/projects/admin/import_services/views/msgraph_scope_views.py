@@ -268,9 +268,14 @@ class _RoleLinkView(_ConfigView):
                             checker=checker or GroupChecker(self.object),
                             user=self.request.user)
 
+    def page(self, form):
+        link = self.link()
+        # A new link already has its UUID, so "is it saved" can't be told from its pk
+        return render(self.request, self.template_name, self.context(
+                form=form, link=link, adding=link._state.adding))
+
     def get(self, request, *args, **kwargs):
-        return render(request, self.template_name, self.context(form=self._form(),
-                                                                link=self.link()))
+        return self.page(self._form())
 
     def post(self, request, *args, **kwargs):
         checker = GroupChecker(self.object)
@@ -280,8 +285,7 @@ class _RoleLinkView(_ConfigView):
         finally:
             checker.close()
         if not valid:
-            return render(request, self.template_name, self.context(form=form,
-                                                                    link=self.link()))
+            return self.page(form)
         with transaction.atomic():
             form.save()
         messages.success(request, _("The roles were linked to the group."))

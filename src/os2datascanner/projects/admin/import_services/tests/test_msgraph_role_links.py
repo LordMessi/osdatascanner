@@ -86,6 +86,11 @@ class TestRoleLinks:
         assert AuditEvent.objects.filter(organization=config.organization.pk,
                                          target_id=str(link.pk)).exists()
 
+    def test_the_add_page_has_the_group_picker(self, client, linker, config):
+        client.force_login(linker)
+        page = client.get(reverse("msgraph-role-link-add", kwargs={"pk": config.pk}))
+        assert 'data-picker="role"' in page.content.decode()
+
     def test_a_microsoft_365_group_can_give_its_owners(self, client, linker, config,
                                                        withheld):
         client.force_login(linker)

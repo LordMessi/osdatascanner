@@ -21,7 +21,7 @@
     <section class="data-form">
       <fieldset class="form__fieldset">
         <h3>{% trans "group"|capfirst %}</h3>
-        {% if link.pk %}
+        {% if not adding %}
           <p>
             <strong>{{ link.group_name|default:link.group_id }}</strong>
             <br><small class="description">{{ link.get_group_kind_display|capfirst }}</small>
