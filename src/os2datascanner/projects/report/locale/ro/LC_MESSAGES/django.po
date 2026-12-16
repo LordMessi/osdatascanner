@@ -2802,3 +2802,75 @@ msgid_plural "%(days)s days"
 msgstr[0] "%(days)s zi"
 msgstr[1] "%(days)s zile"
 msgstr[2] "%(days)s de zile"
+
+msgid "Start page"
+msgstr "Pagina de start"
+
+msgid "Your user isn't connected to an organization, so there are no results to show."
+msgstr "Utilizatorul dvs. nu este asociat unei organizații, deci nu există rezultate de afișat."
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Lucruri care necesită atenție: %(count)s. Fiecare card duce la pagina cu detaliile."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Nimic nu necesită atenție acum. Fiecare card duce la pagina cu detaliile."
+
+msgid "New in the last 7 days: %(count)d"
+msgstr "Noi în ultimele 7 zile: %(count)d"
+
+msgid "Oldest: %(days)d days old"
+msgstr "Cel mai vechi: %(days)d zile"
+
+msgid "Most from: %(sources)s"
+msgstr "Cele mai multe din: %(sources)s"
+
+msgid "My results to handle"
+msgstr "Rezultatele mele de tratat"
+
+msgid "Handled by me in the last 30 days"
+msgstr "Tratate de mine în ultimele 30 de zile"
+
+msgid "Results I remediate"
+msgstr "Rezultate pe care le remediez"
+
+msgid "Withheld results to hand out"
+msgstr "Rezultate reținute de distribuit"
+
+msgid "Employees: %(count)d"
+msgstr "Angajați: %(count)d"
+
+msgid "Employees with results: %(count)d"
+msgstr "Angajați cu rezultate: %(count)d"
+
+msgid "Unhandled results of my employees"
+msgstr "Rezultate netratate ale angajaților mei"
+
+msgid "Unhandled results in the organization"
+msgstr "Rezultate netratate în organizație"
+
+msgid "Search"
+msgstr "Căutare"
+
+msgid "File name, path, mailbox or scanner job"
+msgstr "Nume de fișier, cale, cutie poștală sau sarcină de scanare"
+
+msgid "Clear all filters"
+msgstr "Șterge toate filtrele"
+
+msgid "Found"
+msgstr "Găsit"
+
+msgid "Any time"
+msgstr "Oricând"
+
+msgid "In the last 7 days"
+msgstr "În ultimele 7 zile"
+
+msgid "In the last 30 days"
+msgstr "În ultimele 30 de zile"
+
+msgid "More than 30 days ago"
+msgstr "Acum mai mult de 30 de zile"
+
+msgid "More than 90 days ago"
+msgstr "Acum mai mult de 90 de zile"

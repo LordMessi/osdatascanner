@@ -34,6 +34,38 @@ from ...organizations.models import Alias
 logger = structlog.get_logger("reportapp")
 
 
+SEARCH_MAX_LENGTH = 200
+"""Longer searches are cut, so a search can't be used to make the database work hard."""
+
+FOUND_PERIODS = {"7d": (None, 7), "30d": (None, 30), "older-30d": (30, None),
+                 "older-90d": (90, None)}
+"""The "Found" filter's choices (T48): (at least N days ago, within the last N days)."""
+
+
+def search_reports(reports, text):
+    """Results whose location (the sort key, which holds the readable path, mailbox or
+    address; the "path" field is a hash) or scanner job name contains the text, case ignored
+    (T48). Only the results the list would show anyway are searched."""
+    text = (text or "").strip()[:SEARCH_MAX_LENGTH]
+    if not text:
+        return reports
+    return reports.filter(
+        Q(sort_key__icontains=text) | Q(scanner_job__scanner_name__icontains=text))
+
+
+def filter_found(reports, period):
+    """Results found within, or before, a number of days (T48). Unknown values are ignored."""
+    if period not in FOUND_PERIODS:
+        return reports
+    older_than, within = FOUND_PERIODS[period]
+    now = time_now()
+    if within is not None:
+        reports = reports.filter(created_timestamp__gte=now - timedelta(days=within))
+    if older_than is not None:
+        reports = reports.filter(created_timestamp__lt=now - timedelta(days=older_than))
+    return reports
+
+
 class EmptyPagePaginator(Paginator):
     def validate_number(self, number):
         try:
@@ -114,15 +146,23 @@ class ReportView(LoginRequiredMixin, ListView):
                     sort_key = value
                 case "order":
                     order = value
-                case "scannerjob":
-                    reports = reports.filter(
-                        scanner_job__scanner_pk=int(value))
-                case "resolution_status":
-                    reports = reports.filter(
-                        resolution_status=int(value))
+                case "scannerjob" | "resolution_status":
+                    # A value that isn't a number (an edited link) is ignored instead of
+                    # giving an error page (T48)
+                    try:
+                        number = int(value)
+                    except ValueError:
+                        continue
+                    field = ("scanner_job__scanner_pk" if key == "scannerjob"
+                             else "resolution_status")
+                    reports = reports.filter(**{field: number})
                 case "source_type":
                     reports = reports.filter(
                         source_type=value)
+                case "q":
+                    reports = search_reports(reports, value)
+                case "found":
+                    reports = filter_found(reports, value)
                 case _:
                     # Unknown param
                     pass
@@ -132,7 +172,8 @@ class ReportView(LoginRequiredMixin, ListView):
             'sort_key',
             'number_of_matches',
             'resolution_status',
-            'datasource_last_modified']
+            'datasource_last_modified',
+            'created_timestamp']
         if (sort_key in allowed_sorting_properties) and order:
             match order:
                 case 'ascending':
@@ -260,9 +301,10 @@ class ReportView(LoginRequiredMixin, ListView):
         return context
 
     def add_form_context(self, context):
-        scannerjob_filter = Q(scanner_job__scanner_pk=self.request.GET.get('scannerjob')
-                              ) if self.request.GET.get('scannerjob') not in \
-            ['all', None] else Q()
+        # A scanner job value that isn't a number is ignored, as in the list itself (T48)
+        chosen = self.request.GET.get('scannerjob')
+        scannerjob_filter = (Q(scanner_job__scanner_pk=int(chosen))
+                             if chosen and chosen.isdigit() else Q())
 
         # Aggregate counts from DocumentReport queryset.
         # DR PK's must be distinct, because one person can have multiple alias relations, to the
@@ -298,6 +340,19 @@ class ReportView(LoginRequiredMixin, ListView):
         context['chosen_scannerjob'] = self.request.GET.get('scannerjob', 'all')
 
         context['retention'] = self.request.GET.get('retention', 'false')
+
+        # Search and the "Found" filter (T48)
+        context['search'] = (self.request.GET.get('q') or '').strip()[:SEARCH_MAX_LENGTH]
+        context['chosen_found'] = self.request.GET.get('found', 'all')
+        context['found_choices'] = [
+            ("7d", _("In the last 7 days")),
+            ("30d", _("In the last 30 days")),
+            ("older-30d", _("More than 30 days ago")),
+            ("older-90d", _("More than 90 days ago")),
+        ]
+        context['filters_active'] = any(
+            self.request.GET.get(key, 'all') not in ('all', '')
+            for key in ('q', 'found', 'scannerjob', 'source_type', 'resolution_status'))
 
         context['source_type_choices'] = self.object_list.order_by("source_type").values(
             "source_type"

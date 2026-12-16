@@ -4,6 +4,45 @@
 
 ### New in this release
 
+- **Search and filter results.** The results lists (own results, remediator and withheld)
+  have a search field that finds results by file name, path, mailbox or address, and by
+  scanner job name, case ignored, as you type. A new **Found** filter shows results found in
+  the last 7 or 30 days, or more than 30 or 90 days ago, and the list can be sorted by when a
+  result was found. **Clear all filters** appears when a filter is on. Filters are in the
+  address, so a filtered list can be bookmarked. Searches are cut at 200 characters, and
+  filter values that aren't numbers are ignored instead of showing an error page. SBSYS
+  lists keep their own filters.
+
+- **Start pages.** Signing in now opens a start page in both modules, with cards that each
+  link to the page with the details. Cards that need attention are marked.
+  - **Admin:** running scans, scans finished in the last 7 days (and how many had errors),
+    scanner jobs waiting for approval or without a schedule, Microsoft Graph grants that have
+    expired or expire within 30 days, user imports in the last 30 days, new scan errors, the
+    audit log's events and last check, and installed packs. A card is only shown to users who
+    may open the page it links to. The scanner job list is now under **Scannerjob** in the
+    menu (`/scanners/`).
+  - **Report:** the user's own results to handle (how many, how many are new, how old the
+    oldest is, and the most common sources), and, by role, results they remediate, withheld
+    results to hand out, their employees' unhandled results and the organisation's unhandled
+    results. The cards show numbers only, never what a result contains. The results list is
+    under **Results** in the menu, as before.
+
+- **Pack file documentation in the admin.** The Packages page links to *How pack files
+  work*, which shows the pack file documentation (`docs/pack-files.md`), and to two examples
+  to start from: the source of a scanning pack with one rule, and the source of a language
+  pack with a few Icelandic texts. Each example has a README that says how to build and sign
+  it; an example can't be imported until it is signed. The page is shown without raw HTML.
+
+- **A wizard for new scanner jobs.** "Add scannerjob" on the list of all scanner jobs now
+  starts with a page for choosing the kind of source, each with a short description. The
+  form then shows one step at a time: name and connection, what to scan, rules, schedule
+  and options, and a last step that lists everything before saving. Steps with nothing to
+  fill in for that kind of source are left out, required fields are checked before Next, and
+  after a failed save the first step with an error opens. Saving, its checks and its audit
+  events are unchanged. Editing a scanner job keeps the single page, with a list of the
+  steps beside it for jumping to each part. Without JavaScript the form is one page, as
+  before.
+
 - Scanning packs and language packs can be imported, tested and exported on the **Packages**
   page (superusers only):
   - **Test before import:** an uploaded pack goes through every check (signature, file list,
@@ -316,6 +355,9 @@
   compact.
 
 ### Bugfixes
+
+- An edited results address with a scanner job or resolution status that isn't a number no
+  longer shows an error page; the value is ignored.
 
 - Installing or removing a language pack is undone if it can't be recorded in the audit log, so
   an unaudited change no longer takes effect at the next restart.

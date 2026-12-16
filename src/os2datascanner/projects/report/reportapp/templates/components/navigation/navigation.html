@@ -4,11 +4,17 @@
 <nav class="navi">
   {% with path=request.resolver_match.namespace name=request.resolver_match.url_name %}
     <ul>
+      <li>
+        <a href="{% url "index" %}" class="{% if name == "index" and not path %}active{% endif %}">
+          {% include "components/svg-icons/home.svg" %}
+          <span class="width">{% trans "Start page" %}</span>
+        </a>
+      </li>
       {# Group headings and the guide, shown only in the "Klar" look (T34) #}
       <li class="navi__heading" role="presentation">{% translate "Results" context "menu group" %}</li>
       <li>
         <a href="{% url "results:personal" %}"
-           class="{% if path == "results" or name == "index" or name == "scannerjobs" %}active{% endif %}">
+           class="{% if path == "results" or name == "scannerjobs" %}active{% endif %}">
           {% include "components/svg-icons/assignment.svg" %}
           <span class="width">{% trans "Results" %}</span>
         </a>

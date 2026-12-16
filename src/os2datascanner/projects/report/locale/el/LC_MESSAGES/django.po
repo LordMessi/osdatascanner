@@ -2794,3 +2794,75 @@ msgid "%(days)s day"
 msgid_plural "%(days)s days"
 msgstr[0] "%(days)s ημέρα"
 msgstr[1] "%(days)s ημέρες"
+
+msgid "Start page"
+msgstr "Αρχική σελίδα"
+
+msgid "Your user isn't connected to an organization, so there are no results to show."
+msgstr "Ο χρήστης σας δεν είναι συνδεδεμένος με οργανισμό, οπότε δεν υπάρχουν αποτελέσματα."
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Θέματα που χρειάζονται προσοχή: %(count)s. Κάθε κάρτα οδηγεί στη σελίδα με τις λεπτομέρειες."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Τίποτα δεν χρειάζεται προσοχή αυτή τη στιγμή. Κάθε κάρτα οδηγεί στη σελίδα με τις λεπτομέρειες."
+
+msgid "New in the last 7 days: %(count)d"
+msgstr "Νέα τις τελευταίες 7 ημέρες: %(count)d"
+
+msgid "Oldest: %(days)d days old"
+msgstr "Παλαιότερο: %(days)d ημερών"
+
+msgid "Most from: %(sources)s"
+msgstr "Τα περισσότερα από: %(sources)s"
+
+msgid "My results to handle"
+msgstr "Τα αποτελέσματά μου προς διαχείριση"
+
+msgid "Handled by me in the last 30 days"
+msgstr "Διαχειρίστηκα τις τελευταίες 30 ημέρες"
+
+msgid "Results I remediate"
+msgstr "Αποτελέσματα που αποκαθιστώ"
+
+msgid "Withheld results to hand out"
+msgstr "Αποτελέσματα σε αναμονή προς διανομή"
+
+msgid "Employees: %(count)d"
+msgstr "Υπάλληλοι: %(count)d"
+
+msgid "Employees with results: %(count)d"
+msgstr "Υπάλληλοι με αποτελέσματα: %(count)d"
+
+msgid "Unhandled results of my employees"
+msgstr "Μη διαχειρισμένα αποτελέσματα των υπαλλήλων μου"
+
+msgid "Unhandled results in the organization"
+msgstr "Μη διαχειρισμένα αποτελέσματα στον οργανισμό"
+
+msgid "Search"
+msgstr "Αναζήτηση"
+
+msgid "File name, path, mailbox or scanner job"
+msgstr "Όνομα αρχείου, διαδρομή, γραμματοκιβώτιο ή εργασία σάρωσης"
+
+msgid "Clear all filters"
+msgstr "Εκκαθάριση όλων των φίλτρων"
+
+msgid "Found"
+msgstr "Βρέθηκε"
+
+msgid "Any time"
+msgstr "Οποτεδήποτε"
+
+msgid "In the last 7 days"
+msgstr "Τις τελευταίες 7 ημέρες"
+
+msgid "In the last 30 days"
+msgstr "Τις τελευταίες 30 ημέρες"
+
+msgid "More than 30 days ago"
+msgstr "Πριν από περισσότερες από 30 ημέρες"
+
+msgid "More than 90 days ago"
+msgstr "Πριν από περισσότερες από 90 ημέρες"

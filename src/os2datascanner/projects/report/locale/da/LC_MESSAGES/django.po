@@ -2938,3 +2938,75 @@ msgid "%(days)s day"
 msgid_plural "%(days)s days"
 msgstr[0] "%(days)s dag"
 msgstr[1] "%(days)s dage"
+
+msgid "Start page"
+msgstr "Startside"
+
+msgid "Your user isn't connected to an organization, so there are no results to show."
+msgstr "Din bruger er ikke knyttet til en organisation, så der er ingen resultater at vise."
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Ting der kræver opmærksomhed: %(count)s. Hvert kort linker til siden med detaljerne."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Intet kræver opmærksomhed lige nu. Hvert kort linker til siden med detaljerne."
+
+msgid "New in the last 7 days: %(count)d"
+msgstr "Nye de sidste 7 dage: %(count)d"
+
+msgid "Oldest: %(days)d days old"
+msgstr "Ældste: %(days)d dage gammel"
+
+msgid "Most from: %(sources)s"
+msgstr "Flest fra: %(sources)s"
+
+msgid "My results to handle"
+msgstr "Mine resultater at håndtere"
+
+msgid "Handled by me in the last 30 days"
+msgstr "Håndteret af mig de sidste 30 dage"
+
+msgid "Results I remediate"
+msgstr "Resultater jeg er oprydder for"
+
+msgid "Withheld results to hand out"
+msgstr "Tilbageholdte resultater at fordele"
+
+msgid "Employees: %(count)d"
+msgstr "Medarbejdere: %(count)d"
+
+msgid "Employees with results: %(count)d"
+msgstr "Medarbejdere med resultater: %(count)d"
+
+msgid "Unhandled results of my employees"
+msgstr "Uhåndterede resultater hos mine medarbejdere"
+
+msgid "Unhandled results in the organization"
+msgstr "Uhåndterede resultater i organisationen"
+
+msgid "Search"
+msgstr "Søg"
+
+msgid "File name, path, mailbox or scanner job"
+msgstr "Filnavn, sti, postkasse eller scannerjob"
+
+msgid "Clear all filters"
+msgstr "Ryd alle filtre"
+
+msgid "Found"
+msgstr "Fundet"
+
+msgid "Any time"
+msgstr "Når som helst"
+
+msgid "In the last 7 days"
+msgstr "De sidste 7 dage"
+
+msgid "In the last 30 days"
+msgstr "De sidste 30 dage"
+
+msgid "More than 30 days ago"
+msgstr "For mere end 30 dage siden"
+
+msgid "More than 90 days ago"
+msgstr "For mere end 90 dage siden"

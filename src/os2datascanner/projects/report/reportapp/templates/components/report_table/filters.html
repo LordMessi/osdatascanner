@@ -10,13 +10,32 @@
         hx-select=".content"
         hx-get="{{ request.path }}"
         hx-swap="outerHTML"
-        hx-trigger="change"
+        hx-trigger="change, submit, input changed delay:600ms from:#result-search"
         hx-include="[id='dropdown_options']"
         hx-indicator="#report-page-indicator">
     <input type="hidden" name="order_by" id="order_by" value="{{ order_by }}" />
     <input type="hidden" name="order" id="order" value="{{ order }}" />
 
     <div class="filtering-UI__wrapper">
+      {# Search (T48): the location and the scanner job's name, case ignored. SBSYS lists
+         have their own query and don't offer it. #}
+      {% if not "/sbsys" in request.path %}
+      <div class="result-search">
+        <label for="result-search" class="match_filtering_label">{% trans "Search" %}</label>
+        <div class="result-search__row">
+          <input type="search"
+                 id="result-search"
+                 name="q"
+                 value="{{ search }}"
+                 maxlength="200"
+                 autocomplete="off"
+                 placeholder="{% trans "File name, path, mailbox or scanner job" %}">
+          {% if filters_active %}
+            <a class="result-search__clear" href="{{ request.path }}">{% trans "Clear all filters" %}</a>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
       <div class="filtering-UI__body">
         {% if not "/sbsys" in request.path %}
           <div id="source_type_filter">
@@ -139,6 +158,25 @@
             </div>
           </div>
         </div>
+
+        {# When the result was found (T48) #}
+        {% if not "/sbsys" in request.path %}
+        <div>
+          <div class="dropdown__wrapper">
+            <div class="dropdown__label">
+              <label for="found" class="match_filtering_label">{% trans "Found" %}</label>
+            </div>
+            <div class="match_filtering dropdown">
+              <select name="found" id="found" autocomplete="off">
+                <option value="all" {% if chosen_found == "all" %}selected="selected"{% endif %}>{% trans "Any time" %}</option>
+                {% for value, label in found_choices %}
+                  <option value="{{ value }}" {% if chosen_found == value %}selected="selected"{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+        </div>
+        {% endif %}
 
       </div>
 

@@ -206,10 +206,12 @@ class TestOwnerStatus:
         create_alias_and_match_relations(volo.aliases.get(shared=True))
 
         client.force_login(drizzt.user)
-        assert b'name="decline-ownership"' in client.get(reverse_lazy("index")).content
+        page = client.get(reverse_lazy("results:personal")).content
+        assert b'name="decline-ownership"' in page
 
         client.force_login(volo.user)
-        assert b'name="decline-ownership"' not in client.get(reverse_lazy("index")).content
+        page = client.get(reverse_lazy("results:personal")).content
+        assert b'name="decline-ownership"' not in page
 
     def test_decline_unsupported_source(
             self, client, drizzt, drizzt_alias, elminster, candlekeep_scanner):

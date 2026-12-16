@@ -1,0 +1,43 @@
+{% extends "components/common/base.html" %}
+{% load i18n %}
+
+{% block body %}
+  <div class="content content--maxwidth">
+    <div class="content-header">
+      <h1 class="page-title">{% trans "Start page" %}</h1>
+    </div>
+
+    <section class="section">
+      <div class="section__header">
+        <p class="description">
+          {% if not account %}
+            {% trans "Your user isn't connected to an organization, so there are no results to show." %}
+          {% elif attention %}
+            {% blocktrans with count=attention|length trimmed %}
+              Things that need attention: {{ count }}. Each card links to the page with the details.
+            {% endblocktrans %}
+          {% else %}
+            {% trans "Nothing needs attention right now. Each card links to the page with the details." %}
+          {% endif %}
+        </p>
+      </div>
+
+      {% if cards %}
+        <ul class="overview-cards">
+          {% for card in cards %}
+            <li class="overview-card overview-card--{{ card.state }}" data-card="{{ card.key }}">
+              <a class="overview-card__link" href="{{ card.url }}">
+                <span class="overview-card__title">{{ card.title }}</span>
+                <span class="overview-card__value">{{ card.value }}</span>
+                {% for line in card.lines %}
+                  <span class="overview-card__line">{{ line }}</span>
+                {% endfor %}
+                <span class="overview-card__more">{{ card.link_label }} →</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+  </div>
+{% endblock body %}

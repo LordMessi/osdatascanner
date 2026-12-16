@@ -2792,3 +2792,75 @@ msgid_plural "%(days)s days"
 msgstr[0] "%(days)s dan"
 msgstr[1] "%(days)s dana"
 msgstr[2] "%(days)s dana"
+
+msgid "Start page"
+msgstr "Početna stranica"
+
+msgid "Your user isn't connected to an organization, so there are no results to show."
+msgstr "Vaš korisnik nije povezan s organizacijom, pa nema rezultata za prikaz."
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Stavke koje traže pozornost: %(count)s. Svaka kartica vodi na stranicu s pojedinostima."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Trenutačno ništa ne traži pozornost. Svaka kartica vodi na stranicu s pojedinostima."
+
+msgid "New in the last 7 days: %(count)d"
+msgstr "Novo u zadnjih 7 dana: %(count)d"
+
+msgid "Oldest: %(days)d days old"
+msgstr "Najstarije: staro %(days)d dana"
+
+msgid "Most from: %(sources)s"
+msgstr "Najviše iz: %(sources)s"
+
+msgid "My results to handle"
+msgstr "Moji rezultati za obradu"
+
+msgid "Handled by me in the last 30 days"
+msgstr "Obradio/la sam u zadnjih 30 dana"
+
+msgid "Results I remediate"
+msgstr "Rezultati koje ispravljam"
+
+msgid "Withheld results to hand out"
+msgstr "Zadržani rezultati za podjelu"
+
+msgid "Employees: %(count)d"
+msgstr "Zaposlenici: %(count)d"
+
+msgid "Employees with results: %(count)d"
+msgstr "Zaposlenici s rezultatima: %(count)d"
+
+msgid "Unhandled results of my employees"
+msgstr "Neobrađeni rezultati mojih zaposlenika"
+
+msgid "Unhandled results in the organization"
+msgstr "Neobrađeni rezultati u organizaciji"
+
+msgid "Search"
+msgstr "Pretraživanje"
+
+msgid "File name, path, mailbox or scanner job"
+msgstr "Naziv datoteke, putanja, poštanski sandučić ili zadatak skeniranja"
+
+msgid "Clear all filters"
+msgstr "Očisti sve filtre"
+
+msgid "Found"
+msgstr "Pronađeno"
+
+msgid "Any time"
+msgstr "Bilo kada"
+
+msgid "In the last 7 days"
+msgstr "U zadnjih 7 dana"
+
+msgid "In the last 30 days"
+msgstr "U zadnjih 30 dana"
+
+msgid "More than 30 days ago"
+msgstr "Prije više od 30 dana"
+
+msgid "More than 90 days ago"
+msgstr "Prije više od 90 dana"

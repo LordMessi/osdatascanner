@@ -2783,3 +2783,75 @@ msgid "%(days)s day"
 msgid_plural "%(days)s days"
 msgstr[0] "%(days)s gün"
 msgstr[1] "%(days)s gün"
+
+msgid "Start page"
+msgstr "Başlangıç sayfası"
+
+msgid "Your user isn't connected to an organization, so there are no results to show."
+msgstr "Kullanıcınız bir kuruluşa bağlı değil, bu yüzden gösterilecek sonuç yok."
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Dikkat gerektiren konular: %(count)s. Her kart ayrıntıların olduğu sayfaya gider."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Şu anda dikkat gerektiren bir şey yok. Her kart ayrıntıların olduğu sayfaya gider."
+
+msgid "New in the last 7 days: %(count)d"
+msgstr "Son 7 günde yeni: %(count)d"
+
+msgid "Oldest: %(days)d days old"
+msgstr "En eski: %(days)d günlük"
+
+msgid "Most from: %(sources)s"
+msgstr "Çoğu şuradan: %(sources)s"
+
+msgid "My results to handle"
+msgstr "İşlemem gereken sonuçlar"
+
+msgid "Handled by me in the last 30 days"
+msgstr "Son 30 günde işlediklerim"
+
+msgid "Results I remediate"
+msgstr "Düzelttiğim sonuçlar"
+
+msgid "Withheld results to hand out"
+msgstr "Dağıtılacak bekletilen sonuçlar"
+
+msgid "Employees: %(count)d"
+msgstr "Çalışanlar: %(count)d"
+
+msgid "Employees with results: %(count)d"
+msgstr "Sonucu olan çalışanlar: %(count)d"
+
+msgid "Unhandled results of my employees"
+msgstr "Çalışanlarımın işlenmemiş sonuçları"
+
+msgid "Unhandled results in the organization"
+msgstr "Kuruluştaki işlenmemiş sonuçlar"
+
+msgid "Search"
+msgstr "Ara"
+
+msgid "File name, path, mailbox or scanner job"
+msgstr "Dosya adı, yol, posta kutusu veya tarama işi"
+
+msgid "Clear all filters"
+msgstr "Tüm filtreleri temizle"
+
+msgid "Found"
+msgstr "Bulunma"
+
+msgid "Any time"
+msgstr "Her zaman"
+
+msgid "In the last 7 days"
+msgstr "Son 7 günde"
+
+msgid "In the last 30 days"
+msgstr "Son 30 günde"
+
+msgid "More than 30 days ago"
+msgstr "30 günden önce"
+
+msgid "More than 90 days ago"
+msgstr "90 günden önce"

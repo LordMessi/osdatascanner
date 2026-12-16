@@ -21,6 +21,7 @@ from .views.statistics import (
     UserStatisticsPageView, LeaderAccountsStatisticsPageView,
     LeaderAccountsStatisticsCSVView, LeaderUnitsStatisticsCSVView,
     LeaderResultsStatisticsPageView, LeaderResultsStatisticsCSVView)
+from .views.overview_views import OverviewView
 from .views.report_views import (
     UserReportView, UserHandledView,
     RemediatorView, RemediatorHandledView,
@@ -67,7 +68,8 @@ urlpatterns = [
     re_path(r"^account-photo/(?P<pk>[0-9a-f-]{36})/(?P<sha256>[0-9a-f]{64})\.jpg$",
             serve_report_photo, name="account-photo"),
     # Document Report views
-    path("",            UserReportView.as_view(),               name="index"),
+    # The start page (T47); the results list is results:personal
+    path("",            OverviewView.as_view(),                 name="index"),
     path("results/",    include((results_patterns, "results"),  namespace="results")),
     path("handled/",    include((handled_patterns, "handled"),  namespace="handled")),
 

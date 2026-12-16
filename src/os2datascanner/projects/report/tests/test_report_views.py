@@ -319,7 +319,7 @@ class TestUserReportView:
         olsenbanden_organization.smb_delete_permission = org_perm
         olsenbanden_organization.save()
         client.force_login(egon_account.user)
-        response = client.get(reverse_lazy("index") + "?source_type=smbc")
+        response = client.get(reverse_lazy("results:personal") + "?source_type=smbc")
         assert response.context.get("show_smb_mass_delete_button", False) == org_perm
 
     @pytest.mark.parametrize("org_perm", [True, False])
@@ -331,7 +331,7 @@ class TestUserReportView:
         create_reports_for(egon_email_alias, source_type="smbc")
 
         client.force_login(egon_account.user)
-        response = client.get(reverse_lazy("index"))
+        response = client.get(reverse_lazy("results:personal"))
 
         assert response.context.get("show_smb_mass_delete_button", False) == org_perm
 
@@ -341,7 +341,7 @@ class TestUserReportView:
         olsenbanden_organization.exchange_delete_permission = org_perm
         olsenbanden_organization.save()
         client.force_login(egon_account.user)
-        response = client.get(reverse_lazy("index") + "?source_type=ews")
+        response = client.get(reverse_lazy("results:personal") + "?source_type=ews")
 
         assert response.context.get("show_ews_mass_delete_button", False) == org_perm
 
@@ -354,7 +354,7 @@ class TestUserReportView:
         create_reports_for(egon_email_alias, source_type="ews")
 
         client.force_login(egon_account.user)
-        response = client.get(reverse_lazy("index"))
+        response = client.get(reverse_lazy("results:personal"))
 
         assert response.context.get("show_ews_mass_delete_button", False) == org_perm
 
@@ -365,7 +365,7 @@ class TestUserReportView:
         olsenbanden_organization.outlook_delete_email_permission = org_perm
         olsenbanden_organization.save()
         client.force_login(egon_account.user)
-        response = client.get(reverse_lazy("index") + "?source_type=msgraph-mail")
+        response = client.get(reverse_lazy("results:personal") + "?source_type=msgraph-mail")
 
         assert response.context.get("show_msgraph_email_mass_delete_button", False) == org_perm
 
@@ -378,7 +378,7 @@ class TestUserReportView:
         create_reports_for(egon_email_alias, source_type="msgraph-mail")
 
         client.force_login(egon_account.user)
-        response = client.get(reverse_lazy("index"))
+        response = client.get(reverse_lazy("results:personal"))
 
         assert response.context.get("show_msgraph_email_mass_delete_button", False) == org_perm
 
@@ -389,7 +389,7 @@ class TestUserReportView:
         olsenbanden_organization.onedrive_delete_permission = org_perm
         olsenbanden_organization.save()
         client.force_login(egon_account.user)
-        response = client.get(reverse_lazy("index") + "?source_type=msgraph-files")
+        response = client.get(reverse_lazy("results:personal") + "?source_type=msgraph-files")
 
         assert response.context.get("show_msgraph_file_mass_delete_button", False) == org_perm
 
@@ -402,7 +402,7 @@ class TestUserReportView:
         create_reports_for(egon_email_alias, source_type="msgraph-files")
 
         client.force_login(egon_account.user)
-        response = client.get(reverse_lazy("index"))
+        response = client.get(reverse_lazy("results:personal"))
 
         assert response.context.get("show_msgraph_file_mass_delete_button", False) == org_perm
 
@@ -413,7 +413,7 @@ class TestUserReportView:
         olsenbanden_organization.gmail_delete_permission = org_perm
         olsenbanden_organization.save()
         client.force_login(egon_account.user)
-        response = client.get(reverse_lazy("index") + "?source_type=gmail")
+        response = client.get(reverse_lazy("results:personal") + "?source_type=gmail")
 
         assert response.context.get("show_gmail_mass_delete_button", False) == org_perm
 
@@ -426,7 +426,7 @@ class TestUserReportView:
         create_reports_for(egon_email_alias, source_type="gmail")
 
         client.force_login(egon_account.user)
-        response = client.get(reverse_lazy("index"))
+        response = client.get(reverse_lazy("results:personal"))
 
         assert response.context.get("show_gmail_mass_delete_button", False) == org_perm
 
@@ -437,7 +437,7 @@ class TestUserReportView:
         olsenbanden_organization.gdrive_delete_permission = org_perm
         olsenbanden_organization.save()
         client.force_login(egon_account.user)
-        response = client.get(reverse_lazy("index") + "?source_type=googledrive")
+        response = client.get(reverse_lazy("results:personal") + "?source_type=googledrive")
 
         assert response.context.get("show_gdrive_mass_delete_button", False) == org_perm
 
@@ -450,7 +450,7 @@ class TestUserReportView:
         create_reports_for(egon_email_alias, source_type="googledrive")
 
         client.force_login(egon_account.user)
-        response = client.get(reverse_lazy("index"))
+        response = client.get(reverse_lazy("results:personal"))
 
         assert response.context.get("show_gdrive_mass_delete_button", False) == org_perm
 
@@ -465,7 +465,7 @@ class TestUserReportView:
 
         # Act:
         client.force_login(egon_account.user)
-        response = client.get(reverse_lazy("index") + "?source_type=all")
+        response = client.get(reverse_lazy("results:personal") + "?source_type=all")
 
         # Assert:
         assert response.context.get("show_msgraph_email_mass_delete_button", False) == org_perm
@@ -478,7 +478,7 @@ class TestUserReportView:
         create_reports_for(egon_email_alias, source_type="msgraph-calendar", num=2)
 
         client.force_login(egon_account.user)
-        response = client.get(reverse_lazy("index"))
+        response = client.get(reverse_lazy("results:personal"))
 
         assert response.context.get("show_msgraph_calendar_mass_delete_button", False) == org_perm
 
@@ -494,7 +494,7 @@ class TestUserReportView:
         create_reports_for(egon_email_alias, source_type="ews", num=2)
 
         client.force_login(egon_account.user)
-        response = client.get(reverse_lazy("index"))
+        response = client.get(reverse_lazy("results:personal"))
 
         assert not response.context.get("show_msgraph_file_mass_delete_button", False)
         assert not response.context.get("show_msgraph_email_mass_delete_button", False)

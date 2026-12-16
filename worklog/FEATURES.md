@@ -249,3 +249,16 @@ Each entry links to its task ID in `TASKS.md`.
 - The Django admin reads "Rule categories", lists the installed scanning packs with their
   rules, which organisations have switched them on, and which pack each rule belongs to.
 
+
+## 2026-12-15 – Start pages, scanner job wizard, result search (T45–T49)
+
+- New scanner jobs are made with a wizard: choose the kind of source, then one step at a
+  time, ending with a review. Editing keeps one page with a step list beside it.
+- The admin module opens on a start page with status cards (scans, jobs that need
+  attention, Microsoft 365 connections, user imports, errors, audit log, packs).
+- The report module opens on a start page with the user's own results and, by role,
+  remediator, withheld, leader and DPO cards.
+- The results lists can be searched and filtered by when a result was found.
+- **Fixed:** an edited results address with a bad scanner job number no longer gives an
+  error page.
+- The Packages page links to the pack file documentation and to example packs.

@@ -1944,3 +1944,84 @@ automatic baseline.
 - The report demo container had lost its settings mount after a repository sync; restarted.
 - Not in the offline demo package (C:\osds\demo-package, a copy from 2026-12-10).
 
+
+## 2026-12-15 – T45: wizard for new scanner jobs
+
+- **New** `adminapp/views/scanner_wizard_views.py`: `ScannerTypeChoiceView` at
+  `/scanners/new/` (`scanner_new`, needs `os2datascanner.add_scanner`) lists the enabled
+  scanner kinds with a description, keeping `?organization=`.
+- **New** `components/scanner/scanner_form_steps.html`, `scanner_type_choice.html`,
+  `static/js/scannerjob/wizard.js`, `static/scss/components/_wizard.scss`.
+- **Changed** both scanner forms (`scanner_form.html` and the grouped
+  `grouping_model_form_wrapper.html`): sections carry `data-wizard-step`; new jobs get
+  `form--wizard`, Back/Next and a review step built with textContent only; editing gets the
+  step list beside the form. `forms/shared.py` gives each field group a step
+  (`wizard_step`), and `card.html` / `card--forms.html` pass it on.
+- **Changed** `scannerjobs--active.html`: "Add scannerjob" on the all-jobs list starts the
+  wizard instead of the dropdown.
+- Security: required fields are only checked in the browser for Next; the server checks
+  everything on save as before. No new permissions, saving and audit events unchanged.
+- Tests `test_scanner_wizard.py`; `test_scanner_type_choice.py` updated. 27 texts × 10
+  languages.
+- **Fixed** (contrast check on the demo): the wizard's "required" note now uses
+  `--color-error-dark-fg` (the plain error red was 3.86:1 on white); the organisational unit
+  tree's highlighted row no longer takes the general select2 blue behind its dark label (3.5:1,
+  existing component, seen on the Microsoft 365 mail wizard).
+- **Checked** admin 2538 passed, 14 skipped (`tests/test_scanner_views.py` index tests now open
+  `scanner_list`); report 916 passed, 3 skipped (web scan integration tests need a web server and
+  were left out); flake8 clean; makemigrations no changes in both modules. Contrast check passes
+  in classic/clear × light/dark on: admin start page, type choice, web and Microsoft 365 mail
+  wizard, edit page with the step list, pack docs. Pushed as 721ad578 (admin) and the report
+  commit after it.
+
+## 2026-12-15 – T49: pack documentation and example files in the admin
+
+- **New** `adminapp/pack_examples/` (scanning pack source with one rule, Icelandic language
+  pack source, each with a README) and a copy of `docs/pack-files.md`.
+- **New** `PackDocsView` (`packages/docs/`) renders the copy with markdown-it-py, raw HTML
+  off, links to other docs pages pointing at the fork on GitHub; `PackExampleView`
+  (`packages/examples/<kind>/`) sends a zip. Both superuser only, like the Packages page.
+- **Added** `markdown-it-py` to `requirements-all.in` (it was already installed as a
+  dependency of another package).
+- Tests `test_pack_docs.py`. 4 texts × 10 languages. The docs page is English only.
+
+## 2026-12-15 – T46: admin start page
+
+- **New** `adminapp/views/overview_views.py` (`OverviewView` at `/`, name `index`) and
+  `templates/overview.html`, `static/scss/components/_overview.scss`.
+- Cards: running scans, scans finished in 7 days (errors), jobs waiting for approval or
+  without a schedule, Microsoft Graph grants expired or expiring within 30 days
+  (`grants.view_graphgrant`), user imports in 30 days, new scan errors
+  (`view_usererrorlog`), audit events in 24 hours and the last check (`audit.view_auditevent`),
+  installed packs (superuser). Only the user's own organisations are counted.
+- **Changed** the scanner job list moved to `/scanners/` (`scanner_list`); menu, breadcrumb
+  and tests point there. The old redirect view is kept.
+- Tests `test_overview.py`. 24 texts × 10 languages.
+
+## 2026-12-15 – T47: report start page
+
+- **New** `reportapp/views/overview_views.py` (`OverviewView` at `/`, name `index`) and
+  `templates/overview.html`; "Start page" first in the menu (home icon). The results list is
+  still `results:personal`.
+- Cards with the same checks as the pages they link to: own results (new in 7 days, oldest,
+  most common sources), handled in 30 days (when the Handled tab is on), remediator,
+  withheld (`view_withheld_results`), leader (`leadertab_access`), DPO (`dpotab_access`).
+  Numbers only, nothing a result contains.
+- Tests `tests/test_overview.py`; `test_owner_status.py` and the mass-delete tests in
+  `test_report_views.py` now open the results list instead of `/`. 15 texts × 10 languages.
+
+## 2026-12-15 – T48: search and filter results
+
+- **Added** to `ReportView.apply_get_param_filters`: `q` (sort key, which holds the readable
+  location, or scanner job name; cut at 200 characters) and `found` (7d, 30d, older-30d,
+  older-90d); sorting by `created_timestamp`.
+- **Fixed** a non-number `scannerjob` or `resolution_status` in the address gave a 500 (in
+  the filter and in the scanner job counts); it is now ignored.
+- **Changed** `filters.html`: search field (as you type, 600 ms), Found select, "Clear all
+  filters". Not on SBSYS lists, which have their own query. Styles in `_filters.scss`.
+- Tests `tests/test_result_search.py`. 9 texts × 10 languages.
+
+## 2026-12-15 — T31: health and absence word lists in the country packs
+- New rule categories `health` and `absence` (models/rules.py, CATEGORIES in scan_packs.py), translated into da, de, fr, sv, nb, ro, el, hr, nl, tr. No migration.
+- All 18 country scanning packs go to version 1.1.0 with `<cc>-health` and `<cc>-absence` rules: hand-written word lists in 16 languages, case-insensitive, start of word with any ending. Words with an everyday double meaning are left out or only matched in a phrase; each rule has a no_match sample for one.
+- Tests: every pack has one rule per new category; both categories are allowed and translated; Sweden tests now name se-personnummer. docs/scanning-packs.md and CHANGELOG updated. Commit fa8420f2.

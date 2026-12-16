@@ -2791,3 +2791,75 @@ msgid "%(days)s day"
 msgid_plural "%(days)s days"
 msgstr[0] "%(days)s dag"
 msgstr[1] "%(days)s dagen"
+
+msgid "Start page"
+msgstr "Startpagina"
+
+msgid "Your user isn't connected to an organization, so there are no results to show."
+msgstr "Uw gebruiker is niet gekoppeld aan een organisatie, dus er zijn geen resultaten."
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Zaken die aandacht nodig hebben: %(count)s. Elke kaart linkt naar de pagina met de details."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Er is nu niets dat aandacht nodig heeft. Elke kaart linkt naar de pagina met de details."
+
+msgid "New in the last 7 days: %(count)d"
+msgstr "Nieuw in de afgelopen 7 dagen: %(count)d"
+
+msgid "Oldest: %(days)d days old"
+msgstr "Oudste: %(days)d dagen oud"
+
+msgid "Most from: %(sources)s"
+msgstr "De meeste uit: %(sources)s"
+
+msgid "My results to handle"
+msgstr "Mijn te behandelen resultaten"
+
+msgid "Handled by me in the last 30 days"
+msgstr "Door mij behandeld in de afgelopen 30 dagen"
+
+msgid "Results I remediate"
+msgstr "Resultaten die ik opruim"
+
+msgid "Withheld results to hand out"
+msgstr "Achtergehouden resultaten om te verdelen"
+
+msgid "Employees: %(count)d"
+msgstr "Medewerkers: %(count)d"
+
+msgid "Employees with results: %(count)d"
+msgstr "Medewerkers met resultaten: %(count)d"
+
+msgid "Unhandled results of my employees"
+msgstr "Onbehandelde resultaten van mijn medewerkers"
+
+msgid "Unhandled results in the organization"
+msgstr "Onbehandelde resultaten in de organisatie"
+
+msgid "Search"
+msgstr "Zoeken"
+
+msgid "File name, path, mailbox or scanner job"
+msgstr "Bestandsnaam, pad, mailbox of scantaak"
+
+msgid "Clear all filters"
+msgstr "Alle filters wissen"
+
+msgid "Found"
+msgstr "Gevonden"
+
+msgid "Any time"
+msgstr "Altijd"
+
+msgid "In the last 7 days"
+msgstr "In de afgelopen 7 dagen"
+
+msgid "In the last 30 days"
+msgstr "In de afgelopen 30 dagen"
+
+msgid "More than 30 days ago"
+msgstr "Meer dan 30 dagen geleden"
+
+msgid "More than 90 days ago"
+msgstr "Meer dan 90 dagen geleden"

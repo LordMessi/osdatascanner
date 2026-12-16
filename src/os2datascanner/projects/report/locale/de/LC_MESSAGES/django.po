@@ -2792,3 +2792,75 @@ msgid "%(days)s day"
 msgid_plural "%(days)s days"
 msgstr[0] "%(days)s Tag"
 msgstr[1] "%(days)s Tage"
+
+msgid "Start page"
+msgstr "Startseite"
+
+msgid "Your user isn't connected to an organization, so there are no results to show."
+msgstr "Ihr Benutzer ist keiner Organisation zugeordnet, daher gibt es keine Ergebnisse."
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr "Dinge, die Aufmerksamkeit brauchen: %(count)s. Jede Karte führt zur Seite mit den Details."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr "Im Moment braucht nichts Aufmerksamkeit. Jede Karte führt zur Seite mit den Details."
+
+msgid "New in the last 7 days: %(count)d"
+msgstr "Neu in den letzten 7 Tagen: %(count)d"
+
+msgid "Oldest: %(days)d days old"
+msgstr "Ältestes: %(days)d Tage alt"
+
+msgid "Most from: %(sources)s"
+msgstr "Die meisten aus: %(sources)s"
+
+msgid "My results to handle"
+msgstr "Meine zu bearbeitenden Ergebnisse"
+
+msgid "Handled by me in the last 30 days"
+msgstr "In den letzten 30 Tagen von mir bearbeitet"
+
+msgid "Results I remediate"
+msgstr "Ergebnisse, die ich bereinige"
+
+msgid "Withheld results to hand out"
+msgstr "Zurückgehaltene Ergebnisse zum Verteilen"
+
+msgid "Employees: %(count)d"
+msgstr "Mitarbeitende: %(count)d"
+
+msgid "Employees with results: %(count)d"
+msgstr "Mitarbeitende mit Ergebnissen: %(count)d"
+
+msgid "Unhandled results of my employees"
+msgstr "Unbearbeitete Ergebnisse meiner Mitarbeitenden"
+
+msgid "Unhandled results in the organization"
+msgstr "Unbearbeitete Ergebnisse in der Organisation"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "File name, path, mailbox or scanner job"
+msgstr "Dateiname, Pfad, Postfach oder Scanauftrag"
+
+msgid "Clear all filters"
+msgstr "Alle Filter zurücksetzen"
+
+msgid "Found"
+msgstr "Gefunden"
+
+msgid "Any time"
+msgstr "Jederzeit"
+
+msgid "In the last 7 days"
+msgstr "In den letzten 7 Tagen"
+
+msgid "In the last 30 days"
+msgstr "In den letzten 30 Tagen"
+
+msgid "More than 30 days ago"
+msgstr "Vor mehr als 30 Tagen"
+
+msgid "More than 90 days ago"
+msgstr "Vor mehr als 90 Tagen"
