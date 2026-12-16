@@ -8258,3 +8258,120 @@ msgstr "Înlocuiește traducerile incluse în OSdatascanner (versiunea %(version
 
 msgid "The pack translates texts that the built-in translations translate differently. The pack's translations are used instead."
 msgstr "Pachetul traduce texte pe care traducerile incluse le traduc altfel. Se folosesc în schimb traducerile pachetului."
+
+msgid "Collapse menu"
+msgstr "Restrângeți meniul"
+
+msgid "Expand menu"
+msgstr "Extindeți meniul"
+
+msgid "A word from the word list %(dataset)s (%(count)s words), for example:"
+msgstr "Un cuvânt din lista de cuvinte %(dataset)s (%(count)s cuvinte), de exemplu:"
+
+msgid "test the rule"
+msgstr "testați regula"
+
+msgid "test"
+msgstr "testați"
+
+msgid "back to the pack"
+msgstr "înapoi la pachet"
+
+msgid "Paste a text, for example an e-mail or part of a document, to see whether this rule would report it, and why."
+msgstr "Lipiți un text, de exemplu un e-mail sau o parte dintr-un document, pentru a vedea dacă această regulă l-ar raporta și de ce."
+
+msgid "The rule would report this text."
+msgstr "Regula ar raporta acest text."
+
+msgid "The rule would not report this text."
+msgstr "Regula nu ar raporta acest text."
+
+msgid "what the rule found"
+msgstr "ce a găsit regula"
+
+msgid "Text tried against a rule"
+msgstr "Text încercat cu o regulă"
+
+msgid "is in the word list"
+msgstr "se află în lista de cuvinte"
+
+msgid "found by the rule"
+msgstr "găsit de regulă"
+
+msgid "dynamic group"
+msgstr "grup dinamic"
+
+msgid "members and owners"
+msgstr "membri și proprietari"
+
+msgid "directory"
+msgstr "director"
+
+msgid "given to"
+msgstr "acordat către"
+
+msgid "Who in the group gets the roles"
+msgstr "Cine din grup primește rolurile"
+
+msgid "Roles"
+msgstr "Roluri"
+
+msgid "Only for Microsoft 365 groups. Security and dynamic groups always give their members. Owners of a Microsoft 365 group can add members themselves, so giving members lets the owners decide who gets the roles."
+msgstr "Doar pentru grupurile Microsoft 365. Grupurile de securitate și cele dinamice acordă întotdeauna rolurile membrilor lor. Proprietarii unui grup Microsoft 365 pot adăuga singuri membri, deci dacă membrii primesc rolurile, proprietarii decid cine le primește."
+
+msgid "Only for security groups: people who are members through a group inside this group get the roles too."
+msgstr "Doar pentru grupurile de securitate: persoanele care sunt membri printr-un grup din acest grup primesc și ele rolurile."
+
+msgid "Roles are already linked to that group: change that link instead."
+msgstr "Rolurile sunt deja legate de acel grup: modificați în schimb acea legătură."
+
+msgid "%(name)s is a distribution list. Only security groups, dynamic groups and Microsoft 365 groups can give roles."
+msgstr "%(name)s este o listă de distribuție. Doar grupurile de securitate, grupurile dinamice și grupurile Microsoft 365 pot acorda roluri."
+
+msgid "The roles were linked to the group."
+msgstr "Rolurile au fost legate de grup."
+
+msgid "The group no longer gives the roles. People keep the admin permissions until they sign in again, and the report module permissions until the next import."
+msgstr "Grupul nu mai acordă rolurile. Persoanele păstrează permisiunile din modulul de administrare până la următoarea autentificare și pe cele din modulul de rapoarte până la următorul import."
+
+msgid "roles from groups"
+msgstr "roluri din grupuri"
+
+msgid "link roles to a group"
+msgstr "legați roluri de un grup"
+
+msgid "The people in a group get its roles: report module permissions at the next import, admin module permissions when they sign in with Entra ID. Security and dynamic groups give their members; a Microsoft 365 group its members, its owners or both. Public Microsoft 365 groups can't give roles, as anyone can join them."
+msgstr "Persoanele dintr-un grup primesc rolurile acestuia: permisiunile din modulul de rapoarte la următorul import, iar cele din modulul de administrare la autentificarea cu Entra ID. Grupurile de securitate și cele dinamice le acordă membrilor; un grup Microsoft 365 membrilor, proprietarilor sau ambilor. Grupurile Microsoft 365 publice nu pot acorda roluri, deoarece oricine li se poate alătura."
+
+msgid "Signing in to the admin module with Entra ID isn't switched on, so for now only the roles' report module permissions are given."
+msgstr "Autentificarea în modulul de administrare cu Entra ID nu este activată, așa că deocamdată se acordă doar permisiunile rolurilor din modulul de rapoarte."
+
+msgid "admin sign-in"
+msgstr "autentificare administrare"
+
+msgid "also through nested groups"
+msgstr "și prin grupuri imbricate"
+
+msgid "Stop giving these roles through this group?"
+msgstr "Nu mai acordați aceste roluri prin acest grup?"
+
+msgid "No roles are linked to groups."
+msgstr "Niciun rol nu este legat de grupuri."
+
+msgid "roles from a group"
+msgstr "roluri dintr-un grup"
+
+msgid "The group can't be changed. To give the roles through another group, link that group too."
+msgstr "Grupul nu poate fi schimbat. Pentru a acorda rolurile printr-un alt grup, legați și acel grup."
+
+msgid "Security groups, dynamic groups and private Microsoft 365 groups can give roles."
+msgstr "Grupurile de securitate, grupurile dinamice și grupurile Microsoft 365 private pot acorda roluri."
+
+msgid "who gets the roles"
+msgstr "cine primește rolurile"
+
+msgid "Anyone who can change who is in the group decides who gets the roles. Use groups that few people can change."
+msgstr "Oricine poate schimba cine face parte din grup decide cine primește rolurile. Folosiți grupuri pe care puține persoane le pot modifica."
+
+msgid "Only roles that give no more than you have yourself can be chosen."
+msgstr "Pot fi alese doar rolurile care nu oferă mai mult decât aveți dumneavoastră."

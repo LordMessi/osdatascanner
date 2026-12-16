@@ -2900,3 +2900,9 @@ msgstr[1] "Släpp de %(count)s visade resultaten"
 #: reportapp/templates/report_content--undistributed.html
 msgid "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed."
 msgstr "Släppa de visade resultaten till de användare de tillhör? Resultat som delas med andra användare släpps även till dem. Åtgärden kan inte ångras."
+
+msgid "Collapse menu"
+msgstr "Fäll ihop menyn"
+
+msgid "Expand menu"
+msgstr "Fäll ut menyn"

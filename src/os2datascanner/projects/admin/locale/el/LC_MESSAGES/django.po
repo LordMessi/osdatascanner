@@ -8261,3 +8261,120 @@ msgstr "Αντικαθιστά τις μεταφράσεις που συνοδε
 
 msgid "The pack translates texts that the built-in translations translate differently. The pack's translations are used instead."
 msgstr "Το πακέτο μεταφράζει κείμενα που οι ενσωματωμένες μεταφράσεις μεταφράζουν διαφορετικά. Χρησιμοποιούνται οι μεταφράσεις του πακέτου."
+
+msgid "Collapse menu"
+msgstr "Σύμπτυξη μενού"
+
+msgid "Expand menu"
+msgstr "Ανάπτυξη μενού"
+
+msgid "A word from the word list %(dataset)s (%(count)s words), for example:"
+msgstr "Μια λέξη από τη λίστα λέξεων %(dataset)s (%(count)s λέξεις), για παράδειγμα:"
+
+msgid "test the rule"
+msgstr "δοκιμή του κανόνα"
+
+msgid "test"
+msgstr "δοκιμή"
+
+msgid "back to the pack"
+msgstr "πίσω στο πακέτο"
+
+msgid "Paste a text, for example an e-mail or part of a document, to see whether this rule would report it, and why."
+msgstr "Επικολλήστε ένα κείμενο, για παράδειγμα ένα e-mail ή μέρος ενός εγγράφου, για να δείτε αν αυτός ο κανόνας θα το ανέφερε και γιατί."
+
+msgid "The rule would report this text."
+msgstr "Ο κανόνας θα ανέφερε αυτό το κείμενο."
+
+msgid "The rule would not report this text."
+msgstr "Ο κανόνας δεν θα ανέφερε αυτό το κείμενο."
+
+msgid "what the rule found"
+msgstr "τι βρήκε ο κανόνας"
+
+msgid "Text tried against a rule"
+msgstr "Κείμενο δοκιμάστηκε σε κανόνα"
+
+msgid "is in the word list"
+msgstr "βρίσκεται στη λίστα λέξεων"
+
+msgid "found by the rule"
+msgstr "βρέθηκε από τον κανόνα"
+
+msgid "dynamic group"
+msgstr "δυναμική ομάδα"
+
+msgid "members and owners"
+msgstr "μέλη και κάτοχοι"
+
+msgid "directory"
+msgstr "κατάλογος"
+
+msgid "given to"
+msgstr "δίνεται σε"
+
+msgid "Who in the group gets the roles"
+msgstr "Ποιος στην ομάδα παίρνει τους ρόλους"
+
+msgid "Roles"
+msgstr "Ρόλοι"
+
+msgid "Only for Microsoft 365 groups. Security and dynamic groups always give their members. Owners of a Microsoft 365 group can add members themselves, so giving members lets the owners decide who gets the roles."
+msgstr "Μόνο για ομάδες Microsoft 365. Οι ομάδες ασφαλείας και οι δυναμικές ομάδες δίνουν πάντα τους ρόλους στα μέλη τους. Οι κάτοχοι μιας ομάδας Microsoft 365 μπορούν να προσθέτουν μέλη μόνοι τους, οπότε αν τα μέλη παίρνουν τους ρόλους, οι κάτοχοι αποφασίζουν ποιος τους παίρνει."
+
+msgid "Only for security groups: people who are members through a group inside this group get the roles too."
+msgstr "Μόνο για ομάδες ασφαλείας: όσοι είναι μέλη μέσω μιας ομάδας μέσα σε αυτή την ομάδα παίρνουν επίσης τους ρόλους."
+
+msgid "Roles are already linked to that group: change that link instead."
+msgstr "Υπάρχουν ήδη ρόλοι συνδεδεμένοι με αυτή την ομάδα: αλλάξτε εκείνη τη σύνδεση."
+
+msgid "%(name)s is a distribution list. Only security groups, dynamic groups and Microsoft 365 groups can give roles."
+msgstr "Η %(name)s είναι λίστα διανομής. Μόνο ομάδες ασφαλείας, δυναμικές ομάδες και ομάδες Microsoft 365 μπορούν να δίνουν ρόλους."
+
+msgid "The roles were linked to the group."
+msgstr "Οι ρόλοι συνδέθηκαν με την ομάδα."
+
+msgid "The group no longer gives the roles. People keep the admin permissions until they sign in again, and the report module permissions until the next import."
+msgstr "Η ομάδα δεν δίνει πλέον τους ρόλους. Οι χρήστες διατηρούν τα δικαιώματα της μονάδας διαχείρισης μέχρι να συνδεθούν ξανά και της μονάδας αναφορών μέχρι την επόμενη εισαγωγή."
+
+msgid "roles from groups"
+msgstr "ρόλοι από ομάδες"
+
+msgid "link roles to a group"
+msgstr "σύνδεση ρόλων με ομάδα"
+
+msgid "The people in a group get its roles: report module permissions at the next import, admin module permissions when they sign in with Entra ID. Security and dynamic groups give their members; a Microsoft 365 group its members, its owners or both. Public Microsoft 365 groups can't give roles, as anyone can join them."
+msgstr "Τα άτομα μιας ομάδας παίρνουν τους ρόλους της: τα δικαιώματα της μονάδας αναφορών στην επόμενη εισαγωγή και της μονάδας διαχείρισης όταν συνδέονται με Entra ID. Οι ομάδες ασφαλείας και οι δυναμικές ομάδες τους δίνουν στα μέλη τους· μια ομάδα Microsoft 365 στα μέλη, στους κατόχους ή και στους δύο. Οι δημόσιες ομάδες Microsoft 365 δεν μπορούν να δίνουν ρόλους, αφού οποιοσδήποτε μπορεί να γίνει μέλος."
+
+msgid "Signing in to the admin module with Entra ID isn't switched on, so for now only the roles' report module permissions are given."
+msgstr "Η σύνδεση στη μονάδα διαχείρισης με Entra ID δεν είναι ενεργή, οπότε προς το παρόν δίνονται μόνο τα δικαιώματα των ρόλων στη μονάδα αναφορών."
+
+msgid "admin sign-in"
+msgstr "σύνδεση διαχείρισης"
+
+msgid "also through nested groups"
+msgstr "και μέσω ένθετων ομάδων"
+
+msgid "Stop giving these roles through this group?"
+msgstr "Διακοπή απόδοσης αυτών των ρόλων μέσω αυτής της ομάδας;"
+
+msgid "No roles are linked to groups."
+msgstr "Δεν υπάρχουν ρόλοι συνδεδεμένοι με ομάδες."
+
+msgid "roles from a group"
+msgstr "ρόλοι από ομάδα"
+
+msgid "The group can't be changed. To give the roles through another group, link that group too."
+msgstr "Η ομάδα δεν μπορεί να αλλάξει. Για να δοθούν οι ρόλοι μέσω άλλης ομάδας, συνδέστε και εκείνη."
+
+msgid "Security groups, dynamic groups and private Microsoft 365 groups can give roles."
+msgstr "Οι ομάδες ασφαλείας, οι δυναμικές ομάδες και οι ιδιωτικές ομάδες Microsoft 365 μπορούν να δίνουν ρόλους."
+
+msgid "who gets the roles"
+msgstr "ποιος παίρνει τους ρόλους"
+
+msgid "Anyone who can change who is in the group decides who gets the roles. Use groups that few people can change."
+msgstr "Όποιος μπορεί να αλλάξει τα μέλη της ομάδας αποφασίζει ποιος παίρνει τους ρόλους. Χρησιμοποιήστε ομάδες που λίγοι μπορούν να αλλάξουν."
+
+msgid "Only roles that give no more than you have yourself can be chosen."
+msgstr "Μπορούν να επιλεγούν μόνο ρόλοι που δεν δίνουν περισσότερα από όσα έχετε εσείς."

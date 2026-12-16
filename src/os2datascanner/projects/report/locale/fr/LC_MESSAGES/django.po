@@ -2914,3 +2914,9 @@ msgstr[1] "Publier les %(count)s résultats affichés"
 #: reportapp/templates/report_content--undistributed.html
 msgid "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed."
 msgstr "Publier les résultats affichés aux utilisateurs auxquels ils appartiennent ? Les résultats partagés avec d'autres utilisateurs leur sont aussi publiés. Cette action est irréversible."
+
+msgid "Collapse menu"
+msgstr "Réduire le menu"
+
+msgid "Expand menu"
+msgstr "Développer le menu"

@@ -2913,3 +2913,9 @@ msgstr[1] "Αποδέσμευση των %(count)s εμφανιζόμενων α
 #: reportapp/templates/report_content--undistributed.html
 msgid "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed."
 msgstr "Αποδέσμευση των εμφανιζόμενων αποτελεσμάτων στους χρήστες στους οποίους ανήκουν; Τα αποτελέσματα που μοιράζονται με άλλους χρήστες αποδεσμεύονται και σε αυτούς. Η ενέργεια δεν μπορεί να αναιρεθεί."
+
+msgid "Collapse menu"
+msgstr "Σύμπτυξη μενού"
+
+msgid "Expand menu"
+msgstr "Ανάπτυξη μενού"

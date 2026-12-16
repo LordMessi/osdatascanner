@@ -8227,3 +8227,120 @@ msgstr "Zamjenjuje prijevode koji dolaze s OSdatascannerom (verzija %(version)s)
 
 msgid "The pack translates texts that the built-in translations translate differently. The pack's translations are used instead."
 msgstr "Paket prevodi tekstove koje ugrađeni prijevodi prevode drukčije. Umjesto njih koriste se prijevodi paketa."
+
+msgid "Collapse menu"
+msgstr "Sažmi izbornik"
+
+msgid "Expand menu"
+msgstr "Proširi izbornik"
+
+msgid "A word from the word list %(dataset)s (%(count)s words), for example:"
+msgstr "Riječ s popisa riječi %(dataset)s (%(count)s riječi), na primjer:"
+
+msgid "test the rule"
+msgstr "testiraj pravilo"
+
+msgid "test"
+msgstr "testiraj"
+
+msgid "back to the pack"
+msgstr "natrag na paket"
+
+msgid "Paste a text, for example an e-mail or part of a document, to see whether this rule would report it, and why."
+msgstr "Zalijepite tekst, na primjer e-poruku ili dio dokumenta, da vidite bi li ga ovo pravilo prijavilo i zašto."
+
+msgid "The rule would report this text."
+msgstr "Pravilo bi prijavilo ovaj tekst."
+
+msgid "The rule would not report this text."
+msgstr "Pravilo ne bi prijavilo ovaj tekst."
+
+msgid "what the rule found"
+msgstr "što je pravilo pronašlo"
+
+msgid "Text tried against a rule"
+msgstr "Tekst isproban na pravilu"
+
+msgid "is in the word list"
+msgstr "nalazi se na popisu riječi"
+
+msgid "found by the rule"
+msgstr "pronađeno pravilom"
+
+msgid "dynamic group"
+msgstr "dinamička grupa"
+
+msgid "members and owners"
+msgstr "članovi i vlasnici"
+
+msgid "directory"
+msgstr "imenik"
+
+msgid "given to"
+msgstr "dodjeljuje se"
+
+msgid "Who in the group gets the roles"
+msgstr "Tko u grupi dobiva uloge"
+
+msgid "Roles"
+msgstr "Uloge"
+
+msgid "Only for Microsoft 365 groups. Security and dynamic groups always give their members. Owners of a Microsoft 365 group can add members themselves, so giving members lets the owners decide who gets the roles."
+msgstr "Samo za Microsoft 365 grupe. Sigurnosne i dinamičke grupe uvijek dodjeljuju uloge svojim članovima. Vlasnici Microsoft 365 grupe mogu sami dodavati članove, pa ako uloge dobivaju članovi, vlasnici odlučuju tko ih dobiva."
+
+msgid "Only for security groups: people who are members through a group inside this group get the roles too."
+msgstr "Samo za sigurnosne grupe: osobe koje su članovi preko grupe unutar ove grupe također dobivaju uloge."
+
+msgid "Roles are already linked to that group: change that link instead."
+msgstr "Uloge su već povezane s tom grupom: umjesto toga promijenite tu vezu."
+
+msgid "%(name)s is a distribution list. Only security groups, dynamic groups and Microsoft 365 groups can give roles."
+msgstr "%(name)s je distribucijski popis. Samo sigurnosne grupe, dinamičke grupe i Microsoft 365 grupe mogu dodjeljivati uloge."
+
+msgid "The roles were linked to the group."
+msgstr "Uloge su povezane s grupom."
+
+msgid "The group no longer gives the roles. People keep the admin permissions until they sign in again, and the report module permissions until the next import."
+msgstr "Grupa više ne dodjeljuje uloge. Osobe zadržavaju ovlasti u administrativnom modulu do sljedeće prijave, a u modulu izvješća do sljedećeg uvoza."
+
+msgid "roles from groups"
+msgstr "uloge iz grupa"
+
+msgid "link roles to a group"
+msgstr "poveži uloge s grupom"
+
+msgid "The people in a group get its roles: report module permissions at the next import, admin module permissions when they sign in with Entra ID. Security and dynamic groups give their members; a Microsoft 365 group its members, its owners or both. Public Microsoft 365 groups can't give roles, as anyone can join them."
+msgstr "Osobe u grupi dobivaju njezine uloge: ovlasti u modulu izvješća pri sljedećem uvozu, a u administrativnom modulu kad se prijave s Entra ID-om. Sigurnosne i dinamičke grupe dodjeljuju ih svojim članovima, a Microsoft 365 grupa članovima, vlasnicima ili jednima i drugima. Javne Microsoft 365 grupe ne mogu dodjeljivati uloge jer im se svatko može pridružiti."
+
+msgid "Signing in to the admin module with Entra ID isn't switched on, so for now only the roles' report module permissions are given."
+msgstr "Prijava u administrativni modul s Entra ID-om nije uključena, pa se zasad dodjeljuju samo ovlasti uloga u modulu izvješća."
+
+msgid "admin sign-in"
+msgstr "administratorska prijava"
+
+msgid "also through nested groups"
+msgstr "i preko ugniježđenih grupa"
+
+msgid "Stop giving these roles through this group?"
+msgstr "Prestati dodjeljivati ove uloge preko ove grupe?"
+
+msgid "No roles are linked to groups."
+msgstr "Nijedna uloga nije povezana s grupama."
+
+msgid "roles from a group"
+msgstr "uloge iz grupe"
+
+msgid "The group can't be changed. To give the roles through another group, link that group too."
+msgstr "Grupa se ne može promijeniti. Da biste uloge dodijelili preko druge grupe, povežite i tu grupu."
+
+msgid "Security groups, dynamic groups and private Microsoft 365 groups can give roles."
+msgstr "Sigurnosne grupe, dinamičke grupe i privatne Microsoft 365 grupe mogu dodjeljivati uloge."
+
+msgid "who gets the roles"
+msgstr "tko dobiva uloge"
+
+msgid "Anyone who can change who is in the group decides who gets the roles. Use groups that few people can change."
+msgstr "Svatko tko može mijenjati tko je u grupi odlučuje tko dobiva uloge. Koristite grupe koje malo ljudi može mijenjati."
+
+msgid "Only roles that give no more than you have yourself can be chosen."
+msgstr "Mogu se odabrati samo uloge koje ne daju više nego što sami imate."

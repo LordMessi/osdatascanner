@@ -8215,3 +8215,120 @@ msgstr "OSdatascanner ile gelen çevirilerin yerini alır (sürüm %(version)s).
 
 msgid "The pack translates texts that the built-in translations translate differently. The pack's translations are used instead."
 msgstr "Paket, yerleşik çevirilerin farklı çevirdiği metinleri çevirir. Bunların yerine paketin çevirileri kullanılır."
+
+msgid "Collapse menu"
+msgstr "Menüyü daralt"
+
+msgid "Expand menu"
+msgstr "Menüyü genişlet"
+
+msgid "A word from the word list %(dataset)s (%(count)s words), for example:"
+msgstr "%(dataset)s kelime listesinden bir kelime (%(count)s kelime), örneğin:"
+
+msgid "test the rule"
+msgstr "kuralı test et"
+
+msgid "test"
+msgstr "test et"
+
+msgid "back to the pack"
+msgstr "pakete geri dön"
+
+msgid "Paste a text, for example an e-mail or part of a document, to see whether this rule would report it, and why."
+msgstr "Bu kuralın bir metni bildirip bildirmeyeceğini ve nedenini görmek için bir metin yapıştırın, örneğin bir e-posta veya bir belgenin bir kısmı."
+
+msgid "The rule would report this text."
+msgstr "Kural bu metni bildirir."
+
+msgid "The rule would not report this text."
+msgstr "Kural bu metni bildirmez."
+
+msgid "what the rule found"
+msgstr "kuralın bulduğu"
+
+msgid "Text tried against a rule"
+msgstr "Metin bir kurala karşı denendi"
+
+msgid "is in the word list"
+msgstr "kelime listesinde var"
+
+msgid "found by the rule"
+msgstr "kural tarafından bulundu"
+
+msgid "dynamic group"
+msgstr "dinamik grup"
+
+msgid "members and owners"
+msgstr "üyeler ve sahipler"
+
+msgid "directory"
+msgstr "dizin"
+
+msgid "given to"
+msgstr "verilen"
+
+msgid "Who in the group gets the roles"
+msgstr "Gruptaki kimler rolleri alır"
+
+msgid "Roles"
+msgstr "Roller"
+
+msgid "Only for Microsoft 365 groups. Security and dynamic groups always give their members. Owners of a Microsoft 365 group can add members themselves, so giving members lets the owners decide who gets the roles."
+msgstr "Yalnızca Microsoft 365 grupları için. Güvenlik grupları ve dinamik gruplar rolleri her zaman üyelerine verir. Bir Microsoft 365 grubunun sahipleri kendileri üye ekleyebilir; roller üyelere veriliyorsa rolleri kimin alacağına sahipler karar verir."
+
+msgid "Only for security groups: people who are members through a group inside this group get the roles too."
+msgstr "Yalnızca güvenlik grupları için: bu grubun içindeki bir grup aracılığıyla üye olan kişiler de rolleri alır."
+
+msgid "Roles are already linked to that group: change that link instead."
+msgstr "Bu gruba zaten roller bağlı: bunun yerine o bağlantıyı değiştirin."
+
+msgid "%(name)s is a distribution list. Only security groups, dynamic groups and Microsoft 365 groups can give roles."
+msgstr "%(name)s bir dağıtım listesidir. Yalnızca güvenlik grupları, dinamik gruplar ve Microsoft 365 grupları rol verebilir."
+
+msgid "The roles were linked to the group."
+msgstr "Roller gruba bağlandı."
+
+msgid "The group no longer gives the roles. People keep the admin permissions until they sign in again, and the report module permissions until the next import."
+msgstr "Grup artık rolleri vermiyor. Kişiler yönetim modülü izinlerini yeniden oturum açana kadar, rapor modülü izinlerini ise bir sonraki içe aktarmaya kadar korur."
+
+msgid "roles from groups"
+msgstr "gruplardan roller"
+
+msgid "link roles to a group"
+msgstr "rolleri bir gruba bağla"
+
+msgid "The people in a group get its roles: report module permissions at the next import, admin module permissions when they sign in with Entra ID. Security and dynamic groups give their members; a Microsoft 365 group its members, its owners or both. Public Microsoft 365 groups can't give roles, as anyone can join them."
+msgstr "Bir gruptaki kişiler grubun rollerini alır: rapor modülü izinlerini bir sonraki içe aktarmada, yönetim modülü izinlerini Entra ID ile oturum açtıklarında. Güvenlik grupları ve dinamik gruplar rolleri üyelerine verir; bir Microsoft 365 grubu üyelerine, sahiplerine veya her ikisine. Herkes katılabildiği için genel Microsoft 365 grupları rol veremez."
+
+msgid "Signing in to the admin module with Entra ID isn't switched on, so for now only the roles' report module permissions are given."
+msgstr "Yönetim modülünde Entra ID ile oturum açma etkin değil; bu nedenle şimdilik yalnızca rollerin rapor modülü izinleri veriliyor."
+
+msgid "admin sign-in"
+msgstr "yönetici oturum açma"
+
+msgid "also through nested groups"
+msgstr "iç içe gruplar aracılığıyla da"
+
+msgid "Stop giving these roles through this group?"
+msgstr "Bu roller artık bu grup aracılığıyla verilmesin mi?"
+
+msgid "No roles are linked to groups."
+msgstr "Gruplara bağlı rol yok."
+
+msgid "roles from a group"
+msgstr "bir gruptan roller"
+
+msgid "The group can't be changed. To give the roles through another group, link that group too."
+msgstr "Grup değiştirilemez. Rolleri başka bir grup aracılığıyla vermek için o grubu da bağlayın."
+
+msgid "Security groups, dynamic groups and private Microsoft 365 groups can give roles."
+msgstr "Güvenlik grupları, dinamik gruplar ve özel Microsoft 365 grupları rol verebilir."
+
+msgid "who gets the roles"
+msgstr "rolleri kim alır"
+
+msgid "Anyone who can change who is in the group decides who gets the roles. Use groups that few people can change."
+msgstr "Grupta kimin olduğunu değiştirebilen herkes rolleri kimin alacağına karar verir. Az kişinin değiştirebildiği gruplar kullanın."
+
+msgid "Only roles that give no more than you have yourself can be chosen."
+msgstr "Yalnızca sizin sahip olduğunuzdan fazlasını vermeyen roller seçilebilir."

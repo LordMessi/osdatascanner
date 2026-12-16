@@ -8243,3 +8243,120 @@ msgstr "Het vervangt de vertalingen die bij OSdatascanner horen (versie %(versio
 
 msgid "The pack translates texts that the built-in translations translate differently. The pack's translations are used instead."
 msgstr "Het pakket vertaalt teksten die de ingebouwde vertalingen anders vertalen. In plaats daarvan worden de vertalingen van het pakket gebruikt."
+
+msgid "Collapse menu"
+msgstr "Menu inklappen"
+
+msgid "Expand menu"
+msgstr "Menu uitklappen"
+
+msgid "A word from the word list %(dataset)s (%(count)s words), for example:"
+msgstr "Een woord uit de woordenlijst %(dataset)s (%(count)s woorden), bijvoorbeeld:"
+
+msgid "test the rule"
+msgstr "regel testen"
+
+msgid "test"
+msgstr "testen"
+
+msgid "back to the pack"
+msgstr "terug naar het pakket"
+
+msgid "Paste a text, for example an e-mail or part of a document, to see whether this rule would report it, and why."
+msgstr "Plak een tekst, bijvoorbeeld een e-mail of een deel van een document, om te zien of deze regel hem zou melden, en waarom."
+
+msgid "The rule would report this text."
+msgstr "De regel zou deze tekst melden."
+
+msgid "The rule would not report this text."
+msgstr "De regel zou deze tekst niet melden."
+
+msgid "what the rule found"
+msgstr "wat de regel vond"
+
+msgid "Text tried against a rule"
+msgstr "Tekst geprobeerd met een regel"
+
+msgid "is in the word list"
+msgstr "staat in de woordenlijst"
+
+msgid "found by the rule"
+msgstr "gevonden door de regel"
+
+msgid "dynamic group"
+msgstr "dynamische groep"
+
+msgid "members and owners"
+msgstr "leden en eigenaren"
+
+msgid "directory"
+msgstr "directory"
+
+msgid "given to"
+msgstr "gegeven aan"
+
+msgid "Who in the group gets the roles"
+msgstr "Wie in de groep de rollen krijgt"
+
+msgid "Roles"
+msgstr "Rollen"
+
+msgid "Only for Microsoft 365 groups. Security and dynamic groups always give their members. Owners of a Microsoft 365 group can add members themselves, so giving members lets the owners decide who gets the roles."
+msgstr "Alleen voor Microsoft 365-groepen. Beveiligingsgroepen en dynamische groepen geven de rollen altijd aan hun leden. Eigenaren van een Microsoft 365-groep kunnen zelf leden toevoegen; krijgen de leden de rollen, dan bepalen de eigenaren dus wie ze krijgt."
+
+msgid "Only for security groups: people who are members through a group inside this group get the roles too."
+msgstr "Alleen voor beveiligingsgroepen: mensen die lid zijn via een groep binnen deze groep krijgen de rollen ook."
+
+msgid "Roles are already linked to that group: change that link instead."
+msgstr "Er zijn al rollen aan die groep gekoppeld: wijzig die koppeling in plaats daarvan."
+
+msgid "%(name)s is a distribution list. Only security groups, dynamic groups and Microsoft 365 groups can give roles."
+msgstr "%(name)s is een distributielijst. Alleen beveiligingsgroepen, dynamische groepen en Microsoft 365-groepen kunnen rollen geven."
+
+msgid "The roles were linked to the group."
+msgstr "De rollen zijn aan de groep gekoppeld."
+
+msgid "The group no longer gives the roles. People keep the admin permissions until they sign in again, and the report module permissions until the next import."
+msgstr "De groep geeft de rollen niet meer. Mensen houden de beheerrechten tot ze opnieuw inloggen, en de rechten in de rapportmodule tot de volgende import."
+
+msgid "roles from groups"
+msgstr "rollen uit groepen"
+
+msgid "link roles to a group"
+msgstr "rollen aan een groep koppelen"
+
+msgid "The people in a group get its roles: report module permissions at the next import, admin module permissions when they sign in with Entra ID. Security and dynamic groups give their members; a Microsoft 365 group its members, its owners or both. Public Microsoft 365 groups can't give roles, as anyone can join them."
+msgstr "De mensen in een groep krijgen de rollen ervan: rechten in de rapportmodule bij de volgende import, beheerrechten wanneer ze inloggen met Entra ID. Beveiligingsgroepen en dynamische groepen geven ze aan hun leden; een Microsoft 365-groep aan de leden, de eigenaren of beide. Openbare Microsoft 365-groepen kunnen geen rollen geven, omdat iedereen er lid van kan worden."
+
+msgid "Signing in to the admin module with Entra ID isn't switched on, so for now only the roles' report module permissions are given."
+msgstr "Inloggen in de beheermodule met Entra ID is niet ingeschakeld, dus voorlopig worden alleen de rechten van de rollen in de rapportmodule gegeven."
+
+msgid "admin sign-in"
+msgstr "beheerdersaanmelding"
+
+msgid "also through nested groups"
+msgstr "ook via geneste groepen"
+
+msgid "Stop giving these roles through this group?"
+msgstr "Deze rollen niet meer via deze groep geven?"
+
+msgid "No roles are linked to groups."
+msgstr "Er zijn geen rollen aan groepen gekoppeld."
+
+msgid "roles from a group"
+msgstr "rollen uit een groep"
+
+msgid "The group can't be changed. To give the roles through another group, link that group too."
+msgstr "De groep kan niet worden gewijzigd. Wilt u de rollen via een andere groep geven, koppel dan ook die groep."
+
+msgid "Security groups, dynamic groups and private Microsoft 365 groups can give roles."
+msgstr "Beveiligingsgroepen, dynamische groepen en privé-Microsoft 365-groepen kunnen rollen geven."
+
+msgid "who gets the roles"
+msgstr "wie de rollen krijgt"
+
+msgid "Anyone who can change who is in the group decides who gets the roles. Use groups that few people can change."
+msgstr "Wie kan wijzigen wie er in de groep zit, bepaalt wie de rollen krijgt. Gebruik groepen die weinig mensen kunnen wijzigen."
+
+msgid "Only roles that give no more than you have yourself can be chosen."
+msgstr "Alleen rollen die niet meer geven dan u zelf hebt, kunnen worden gekozen."

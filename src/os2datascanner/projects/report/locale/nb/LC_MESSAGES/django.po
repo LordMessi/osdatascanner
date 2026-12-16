@@ -2898,3 +2898,9 @@ msgstr[1] "Frigi de %(count)s viste resultatene"
 #: reportapp/templates/report_content--undistributed.html
 msgid "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed."
 msgstr "Frigi de viste resultatene til brukerne de tilhører? Resultater som deles med andre brukere, frigis også til dem. Handlingen kan ikke angres."
+
+msgid "Collapse menu"
+msgstr "Skjul menyen"
+
+msgid "Expand menu"
+msgstr "Vis menyen"

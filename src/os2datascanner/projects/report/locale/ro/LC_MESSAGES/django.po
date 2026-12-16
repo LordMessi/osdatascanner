@@ -2922,3 +2922,9 @@ msgstr[2] "Eliberează cele %(count)s de rezultate afișate"
 #: reportapp/templates/report_content--undistributed.html
 msgid "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed."
 msgstr "Eliberați rezultatele afișate către utilizatorii cărora le aparțin? Rezultatele partajate cu alți utilizatori sunt eliberate și către aceștia. Această acțiune nu poate fi anulată."
+
+msgid "Collapse menu"
+msgstr "Restrângeți meniul"
+
+msgid "Expand menu"
+msgstr "Extindeți meniul"

@@ -2902,3 +2902,9 @@ msgstr[1] "Gösterilen %(count)s sonucu yayınla"
 #: reportapp/templates/report_content--undistributed.html
 msgid "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed."
 msgstr "Gösterilen sonuçlar ait oldukları kullanıcılara yayınlansın mı? Diğer kullanıcılarla paylaşılan sonuçlar onlara da yayınlanır. Bu işlem geri alınamaz."
+
+msgid "Collapse menu"
+msgstr "Menüyü daralt"
+
+msgid "Expand menu"
+msgstr "Menüyü genişlet"

@@ -2912,3 +2912,9 @@ msgstr[2] "Objavi %(count)s prikazanih rezultata"
 #: reportapp/templates/report_content--undistributed.html
 msgid "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed."
 msgstr "Objaviti prikazane rezultate korisnicima kojima pripadaju? Rezultati podijeljeni s drugim korisnicima objavljuju se i njima. Ova se radnja ne može poništiti."
+
+msgid "Collapse menu"
+msgstr "Sažmi izbornik"
+
+msgid "Expand menu"
+msgstr "Proširi izbornik"
