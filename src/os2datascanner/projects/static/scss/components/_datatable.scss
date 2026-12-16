@@ -2348,3 +2348,11 @@ $relative_table_width--admin: calc(100vw - #{$sidemenu_and_content});
     width: 55%;
   }
 }
+
+// The headings' place under the toolbar is measured by tableBehavior.js
+// (placeColumnHeadings); this overrides the guessed offsets above in every look
+.datatable.has-measured-topbar .column-headings th,
+.datatablex.has-measured-topbar .column-headings th,
+table.has-measured-topbar .column-headings th {
+  top: var(--column-headings-top);
+}

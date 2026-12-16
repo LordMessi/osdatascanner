@@ -4,6 +4,8 @@
 
 ### New in this release
 
+- Result lists: the column headings stay right under the toolbar while scrolling, with no result row between them.
+
 - A test text that every text rule of every scanning pack finds: `docs/scanning-packs-test-text.txt`.
 
 - Result lists use more of a wide screen in the clear look, and the handled lists line up their buttons on every row.

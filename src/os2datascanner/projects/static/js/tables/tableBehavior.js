@@ -430,3 +430,36 @@ document.addEventListener("click", function (e) {
     copyToClipboard(element);
   }
 });
+
+// Column headings stick right under the table's toolbar (.topbar-stick). The stylesheet
+// guesses the toolbar's height, but it differs between looks, languages and window widths,
+// so a result row could show between the two while scrolling. Measure it instead.
+function placeColumnHeadings() {
+  document.querySelectorAll(".topbar-stick").forEach((topbar) => {
+    const table = topbar.closest("table");
+    const cell = topbar.querySelector("th");
+    if (!table || !cell || !table.querySelector(".column-headings")) {
+      return;
+    }
+    const top = parseFloat(getComputedStyle(cell).top) || 0;
+    table.style.setProperty(
+      "--column-headings-top",
+      `${top + topbar.getBoundingClientRect().height}px`
+    );
+    table.classList.add("has-measured-topbar");
+  });
+}
+
+(function () {
+  const observer =
+    "ResizeObserver" in window ? new ResizeObserver(placeColumnHeadings) : null;
+  const watch = () => {
+    placeColumnHeadings();
+    if (observer) {
+      document.querySelectorAll(".topbar-stick").forEach((t) => observer.observe(t));
+    }
+  };
+  document.addEventListener("DOMContentLoaded", watch);
+  document.addEventListener("htmx:afterSettle", watch);
+  window.addEventListener("resize", placeColumnHeadings);
+})();
