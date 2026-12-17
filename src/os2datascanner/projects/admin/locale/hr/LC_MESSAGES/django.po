@@ -8689,3 +8689,9 @@ msgstr "Ova vrsta posla skeniranja nije dostupna vašem klijentu."
 
 msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
 msgstr "Za vas nije uključena nijedna vrsta izvora. Superkorisnik ih uključuje za vašeg klijenta na stranici Klijenti."
+
+msgid "Find a grant"
+msgstr "Pronađi dopuštenje"
+
+msgid "All organizations"
+msgstr "Sve organizacije"

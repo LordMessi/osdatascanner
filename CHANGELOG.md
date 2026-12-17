@@ -4,6 +4,10 @@
 
 ### New in this release
 
+- Grants, Customers, Organisations and Roles share one list layout. In the "Klar" look Grants
+  is one list with search and an organisation filter, the Roles list no longer shows a users
+  column, and pages no longer start 150 px to the right of the menu.
+
 - A new Customers page in the admin module lists customers with their organisations, import
   source, scan types and administrators, and edits them in tabs. Two new permissions let a
   customer's own administrators change its name or its contact details. Every change to a

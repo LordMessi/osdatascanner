@@ -8675,3 +8675,9 @@ msgstr "Denne typen skannejobb er ikke tilgjengelig for kunden din."
 
 msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
 msgstr "Ingen typer kilder er slått på for deg. En superbruker slår dem på for kunden din på siden Kunder."
+
+msgid "Find a grant"
+msgstr "Finn en tillatelse"
+
+msgid "All organizations"
+msgstr "Alle organisasjoner"

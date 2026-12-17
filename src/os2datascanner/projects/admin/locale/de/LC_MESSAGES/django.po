@@ -8722,3 +8722,9 @@ msgstr "Diese Art von Scannerjob steht Ihrem Mandanten nicht zur Verfügung."
 
 msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
 msgstr "Für Sie sind keine Quellenarten eingeschaltet. Ein Superuser schaltet sie für Ihren Mandanten auf der Seite Mandanten ein."
+
+msgid "Find a grant"
+msgstr "Berechtigung suchen"
+
+msgid "All organizations"
+msgstr "Alle Organisationen"

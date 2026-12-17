@@ -64,6 +64,22 @@ class GrantListView(RestrictedListView):
 
         return queryset
 
+    def get_context_data(self, **kwargs):
+        """For the "Klar" look: every grant in one list, with a search and an organisation
+        filter, like the organisations page (T61). Only the organisations and grants the user
+        may see are in the queryset, so the filter can't widen it."""
+        context = super().get_context_data(**kwargs)
+        organizations = list(context["organizations"])
+        search = self.request.GET.get("q", "").strip()[:200]
+        chosen = self.request.GET.get("organization", "")
+        rows = [(org, grant) for org in organizations for grant in org.grants
+                if (not chosen or str(org.pk) == chosen)
+                and (not search or search.lower() in str(grant).lower())]
+        context.update(grant_rows=sorted(rows, key=lambda r: (r[0].name, str(r[1]))),
+                       grant_search=search, organization_filter=chosen,
+                       several_organizations=len(organizations) > 1)
+        return context
+
 
 class GrantRedirectUpdateView(LoginRequiredMixin, View):
     """

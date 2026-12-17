@@ -88,7 +88,7 @@ class RoleListView(ManageRolesMixin, TemplateView):
 
     def get_context_data(self, **kwargs):
         user = self.request.user
-        client_roles = list(roles.roles_for(user).prefetch_related("group__user_set"))
+        client_roles = list(roles.roles_for(user))
         for role in client_roles:
             role.can_change = roles.can_change(user, role)
         shared = list(roles.shared_roles().prefetch_related("permissions__content_type"))

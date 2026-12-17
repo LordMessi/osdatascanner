@@ -20,6 +20,9 @@
     </svg>
 
     <div class="content">
+      {% if ui_theme == "clear" %}
+        {% include "organizations/grants_list_clear.html" %}
+      {% else %}
       {% for organization in organizations %}
         <div class="content-header">
           <div class="aside">
@@ -143,6 +146,7 @@
           </div>
         </div>
       {% endfor %}
+      {% endif %}
     </div>
   </main>
 

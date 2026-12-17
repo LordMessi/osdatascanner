@@ -2261,3 +2261,10 @@ automatic baseline.
 - Added: permission `core.change_client_scan_types` ("Change scan types available") on the role page; not given by the upgrade.
 - Migration `core/0015_enforce_scan_types`: new default (all on) and every existing customer switched to all on, so nothing stops after the upgrade. This data change runs in the migration and is not written to the audit log.
 - Tests: 7 more in `core/tests/test_customers.py`.
+
+## 2026-12-17 – T61c Same list layout on Grants, Customers, Organisations and Roles
+- Changed: Grants in the "Klar" look is one list (search, organisation filter, one add menu grouped by organisation, organisation column) in `grants_list_clear.html`; the classic look is unchanged. `GrantListView.get_context_data` adds `grant_rows`, search and filter (only within the user's own grants).
+- Changed: Roles list uses the same header and card; the "Users" column is removed; edit and delete are icon buttons.
+- Changed: the shared list header styles (`_org-list.scss`) apply in both looks.
+- Fixed: in the "Klar" look the version footer sat before the content in the page frame and pushed every page except Organisations 150 px right (`themes/_clear.scss`, `.wrapper > .subtle_footer { order: 1 }`). Scanner jobs, audit log and the rest now line up too.
+- Tests: `organizations/tests/test_grant_list_clear.py` (4), roles list test.

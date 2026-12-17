@@ -8723,3 +8723,9 @@ msgstr "Ce type de tâche d'analyse n'est pas disponible pour votre client."
 
 msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
 msgstr "Aucun type de source n'est activé pour vous. Un superutilisateur les active pour votre client sur la page Clients."
+
+msgid "Find a grant"
+msgstr "Rechercher une autorisation"
+
+msgid "All organizations"
+msgstr "Toutes les organisations"

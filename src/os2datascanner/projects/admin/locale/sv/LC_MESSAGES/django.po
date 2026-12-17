@@ -8680,3 +8680,9 @@ msgstr "Den här typen av skanningsjobb är inte tillgänglig för din kund."
 
 msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
 msgstr "Inga typer av källor är påslagna för dig. En superanvändare slår på dem för din kund på sidan Kunder."
+
+msgid "Find a grant"
+msgstr "Hitta en behörighet"
+
+msgid "All organizations"
+msgstr "Alla organisationer"

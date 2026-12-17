@@ -1,0 +1,75 @@
+{% load i18n grant_tags %}
+{% comment %}The grants page in the "Klar" look (T61), laid out like the organisations page: one
+  title, a search, an organisation filter, one add button and one table. The classic look keeps
+  one section per organisation in grants_list.html.{% endcomment %}
+<div class="content-header org-list__header">
+  <h1 class="page-title">{% trans "grants"|capfirst %}</h1>
+  <form class="org-list__filters" method="get" action="{% url 'grant-list' %}">
+    <label class="screen-reader-only" for="grant-search">{% trans "Find a grant" %}</label>
+    <input type="search" id="grant-search" name="q" value="{{ grant_search }}" placeholder="{% trans "Find a grant" %}">
+    {% if several_organizations %}
+      <label class="screen-reader-only" for="grant-org">{% trans "Organization" %}</label>
+      <select id="grant-org" name="organization" onchange="this.form.submit()">
+        <option value="">{% trans "All organizations" %}</option>
+        {% for o in organizations %}
+          <option value="{{ o.pk }}" {% if organization_filter == o.pk|stringformat:"s" %}selected{% endif %}>{{ o.name }}</option>
+        {% endfor %}
+      </select>
+    {% endif %}
+    <button type="submit" class="button button--outline-button button--text-button">{% trans "Search" %}</button>
+  </form>
+  {% if organizations and perms.grants.add_ewsgrant or organizations and perms.grants.add_graphgrant or organizations and perms.grants.add_smbgrant or organizations and perms.grants.add_googleapigrant %}
+    <details class="row-menu org-list__add">
+      <summary class="button button--cta-button button--text-button">{% trans "create new grant"|capfirst %}</summary>
+      <div class="row-menu__list">
+        {% for organization in organizations %}
+          {% if several_organizations %}<p class="row-menu__group">{{ organization.name }}</p>{% endif %}
+          {% include "organizations/grant_create_links.html" %}
+        {% endfor %}
+      </div>
+    </details>
+  {% endif %}
+</div>
+
+<div class="datatablex__card-container">
+  <div class="datatablex__wrapper">
+    <table class="datatablex org-table org-table--clear">
+      <thead>
+        <tr class="datatablex__row">
+          <th class="column column--name">{% trans "name"|capfirst %}</th>
+          <th class="column">{% trans "type"|capfirst %}</th>
+          {% if several_organizations %}<th class="column column--customer">{% trans "Organization" %}</th>{% endif %}
+          <th class="column">{% trans "expiry date"|capfirst %}</th>
+          <th class="column column--actions"><span class="screen-reader-only">{% trans "Actions" %}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for organization, grant in grant_rows %}
+          <tr class="datatablex__row">
+            <td class="column column--name">
+              {% if perms|can_edit:grant.class_name %}
+                <a class="org-table__name" href="{% url 'edit-grant' pk=grant.pk type=grant.class_name %}">{{ grant }}</a>
+              {% else %}
+                {{ grant }}
+              {% endif %}
+            </td>
+            <td class="column">{{ grant.verbose_name }}</td>
+            {% if several_organizations %}<td class="column column--customer">{{ organization.name }}</td>{% endif %}
+            <td class="column">{{ grant.expiry|default_if_none:"–" }}</td>
+            <td class="column column--actions">
+              {% if perms|can_edit:grant.class_name %}
+                <a class="button button--outline-button button--icon-button"
+                   href="{% url 'edit-grant' pk=grant.pk type=grant.class_name %}"
+                   aria-label="{% trans "Edit" %}" title="{% trans "Edit" %}"><i class="material-symbols" aria-hidden="true">edit</i></a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr class="datatablex__row">
+            <td class="column" colspan="5">{% trans "no grants found"|capfirst %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>

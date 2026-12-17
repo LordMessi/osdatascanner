@@ -252,3 +252,11 @@ class TestScanTypesEnforced:
                     {"name": "test_client", "scan_types": ["1"]})
         test_client.refresh_from_db()
         assert test_client.scans == ALL_SCANS
+
+
+@pytest.mark.django_db
+def test_roles_list_has_no_users_column(client, superuser):
+    client.force_login(superuser)
+    page = client.get(reverse("role-list")).content.decode()
+    assert "org-list__header" in page
+    assert ">Users<" not in page and ">Brugere<" not in page

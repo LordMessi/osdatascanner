@@ -8723,3 +8723,9 @@ msgstr "Αυτό το είδος εργασίας σάρωσης δεν είνα
 
 msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
 msgstr "Δεν είναι ενεργοποιημένο κανένα είδος πηγής για εσάς. Ένας υπερχρήστης τα ενεργοποιεί για τον πελάτη σας στη σελίδα Πελάτες."
+
+msgid "Find a grant"
+msgstr "Αναζήτηση άδειας"
+
+msgid "All organizations"
+msgstr "Όλοι οι οργανισμοί"

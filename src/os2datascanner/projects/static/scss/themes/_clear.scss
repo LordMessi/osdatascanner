@@ -750,6 +750,12 @@
     text-align: right;
   }
 
+  // After the content wherever a page puts it, so it never pushes the content to the right; the
+  // organisations page already had it there (T61)
+  .wrapper > .subtle_footer {
+    order: 1;
+  }
+
   .result-chip {
     display: inline-block;
     padding: 0.125rem 0.5rem;

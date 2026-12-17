@@ -8677,3 +8677,9 @@ msgstr "Bu tür tarama işi müşteriniz için kullanılamaz."
 
 msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
 msgstr "Sizin için hiçbir kaynak türü açık değil. Bir süper kullanıcı bunları Müşteriler sayfasında müşteriniz için açar."
+
+msgid "Find a grant"
+msgstr "İzin bul"
+
+msgid "All organizations"
+msgstr "Tüm kuruluşlar"

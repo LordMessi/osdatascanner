@@ -1,34 +1,57 @@
-// The organisations page in the "Klar" look (T60): one header with search, customer filter and
-// one add button; a quiet contact line under each name; the import as one line; grouped row menu.
+// The list header shared by Organisations, Grants, Customers and Roles (T60, T61): the title,
+// search and filters, and one add button on one line. Customers and Roles use it in both looks.
+.org-list__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+
+  .page-title,
+  h2 {
+    flex: 1 1 auto;
+    margin: 0;
+  }
+}
+
+.org-list__header--section {
+  margin-top: 2.5rem;
+}
+
+.org-list__intro {
+  margin: -0.25rem 0 1rem;
+}
+
+.org-list__filters {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+
+  input[type="search"] {
+    width: 14rem;
+  }
+
+  select {
+    max-width: 14rem;
+  }
+}
+
+.org-list__row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.org-table--clear .column--actions {
+  width: 1%;
+  white-space: nowrap;
+}
+
+// The organisations page in the "Klar" look (T60): a quiet contact line under each name; the
+// import as one line; grouped row menu.
 :root[data-ui-theme="clear"] {
-  .org-list__header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-
-    .page-title {
-      flex: 1 1 auto;
-      margin: 0;
-    }
-  }
-
-  .org-list__filters {
-    display: flex;
-    flex: 0 1 auto;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-
-    input[type="search"] {
-      width: 14rem;
-    }
-
-    select {
-      max-width: 14rem;
-    }
-  }
 
   .org-list__empty {
     margin: 0.75rem 0.25rem 0;

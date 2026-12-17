@@ -8720,3 +8720,9 @@ msgstr "Acest tip de sarcină de scanare nu este disponibil pentru clientul dvs.
 
 msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
 msgstr "Niciun tip de sursă nu este activat pentru dvs. Un superutilizator le activează pentru clientul dvs. pe pagina Clienți."
+
+msgid "Find a grant"
+msgstr "Căutați o autorizare"
+
+msgid "All organizations"
+msgstr "Toate organizațiile"

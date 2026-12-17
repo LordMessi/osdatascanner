@@ -8792,3 +8792,9 @@ msgstr "Denne type scannerjob er ikke tilgængelig for din kunde."
 
 msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
 msgstr "Ingen typer af kilder er slået til for dig. En superbruger slår dem til for din kunde på siden Kunder."
+
+msgid "Find a grant"
+msgstr "Find en bevilling"
+
+msgid "All organizations"
+msgstr "Alle organisationer"

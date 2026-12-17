@@ -8705,3 +8705,9 @@ msgstr "Dit soort scantaak is niet beschikbaar voor uw klant."
 
 msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
 msgstr "Er staan geen soorten bronnen voor u aan. Een supergebruiker zet ze voor uw klant aan op de pagina Klanten."
+
+msgid "Find a grant"
+msgstr "Een machtiging zoeken"
+
+msgid "All organizations"
+msgstr "Alle organisaties"
