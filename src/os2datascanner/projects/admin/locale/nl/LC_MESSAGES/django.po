@@ -8360,3 +8360,189 @@ msgstr "Wie kan wijzigen wie er in de groep zit, bepaalt wie de rollen krijgt. G
 
 msgid "Only roles that give no more than you have yourself can be chosen."
 msgstr "Alleen rollen die niet meer geven dan u zelf hebt, kunnen worden gekozen."
+
+msgid "Users"
+msgstr "Gebruikers"
+
+msgid "Members"
+msgstr "Leden"
+
+msgid "Members, nested too"
+msgstr "Leden, ook geneste"
+
+msgid "Entra ID groups"
+msgstr "Entra ID-groepen"
+
+msgid "AD groups"
+msgstr "AD-groepen"
+
+msgid "Select all in %(area)s"
+msgstr "Alles selecteren in %(area)s"
+
+msgid "What %(name)s gives"
+msgstr "Wat %(name)s geeft"
+
+msgid "People in these groups get the role when they sign in. Groups are linked on Groups and roles from Entra, and their names follow Entra at each import."
+msgstr "Mensen in deze groepen krijgen de rol wanneer ze zich aanmelden. Groepen worden gekoppeld onder Groepen en rollen uit Entra, en hun namen volgen Entra bij elke import."
+
+msgid "People in these groups get the role when they sign in. Groups are linked on the sign-in setup for Active Directory, and their names follow AD at each import."
+msgstr "Mensen in deze groepen krijgen de rol wanneer ze zich aanmelden. Groepen worden gekoppeld in de aanmeldinstellingen voor Active Directory, en hun namen volgen AD bij elke import."
+
+msgid "Change the link to %(name)s"
+msgstr "Koppeling met %(name)s wijzigen"
+
+msgid "No groups give this role yet."
+msgstr "Nog geen groepen geven deze rol."
+
+msgid "Link a group"
+msgstr "Groep koppelen"
+
+msgid "Link a group in %(org)s"
+msgstr "Groep koppelen in %(org)s"
+
+msgid "Groups can be linked once the role has been saved."
+msgstr "Groepen kunnen worden gekoppeld zodra de rol is opgeslagen."
+
+msgid "Only administrators who sign in with a password are listed. People who sign in with Entra ID or Active Directory get their roles from their groups."
+msgstr "Alleen beheerders die zich met een wachtwoord aanmelden, worden getoond. Wie zich aanmeldt met Entra ID of Active Directory, krijgt rollen via zijn groepen."
+
+msgid "Create new scanner jobs, for the sources the organisation has grants for."
+msgstr "Nieuwe scantaken maken voor de bronnen waarvoor de organisatie toegang heeft."
+
+msgid "Change a scanner job's settings, rules, schedule and what it scans. Without \"Validate scanner jobs\", a changed job must be approved again before it runs."
+msgstr "De instellingen, regels, planning en reikwijdte van een scantaak wijzigen. Zonder 'Scantaken goedkeuren' moet een gewijzigde taak opnieuw worden goedgekeurd voordat hij draait."
+
+msgid "Delete scanner jobs that have never run. Jobs that have run can be hidden instead."
+msgstr "Scantaken verwijderen die nooit hebben gedraaid. Taken die hebben gedraaid, kunnen in plaats daarvan worden verborgen."
+
+msgid "Approve scanner jobs, so they can run. Jobs created or changed by someone without this wait for approval."
+msgstr "Scantaken goedkeuren zodat ze kunnen draaien. Taken die zijn gemaakt of gewijzigd door iemand zonder dit recht, wachten op goedkeuring."
+
+msgid "Hide scanner jobs from the list. Their results are kept."
+msgstr "Scantaken verbergen in de lijst. Hun resultaten blijven bewaard."
+
+msgid "See the list of hidden scanner jobs."
+msgstr "De lijst met verborgen scantaken zien."
+
+msgid "Put hidden scanner jobs back in the list."
+msgstr "Verborgen scantaken terugzetten in de lijst."
+
+msgid "Stop a scan while it's running."
+msgstr "Een scan stoppen terwijl hij draait."
+
+msgid "Mark completed scans as dealt with, which takes them off the list of completed scans."
+msgstr "Voltooide scans als afgehandeld markeren, waardoor ze uit de lijst met voltooide scans verdwijnen."
+
+msgid "Delete the record of a scan from the scan status list. The results it found are kept."
+msgstr "De vermelding van een scan uit de scanstatuslijst verwijderen. De gevonden resultaten blijven bewaard."
+
+msgid "Download the list of completed scans."
+msgstr "De lijst met voltooide scans downloaden."
+
+msgid "See the errors scans have met, such as files or mailboxes that couldn't be read."
+msgstr "De fouten zien die scans tegenkwamen, zoals bestanden of postvakken die niet gelezen konden worden."
+
+msgid "Mark errors as seen, so new ones stand out."
+msgstr "Fouten als gezien markeren, zodat nieuwe opvallen."
+
+msgid "Mark errors as dealt with, which takes them off the error log."
+msgstr "Fouten als afgehandeld markeren, waardoor ze uit het foutenlogboek verdwijnen."
+
+msgid "Download the error log."
+msgstr "Het foutenlogboek downloaden."
+
+msgid "Create new organisations."
+msgstr "Nieuwe organisaties maken."
+
+msgid "Change an organisation's settings, such as its contact details and how the report module works for it."
+msgstr "De instellingen van een organisatie wijzigen, zoals contactgegevens en hoe de rapportmodule voor haar werkt."
+
+msgid "Delete an organisation, with its units, people and scanner jobs."
+msgstr "Een organisatie verwijderen, met haar eenheden, personen en scantaken."
+
+msgid "See the organisation's units and the people in them."
+msgstr "De eenheden van de organisatie en de mensen daarin zien."
+
+msgid "Hide units, so they aren't offered when choosing what to scan, and show them again."
+msgstr "Eenheden verbergen zodat ze niet worden aangeboden bij het kiezen wat gescand wordt, en ze weer tonen."
+
+msgid "Give people permissions in the report module, such as seeing withheld results, and put report module permissions into roles."
+msgstr "Mensen rechten geven in de rapportmodule, zoals achtergehouden resultaten zien, en rapportmodulerechten in rollen opnemen."
+
+msgid "See how users and groups are imported from Microsoft Entra ID."
+msgstr "Zien hoe gebruikers en groepen uit Microsoft Entra ID worden geïmporteerd."
+
+msgid "Change which Entra ID groups are imported, who are leaders and DPOs, and which groups give roles."
+msgstr "Wijzigen welke Entra ID-groepen worden geïmporteerd, wie leidinggevenden en FG's zijn, en welke groepen rollen geven."
+
+msgid "Set up sign-in to the admin module with Entra ID or Active Directory, and link groups to roles."
+msgstr "Aanmelden bij de beheermodule met Entra ID of Active Directory instellen, en groepen aan rollen koppelen."
+
+msgid "See the Microsoft Graph grants used to scan Microsoft 365."
+msgstr "De Microsoft Graph-toegangen zien waarmee Microsoft 365 wordt gescand."
+
+msgid "Add Microsoft Graph grants, so Microsoft 365 can be scanned."
+msgstr "Microsoft Graph-toegangen toevoegen zodat Microsoft 365 kan worden gescand."
+
+msgid "Change Microsoft Graph grants, such as renewing a secret."
+msgstr "Microsoft Graph-toegangen wijzigen, zoals een geheim vernieuwen."
+
+msgid "See the grants used to scan Exchange mailboxes."
+msgstr "De toegangen zien waarmee Exchange-postvakken worden gescand."
+
+msgid "Add grants for Exchange, so mailboxes can be scanned."
+msgstr "Toegangen voor Exchange toevoegen zodat postvakken kunnen worden gescand."
+
+msgid "Change Exchange grants, such as the service account."
+msgstr "Exchange-toegangen wijzigen, zoals het serviceaccount."
+
+msgid "See the grants used to scan Google Workspace."
+msgstr "De toegangen zien waarmee Google Workspace wordt gescand."
+
+msgid "Add Google grants, so Google Workspace can be scanned."
+msgstr "Google-toegangen toevoegen zodat Google Workspace kan worden gescand."
+
+msgid "Change Google grants, such as the service account key."
+msgstr "Google-toegangen wijzigen, zoals de sleutel van het serviceaccount."
+
+msgid "See the grants used to scan file shares."
+msgstr "De toegangen zien waarmee bestandsshares worden gescand."
+
+msgid "Add grants for file shares, so they can be scanned."
+msgstr "Toegangen voor bestandsshares toevoegen zodat ze kunnen worden gescand."
+
+msgid "Change file share grants, such as the user name and password."
+msgstr "Toegangen voor bestandsshares wijzigen, zoals gebruikersnaam en wachtwoord."
+
+msgid "See who changed what and when, and who looked at personal data."
+msgstr "Zien wie wat wanneer heeft gewijzigd en wie persoonsgegevens heeft bekeken."
+
+msgid "Download the audit log."
+msgstr "Het auditlogboek downloaden."
+
+msgid "Change how long audit events are kept before they're deleted."
+msgstr "Wijzigen hoe lang auditgebeurtenissen worden bewaard voordat ze worden verwijderd."
+
+msgid "Create, change and delete roles, and choose which password users have them. Only permissions you have yourself can be put into a role."
+msgstr "Rollen maken, wijzigen en verwijderen, en kiezen welke wachtwoordgebruikers ze hebben. Alleen rechten die u zelf hebt, kunnen in een rol."
+
+msgid "See the SBSYS tab in the report module, with results from SBSYS."
+msgstr "Het SBSYS-tabblad in de rapportmodule zien, met resultaten uit SBSYS."
+
+msgid "Filter the leader overview in the report module by scanner job."
+msgstr "Het leidinggevendenoverzicht in de rapportmodule filteren op scantaak."
+
+msgid "See the list of scanner jobs in the report module, with how many results each has."
+msgstr "De lijst met scantaken in de rapportmodule zien, met het aantal resultaten per taak."
+
+msgid "Permanently delete all results of a scanner job from the report module. This can't be undone."
+msgstr "Alle resultaten van een scantaak definitief uit de rapportmodule verwijderen. Dit kan niet ongedaan worden gemaakt."
+
+msgid "See the withheld results tab: results held back from the people they belong to."
+msgstr "Het tabblad met achtergehouden resultaten zien: resultaten die nog niet worden getoond aan de mensen van wie ze zijn."
+
+msgid "Mark withheld results as handled."
+msgstr "Achtergehouden resultaten als afgehandeld markeren."
+
+msgid "Release withheld results, so the people they belong to can see and handle them."
+msgstr "Achtergehouden resultaten vrijgeven zodat de mensen van wie ze zijn, ze kunnen zien en afhandelen."

@@ -8378,3 +8378,189 @@ msgstr "Όποιος μπορεί να αλλάξει τα μέλη της ομ�
 
 msgid "Only roles that give no more than you have yourself can be chosen."
 msgstr "Μπορούν να επιλεγούν μόνο ρόλοι που δεν δίνουν περισσότερα από όσα έχετε εσείς."
+
+msgid "Users"
+msgstr "Χρήστες"
+
+msgid "Members"
+msgstr "Μέλη"
+
+msgid "Members, nested too"
+msgstr "Μέλη, και εμφωλευμένα"
+
+msgid "Entra ID groups"
+msgstr "Ομάδες Entra ID"
+
+msgid "AD groups"
+msgstr "Ομάδες AD"
+
+msgid "Select all in %(area)s"
+msgstr "Επιλογή όλων σε %(area)s"
+
+msgid "What %(name)s gives"
+msgstr "Τι δίνει το %(name)s"
+
+msgid "People in these groups get the role when they sign in. Groups are linked on Groups and roles from Entra, and their names follow Entra at each import."
+msgstr "Τα άτομα σε αυτές τις ομάδες παίρνουν τον ρόλο όταν συνδέονται. Οι ομάδες συνδέονται στις Ομάδες και ρόλοι από το Entra, και τα ονόματά τους ακολουθούν το Entra σε κάθε εισαγωγή."
+
+msgid "People in these groups get the role when they sign in. Groups are linked on the sign-in setup for Active Directory, and their names follow AD at each import."
+msgstr "Τα άτομα σε αυτές τις ομάδες παίρνουν τον ρόλο όταν συνδέονται. Οι ομάδες συνδέονται στη ρύθμιση σύνδεσης για το Active Directory, και τα ονόματά τους ακολουθούν το AD σε κάθε εισαγωγή."
+
+msgid "Change the link to %(name)s"
+msgstr "Αλλαγή της σύνδεσης με %(name)s"
+
+msgid "No groups give this role yet."
+msgstr "Καμία ομάδα δεν δίνει ακόμη αυτόν τον ρόλο."
+
+msgid "Link a group"
+msgstr "Σύνδεση ομάδας"
+
+msgid "Link a group in %(org)s"
+msgstr "Σύνδεση ομάδας στο %(org)s"
+
+msgid "Groups can be linked once the role has been saved."
+msgstr "Οι ομάδες μπορούν να συνδεθούν μόλις αποθηκευτεί ο ρόλος."
+
+msgid "Only administrators who sign in with a password are listed. People who sign in with Entra ID or Active Directory get their roles from their groups."
+msgstr "Εμφανίζονται μόνο διαχειριστές που συνδέονται με κωδικό πρόσβασης. Όσοι συνδέονται με Entra ID ή Active Directory παίρνουν τους ρόλους τους από τις ομάδες τους."
+
+msgid "Create new scanner jobs, for the sources the organisation has grants for."
+msgstr "Δημιουργία νέων εργασιών σάρωσης για τις πηγές στις οποίες ο οργανισμός έχει πρόσβαση."
+
+msgid "Change a scanner job's settings, rules, schedule and what it scans. Without \"Validate scanner jobs\", a changed job must be approved again before it runs."
+msgstr "Αλλαγή ρυθμίσεων, κανόνων, προγράμματος και του τι σαρώνει μια εργασία. Χωρίς «Επικύρωση εργασιών σάρωσης», μια εργασία που άλλαξε πρέπει να εγκριθεί ξανά πριν εκτελεστεί."
+
+msgid "Delete scanner jobs that have never run. Jobs that have run can be hidden instead."
+msgstr "Διαγραφή εργασιών σάρωσης που δεν έχουν εκτελεστεί ποτέ. Όσες έχουν εκτελεστεί μπορούν να αποκρυφτούν."
+
+msgid "Approve scanner jobs, so they can run. Jobs created or changed by someone without this wait for approval."
+msgstr "Έγκριση εργασιών σάρωσης ώστε να μπορούν να εκτελεστούν. Εργασίες που δημιούργησε ή άλλαξε κάποιος χωρίς αυτό περιμένουν έγκριση."
+
+msgid "Hide scanner jobs from the list. Their results are kept."
+msgstr "Απόκρυψη εργασιών σάρωσης από τη λίστα. Τα αποτελέσματά τους διατηρούνται."
+
+msgid "See the list of hidden scanner jobs."
+msgstr "Προβολή της λίστας κρυφών εργασιών σάρωσης."
+
+msgid "Put hidden scanner jobs back in the list."
+msgstr "Επαναφορά κρυφών εργασιών σάρωσης στη λίστα."
+
+msgid "Stop a scan while it's running."
+msgstr "Διακοπή μιας σάρωσης ενώ εκτελείται."
+
+msgid "Mark completed scans as dealt with, which takes them off the list of completed scans."
+msgstr "Σήμανση ολοκληρωμένων σαρώσεων ως διεκπεραιωμένων, που τις αφαιρεί από τη λίστα ολοκληρωμένων σαρώσεων."
+
+msgid "Delete the record of a scan from the scan status list. The results it found are kept."
+msgstr "Διαγραφή της εγγραφής μιας σάρωσης από τη λίστα κατάστασης. Τα αποτελέσματα που βρήκε διατηρούνται."
+
+msgid "Download the list of completed scans."
+msgstr "Λήψη της λίστας ολοκληρωμένων σαρώσεων."
+
+msgid "See the errors scans have met, such as files or mailboxes that couldn't be read."
+msgstr "Προβολή των σφαλμάτων των σαρώσεων, όπως αρχεία ή γραμματοκιβώτια που δεν διαβάστηκαν."
+
+msgid "Mark errors as seen, so new ones stand out."
+msgstr "Σήμανση σφαλμάτων ως προβληθέντων, ώστε να ξεχωρίζουν τα νέα."
+
+msgid "Mark errors as dealt with, which takes them off the error log."
+msgstr "Σήμανση σφαλμάτων ως διεκπεραιωμένων, που τα αφαιρεί από το αρχείο σφαλμάτων."
+
+msgid "Download the error log."
+msgstr "Λήψη του αρχείου σφαλμάτων."
+
+msgid "Create new organisations."
+msgstr "Δημιουργία νέων οργανισμών."
+
+msgid "Change an organisation's settings, such as its contact details and how the report module works for it."
+msgstr "Αλλαγή ρυθμίσεων ενός οργανισμού, όπως στοιχεία επικοινωνίας και πώς λειτουργεί η ενότητα αναφορών για αυτόν."
+
+msgid "Delete an organisation, with its units, people and scanner jobs."
+msgstr "Διαγραφή οργανισμού, με τις μονάδες, τα άτομα και τις εργασίες σάρωσής του."
+
+msgid "See the organisation's units and the people in them."
+msgstr "Προβολή των μονάδων του οργανισμού και των ατόμων τους."
+
+msgid "Hide units, so they aren't offered when choosing what to scan, and show them again."
+msgstr "Απόκρυψη μονάδων ώστε να μην προσφέρονται κατά την επιλογή του τι θα σαρωθεί, και επανεμφάνισή τους."
+
+msgid "Give people permissions in the report module, such as seeing withheld results, and put report module permissions into roles."
+msgstr "Παροχή δικαιωμάτων στην ενότητα αναφορών, όπως προβολή αποτελεσμάτων σε αναμονή, και προσθήκη αυτών των δικαιωμάτων σε ρόλους."
+
+msgid "See how users and groups are imported from Microsoft Entra ID."
+msgstr "Προβολή του τρόπου εισαγωγής χρηστών και ομάδων από το Microsoft Entra ID."
+
+msgid "Change which Entra ID groups are imported, who are leaders and DPOs, and which groups give roles."
+msgstr "Αλλαγή του ποιες ομάδες Entra ID εισάγονται, ποιοι είναι προϊστάμενοι και DPO, και ποιες ομάδες δίνουν ρόλους."
+
+msgid "Set up sign-in to the admin module with Entra ID or Active Directory, and link groups to roles."
+msgstr "Ρύθμιση σύνδεσης στην ενότητα διαχείρισης με Entra ID ή Active Directory, και σύνδεση ομάδων με ρόλους."
+
+msgid "See the Microsoft Graph grants used to scan Microsoft 365."
+msgstr "Προβολή των παραχωρήσεων Microsoft Graph που χρησιμοποιούνται για τη σάρωση του Microsoft 365."
+
+msgid "Add Microsoft Graph grants, so Microsoft 365 can be scanned."
+msgstr "Προσθήκη παραχωρήσεων Microsoft Graph ώστε να μπορεί να σαρωθεί το Microsoft 365."
+
+msgid "Change Microsoft Graph grants, such as renewing a secret."
+msgstr "Αλλαγή παραχωρήσεων Microsoft Graph, όπως ανανέωση ενός μυστικού."
+
+msgid "See the grants used to scan Exchange mailboxes."
+msgstr "Προβολή των παραχωρήσεων για τη σάρωση γραμματοκιβωτίων Exchange."
+
+msgid "Add grants for Exchange, so mailboxes can be scanned."
+msgstr "Προσθήκη παραχωρήσεων για το Exchange ώστε να σαρώνονται τα γραμματοκιβώτια."
+
+msgid "Change Exchange grants, such as the service account."
+msgstr "Αλλαγή παραχωρήσεων Exchange, όπως ο λογαριασμός υπηρεσίας."
+
+msgid "See the grants used to scan Google Workspace."
+msgstr "Προβολή των παραχωρήσεων για τη σάρωση του Google Workspace."
+
+msgid "Add Google grants, so Google Workspace can be scanned."
+msgstr "Προσθήκη παραχωρήσεων Google ώστε να μπορεί να σαρωθεί το Google Workspace."
+
+msgid "Change Google grants, such as the service account key."
+msgstr "Αλλαγή παραχωρήσεων Google, όπως το κλειδί του λογαριασμού υπηρεσίας."
+
+msgid "See the grants used to scan file shares."
+msgstr "Προβολή των παραχωρήσεων για τη σάρωση κοινόχρηστων φακέλων."
+
+msgid "Add grants for file shares, so they can be scanned."
+msgstr "Προσθήκη παραχωρήσεων για κοινόχρηστους φακέλους ώστε να σαρώνονται."
+
+msgid "Change file share grants, such as the user name and password."
+msgstr "Αλλαγή παραχωρήσεων κοινόχρηστων φακέλων, όπως όνομα χρήστη και κωδικός."
+
+msgid "See who changed what and when, and who looked at personal data."
+msgstr "Προβολή του ποιος άλλαξε τι και πότε, και ποιος είδε προσωπικά δεδομένα."
+
+msgid "Download the audit log."
+msgstr "Λήψη του αρχείου ελέγχου."
+
+msgid "Change how long audit events are kept before they're deleted."
+msgstr "Αλλαγή του πόσο διατηρούνται τα συμβάντα ελέγχου πριν διαγραφούν."
+
+msgid "Create, change and delete roles, and choose which password users have them. Only permissions you have yourself can be put into a role."
+msgstr "Δημιουργία, αλλαγή και διαγραφή ρόλων και επιλογή των χρηστών με κωδικό που τους έχουν. Μόνο δικαιώματα που έχετε εσείς μπαίνουν σε ρόλο."
+
+msgid "See the SBSYS tab in the report module, with results from SBSYS."
+msgstr "Προβολή της καρτέλας SBSYS στην ενότητα αναφορών, με αποτελέσματα από το SBSYS."
+
+msgid "Filter the leader overview in the report module by scanner job."
+msgstr "Φιλτράρισμα της επισκόπησης προϊσταμένων στην ενότητα αναφορών ανά εργασία σάρωσης."
+
+msgid "See the list of scanner jobs in the report module, with how many results each has."
+msgstr "Προβολή της λίστας εργασιών σάρωσης στην ενότητα αναφορών, με τον αριθμό αποτελεσμάτων καθεμιάς."
+
+msgid "Permanently delete all results of a scanner job from the report module. This can't be undone."
+msgstr "Οριστική διαγραφή όλων των αποτελεσμάτων μιας εργασίας σάρωσης από την ενότητα αναφορών. Δεν αναιρείται."
+
+msgid "See the withheld results tab: results held back from the people they belong to."
+msgstr "Προβολή της καρτέλας αποτελεσμάτων σε αναμονή: αποτελέσματα που δεν εμφανίζονται ακόμη στα άτομα στα οποία ανήκουν."
+
+msgid "Mark withheld results as handled."
+msgstr "Σήμανση αποτελεσμάτων σε αναμονή ως διεκπεραιωμένων."
+
+msgid "Release withheld results, so the people they belong to can see and handle them."
+msgstr "Αποδέσμευση αποτελεσμάτων σε αναμονή ώστε τα άτομα στα οποία ανήκουν να τα βλέπουν και να τα χειρίζονται."

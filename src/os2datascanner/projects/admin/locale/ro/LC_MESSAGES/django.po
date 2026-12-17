@@ -8375,3 +8375,189 @@ msgstr "Oricine poate schimba cine face parte din grup decide cine primește rol
 
 msgid "Only roles that give no more than you have yourself can be chosen."
 msgstr "Pot fi alese doar rolurile care nu oferă mai mult decât aveți dumneavoastră."
+
+msgid "Users"
+msgstr "Utilizatori"
+
+msgid "Members"
+msgstr "Membri"
+
+msgid "Members, nested too"
+msgstr "Membri, inclusiv imbricați"
+
+msgid "Entra ID groups"
+msgstr "Grupuri Entra ID"
+
+msgid "AD groups"
+msgstr "Grupuri AD"
+
+msgid "Select all in %(area)s"
+msgstr "Selectează tot din %(area)s"
+
+msgid "What %(name)s gives"
+msgstr "Ce permite %(name)s"
+
+msgid "People in these groups get the role when they sign in. Groups are linked on Groups and roles from Entra, and their names follow Entra at each import."
+msgstr "Persoanele din aceste grupuri primesc rolul la autentificare. Grupurile se leagă în Grupuri și roluri din Entra, iar numele lor urmează Entra la fiecare import."
+
+msgid "People in these groups get the role when they sign in. Groups are linked on the sign-in setup for Active Directory, and their names follow AD at each import."
+msgstr "Persoanele din aceste grupuri primesc rolul la autentificare. Grupurile se leagă în configurarea autentificării pentru Active Directory, iar numele lor urmează AD la fiecare import."
+
+msgid "Change the link to %(name)s"
+msgstr "Modifică legătura cu %(name)s"
+
+msgid "No groups give this role yet."
+msgstr "Niciun grup nu oferă încă acest rol."
+
+msgid "Link a group"
+msgstr "Leagă un grup"
+
+msgid "Link a group in %(org)s"
+msgstr "Leagă un grup în %(org)s"
+
+msgid "Groups can be linked once the role has been saved."
+msgstr "Grupurile pot fi legate după ce rolul a fost salvat."
+
+msgid "Only administrators who sign in with a password are listed. People who sign in with Entra ID or Active Directory get their roles from their groups."
+msgstr "Sunt afișați doar administratorii care se autentifică cu parolă. Persoanele care se autentifică cu Entra ID sau Active Directory primesc rolurile din grupurile lor."
+
+msgid "Create new scanner jobs, for the sources the organisation has grants for."
+msgstr "Creează lucrări de scanare noi pentru sursele la care organizația are acces."
+
+msgid "Change a scanner job's settings, rules, schedule and what it scans. Without \"Validate scanner jobs\", a changed job must be approved again before it runs."
+msgstr "Modifică setările, regulile, programul și ce scanează o lucrare. Fără „Validarea joburilor de scanare”, o lucrare modificată trebuie aprobată din nou înainte de rulare."
+
+msgid "Delete scanner jobs that have never run. Jobs that have run can be hidden instead."
+msgstr "Șterge lucrările de scanare care nu au rulat niciodată. Cele care au rulat pot fi ascunse în schimb."
+
+msgid "Approve scanner jobs, so they can run. Jobs created or changed by someone without this wait for approval."
+msgstr "Aprobă lucrările de scanare, ca să poată rula. Lucrările create sau modificate de cineva fără această permisiune așteaptă aprobare."
+
+msgid "Hide scanner jobs from the list. Their results are kept."
+msgstr "Ascunde lucrări de scanare din listă. Rezultatele lor se păstrează."
+
+msgid "See the list of hidden scanner jobs."
+msgstr "Vezi lista lucrărilor de scanare ascunse."
+
+msgid "Put hidden scanner jobs back in the list."
+msgstr "Readu lucrările de scanare ascunse în listă."
+
+msgid "Stop a scan while it's running."
+msgstr "Oprește o scanare în timp ce rulează."
+
+msgid "Mark completed scans as dealt with, which takes them off the list of completed scans."
+msgstr "Marchează scanările finalizate ca rezolvate, ceea ce le scoate din lista scanărilor finalizate."
+
+msgid "Delete the record of a scan from the scan status list. The results it found are kept."
+msgstr "Șterge înregistrarea unei scanări din lista de stare. Rezultatele găsite se păstrează."
+
+msgid "Download the list of completed scans."
+msgstr "Descarcă lista scanărilor finalizate."
+
+msgid "See the errors scans have met, such as files or mailboxes that couldn't be read."
+msgstr "Vezi erorile întâlnite de scanări, de exemplu fișiere sau cutii poștale care nu au putut fi citite."
+
+msgid "Mark errors as seen, so new ones stand out."
+msgstr "Marchează erorile ca văzute, ca să iasă în evidență cele noi."
+
+msgid "Mark errors as dealt with, which takes them off the error log."
+msgstr "Marchează erorile ca rezolvate, ceea ce le scoate din jurnalul de erori."
+
+msgid "Download the error log."
+msgstr "Descarcă jurnalul de erori."
+
+msgid "Create new organisations."
+msgstr "Creează organizații noi."
+
+msgid "Change an organisation's settings, such as its contact details and how the report module works for it."
+msgstr "Modifică setările unei organizații, de exemplu datele de contact și cum funcționează modulul de rapoarte pentru ea."
+
+msgid "Delete an organisation, with its units, people and scanner jobs."
+msgstr "Șterge o organizație, cu unitățile, persoanele și lucrările ei de scanare."
+
+msgid "See the organisation's units and the people in them."
+msgstr "Vezi unitățile organizației și persoanele din ele."
+
+msgid "Hide units, so they aren't offered when choosing what to scan, and show them again."
+msgstr "Ascunde unități, ca să nu fie oferite la alegerea a ce se scanează, și afișează-le din nou."
+
+msgid "Give people permissions in the report module, such as seeing withheld results, and put report module permissions into roles."
+msgstr "Acordă persoanelor permisiuni în modulul de rapoarte, de exemplu să vadă rezultatele reținute, și pune aceste permisiuni în roluri."
+
+msgid "See how users and groups are imported from Microsoft Entra ID."
+msgstr "Vezi cum se importă utilizatorii și grupurile din Microsoft Entra ID."
+
+msgid "Change which Entra ID groups are imported, who are leaders and DPOs, and which groups give roles."
+msgstr "Modifică ce grupuri Entra ID se importă, cine sunt managerii și DPO, și ce grupuri oferă roluri."
+
+msgid "Set up sign-in to the admin module with Entra ID or Active Directory, and link groups to roles."
+msgstr "Configurează autentificarea în modulul de administrare cu Entra ID sau Active Directory și leagă grupuri de roluri."
+
+msgid "See the Microsoft Graph grants used to scan Microsoft 365."
+msgstr "Vezi accesele Microsoft Graph folosite pentru scanarea Microsoft 365."
+
+msgid "Add Microsoft Graph grants, so Microsoft 365 can be scanned."
+msgstr "Adaugă accese Microsoft Graph, ca Microsoft 365 să poată fi scanat."
+
+msgid "Change Microsoft Graph grants, such as renewing a secret."
+msgstr "Modifică accesele Microsoft Graph, de exemplu reînnoirea unui secret."
+
+msgid "See the grants used to scan Exchange mailboxes."
+msgstr "Vezi accesele folosite pentru scanarea cutiilor poștale Exchange."
+
+msgid "Add grants for Exchange, so mailboxes can be scanned."
+msgstr "Adaugă accese pentru Exchange, ca cutiile poștale să poată fi scanate."
+
+msgid "Change Exchange grants, such as the service account."
+msgstr "Modifică accesele Exchange, de exemplu contul de serviciu."
+
+msgid "See the grants used to scan Google Workspace."
+msgstr "Vezi accesele folosite pentru scanarea Google Workspace."
+
+msgid "Add Google grants, so Google Workspace can be scanned."
+msgstr "Adaugă accese Google, ca Google Workspace să poată fi scanat."
+
+msgid "Change Google grants, such as the service account key."
+msgstr "Modifică accesele Google, de exemplu cheia contului de serviciu."
+
+msgid "See the grants used to scan file shares."
+msgstr "Vezi accesele folosite pentru scanarea partajărilor de fișiere."
+
+msgid "Add grants for file shares, so they can be scanned."
+msgstr "Adaugă accese pentru partajări de fișiere, ca să poată fi scanate."
+
+msgid "Change file share grants, such as the user name and password."
+msgstr "Modifică accesele pentru partajări de fișiere, de exemplu numele de utilizator și parola."
+
+msgid "See who changed what and when, and who looked at personal data."
+msgstr "Vezi cine a modificat ce și când, și cine a accesat date personale."
+
+msgid "Download the audit log."
+msgstr "Descarcă jurnalul de audit."
+
+msgid "Change how long audit events are kept before they're deleted."
+msgstr "Modifică cât timp se păstrează evenimentele de audit înainte de ștergere."
+
+msgid "Create, change and delete roles, and choose which password users have them. Only permissions you have yourself can be put into a role."
+msgstr "Creează, modifică și șterge roluri și alege ce utilizatori cu parolă le au. Doar permisiunile pe care le ai tu pot fi puse într-un rol."
+
+msgid "See the SBSYS tab in the report module, with results from SBSYS."
+msgstr "Vezi fila SBSYS din modulul de rapoarte, cu rezultate din SBSYS."
+
+msgid "Filter the leader overview in the report module by scanner job."
+msgstr "Filtrează prezentarea pentru manageri din modulul de rapoarte după lucrarea de scanare."
+
+msgid "See the list of scanner jobs in the report module, with how many results each has."
+msgstr "Vezi lista lucrărilor de scanare din modulul de rapoarte, cu numărul de rezultate al fiecăreia."
+
+msgid "Permanently delete all results of a scanner job from the report module. This can't be undone."
+msgstr "Șterge definitiv toate rezultatele unei lucrări de scanare din modulul de rapoarte. Nu se poate anula."
+
+msgid "See the withheld results tab: results held back from the people they belong to."
+msgstr "Vezi fila rezultatelor reținute: rezultate care nu sunt încă arătate persoanelor cărora le aparțin."
+
+msgid "Mark withheld results as handled."
+msgstr "Marchează rezultatele reținute ca gestionate."
+
+msgid "Release withheld results, so the people they belong to can see and handle them."
+msgstr "Eliberează rezultatele reținute, ca persoanele cărora le aparțin să le poată vedea și gestiona."

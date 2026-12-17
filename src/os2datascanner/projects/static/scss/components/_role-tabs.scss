@@ -1,0 +1,117 @@
+// The role page's tabs (T59). The tab bar uses the shared .tabs style; without JavaScript the
+// bar stays hidden and every panel shows.
+
+.role-tabs {
+  &__bar[hidden],
+  &__panel[hidden] {
+    display: none !important;
+  }
+
+  &__total {
+    color: var(--color-text-secondary);
+  }
+
+  &__selected {
+    color: var(--color-text-secondary);
+
+    &--some {
+      color: var(--color-primary-dark-fg);
+      font-weight: 600;
+    }
+  }
+
+  &__tab--error {
+    box-shadow: inset 0 -3px 0 0 var(--color-error);
+  }
+
+  &--active &__panel h3 {
+    // The tab already names the panel
+    display: none;
+  }
+
+  &__all {
+    border-bottom: 1px solid rgba(var(--rgb-ink), 0.2);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+
+  &__groups {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(var(--rgb-ink), 0.1);
+    }
+  }
+
+  &__group-name {
+    flex: 1 1 12rem;
+  }
+}
+
+// The (i) beside a permission: what it gives, on hover or keyboard focus
+.permission-info {
+  position: relative;
+  display: inline-flex;
+  color: var(--color-text-secondary);
+  cursor: help;
+  border-radius: 50%;
+
+  .material-symbols {
+    font-size: 1.15rem;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-primary-dark-fg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-dark-fg);
+    outline-offset: 2px;
+  }
+
+  &__text {
+    display: none;
+    position: absolute;
+    left: 1.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    width: max-content;
+    max-width: min(22rem, 70vw);
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(var(--rgb-ink), 0.2);
+    border-radius: var(--border-radius-button);
+    background-color: var(--color-body-bg);
+    color: var(--color-text-main);
+    box-shadow: var(--box-shadow-filter);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    white-space: normal;
+    cursor: text;
+  }
+
+  &:hover &__text,
+  &:focus &__text,
+  &:focus-within &__text {
+    display: block;
+  }
+}
+
+// A permission and its (i) on one line. ".form .form__group" sets display: block, so this needs
+// the same specificity and more
+.form .form__group.role-tabs__permission {
+  display: grid;
+  // Every (i) in one column, whatever the length of the permission's name
+  grid-template-columns: minmax(0, 28rem) auto;
+  align-items: center;
+  gap: 0.75rem;
+}

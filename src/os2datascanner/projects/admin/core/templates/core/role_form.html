@@ -1,5 +1,5 @@
 {% extends 'components/common/base.html' %}
-{% load i18n %}
+{% load i18n static %}
 
 {% block title %}
   {% if role %}
@@ -39,39 +39,121 @@
       <form method="post" class="form" role="form">
         {% csrf_token %}
         {% include "components/form_fields/errors.html" %}
-        <section class="data-form">
-          <fieldset class="form__fieldset">
+        <section class="data-form role-tabs" data-role-tabs>
+          {# Tabs (T59): without JavaScript every panel shows, one below the other #}
+          <div class="tabs role-tabs__bar" role="tablist" hidden>
+            <button type="button" class="tabs__control" role="tab" aria-controls="tab-general">{% trans "General" %}</button>
+            {% for area in areas %}
+              <button type="button" class="tabs__control" role="tab" aria-controls="{{ area.id }}">
+                {{ area.title|capfirst }}
+                <span class="role-tabs__total">{{ area.items|length }}</span>
+                <span class="role-tabs__selected{% if area.selected %} role-tabs__selected--some{% endif %}" data-selected-count>({{ area.selected }})</span>
+              </button>
+            {% endfor %}
+            {% for tab in directory_tabs %}
+              <button type="button" class="tabs__control" role="tab" aria-controls="tab-{{ tab.key }}">
+                {{ tab.title }} <span class="role-tabs__total">({{ tab.rows|length }})</span>
+              </button>
+            {% endfor %}
+            {% if form.users %}
+              <button type="button" class="tabs__control" role="tab" aria-controls="tab-users">
+                {% trans "Users" %}
+                <span class="role-tabs__total">{{ form.users|length }}</span>
+                <span class="role-tabs__selected{% if users_selected %} role-tabs__selected--some{% endif %}" data-selected-count>({{ users_selected|default:0 }})</span>
+              </button>
+            {% endif %}
+          </div>
+
+          <fieldset class="form__fieldset role-tabs__panel" id="tab-general" role="tabpanel">
             {% include "components/form_fields/input.html" with field=form.name %}
             {% if form.client %}
               {% include "import_services/msgraph_import_field_snippet.html" with field=form.client %}
             {% endif %}
-          </fieldset>
-
-          <fieldset class="form__fieldset">
-            <h3>{% trans "permissions"|capfirst %}</h3>
             <p class="description">{% trans "Only the permissions you have yourself are shown." %}</p>
-            {% for area, options in form.permissions.field.choices %}
-              <h4>{{ area }}</h4>
-              {% for name, label in options %}
-                <div class="form__group">
-                  <div class="ds-checkbox">
-                    <input type="checkbox"
-                           id="perm-{{ name|slugify }}"
-                           name="{{ form.permissions.html_name }}"
-                           value="{{ name }}"
-                           {% if name in form.permissions.value %}checked="checked"{% endif %}>
-                    <label for="perm-{{ name|slugify }}">{{ label }}</label>
-                  </div>
-                </div>
-              {% endfor %}
-            {% endfor %}
             {% if form.permissions.errors %}{{ form.permissions.errors }}{% endif %}
           </fieldset>
 
+          {% for area in areas %}
+            <fieldset class="form__fieldset role-tabs__panel" id="{{ area.id }}" role="tabpanel" data-count-panel>
+              <h3>{{ area.title|capfirst }}</h3>
+              {% if area.items|length > 1 %}
+                <div class="form__group role-tabs__all">
+                  <div class="ds-checkbox">
+                    <input type="checkbox" id="{{ area.id }}-all" data-select-all>
+                    <label for="{{ area.id }}-all">{% blocktrans with area=area.title|lower %}Select all in {{ area }}{% endblocktrans %}</label>
+                  </div>
+                </div>
+              {% endif %}
+              {% for item in area.items %}
+                <div class="form__group role-tabs__permission">
+                  <div class="ds-checkbox">
+                    <input type="checkbox"
+                           id="{{ item.id }}"
+                           name="{{ form.permissions.html_name }}"
+                           value="{{ item.name }}"
+                           {% if item.checked %}checked="checked"{% endif %}>
+                    <label for="{{ item.id }}">{{ item.label }}</label>
+                  </div>
+                  {% if item.description %}
+                    <span class="permission-info" tabindex="0" role="button"
+                          aria-label="{% blocktrans with name=item.label|lower %}What {{ name }} gives{% endblocktrans %}"
+                          aria-describedby="{{ item.id }}-info">
+                      <i class="material-symbols" aria-hidden="true">info</i>
+                      <span class="permission-info__text" role="tooltip" id="{{ item.id }}-info">{{ item.description }}</span>
+                    </span>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </fieldset>
+          {% endfor %}
+
+          {% for tab in directory_tabs %}
+            <fieldset class="form__fieldset role-tabs__panel" id="tab-{{ tab.key }}" role="tabpanel">
+              <h3>{{ tab.title }}</h3>
+              <p class="description">
+                {% if tab.key == "entra" %}
+                  {% trans "People in these groups get the role when they sign in. Groups are linked on Groups and roles from Entra, and their names follow Entra at each import." %}
+                {% else %}
+                  {% trans "People in these groups get the role when they sign in. Groups are linked on the sign-in setup for Active Directory, and their names follow AD at each import." %}
+                {% endif %}
+              </p>
+              {% if role %}
+                <ul class="role-tabs__groups">
+                  {% for row in tab.rows %}
+                    <li>
+                      <i class="material-symbols" aria-hidden="true">link</i>
+                      <span class="role-tabs__group-name">{{ row.name }}</span>
+                      {% if row.organization %}<span class="category tag">{{ row.organization }}</span>{% endif %}
+                      <span class="category tag">{{ row.kind|capfirst }}</span>
+                      <span class="category tag">{{ row.who|capfirst }}</span>
+                      {% if row.edit_url %}
+                        <a class="button button--icon-button" href="{{ row.edit_url }}" aria-label="{% blocktrans with name=row.name %}Change the link to {{ name }}{% endblocktrans %}" title="{% trans "Change" %}"><i class="material-symbols" aria-hidden="true">edit</i></a>
+                      {% endif %}
+                    </li>
+                  {% empty %}
+                    <li class="description">{% trans "No groups give this role yet." %}</li>
+                  {% endfor %}
+                </ul>
+                {% for org_name, url in tab.add_links %}
+                  <a class="button button--outline-button" href="{{ url }}">
+                    <i class="material-symbols" aria-hidden="true">add</i>
+                    {% if org_name %}
+                      {% blocktrans with org=org_name %}Link a group in {{ org }}{% endblocktrans %}
+                    {% else %}
+                      {% trans "Link a group" %}
+                    {% endif %}
+                  </a>
+                {% endfor %}
+              {% else %}
+                <p class="description">{% trans "Groups can be linked once the role has been saved." %}</p>
+              {% endif %}
+            </fieldset>
+          {% endfor %}
+
           {% if form.users %}
-            <fieldset class="form__fieldset">
+            <fieldset class="form__fieldset role-tabs__panel" id="tab-users" role="tabpanel" data-count-panel>
               <h3>{% trans "users"|capfirst %}</h3>
-              <p class="description">{{ form.users.help_text }}</p>
+              <p class="description">{% trans "Only administrators who sign in with a password are listed. People who sign in with Entra ID or Active Directory get their roles from their groups." %}</p>
               {% for user_choice in form.users %}
                 <div class="form__group">
                   <div class="ds-checkbox">
@@ -98,4 +180,5 @@
       </form>
     </div>
   </main>
+  <script src="{% static 'js/forms/roleTabs.js' %}"></script>
 {% endblock body %}

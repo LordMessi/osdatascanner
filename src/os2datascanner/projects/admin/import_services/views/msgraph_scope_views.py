@@ -34,7 +34,7 @@ from ..models.msgraph_group_scope import GroupType, ScopeKind
 from ..msgraph_preview import directory_for, hand_made_roles, person_row, preview, unit_rows
 from ..msgraph_summary import describe_change, describe_finding
 from ..msgraph_roles import remove_hand_made
-from ...core.roles import can_give
+from ...core.roles import can_give, preselect_role
 from ...organizations.models import AdminGroupMapping, AdminSignInKind, AdminSignInProvider
 from .msgraph_scope_forms import (
         GroupChecker, GroupScopeForm, MSGraphScopeSettingsForm, RoleLinkForm, RuleScopeForm)
@@ -264,9 +264,12 @@ class _RoleLinkView(_ConfigView):
         raise NotImplementedError
 
     def _form(self, data=None, checker=None):
-        return RoleLinkForm(data, instance=self.link(), config=self.object,
+        form = RoleLinkForm(data, instance=self.link(), config=self.object,
                             checker=checker or GroupChecker(self.object),
                             user=self.request.user)
+        if data is None:
+            preselect_role(form, self.request)
+        return form
 
     def page(self, form):
         link = self.link()

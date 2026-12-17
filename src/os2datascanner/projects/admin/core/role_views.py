@@ -19,7 +19,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import FormView, TemplateView
 
 from .models import Client, ClientRole
-from . import roles
+from . import role_groups, roles
 
 
 class RoleForm(forms.Form):
@@ -141,7 +141,26 @@ class RoleFormView(ManageRolesMixin, FormView):
         return {**super().get_form_kwargs(), "user": self.request.user, "role": self.role}
 
     def get_context_data(self, **kwargs):
-        return super().get_context_data(role=self.role, **kwargs)
+        context = super().get_context_data(role=self.role, **kwargs)
+        form = context["form"]
+        # The page's tabs (T59): one per permission group, with what each permission gives
+        chosen = set(form["permissions"].value() or [])
+        areas = []
+        for index, (area, options) in enumerate(form.fields["permissions"].choices):
+            items = [{"name": name, "label": label, "id": f"perm-{index}-{n}",
+                      "description": roles.DESCRIPTIONS.get(name, ""),
+                      "checked": name in chosen} for n, (name, label) in enumerate(options)]
+            areas.append({"title": area, "items": items, "id": f"area-{index}",
+                          "selected": sum(i["checked"] for i in items)})
+        context["areas"] = areas
+        client = self.role.client if self.role else roles.client_of(self.request.user)
+        context["directory_tabs"] = role_groups.directory_tabs(client, self.role,
+                                                               self.request.user)
+        if "users" in form.fields:
+            chosen_users = {str(getattr(u, "pk", u)) for u in (form["users"].value() or [])}
+            context["users_selected"] = sum(str(c.data["value"]) in chosen_users
+                                            for c in form["users"])
+        return context
 
     def form_valid(self, form):
         data = form.cleaned_data

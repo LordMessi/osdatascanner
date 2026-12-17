@@ -101,6 +101,110 @@ ROLE_PERMISSIONS = (
 )
 LABELS = {name: label for _area, perms in ROLE_PERMISSIONS for name, label in perms}
 
+# What each permission lets someone do, shown beside it on the role page. Checked against where
+# the code uses the permission; a test makes sure every permission above has one.
+DESCRIPTIONS = {
+    # Scanner jobs
+    "os2datascanner.add_scanner": _(
+        "Create new scanner jobs, for the sources the organisation has grants for."),
+    "os2datascanner.change_scanner": _(
+        "Change a scanner job's settings, rules, schedule and what it scans. Without "
+        "\"Validate scanner jobs\", a changed job must be approved again before it runs."),
+    "os2datascanner.delete_scanner": _(
+        "Delete scanner jobs that have never run. Jobs that have run can be hidden instead."),
+    "os2datascanner.can_validate": _(
+        "Approve scanner jobs, so they can run. Jobs created or changed by someone without "
+        "this wait for approval."),
+    "os2datascanner.hide_scanner": _(
+        "Hide scanner jobs from the list. Their results are kept."),
+    "os2datascanner.view_hidden_scanner": _(
+        "See the list of hidden scanner jobs."),
+    "os2datascanner.unhide_scanner": _(
+        "Put hidden scanner jobs back in the list."),
+    "os2datascanner.cancel_scanstatus": _(
+        "Stop a scan while it's running."),
+    "os2datascanner.resolve_scanstatus": _(
+        "Mark completed scans as dealt with, which takes them off the list of completed "
+        "scans."),
+    "os2datascanner.delete_scanstatus": _(
+        "Delete the record of a scan from the scan status list. The results it found are kept."),
+    "os2datascanner.export_completed_scanstatus": _(
+        "Download the list of completed scans."),
+    # Error log
+    "os2datascanner.view_usererrorlog": _(
+        "See the errors scans have met, such as files or mailboxes that couldn't be read."),
+    "os2datascanner.mark_view_usererrorlog": _(
+        "Mark errors as seen, so new ones stand out."),
+    "os2datascanner.resolve_usererrorlog": _(
+        "Mark errors as dealt with, which takes them off the error log."),
+    "os2datascanner.export_usererrorlog": _(
+        "Download the error log."),
+    # Organisations
+    "organizations.add_organization": _(
+        "Create new organisations."),
+    "organizations.change_organization": _(
+        "Change an organisation's settings, such as its contact details and how the report "
+        "module works for it."),
+    "organizations.delete_organization": _(
+        "Delete an organisation, with its units, people and scanner jobs."),
+    "organizations.view_organizationalunit": _(
+        "See the organisation's units and the people in them."),
+    "organizations.change_visibility_organizationalunit": _(
+        "Hide units, so they aren't offered when choosing what to scan, and show them again."),
+    "organizations.change_permissions_account": _(
+        "Give people permissions in the report module, such as seeing withheld results, and "
+        "put report module permissions into roles."),
+    "import_services.view_msgraphconfiguration": _(
+        "See how users and groups are imported from Microsoft Entra ID."),
+    "import_services.change_msgraphconfiguration": _(
+        "Change which Entra ID groups are imported, who are leaders and DPOs, and which "
+        "groups give roles."),
+    "organizations.change_adminsigninprovider": _(
+        "Set up sign-in to the admin module with Entra ID or Active Directory, and link "
+        "groups to roles."),
+    # Grants
+    "grants.view_graphgrant": _("See the Microsoft Graph grants used to scan Microsoft 365."),
+    "grants.add_graphgrant": _("Add Microsoft Graph grants, so Microsoft 365 can be scanned."),
+    "grants.change_graphgrant": _("Change Microsoft Graph grants, such as renewing a secret."),
+    "grants.view_ewsgrant": _("See the grants used to scan Exchange mailboxes."),
+    "grants.add_ewsgrant": _("Add grants for Exchange, so mailboxes can be scanned."),
+    "grants.change_ewsgrant": _("Change Exchange grants, such as the service account."),
+    "grants.view_googleapigrant": _("See the grants used to scan Google Workspace."),
+    "grants.add_googleapigrant": _("Add Google grants, so Google Workspace can be scanned."),
+    "grants.change_googleapigrant": _("Change Google grants, such as the service account key."),
+    "grants.view_smbgrant": _("See the grants used to scan file shares."),
+    "grants.add_smbgrant": _("Add grants for file shares, so they can be scanned."),
+    "grants.change_smbgrant": _("Change file share grants, such as the user name and "
+                                "password."),
+    # Audit log
+    "audit.view_auditevent": _(
+        "See who changed what and when, and who looked at personal data."),
+    "audit.export_auditevent": _("Download the audit log."),
+    "audit.change_auditretentionpolicy": _(
+        "Change how long audit events are kept before they're deleted."),
+    # Administration
+    MANAGE_ROLES: _(
+        "Create, change and delete roles, and choose which password users have them. Only "
+        "permissions you have yourself can be put into a role."),
+    # Report module
+    "organizations.view_sbsys_tab": _(
+        "See the SBSYS tab in the report module, with results from SBSYS."),
+    "organizations.filter_scannerjob_leader_overview": _(
+        "Filter the leader overview in the report module by scanner job."),
+    "organizations.view_scannerjob_list": _(
+        "See the list of scanner jobs in the report module, with how many results each "
+        "has."),
+    "organizations.delete_documentreports": _(
+        "Permanently delete all results of a scanner job from the report module. This "
+        "can't be undone."),
+    "organizations.view_withheld_results": _(
+        "See the withheld results tab: results held back from the people they belong to."),
+    "organizations.handle_withheld_results": _(
+        "Mark withheld results as handled."),
+    "organizations.distribute_withheld_results": _(
+        "Release withheld results, so the people they belong to can see and handle them."),
+}
+
 
 def permission_name(p: Permission) -> str:
     return f"{p.content_type.app_label}.{p.codename}"
@@ -192,6 +296,15 @@ class RoleChoiceField(forms.ModelMultipleChoiceField):
 
     def label_from_instance(self, obj):
         return role_label(obj)
+
+
+def preselect_role(form, request):
+    """Ticks the role named by ?role= (the role page's "Link a group" button, T59) in a form's
+    roles field, if the user may give it there."""
+    wanted = request.GET.get("role", "")
+    field = form.fields.get("permission_groups")
+    if field is not None and wanted.isdigit() and field.queryset.filter(pk=wanted).exists():
+        form.initial["permission_groups"] = [int(wanted)]
 
 
 def group_name(client, name: str) -> str:

@@ -8332,3 +8332,189 @@ msgstr "Grupta kimin olduğunu değiştirebilen herkes rolleri kimin alacağına
 
 msgid "Only roles that give no more than you have yourself can be chosen."
 msgstr "Yalnızca sizin sahip olduğunuzdan fazlasını vermeyen roller seçilebilir."
+
+msgid "Users"
+msgstr "Kullanıcılar"
+
+msgid "Members"
+msgstr "Üyeler"
+
+msgid "Members, nested too"
+msgstr "Üyeler, iç içe olanlar dahil"
+
+msgid "Entra ID groups"
+msgstr "Entra ID grupları"
+
+msgid "AD groups"
+msgstr "AD grupları"
+
+msgid "Select all in %(area)s"
+msgstr "%(area)s içindekilerin tümünü seç"
+
+msgid "What %(name)s gives"
+msgstr "%(name)s ne sağlar"
+
+msgid "People in these groups get the role when they sign in. Groups are linked on Groups and roles from Entra, and their names follow Entra at each import."
+msgstr "Bu gruplardaki kişiler oturum açtıklarında rolü alır. Gruplar Entra'dan gruplar ve roller sayfasında bağlanır ve adları her içe aktarmada Entra'yı izler."
+
+msgid "People in these groups get the role when they sign in. Groups are linked on the sign-in setup for Active Directory, and their names follow AD at each import."
+msgstr "Bu gruplardaki kişiler oturum açtıklarında rolü alır. Gruplar Active Directory oturum açma ayarlarında bağlanır ve adları her içe aktarmada AD'yi izler."
+
+msgid "Change the link to %(name)s"
+msgstr "%(name)s bağlantısını değiştir"
+
+msgid "No groups give this role yet."
+msgstr "Bu rolü henüz hiçbir grup vermiyor."
+
+msgid "Link a group"
+msgstr "Grup bağla"
+
+msgid "Link a group in %(org)s"
+msgstr "%(org)s içinde grup bağla"
+
+msgid "Groups can be linked once the role has been saved."
+msgstr "Rol kaydedildikten sonra gruplar bağlanabilir."
+
+msgid "Only administrators who sign in with a password are listed. People who sign in with Entra ID or Active Directory get their roles from their groups."
+msgstr "Yalnızca parolayla oturum açan yöneticiler listelenir. Entra ID veya Active Directory ile oturum açanlar rollerini gruplarından alır."
+
+msgid "Create new scanner jobs, for the sources the organisation has grants for."
+msgstr "Kuruluşun erişim izni olduğu kaynaklar için yeni tarama işleri oluşturma."
+
+msgid "Change a scanner job's settings, rules, schedule and what it scans. Without \"Validate scanner jobs\", a changed job must be approved again before it runs."
+msgstr "Bir tarama işinin ayarlarını, kurallarını, zamanlamasını ve neyi taradığını değiştirme. \"Tarama işlerini onaylama\" izni yoksa değiştirilen iş çalışmadan önce yeniden onaylanmalıdır."
+
+msgid "Delete scanner jobs that have never run. Jobs that have run can be hidden instead."
+msgstr "Hiç çalışmamış tarama işlerini silme. Çalışmış işler bunun yerine gizlenebilir."
+
+msgid "Approve scanner jobs, so they can run. Jobs created or changed by someone without this wait for approval."
+msgstr "Tarama işlerini çalışabilmeleri için onaylama. Bu izni olmayan biri tarafından oluşturulan veya değiştirilen işler onay bekler."
+
+msgid "Hide scanner jobs from the list. Their results are kept."
+msgstr "Tarama işlerini listeden gizleme. Sonuçları korunur."
+
+msgid "See the list of hidden scanner jobs."
+msgstr "Gizli tarama işlerinin listesini görme."
+
+msgid "Put hidden scanner jobs back in the list."
+msgstr "Gizli tarama işlerini listeye geri koyma."
+
+msgid "Stop a scan while it's running."
+msgstr "Çalışan bir taramayı durdurma."
+
+msgid "Mark completed scans as dealt with, which takes them off the list of completed scans."
+msgstr "Tamamlanan taramaları ele alındı olarak işaretleme; bu, onları tamamlanan taramalar listesinden çıkarır."
+
+msgid "Delete the record of a scan from the scan status list. The results it found are kept."
+msgstr "Bir taramanın kaydını tarama durumu listesinden silme. Bulduğu sonuçlar korunur."
+
+msgid "Download the list of completed scans."
+msgstr "Tamamlanan taramaların listesini indirme."
+
+msgid "See the errors scans have met, such as files or mailboxes that couldn't be read."
+msgstr "Taramaların karşılaştığı hataları görme; örneğin okunamayan dosyalar veya posta kutuları."
+
+msgid "Mark errors as seen, so new ones stand out."
+msgstr "Hataları görüldü olarak işaretleme; böylece yeniler öne çıkar."
+
+msgid "Mark errors as dealt with, which takes them off the error log."
+msgstr "Hataları ele alındı olarak işaretleme; bu, onları hata günlüğünden çıkarır."
+
+msgid "Download the error log."
+msgstr "Hata günlüğünü indirme."
+
+msgid "Create new organisations."
+msgstr "Yeni kuruluşlar oluşturma."
+
+msgid "Change an organisation's settings, such as its contact details and how the report module works for it."
+msgstr "Bir kuruluşun ayarlarını değiştirme; örneğin iletişim bilgileri ve rapor modülünün onun için nasıl çalıştığı."
+
+msgid "Delete an organisation, with its units, people and scanner jobs."
+msgstr "Bir kuruluşu birimleri, kişileri ve tarama işleriyle birlikte silme."
+
+msgid "See the organisation's units and the people in them."
+msgstr "Kuruluşun birimlerini ve içindeki kişileri görme."
+
+msgid "Hide units, so they aren't offered when choosing what to scan, and show them again."
+msgstr "Birimleri, neyin taranacağı seçilirken sunulmamaları için gizleme ve yeniden gösterme."
+
+msgid "Give people permissions in the report module, such as seeing withheld results, and put report module permissions into roles."
+msgstr "Kişilere rapor modülünde izinler verme (örneğin bekletilen sonuçları görme) ve rapor modülü izinlerini rollere ekleme."
+
+msgid "See how users and groups are imported from Microsoft Entra ID."
+msgstr "Kullanıcıların ve grupların Microsoft Entra ID'den nasıl içe aktarıldığını görme."
+
+msgid "Change which Entra ID groups are imported, who are leaders and DPOs, and which groups give roles."
+msgstr "Hangi Entra ID gruplarının içe aktarıldığını, kimlerin yönetici ve VKG olduğunu ve hangi grupların rol verdiğini değiştirme."
+
+msgid "Set up sign-in to the admin module with Entra ID or Active Directory, and link groups to roles."
+msgstr "Yönetim modülüne Entra ID veya Active Directory ile oturum açmayı ayarlama ve grupları rollere bağlama."
+
+msgid "See the Microsoft Graph grants used to scan Microsoft 365."
+msgstr "Microsoft 365'i taramak için kullanılan Microsoft Graph erişim izinlerini görme."
+
+msgid "Add Microsoft Graph grants, so Microsoft 365 can be scanned."
+msgstr "Microsoft 365'in taranabilmesi için Microsoft Graph erişim izinleri ekleme."
+
+msgid "Change Microsoft Graph grants, such as renewing a secret."
+msgstr "Microsoft Graph erişim izinlerini değiştirme; örneğin bir gizli anahtarı yenileme."
+
+msgid "See the grants used to scan Exchange mailboxes."
+msgstr "Exchange posta kutularını taramak için kullanılan erişim izinlerini görme."
+
+msgid "Add grants for Exchange, so mailboxes can be scanned."
+msgstr "Posta kutularının taranabilmesi için Exchange erişim izinleri ekleme."
+
+msgid "Change Exchange grants, such as the service account."
+msgstr "Exchange erişim izinlerini değiştirme; örneğin hizmet hesabı."
+
+msgid "See the grants used to scan Google Workspace."
+msgstr "Google Workspace'i taramak için kullanılan erişim izinlerini görme."
+
+msgid "Add Google grants, so Google Workspace can be scanned."
+msgstr "Google Workspace'in taranabilmesi için Google erişim izinleri ekleme."
+
+msgid "Change Google grants, such as the service account key."
+msgstr "Google erişim izinlerini değiştirme; örneğin hizmet hesabı anahtarı."
+
+msgid "See the grants used to scan file shares."
+msgstr "Dosya paylaşımlarını taramak için kullanılan erişim izinlerini görme."
+
+msgid "Add grants for file shares, so they can be scanned."
+msgstr "Dosya paylaşımlarının taranabilmesi için erişim izinleri ekleme."
+
+msgid "Change file share grants, such as the user name and password."
+msgstr "Dosya paylaşımı erişim izinlerini değiştirme; örneğin kullanıcı adı ve parola."
+
+msgid "See who changed what and when, and who looked at personal data."
+msgstr "Kimin neyi ne zaman değiştirdiğini ve kişisel verilere kimin baktığını görme."
+
+msgid "Download the audit log."
+msgstr "Denetim günlüğünü indirme."
+
+msgid "Change how long audit events are kept before they're deleted."
+msgstr "Denetim olaylarının silinmeden önce ne kadar süre saklanacağını değiştirme."
+
+msgid "Create, change and delete roles, and choose which password users have them. Only permissions you have yourself can be put into a role."
+msgstr "Rol oluşturma, değiştirme ve silme ile hangi parola kullanıcılarının bunlara sahip olacağını seçme. Bir role yalnızca sizin sahip olduğunuz izinler eklenebilir."
+
+msgid "See the SBSYS tab in the report module, with results from SBSYS."
+msgstr "Rapor modülündeki SBSYS sekmesini ve SBSYS sonuçlarını görme."
+
+msgid "Filter the leader overview in the report module by scanner job."
+msgstr "Rapor modülündeki yönetici genel bakışını tarama işine göre filtreleme."
+
+msgid "See the list of scanner jobs in the report module, with how many results each has."
+msgstr "Rapor modülündeki tarama işleri listesini ve her birinin sonuç sayısını görme."
+
+msgid "Permanently delete all results of a scanner job from the report module. This can't be undone."
+msgstr "Bir tarama işinin tüm sonuçlarını rapor modülünden kalıcı olarak silme. Bu geri alınamaz."
+
+msgid "See the withheld results tab: results held back from the people they belong to."
+msgstr "Bekletilen sonuçlar sekmesini görme: ait oldukları kişilere henüz gösterilmeyen sonuçlar."
+
+msgid "Mark withheld results as handled."
+msgstr "Bekletilen sonuçları ele alındı olarak işaretleme."
+
+msgid "Release withheld results, so the people they belong to can see and handle them."
+msgstr "Bekletilen sonuçları, ait oldukları kişilerin görüp ele alabilmesi için serbest bırakma."

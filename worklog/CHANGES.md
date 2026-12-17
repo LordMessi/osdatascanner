@@ -2229,3 +2229,12 @@ automatic baseline.
 - 2026-12-16: offline demo package rebuilt as 2026-12-16f (Entra and AD group names follow imports; roles shown by their own name). Tested as a copy on other ports: both modules answer, 85 results, migrations applied.
 - 2026-12-16: demo package: HANDLE_DROPDOWN switched on in config/report.toml (as on the demo). Tested in a copy: the report module reads it as True.
 - 2026-12-17: demo package: every script (start, stop, reset, set-password, fix-cookies) now refuses to run unless Docker points at Docker Desktop on the same PC (shared config/check-docker.ps1). Before, only start.ps1 checked, so stop/reset run on a PC whose Docker points at another machine would act on that machine. No package rebuild needed: text files only.
+
+## 2026-12-17 – T59 Role page as tabs
+- Added: `core/role_groups.py` – the Entra ID and AD groups that give a role, for the role page's tabs; each tab only when an organisation uses that directory.
+- Added: `static/js/forms/roleTabs.js`, `static/scss/components/_role-tabs.scss` – tabs with live counts, "Select all", and (i) explanations lined up in one column.
+- Changed: `core/roles.py` – `DESCRIPTIONS` explains all 47 permissions (a test fails if one is missing); `preselect_role` ticks `?role=` on the group-link pages.
+- Changed: `core/role_views.py`, `core/templates/core/role_form.html` – the role page is tabbed: General, a tab per permission group "total (selected)", Entra ID groups, AD groups, Users (password users only).
+- Changed: `msgraph_scope_views.py`, `admin_sign_in_views.py` – "Link a group" from the role page opens with the role ticked.
+- Added: translations for 62 texts in all ten languages; `locale_versions.json` updated.
+- Tests: `core/tests/test_role_tabs.py`.

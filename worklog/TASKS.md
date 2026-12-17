@@ -65,6 +65,8 @@ Priority order agreed so far: T4, T7, T3 → T1, T2 → T6 → T5.
 | T56 | Done 2026-12-16 | Rules | Test a single rule (also an organisation's own rules) with a pasted text from the rule's page: what it finds and why | Text is not stored or logged, like Try a text |
 | T57 | Done 2026-12-16 | Roles / Entra | Link roles to Entra groups on "Groups and roles from Entra": security and dynamic groups give rights to members; Microsoft 365 groups to members, owners or both. Decided 2026-12-16: public Microsoft 365 groups refused (checked at save, import and sign-in); links can be made without Entra sign-in (report rights through the import, admin rights once sign-in is on); made on the Entra groups page, still shown on the admin sign-in page | Public M365 groups are self-joinable; M365 owners can add members themselves (shown on the page) |
 | T58 | Done 2026-12-16 (Denmark 1.3.0) | Scanning packs | Danish absence and health rules in the built-in Denmark pack (absence: a Danish word pattern; health: upstream's Laegehaandbogen word list), new pack version added by the normal upgrade; add both to the test text | Only used where the Denmark pack is switched on and the rules are chosen in a job |
+| T59 | Role page as tabs: General, one tab per permission group ("total (selected)"), Entra ID groups, AD groups, password users; (i) explanation on every permission | Done (2026-12-17) | 2026-12-17 | Mockup approved by the user; texts checked against the code; all UI languages |
+| T60 | Organisations page is too busy: title and name repeat, "Add new organization", Settings/Sync/Edit/More buttons and status crowd each row. Make it calmer; mockup first | Planned | 2026-12-17 | User request with screenshot; mockup before code |
 
 ## History
 

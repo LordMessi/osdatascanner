@@ -8378,3 +8378,189 @@ msgstr "Toute personne pouvant modifier les membres du groupe décide de qui re�
 
 msgid "Only roles that give no more than you have yourself can be chosen."
 msgstr "Seuls les rôles qui ne donnent pas plus que ce que vous avez vous-même peuvent être choisis."
+
+msgid "Users"
+msgstr "Utilisateurs"
+
+msgid "Members"
+msgstr "Membres"
+
+msgid "Members, nested too"
+msgstr "Membres, y compris imbriqués"
+
+msgid "Entra ID groups"
+msgstr "Groupes Entra ID"
+
+msgid "AD groups"
+msgstr "Groupes AD"
+
+msgid "Select all in %(area)s"
+msgstr "Tout sélectionner dans %(area)s"
+
+msgid "What %(name)s gives"
+msgstr "Ce que permet %(name)s"
+
+msgid "People in these groups get the role when they sign in. Groups are linked on Groups and roles from Entra, and their names follow Entra at each import."
+msgstr "Les personnes de ces groupes reçoivent le rôle à leur connexion. Les groupes sont liés dans Groupes et rôles depuis Entra, et leurs noms suivent Entra à chaque import."
+
+msgid "People in these groups get the role when they sign in. Groups are linked on the sign-in setup for Active Directory, and their names follow AD at each import."
+msgstr "Les personnes de ces groupes reçoivent le rôle à leur connexion. Les groupes sont liés dans la configuration de connexion Active Directory, et leurs noms suivent AD à chaque import."
+
+msgid "Change the link to %(name)s"
+msgstr "Modifier le lien vers %(name)s"
+
+msgid "No groups give this role yet."
+msgstr "Aucun groupe ne donne encore ce rôle."
+
+msgid "Link a group"
+msgstr "Lier un groupe"
+
+msgid "Link a group in %(org)s"
+msgstr "Lier un groupe dans %(org)s"
+
+msgid "Groups can be linked once the role has been saved."
+msgstr "Les groupes peuvent être liés une fois le rôle enregistré."
+
+msgid "Only administrators who sign in with a password are listed. People who sign in with Entra ID or Active Directory get their roles from their groups."
+msgstr "Seuls les administrateurs qui se connectent avec un mot de passe sont listés. Les personnes qui se connectent avec Entra ID ou Active Directory reçoivent leurs rôles de leurs groupes."
+
+msgid "Create new scanner jobs, for the sources the organisation has grants for."
+msgstr "Créer de nouvelles tâches d'analyse pour les sources auxquelles l'organisation a accès."
+
+msgid "Change a scanner job's settings, rules, schedule and what it scans. Without \"Validate scanner jobs\", a changed job must be approved again before it runs."
+msgstr "Modifier les paramètres, règles, planification et périmètre d'une tâche d'analyse. Sans « Valider des tâches d'analyse », une tâche modifiée doit être réapprouvée avant de s'exécuter."
+
+msgid "Delete scanner jobs that have never run. Jobs that have run can be hidden instead."
+msgstr "Supprimer les tâches d'analyse jamais exécutées. Les tâches déjà exécutées peuvent être masquées à la place."
+
+msgid "Approve scanner jobs, so they can run. Jobs created or changed by someone without this wait for approval."
+msgstr "Approuver les tâches d'analyse pour qu'elles puissent s'exécuter. Les tâches créées ou modifiées par quelqu'un sans ce droit attendent une approbation."
+
+msgid "Hide scanner jobs from the list. Their results are kept."
+msgstr "Masquer des tâches d'analyse de la liste. Leurs résultats sont conservés."
+
+msgid "See the list of hidden scanner jobs."
+msgstr "Voir la liste des tâches d'analyse masquées."
+
+msgid "Put hidden scanner jobs back in the list."
+msgstr "Remettre des tâches d'analyse masquées dans la liste."
+
+msgid "Stop a scan while it's running."
+msgstr "Arrêter une analyse en cours."
+
+msgid "Mark completed scans as dealt with, which takes them off the list of completed scans."
+msgstr "Marquer des analyses terminées comme traitées, ce qui les retire de la liste des analyses terminées."
+
+msgid "Delete the record of a scan from the scan status list. The results it found are kept."
+msgstr "Supprimer l'enregistrement d'une analyse de la liste des statuts. Les résultats trouvés sont conservés."
+
+msgid "Download the list of completed scans."
+msgstr "Télécharger la liste des analyses terminées."
+
+msgid "See the errors scans have met, such as files or mailboxes that couldn't be read."
+msgstr "Voir les erreurs rencontrées par les analyses, comme des fichiers ou boîtes aux lettres illisibles."
+
+msgid "Mark errors as seen, so new ones stand out."
+msgstr "Marquer des erreurs comme vues, pour que les nouvelles ressortent."
+
+msgid "Mark errors as dealt with, which takes them off the error log."
+msgstr "Marquer des erreurs comme traitées, ce qui les retire du journal des erreurs."
+
+msgid "Download the error log."
+msgstr "Télécharger le journal des erreurs."
+
+msgid "Create new organisations."
+msgstr "Créer de nouvelles organisations."
+
+msgid "Change an organisation's settings, such as its contact details and how the report module works for it."
+msgstr "Modifier les paramètres d'une organisation, comme ses coordonnées et le fonctionnement du module de rapports."
+
+msgid "Delete an organisation, with its units, people and scanner jobs."
+msgstr "Supprimer une organisation, avec ses unités, ses personnes et ses tâches d'analyse."
+
+msgid "See the organisation's units and the people in them."
+msgstr "Voir les unités de l'organisation et les personnes qui en font partie."
+
+msgid "Hide units, so they aren't offered when choosing what to scan, and show them again."
+msgstr "Masquer des unités pour qu'elles ne soient pas proposées lors du choix de ce qu'il faut analyser, et les réafficher."
+
+msgid "Give people permissions in the report module, such as seeing withheld results, and put report module permissions into roles."
+msgstr "Donner des droits dans le module de rapports, comme voir les résultats retenus, et mettre ces droits dans des rôles."
+
+msgid "See how users and groups are imported from Microsoft Entra ID."
+msgstr "Voir comment les utilisateurs et groupes sont importés depuis Microsoft Entra ID."
+
+msgid "Change which Entra ID groups are imported, who are leaders and DPOs, and which groups give roles."
+msgstr "Modifier quels groupes Entra ID sont importés, qui sont les responsables et DPD, et quels groupes donnent des rôles."
+
+msgid "Set up sign-in to the admin module with Entra ID or Active Directory, and link groups to roles."
+msgstr "Configurer la connexion au module d'administration avec Entra ID ou Active Directory, et lier des groupes à des rôles."
+
+msgid "See the Microsoft Graph grants used to scan Microsoft 365."
+msgstr "Voir les accès Microsoft Graph utilisés pour analyser Microsoft 365."
+
+msgid "Add Microsoft Graph grants, so Microsoft 365 can be scanned."
+msgstr "Ajouter des accès Microsoft Graph pour que Microsoft 365 puisse être analysé."
+
+msgid "Change Microsoft Graph grants, such as renewing a secret."
+msgstr "Modifier les accès Microsoft Graph, par exemple renouveler un secret."
+
+msgid "See the grants used to scan Exchange mailboxes."
+msgstr "Voir les accès utilisés pour analyser les boîtes aux lettres Exchange."
+
+msgid "Add grants for Exchange, so mailboxes can be scanned."
+msgstr "Ajouter des accès Exchange pour que les boîtes aux lettres puissent être analysées."
+
+msgid "Change Exchange grants, such as the service account."
+msgstr "Modifier les accès Exchange, comme le compte de service."
+
+msgid "See the grants used to scan Google Workspace."
+msgstr "Voir les accès utilisés pour analyser Google Workspace."
+
+msgid "Add Google grants, so Google Workspace can be scanned."
+msgstr "Ajouter des accès Google pour que Google Workspace puisse être analysé."
+
+msgid "Change Google grants, such as the service account key."
+msgstr "Modifier les accès Google, comme la clé du compte de service."
+
+msgid "See the grants used to scan file shares."
+msgstr "Voir les accès utilisés pour analyser les partages de fichiers."
+
+msgid "Add grants for file shares, so they can be scanned."
+msgstr "Ajouter des accès aux partages de fichiers pour qu'ils puissent être analysés."
+
+msgid "Change file share grants, such as the user name and password."
+msgstr "Modifier les accès aux partages de fichiers, comme le nom d'utilisateur et le mot de passe."
+
+msgid "See who changed what and when, and who looked at personal data."
+msgstr "Voir qui a modifié quoi et quand, et qui a consulté des données personnelles."
+
+msgid "Download the audit log."
+msgstr "Télécharger le journal d'audit."
+
+msgid "Change how long audit events are kept before they're deleted."
+msgstr "Modifier la durée de conservation des événements d'audit avant leur suppression."
+
+msgid "Create, change and delete roles, and choose which password users have them. Only permissions you have yourself can be put into a role."
+msgstr "Créer, modifier et supprimer des rôles, et choisir quels utilisateurs à mot de passe les ont. Seuls vos propres droits peuvent être mis dans un rôle."
+
+msgid "See the SBSYS tab in the report module, with results from SBSYS."
+msgstr "Voir l'onglet SBSYS du module de rapports, avec les résultats de SBSYS."
+
+msgid "Filter the leader overview in the report module by scanner job."
+msgstr "Filtrer la vue d'ensemble des responsables du module de rapports par tâche d'analyse."
+
+msgid "See the list of scanner jobs in the report module, with how many results each has."
+msgstr "Voir la liste des tâches d'analyse dans le module de rapports, avec le nombre de résultats de chacune."
+
+msgid "Permanently delete all results of a scanner job from the report module. This can't be undone."
+msgstr "Supprimer définitivement tous les résultats d'une tâche d'analyse du module de rapports. C'est irréversible."
+
+msgid "See the withheld results tab: results held back from the people they belong to."
+msgstr "Voir l'onglet des résultats retenus : des résultats non encore montrés aux personnes concernées."
+
+msgid "Mark withheld results as handled."
+msgstr "Marquer des résultats retenus comme traités."
+
+msgid "Release withheld results, so the people they belong to can see and handle them."
+msgstr "Libérer des résultats retenus pour que les personnes concernées puissent les voir et les traiter."

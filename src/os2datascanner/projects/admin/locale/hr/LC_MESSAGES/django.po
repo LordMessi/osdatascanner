@@ -8344,3 +8344,189 @@ msgstr "Svatko tko može mijenjati tko je u grupi odlučuje tko dobiva uloge. Ko
 
 msgid "Only roles that give no more than you have yourself can be chosen."
 msgstr "Mogu se odabrati samo uloge koje ne daju više nego što sami imate."
+
+msgid "Users"
+msgstr "Korisnici"
+
+msgid "Members"
+msgstr "Članovi"
+
+msgid "Members, nested too"
+msgstr "Članovi, i ugniježđeni"
+
+msgid "Entra ID groups"
+msgstr "Entra ID grupe"
+
+msgid "AD groups"
+msgstr "AD grupe"
+
+msgid "Select all in %(area)s"
+msgstr "Odaberi sve u %(area)s"
+
+msgid "What %(name)s gives"
+msgstr "Što daje %(name)s"
+
+msgid "People in these groups get the role when they sign in. Groups are linked on Groups and roles from Entra, and their names follow Entra at each import."
+msgstr "Osobe u ovim grupama dobivaju ulogu pri prijavi. Grupe se povezuju pod Grupe i uloge iz Entre, a njihovi nazivi prate Entru pri svakom uvozu."
+
+msgid "People in these groups get the role when they sign in. Groups are linked on the sign-in setup for Active Directory, and their names follow AD at each import."
+msgstr "Osobe u ovim grupama dobivaju ulogu pri prijavi. Grupe se povezuju u postavkama prijave za Active Directory, a njihovi nazivi prate AD pri svakom uvozu."
+
+msgid "Change the link to %(name)s"
+msgstr "Promijeni vezu s %(name)s"
+
+msgid "No groups give this role yet."
+msgstr "Nijedna grupa još ne daje ovu ulogu."
+
+msgid "Link a group"
+msgstr "Poveži grupu"
+
+msgid "Link a group in %(org)s"
+msgstr "Poveži grupu u %(org)s"
+
+msgid "Groups can be linked once the role has been saved."
+msgstr "Grupe se mogu povezati nakon što se uloga spremi."
+
+msgid "Only administrators who sign in with a password are listed. People who sign in with Entra ID or Active Directory get their roles from their groups."
+msgstr "Navedeni su samo administratori koji se prijavljuju lozinkom. Osobe koje se prijavljuju putem Entra ID-a ili Active Directoryja dobivaju uloge iz svojih grupa."
+
+msgid "Create new scanner jobs, for the sources the organisation has grants for."
+msgstr "Stvaranje novih poslova skeniranja za izvore za koje organizacija ima pristup."
+
+msgid "Change a scanner job's settings, rules, schedule and what it scans. Without \"Validate scanner jobs\", a changed job must be approved again before it runs."
+msgstr "Promjena postavki, pravila, rasporeda i opsega posla skeniranja. Bez „Odobravanje zadataka skeniranja” promijenjeni posao mora se ponovno odobriti prije pokretanja."
+
+msgid "Delete scanner jobs that have never run. Jobs that have run can be hidden instead."
+msgstr "Brisanje poslova skeniranja koji se nikad nisu pokrenuli. Pokrenuti poslovi mogu se umjesto toga sakriti."
+
+msgid "Approve scanner jobs, so they can run. Jobs created or changed by someone without this wait for approval."
+msgstr "Odobravanje poslova skeniranja kako bi se mogli pokrenuti. Poslovi koje je stvorio ili promijenio netko bez ovoga čekaju odobrenje."
+
+msgid "Hide scanner jobs from the list. Their results are kept."
+msgstr "Skrivanje poslova skeniranja s popisa. Njihovi rezultati se čuvaju."
+
+msgid "See the list of hidden scanner jobs."
+msgstr "Pregled popisa skrivenih poslova skeniranja."
+
+msgid "Put hidden scanner jobs back in the list."
+msgstr "Vraćanje skrivenih poslova skeniranja na popis."
+
+msgid "Stop a scan while it's running."
+msgstr "Zaustavljanje skeniranja dok je u tijeku."
+
+msgid "Mark completed scans as dealt with, which takes them off the list of completed scans."
+msgstr "Označavanje dovršenih skeniranja kao riješenih, čime se uklanjaju s popisa dovršenih skeniranja."
+
+msgid "Delete the record of a scan from the scan status list. The results it found are kept."
+msgstr "Brisanje zapisa o skeniranju s popisa statusa skeniranja. Pronađeni rezultati se čuvaju."
+
+msgid "Download the list of completed scans."
+msgstr "Preuzimanje popisa dovršenih skeniranja."
+
+msgid "See the errors scans have met, such as files or mailboxes that couldn't be read."
+msgstr "Pregled pogrešaka na koje su skeniranja naišla, npr. datoteke ili poštanski sandučići koji se nisu mogli pročitati."
+
+msgid "Mark errors as seen, so new ones stand out."
+msgstr "Označavanje pogrešaka kao viđenih kako bi se nove isticale."
+
+msgid "Mark errors as dealt with, which takes them off the error log."
+msgstr "Označavanje pogrešaka kao riješenih, čime se uklanjaju iz zapisnika pogrešaka."
+
+msgid "Download the error log."
+msgstr "Preuzimanje zapisnika pogrešaka."
+
+msgid "Create new organisations."
+msgstr "Stvaranje novih organizacija."
+
+msgid "Change an organisation's settings, such as its contact details and how the report module works for it."
+msgstr "Promjena postavki organizacije, npr. kontaktnih podataka i načina rada modula izvješća za nju."
+
+msgid "Delete an organisation, with its units, people and scanner jobs."
+msgstr "Brisanje organizacije s njezinim jedinicama, osobama i poslovima skeniranja."
+
+msgid "See the organisation's units and the people in them."
+msgstr "Pregled jedinica organizacije i osoba u njima."
+
+msgid "Hide units, so they aren't offered when choosing what to scan, and show them again."
+msgstr "Skrivanje jedinica kako se ne bi nudile pri odabiru što skenirati te njihovo ponovno prikazivanje."
+
+msgid "Give people permissions in the report module, such as seeing withheld results, and put report module permissions into roles."
+msgstr "Dodjela ovlasti u modulu izvješća, npr. pregled zadržanih rezultata, i stavljanje tih ovlasti u uloge."
+
+msgid "See how users and groups are imported from Microsoft Entra ID."
+msgstr "Pregled načina uvoza korisnika i grupa iz Microsoft Entra ID-a."
+
+msgid "Change which Entra ID groups are imported, who are leaders and DPOs, and which groups give roles."
+msgstr "Promjena koje se Entra ID grupe uvoze, tko su voditelji i službenici za zaštitu podataka te koje grupe daju uloge."
+
+msgid "Set up sign-in to the admin module with Entra ID or Active Directory, and link groups to roles."
+msgstr "Postavljanje prijave u administracijski modul putem Entra ID-a ili Active Directoryja i povezivanje grupa s ulogama."
+
+msgid "See the Microsoft Graph grants used to scan Microsoft 365."
+msgstr "Pregled Microsoft Graph pristupa koji se koriste za skeniranje Microsoft 365."
+
+msgid "Add Microsoft Graph grants, so Microsoft 365 can be scanned."
+msgstr "Dodavanje Microsoft Graph pristupa kako bi se Microsoft 365 mogao skenirati."
+
+msgid "Change Microsoft Graph grants, such as renewing a secret."
+msgstr "Promjena Microsoft Graph pristupa, npr. obnova tajne."
+
+msgid "See the grants used to scan Exchange mailboxes."
+msgstr "Pregled pristupa za skeniranje Exchange poštanskih sandučića."
+
+msgid "Add grants for Exchange, so mailboxes can be scanned."
+msgstr "Dodavanje pristupa za Exchange kako bi se poštanski sandučići mogli skenirati."
+
+msgid "Change Exchange grants, such as the service account."
+msgstr "Promjena Exchange pristupa, npr. servisnog računa."
+
+msgid "See the grants used to scan Google Workspace."
+msgstr "Pregled pristupa za skeniranje Google Workspacea."
+
+msgid "Add Google grants, so Google Workspace can be scanned."
+msgstr "Dodavanje Google pristupa kako bi se Google Workspace mogao skenirati."
+
+msgid "Change Google grants, such as the service account key."
+msgstr "Promjena Google pristupa, npr. ključa servisnog računa."
+
+msgid "See the grants used to scan file shares."
+msgstr "Pregled pristupa za skeniranje dijeljenih mapa."
+
+msgid "Add grants for file shares, so they can be scanned."
+msgstr "Dodavanje pristupa za dijeljene mape kako bi se mogle skenirati."
+
+msgid "Change file share grants, such as the user name and password."
+msgstr "Promjena pristupa za dijeljene mape, npr. korisničkog imena i lozinke."
+
+msgid "See who changed what and when, and who looked at personal data."
+msgstr "Pregled tko je što i kada promijenio te tko je pregledavao osobne podatke."
+
+msgid "Download the audit log."
+msgstr "Preuzimanje revizijskog zapisnika."
+
+msgid "Change how long audit events are kept before they're deleted."
+msgstr "Promjena koliko se dugo revizijski događaji čuvaju prije brisanja."
+
+msgid "Create, change and delete roles, and choose which password users have them. Only permissions you have yourself can be put into a role."
+msgstr "Stvaranje, promjena i brisanje uloga te odabir korisnika s lozinkom koji ih imaju. U ulogu se mogu staviti samo ovlasti koje sami imate."
+
+msgid "See the SBSYS tab in the report module, with results from SBSYS."
+msgstr "Pregled kartice SBSYS u modulu izvješća s rezultatima iz SBSYS-a."
+
+msgid "Filter the leader overview in the report module by scanner job."
+msgstr "Filtriranje pregleda za voditelje u modulu izvješća prema poslu skeniranja."
+
+msgid "See the list of scanner jobs in the report module, with how many results each has."
+msgstr "Pregled popisa poslova skeniranja u modulu izvješća s brojem rezultata za svaki."
+
+msgid "Permanently delete all results of a scanner job from the report module. This can't be undone."
+msgstr "Trajno brisanje svih rezultata posla skeniranja iz modula izvješća. To se ne može poništiti."
+
+msgid "See the withheld results tab: results held back from the people they belong to."
+msgstr "Pregled kartice zadržanih rezultata: rezultata koji se još ne prikazuju osobama kojima pripadaju."
+
+msgid "Mark withheld results as handled."
+msgstr "Označavanje zadržanih rezultata kao obrađenih."
+
+msgid "Release withheld results, so the people they belong to can see and handle them."
+msgstr "Otpuštanje zadržanih rezultata kako bi ih osobe kojima pripadaju mogle vidjeti i obraditi."

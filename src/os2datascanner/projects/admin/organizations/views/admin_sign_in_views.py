@@ -31,7 +31,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import DeleteView, TemplateView, UpdateView
 
 from os2datascanner.projects.grants.models import GraphGrant
-from ...core.roles import RoleChoiceField, can_give
+from ...core.roles import RoleChoiceField, can_give, preselect_role
 from ...import_services.msgraph_directory import is_valid_id
 from ...import_services.msgraph_preview import directory_for
 from ..models import AdminGroupMapping, AdminSignInKind, AdminSignInProvider, Organization
@@ -275,8 +275,10 @@ class AdminSignInView(ManageAdminSignInMixin, TemplateView):
         user = self.request.user
         context["can_change_provider"] = can_change_provider(user, self.provider)
         if saved:
-            context.setdefault("mapping_form", MAPPING_FORMS[self.kind](
-                provider=self.provider, user=user))
+            if "mapping_form" not in context:
+                context["mapping_form"] = MAPPING_FORMS[self.kind](provider=self.provider,
+                                                                   user=user)
+                preselect_role(context["mapping_form"], self.request)
             mappings = list(self.provider.mappings()
                             .prefetch_related("permission_groups__client_role")
                             .order_by("group_name"))

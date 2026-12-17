@@ -4,6 +4,10 @@
 
 ### New in this release
 
+- The role page is split into tabs: one per permission group, showing how many permissions it
+  has and how many are selected, with an explanation of every permission. New tabs list the
+  Entra ID and AD groups that give the role, and the password users who have it.
+
 - Roles can be linked to Entra groups on "Groups and roles from Entra": security and dynamic
   groups give their members the roles, a Microsoft 365 group its members, its owners or both.
   Public Microsoft 365 groups can't give roles. The upgrade keeps existing group links working.

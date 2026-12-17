@@ -8447,3 +8447,189 @@ msgstr "Alle, der kan ændre, hvem der er i gruppen, bestemmer, hvem der får ro
 
 msgid "Only roles that give no more than you have yourself can be chosen."
 msgstr "Du kan kun vælge roller, der ikke giver mere, end du selv har."
+
+msgid "Users"
+msgstr "Brugere"
+
+msgid "Members"
+msgstr "Medlemmer"
+
+msgid "Members, nested too"
+msgstr "Medlemmer, også indlejrede"
+
+msgid "Entra ID groups"
+msgstr "Entra ID-grupper"
+
+msgid "AD groups"
+msgstr "AD-grupper"
+
+msgid "Select all in %(area)s"
+msgstr "Vælg alle i %(area)s"
+
+msgid "What %(name)s gives"
+msgstr "Hvad %(name)s giver"
+
+msgid "People in these groups get the role when they sign in. Groups are linked on Groups and roles from Entra, and their names follow Entra at each import."
+msgstr "Personer i disse grupper får rollen, når de logger ind. Grupper kobles under Grupper og roller fra Entra, og deres navne følger Entra ved hver import."
+
+msgid "People in these groups get the role when they sign in. Groups are linked on the sign-in setup for Active Directory, and their names follow AD at each import."
+msgstr "Personer i disse grupper får rollen, når de logger ind. Grupper kobles i login-opsætningen for Active Directory, og deres navne følger AD ved hver import."
+
+msgid "Change the link to %(name)s"
+msgstr "Ret koblingen til %(name)s"
+
+msgid "No groups give this role yet."
+msgstr "Ingen grupper giver denne rolle endnu."
+
+msgid "Link a group"
+msgstr "Kobl en gruppe"
+
+msgid "Link a group in %(org)s"
+msgstr "Kobl en gruppe i %(org)s"
+
+msgid "Groups can be linked once the role has been saved."
+msgstr "Grupper kan kobles, når rollen er gemt."
+
+msgid "Only administrators who sign in with a password are listed. People who sign in with Entra ID or Active Directory get their roles from their groups."
+msgstr "Kun administratorer, der logger ind med adgangskode, vises. Personer, der logger ind med Entra ID eller Active Directory, får deres roller fra deres grupper."
+
+msgid "Create new scanner jobs, for the sources the organisation has grants for."
+msgstr "Opret nye scannerjob for de kilder, organisationen har adgange til."
+
+msgid "Change a scanner job's settings, rules, schedule and what it scans. Without \"Validate scanner jobs\", a changed job must be approved again before it runs."
+msgstr "Ret et scannerjobs indstillinger, regler, tidsplan og hvad det scanner. Uden \"Godkende scannerjob\" skal et ændret job godkendes igen, før det kører."
+
+msgid "Delete scanner jobs that have never run. Jobs that have run can be hidden instead."
+msgstr "Slet scannerjob, der aldrig har kørt. Job, der har kørt, kan skjules i stedet."
+
+msgid "Approve scanner jobs, so they can run. Jobs created or changed by someone without this wait for approval."
+msgstr "Godkend scannerjob, så de kan køre. Job, der er oprettet eller ændret af nogen uden denne rettighed, venter på godkendelse."
+
+msgid "Hide scanner jobs from the list. Their results are kept."
+msgstr "Skjul scannerjob fra listen. Deres resultater bevares."
+
+msgid "See the list of hidden scanner jobs."
+msgstr "Se listen over skjulte scannerjob."
+
+msgid "Put hidden scanner jobs back in the list."
+msgstr "Sæt skjulte scannerjob tilbage på listen."
+
+msgid "Stop a scan while it's running."
+msgstr "Stop en scanning, mens den kører."
+
+msgid "Mark completed scans as dealt with, which takes them off the list of completed scans."
+msgstr "Markér afsluttede scanninger som håndteret, så de forsvinder fra listen over afsluttede scanninger."
+
+msgid "Delete the record of a scan from the scan status list. The results it found are kept."
+msgstr "Slet en scanning fra listen over scanningsstatus. De fundne resultater bevares."
+
+msgid "Download the list of completed scans."
+msgstr "Download listen over afsluttede scanninger."
+
+msgid "See the errors scans have met, such as files or mailboxes that couldn't be read."
+msgstr "Se de fejl, scanninger er stødt på, fx filer eller postkasser, der ikke kunne læses."
+
+msgid "Mark errors as seen, so new ones stand out."
+msgstr "Markér fejl som set, så nye skiller sig ud."
+
+msgid "Mark errors as dealt with, which takes them off the error log."
+msgstr "Markér fejl som håndteret, så de forsvinder fra fejlloggen."
+
+msgid "Download the error log."
+msgstr "Download fejlloggen."
+
+msgid "Create new organisations."
+msgstr "Opret nye organisationer."
+
+msgid "Change an organisation's settings, such as its contact details and how the report module works for it."
+msgstr "Ret en organisations indstillinger, fx kontaktoplysninger og hvordan rapportmodulet virker for den."
+
+msgid "Delete an organisation, with its units, people and scanner jobs."
+msgstr "Slet en organisation med dens enheder, personer og scannerjob."
+
+msgid "See the organisation's units and the people in them."
+msgstr "Se organisationens enheder og personerne i dem."
+
+msgid "Hide units, so they aren't offered when choosing what to scan, and show them again."
+msgstr "Skjul enheder, så de ikke tilbydes, når man vælger, hvad der skal scannes, og vis dem igen."
+
+msgid "Give people permissions in the report module, such as seeing withheld results, and put report module permissions into roles."
+msgstr "Giv personer rettigheder i rapportmodulet, fx at se tilbageholdte resultater, og sæt rapportmodulets rettigheder i roller."
+
+msgid "See how users and groups are imported from Microsoft Entra ID."
+msgstr "Se, hvordan brugere og grupper importeres fra Microsoft Entra ID."
+
+msgid "Change which Entra ID groups are imported, who are leaders and DPOs, and which groups give roles."
+msgstr "Ret, hvilke Entra ID-grupper der importeres, hvem der er ledere og DPO'er, og hvilke grupper der giver roller."
+
+msgid "Set up sign-in to the admin module with Entra ID or Active Directory, and link groups to roles."
+msgstr "Opsæt login til administrationsmodulet med Entra ID eller Active Directory, og kobl grupper til roller."
+
+msgid "See the Microsoft Graph grants used to scan Microsoft 365."
+msgstr "Se de Microsoft Graph-adgange, der bruges til at scanne Microsoft 365."
+
+msgid "Add Microsoft Graph grants, so Microsoft 365 can be scanned."
+msgstr "Tilføj Microsoft Graph-adgange, så Microsoft 365 kan scannes."
+
+msgid "Change Microsoft Graph grants, such as renewing a secret."
+msgstr "Ret Microsoft Graph-adgange, fx forny en hemmelighed."
+
+msgid "See the grants used to scan Exchange mailboxes."
+msgstr "Se de adgange, der bruges til at scanne Exchange-postkasser."
+
+msgid "Add grants for Exchange, so mailboxes can be scanned."
+msgstr "Tilføj adgange til Exchange, så postkasser kan scannes."
+
+msgid "Change Exchange grants, such as the service account."
+msgstr "Ret Exchange-adgange, fx tjenestekontoen."
+
+msgid "See the grants used to scan Google Workspace."
+msgstr "Se de adgange, der bruges til at scanne Google Workspace."
+
+msgid "Add Google grants, so Google Workspace can be scanned."
+msgstr "Tilføj Google-adgange, så Google Workspace kan scannes."
+
+msgid "Change Google grants, such as the service account key."
+msgstr "Ret Google-adgange, fx tjenestekontoens nøgle."
+
+msgid "See the grants used to scan file shares."
+msgstr "Se de adgange, der bruges til at scanne fildelinger."
+
+msgid "Add grants for file shares, so they can be scanned."
+msgstr "Tilføj adgange til fildelinger, så de kan scannes."
+
+msgid "Change file share grants, such as the user name and password."
+msgstr "Ret adgange til fildelinger, fx brugernavn og adgangskode."
+
+msgid "See who changed what and when, and who looked at personal data."
+msgstr "Se, hvem der ændrede hvad og hvornår, og hvem der så personoplysninger."
+
+msgid "Download the audit log."
+msgstr "Download revisionsloggen."
+
+msgid "Change how long audit events are kept before they're deleted."
+msgstr "Ret, hvor længe revisionshændelser gemmes, før de slettes."
+
+msgid "Create, change and delete roles, and choose which password users have them. Only permissions you have yourself can be put into a role."
+msgstr "Opret, ret og slet roller, og vælg hvilke brugere med adgangskode der har dem. Kun rettigheder, du selv har, kan sættes i en rolle."
+
+msgid "See the SBSYS tab in the report module, with results from SBSYS."
+msgstr "Se SBSYS-fanen i rapportmodulet med resultater fra SBSYS."
+
+msgid "Filter the leader overview in the report module by scanner job."
+msgstr "Filtrér lederoverblikket i rapportmodulet efter scannerjob."
+
+msgid "See the list of scanner jobs in the report module, with how many results each has."
+msgstr "Se listen over scannerjob i rapportmodulet med antal resultater for hvert."
+
+msgid "Permanently delete all results of a scanner job from the report module. This can't be undone."
+msgstr "Slet permanent alle resultater fra et scannerjob i rapportmodulet. Det kan ikke fortrydes."
+
+msgid "See the withheld results tab: results held back from the people they belong to."
+msgstr "Se fanen med tilbageholdte resultater: resultater, der holdes tilbage fra de personer, de tilhører."
+
+msgid "Mark withheld results as handled."
+msgstr "Markér tilbageholdte resultater som håndteret."
+
+msgid "Release withheld results, so the people they belong to can see and handle them."
+msgstr "Frigiv tilbageholdte resultater, så de personer, de tilhører, kan se og håndtere dem."

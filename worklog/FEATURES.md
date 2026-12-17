@@ -307,3 +307,9 @@ Each entry links to its task ID in `TASKS.md`.
 - 2026-12-16 (T57): Link roles to Entra groups: members of security and dynamic groups; members, owners or both of Microsoft 365 groups.
 - 2026-12-16 (T57): Entra groups are kept by object ID everywhere; renamed groups keep working and their names are updated at the next import.
 - 2026-12-16 (T57): role pickers show the role's name only, with the standard checkboxes; AD group names follow AD at each import.
+
+## T59 Role page as tabs (2026-12-17)
+- Each permission group is a tab showing how many permissions it has and, in brackets, how many are selected; the numbers update as you tick.
+- Every permission has an (i) explaining what it gives.
+- "Entra ID groups" and "AD groups" tabs list the groups that give the role (both when both are used), with links to change them or link a new group.
+- "Users" lists only administrators who sign in with a password.
