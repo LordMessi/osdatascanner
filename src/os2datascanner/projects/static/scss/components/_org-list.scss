@@ -49,6 +49,13 @@
   white-space: nowrap;
 }
 
+// .org-table's 70rem minimum was made for the old many-column organisations table. These lists
+// have few columns and their card doesn't clip (the row menus would be cut off), so with the
+// minimum the table stuck out past the card's rounded corners below 1440px (T61)
+.org-table.org-table--clear {
+  min-width: 0;
+}
+
 // The organisations page in the "Klar" look (T60): a quiet contact line under each name; the
 // import as one line; grouped row menu.
 :root[data-ui-theme="clear"] {

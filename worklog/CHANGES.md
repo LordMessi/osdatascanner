@@ -2268,3 +2268,6 @@ automatic baseline.
 - Changed: the shared list header styles (`_org-list.scss`) apply in both looks.
 - Fixed: in the "Klar" look the version footer sat before the content in the page frame and pushed every page except Organisations 150 px right (`themes/_clear.scss`, `.wrapper > .subtle_footer { order: 1 }`). Scanner jobs, audit log and the rest now line up too.
 - Tests: `organizations/tests/test_grant_list_clear.py` (4), roles list test.
+
+## 2026-12-17 – T61d Rounded table corners on every list
+- Fixed: below 1440 px the tables on Organisations, Grants, Customers and Roles kept `.org-table`'s 70rem minimum width and stuck out up to 143 px past their card. Those cards don't clip (their row menus would be cut off), so the right side looked square. `.org-table.org-table--clear { min-width: 0 }` in `_org-list.scss`; the tables now fit their rounded card at 900–1440 px, like Scanner jobs, Rules and the audit log.
