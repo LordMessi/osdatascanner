@@ -2281,3 +2281,6 @@ automatic baseline.
 
 ## 2026-12-17 – T61f Rounded list cards on narrow screens
 - Fixed: below 1200 px wide ($break-lg) every list card went square and edge to edge, so browsers in a smaller window saw no rounded corners. `.datatablex__card-container` now keeps `--border-radius-widget` at every width, with 1rem at the sides below 1200 px so the corners show and the card lines up under the page title. Checked at 400, 800, 1100, 1199 and 1440 px on Organisations, Roles and Scanner jobs.
+
+## 2026-12-17 – T61g Rounded corners on Grants, Customers, Organisations and Roles (the real cause)
+- Fixed: the card was rounded (20px) but the table's `.datatablex__wrapper` paints square white scroll-shadow backgrounds. Other lists clip them with the card's `overflow: hidden`; these four cards don't clip (their row menus would be cut off), so the square backgrounds covered the rounded corners. `.datatablex__wrapper { border-radius: inherit }` in `_datatable.scss`. Checked magnified at the top-left and bottom-right corners; row menus still open past the card. Earlier checks read computed styles only, which said 20px, so they missed it; corners are now checked by looking at them magnified.

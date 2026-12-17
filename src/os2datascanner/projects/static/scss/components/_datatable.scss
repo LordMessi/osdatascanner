@@ -782,6 +782,9 @@ $font-size_subtitle: 0.875rem;
     max-width: 100%;
     height: inherit;
     clear: both;
+    // Its scroll-shadow backgrounds are square; on cards that don't clip (so their row menus
+    // aren't cut off) they covered the card's rounded corners (T61)
+    border-radius: inherit;
 
     &:not(.no-side-scroll) {
       /* NOTE: To avoid sidescroll behaviour, add the class ".no-side-scroll" to the table, card-container
