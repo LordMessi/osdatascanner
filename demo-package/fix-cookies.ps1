@@ -4,6 +4,7 @@
 # docker-compose.yml needs no change. Safe to run more than once.
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
+. "$PSScriptRoot\config\check-docker.ps1"
 
 $context = (docker context show).Trim()
 if ($context -notin @("desktop-linux", "default")) {

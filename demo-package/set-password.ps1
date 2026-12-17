@@ -10,6 +10,7 @@ param(
 )
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
+. "$PSScriptRoot\config\check-docker.ps1"
 
 function Read-Password([string]$Prompt) {
     $secure = Read-Host -Prompt $Prompt -AsSecureString

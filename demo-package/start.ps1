@@ -6,10 +6,7 @@ $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
 # The demo runs in Docker Desktop on this PC, not on a remote Docker engine
-$context = (docker context show).Trim()
-if ($context -notin "desktop-linux", "default") {
-    throw "Docker is set to use '$context', not Docker Desktop. Run: docker context use desktop-linux"
-}
+. "$PSScriptRoot\config\check-docker.ps1"
 docker info *> $null
 if ($LASTEXITCODE -ne 0) { throw "Docker Desktop is not running. Start it and try again." }
 
