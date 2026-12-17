@@ -8695,3 +8695,30 @@ msgstr "Den Namen des Mandanten auf der Seite Mandanten ändern. Er wird überal
 
 msgid "Change the customer's e-mail and phone number on the Customers page."
 msgstr "E-Mail und Telefonnummer des Mandanten auf der Seite Mandanten ändern."
+
+msgid "Microsoft Graph - calendar scan"
+msgstr "Microsoft Graph - Kalender-Scan"
+
+msgid "Microsoft Graph - SharePoint scan"
+msgstr "Microsoft Graph - SharePoint-Scan"
+
+msgid "Exchange calendar scan"
+msgstr "Exchange-Kalender-Scan"
+
+msgid "Google - shared drive scan"
+msgstr "Google - Scan geteilter Ablagen"
+
+msgid "Can change which scan types are available to a customer"
+msgstr "Kann ändern, welche Scan-Typen einem Mandanten zur Verfügung stehen"
+
+msgid "Change scan types available"
+msgstr "Verfügbare Scan-Typen ändern"
+
+msgid "Switch the kinds of scanner job on or off for the customer on the Customers page. The customer's administrators can only create scanner jobs of the kinds switched on; existing jobs keep running."
+msgstr "Arten von Scannerjobs für den Mandanten auf der Seite Mandanten ein- oder ausschalten. Die Administratoren des Mandanten können nur Scannerjobs der eingeschalteten Arten anlegen; bestehende Jobs laufen weiter."
+
+msgid "This kind of scanner job isn't available to your customer."
+msgstr "Diese Art von Scannerjob steht Ihrem Mandanten nicht zur Verfügung."
+
+msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
+msgstr "Für Sie sind keine Quellenarten eingeschaltet. Ein Superuser schaltet sie für Ihren Mandanten auf der Seite Mandanten ein."

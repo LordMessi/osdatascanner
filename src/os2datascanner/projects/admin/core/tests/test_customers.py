@@ -14,6 +14,7 @@ from django.urls import reverse
 
 from ...audit.models import AuditEvent
 from ..models import Administrator, Client
+from ..models.client import ALL_SCANS, SCAN_FOR_SCANNER_TYPE, Scan
 from .. import roles
 
 
@@ -200,3 +201,54 @@ class TestAudit:
         with transaction.atomic():
             test_client.save()
         assert events("client.updated") == []
+
+
+@pytest.mark.django_db
+class TestScanTypesEnforced:
+
+    @pytest.fixture
+    def web_only(self, test_client, test_org):
+        test_client.scans = Scan.WEBSCAN.value
+        test_client.save()
+        return local_admin(test_client, "kim", "os2datascanner.add_scanner",
+                           "os2datascanner.view_scanner")
+
+    def test_new_customers_get_every_scan_type(self):
+        assert Client.objects.create(name="fresh").scans == ALL_SCANS
+
+    def test_every_kind_of_scanner_job_has_a_scan_type(self):
+        from ...adminapp.views.scanner_views import SCANNER_MODELS
+        assert {m.get_type() for m in SCANNER_MODELS} <= set(SCAN_FOR_SCANNER_TYPE)
+
+    def test_switched_off_kind_is_refused(self, client, web_only):
+        client.force_login(web_only)
+        assert client.get(reverse("filescanner_add")).status_code == 403
+        assert client.post(reverse("filescanner_add"), {"name": "x"}).status_code == 403
+        assert client.get(reverse("webscanner_add")).status_code != 403
+
+    def test_wizard_offers_only_switched_on_kinds(self, client, web_only):
+        client.force_login(web_only)
+        page = client.get(reverse("scanner_new")).content.decode()
+        assert reverse("webscanner_add") in page
+        assert reverse("filescanner_add") not in page
+
+    def test_superusers_arent_limited(self, client, superuser, test_client, test_org):
+        test_client.scans = 0
+        test_client.save()
+        client.force_login(superuser)
+        assert client.get(reverse("filescanner_add")).status_code != 403
+
+    def test_scan_types_permission_changes_only_scan_types(self, client, test_client):
+        client.force_login(local_admin(test_client, "kim", roles.CHANGE_CLIENT_SCAN_TYPES))
+        client.post(reverse("client-edit", args=[test_client.pk]),
+                    {"name": "Renamed", "scan_types": ["1"]})
+        test_client.refresh_from_db()
+        assert test_client.scans == 1
+        assert test_client.name == "test_client"
+
+    def test_without_it_scan_types_are_kept(self, client, test_client):
+        client.force_login(local_admin(test_client, "kim", roles.CHANGE_CLIENT_NAME))
+        client.post(reverse("client-edit", args=[test_client.pk]),
+                    {"name": "test_client", "scan_types": ["1"]})
+        test_client.refresh_from_db()
+        assert test_client.scans == ALL_SCANS

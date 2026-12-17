@@ -62,7 +62,7 @@
           </a>
         </li>
       {% endif %}
-      {% if user.is_superuser or perms.core.view_client or perms.core.change_client_name or perms.core.change_client_contact %}
+      {% if user.is_superuser or perms.core.view_client or perms.core.change_client_name or perms.core.change_client_contact or perms.core.change_client_scan_types %}
         {# The Customers page (T61); the page itself checks which customers the user may see #}
         <li>
           <a href="{% url "client-list" %}"

@@ -8650,3 +8650,30 @@ msgstr "Müşteriler sayfasında müşterinin adını değiştirin. Müşterinin
 
 msgid "Change the customer's e-mail and phone number on the Customers page."
 msgstr "Müşteriler sayfasında müşterinin e-postasını ve telefon numarasını değiştirin."
+
+msgid "Microsoft Graph - calendar scan"
+msgstr "Microsoft Graph - takvim taraması"
+
+msgid "Microsoft Graph - SharePoint scan"
+msgstr "Microsoft Graph - SharePoint taraması"
+
+msgid "Exchange calendar scan"
+msgstr "Exchange takvim taraması"
+
+msgid "Google - shared drive scan"
+msgstr "Google - paylaşılan drive taraması"
+
+msgid "Can change which scan types are available to a customer"
+msgstr "Bir müşterinin kullanabileceği tarama türlerini değiştirebilir"
+
+msgid "Change scan types available"
+msgstr "Kullanılabilir tarama türlerini değiştir"
+
+msgid "Switch the kinds of scanner job on or off for the customer on the Customers page. The customer's administrators can only create scanner jobs of the kinds switched on; existing jobs keep running."
+msgstr "Müşteriler sayfasında müşteri için tarama işi türlerini açın veya kapatın. Müşterinin yöneticileri yalnızca açık türlerde tarama işi oluşturabilir; mevcut işler çalışmaya devam eder."
+
+msgid "This kind of scanner job isn't available to your customer."
+msgstr "Bu tür tarama işi müşteriniz için kullanılamaz."
+
+msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
+msgstr "Sizin için hiçbir kaynak türü açık değil. Bir süper kullanıcı bunları Müşteriler sayfasında müşteriniz için açar."

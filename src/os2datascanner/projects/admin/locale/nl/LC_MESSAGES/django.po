@@ -8678,3 +8678,30 @@ msgstr "De naam van de klant wijzigen op de pagina Klanten. Wordt overal getoond
 
 msgid "Change the customer's e-mail and phone number on the Customers page."
 msgstr "Het e-mailadres en telefoonnummer van de klant wijzigen op de pagina Klanten."
+
+msgid "Microsoft Graph - calendar scan"
+msgstr "Microsoft Graph - agendascan"
+
+msgid "Microsoft Graph - SharePoint scan"
+msgstr "Microsoft Graph - SharePoint-scan"
+
+msgid "Exchange calendar scan"
+msgstr "Exchange-agendascan"
+
+msgid "Google - shared drive scan"
+msgstr "Google - scan van gedeelde drives"
+
+msgid "Can change which scan types are available to a customer"
+msgstr "Kan wijzigen welke scantypen beschikbaar zijn voor een klant"
+
+msgid "Change scan types available"
+msgstr "Beschikbare scantypen wijzigen"
+
+msgid "Switch the kinds of scanner job on or off for the customer on the Customers page. The customer's administrators can only create scanner jobs of the kinds switched on; existing jobs keep running."
+msgstr "Soorten scantaken voor de klant aan- of uitzetten op de pagina Klanten. De beheerders van de klant kunnen alleen scantaken maken van de soorten die aanstaan; bestaande taken blijven draaien."
+
+msgid "This kind of scanner job isn't available to your customer."
+msgstr "Dit soort scantaak is niet beschikbaar voor uw klant."
+
+msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
+msgstr "Er staan geen soorten bronnen voor u aan. Een supergebruiker zet ze voor uw klant aan op de pagina Klanten."

@@ -5,8 +5,9 @@
 
 """The Customers page (T61): the clients, with their organisations, import source, scan types
 and administrators. Superusers see and change everything. A client's own administrators see
-their own client when they may change its name (core.change_client_name) or its contact details
-(core.change_client_contact), and can change just that. Every change to a
+their own client when they may change its name (core.change_client_name), its contact details
+(core.change_client_contact) or its scan types (core.change_client_scan_types), and can change
+just that. Every change to a
 client or an administrator link is audited by audit/access_events.py."""
 
 from django import forms
@@ -21,13 +22,15 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import FormView, TemplateView
 
 from .models import Administrator, Client
-from .models.client import Scan
+from .models.client import ALL_SCANS, Scan
 
 CHANGE_NAME = "core.change_client_name"
 CHANGE_CONTACT = "core.change_client_contact"
 VIEW_CLIENT = "core.view_client"
+CHANGE_SCAN_TYPES = "core.change_client_scan_types"
+CUSTOMER_PERMISSIONS = (CHANGE_NAME, CHANGE_CONTACT, CHANGE_SCAN_TYPES)
 CONTACT_FIELDS = ("contact_email", "contact_phone")
-SUPERUSER_FIELDS = ("import_source", "scan_types", "explorer_delta_queue",
+SUPERUSER_FIELDS = ("import_source", "explorer_delta_queue",
                     "explorer_full_queue", "conversion_delta_queue", "conversion_full_queue")
 
 
@@ -36,7 +39,7 @@ def visible_clients(user):
     if user.is_superuser or user.has_perm(VIEW_CLIENT):
         return Client.objects.all()
     admin = getattr(user, "administrator_for", None)
-    if admin is not None and (user.has_perm(CHANGE_NAME) or user.has_perm(CHANGE_CONTACT)):
+    if admin is not None and any(user.has_perm(p) for p in CUSTOMER_PERMISSIONS):
         return Client.objects.filter(pk=admin.client_id)
     return Client.objects.none()
 
@@ -71,13 +74,17 @@ class ClientForm(forms.ModelForm):
         # Customers without contact details exist; the database stores an empty text for them
         for name in CONTACT_FIELDS:
             self.fields[name].required = False
-        if self.instance.pk:
+        if not self.instance.pk:
+            self.initial["scan_types"] = Scan(ALL_SCANS).selected_list
+        else:
             self.initial["scan_types"] = [str(v) for v in
                                           self.instance.activated_scan_types.selected_list]
         if not user.is_superuser:
             # What a client may scan and where its work goes are for the installation's owner
             for name in SUPERUSER_FIELDS:
                 del self.fields[name]
+            if not user.has_perm(CHANGE_SCAN_TYPES):
+                del self.fields["scan_types"]
             # A disabled field keeps its stored value whatever is posted
             if not user.has_perm(CHANGE_NAME):
                 self.fields["name"].disabled = True
@@ -142,8 +149,7 @@ class ClientFormView(CustomerMixin, FormView):
         if self.client_obj is None and not user.is_superuser:
             raise PermissionDenied
         if self.request.method == "POST" and self.client_obj is not None and not (
-                user.is_superuser or user.has_perm(CHANGE_NAME)
-                or user.has_perm(CHANGE_CONTACT)):
+                user.is_superuser or any(user.has_perm(p) for p in CUSTOMER_PERMISSIONS)):
             raise PermissionDenied
 
     def get(self, request, *args, **kwargs):

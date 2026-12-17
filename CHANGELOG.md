@@ -8,6 +8,12 @@
   source, scan types and administrators, and edits them in tabs. Two new permissions let a
   customer's own administrators change its name or its contact details. Every change to a
   customer is now written to the audit log, also from Django's admin pages.
+- A customer's scan types are now enforced: its administrators can only create scanner jobs of
+  the kinds switched on, and the new-job wizard only offers those. The upgrade switches every
+  kind on for existing customers, so nothing changes until a superuser switches some off.
+  Microsoft Graph calendar, SharePoint, Exchange calendar and Google shared drive jobs got scan
+  types of their own. A new permission, "Change scan types available", lets a customer's own
+  administrators change them.
 
 - In the "Klar" look the organisations page is one list with search, a customer filter and
   one add button. Each row shows the import's last run with a sync button, and the other

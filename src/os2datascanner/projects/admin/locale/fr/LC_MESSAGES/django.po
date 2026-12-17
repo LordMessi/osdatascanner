@@ -8696,3 +8696,30 @@ msgstr "Modifier le nom du client sur la page Clients. Il s'affiche partout où 
 
 msgid "Change the customer's e-mail and phone number on the Customers page."
 msgstr "Modifier l'e-mail et le numéro de téléphone du client sur la page Clients."
+
+msgid "Microsoft Graph - calendar scan"
+msgstr "Microsoft Graph - analyse de calendrier"
+
+msgid "Microsoft Graph - SharePoint scan"
+msgstr "Microsoft Graph - analyse SharePoint"
+
+msgid "Exchange calendar scan"
+msgstr "Analyse de calendrier Exchange"
+
+msgid "Google - shared drive scan"
+msgstr "Google - analyse de drives partagés"
+
+msgid "Can change which scan types are available to a customer"
+msgstr "Peut modifier les types d'analyse disponibles pour un client"
+
+msgid "Change scan types available"
+msgstr "Modifier les types d'analyse disponibles"
+
+msgid "Switch the kinds of scanner job on or off for the customer on the Customers page. The customer's administrators can only create scanner jobs of the kinds switched on; existing jobs keep running."
+msgstr "Activer ou désactiver des types de tâches d'analyse pour le client sur la page Clients. Les administrateurs du client ne peuvent créer que des tâches des types activés ; les tâches existantes continuent de fonctionner."
+
+msgid "This kind of scanner job isn't available to your customer."
+msgstr "Ce type de tâche d'analyse n'est pas disponible pour votre client."
+
+msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
+msgstr "Aucun type de source n'est activé pour vous. Un superutilisateur les active pour votre client sur la page Clients."

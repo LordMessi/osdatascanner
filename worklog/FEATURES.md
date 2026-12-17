@@ -324,3 +324,4 @@ Each entry links to its task ID in `TASKS.md`.
 - Superusers do everything. A customer's own administrators can change its name and/or contact details through two separate permissions.
 - Delete only for customers without organisations, superuser only, typing the name to confirm.
 - Every change audited.
+- Scan types are enforced (2026-12-17): a customer's administrators can only create scanner jobs of the kinds switched on for the customer; every kind of scanner job now has its own scan type. Permission "Change scan types available" lets a customer's administrators change them.

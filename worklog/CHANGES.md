@@ -2254,3 +2254,10 @@ automatic baseline.
 - Changed: contact details are optional in the new form (the database already allowed empty values).
 - Fixed (wrong answer earlier): clients CAN be added and deleted in Django's admin pages; there is no `create_client` command.
 - Tests: `core/tests/test_customers.py` (20).
+
+## 2026-12-17 – T61b Scan types enforced
+- Added: four scan type flags for scanner kinds that had none (Microsoft Graph calendar, SharePoint, Exchange calendar, Google shared drive); `SCAN_FOR_SCANNER_TYPE` and `Client.allows_scanner_type` in `core/models/client.py`; `core/scan_types.py`.
+- Added: `ScanTypeAllowedMixin` on `ScannerCreate` and `ScannerCreateDf`: a customer's administrators get 403 for kinds not switched on (GET and POST). The wizard's first step lists only allowed kinds. Superusers aren't limited; existing jobs are untouched.
+- Added: permission `core.change_client_scan_types` ("Change scan types available") on the role page; not given by the upgrade.
+- Migration `core/0015_enforce_scan_types`: new default (all on) and every existing customer switched to all on, so nothing stops after the upgrade. This data change runs in the migration and is not written to the audit log.
+- Tests: 7 more in `core/tests/test_customers.py`.

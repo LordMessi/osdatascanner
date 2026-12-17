@@ -21,6 +21,7 @@ from .models import ClientRole
 MANAGE_ROLES = "core.manage_roles"
 CHANGE_CLIENT_NAME = "core.change_client_name"
 CHANGE_CLIENT_CONTACT = "core.change_client_contact"
+CHANGE_CLIENT_SCAN_TYPES = "core.change_client_scan_types"
 # Report module permissions (T35) are given to accounts, not to administrators: whoever may give
 # them to people may also put them into roles
 GIVE_REPORT_PERMISSIONS = "organizations.change_permissions_account"
@@ -100,6 +101,7 @@ ROLE_PERMISSIONS = (
         (MANAGE_ROLES, _("Manage roles")),
         (CHANGE_CLIENT_NAME, _("Change the customer's name")),
         (CHANGE_CLIENT_CONTACT, _("Change the customer's contact details")),
+        (CHANGE_CLIENT_SCAN_TYPES, _("Change scan types available")),
     )),
     (_("Report module"), REPORT_PERMISSIONS),
 )
@@ -192,6 +194,10 @@ DESCRIPTIONS = {
         "named."),
     CHANGE_CLIENT_CONTACT: _(
         "Change the customer's e-mail and phone number on the Customers page."),
+    CHANGE_CLIENT_SCAN_TYPES: _(
+        "Switch the kinds of scanner job on or off for the customer on the Customers page. "
+        "The customer's administrators can only create scanner jobs of the kinds switched "
+        "on; existing jobs keep running."),
     MANAGE_ROLES: _(
         "Create, change and delete roles, and choose which password users have them. Only "
         "permissions you have yourself can be put into a role."),

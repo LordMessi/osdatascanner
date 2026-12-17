@@ -8765,3 +8765,30 @@ msgstr "Ændre kundens navn på siden Kunder. Navnet vises overalt, hvor kunden 
 
 msgid "Change the customer's e-mail and phone number on the Customers page."
 msgstr "Ændre kundens e-mail og telefonnummer på siden Kunder."
+
+msgid "Microsoft Graph - calendar scan"
+msgstr "Microsoft Graph - kalenderscan"
+
+msgid "Microsoft Graph - SharePoint scan"
+msgstr "Microsoft Graph - SharePoint-scan"
+
+msgid "Exchange calendar scan"
+msgstr "Exchange-kalenderscan"
+
+msgid "Google - shared drive scan"
+msgstr "Google - scan af delte drev"
+
+msgid "Can change which scan types are available to a customer"
+msgstr "Kan ændre, hvilke scanningstyper en kunde har adgang til"
+
+msgid "Change scan types available"
+msgstr "Ændre tilgængelige scanningstyper"
+
+msgid "Switch the kinds of scanner job on or off for the customer on the Customers page. The customer's administrators can only create scanner jobs of the kinds switched on; existing jobs keep running."
+msgstr "Slå typer af scannerjob til eller fra for kunden på siden Kunder. Kundens administratorer kan kun oprette scannerjob af de typer, der er slået til; eksisterende job kører videre."
+
+msgid "This kind of scanner job isn't available to your customer."
+msgstr "Denne type scannerjob er ikke tilgængelig for din kunde."
+
+msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
+msgstr "Ingen typer af kilder er slået til for dig. En superbruger slår dem til for din kunde på siden Kunder."

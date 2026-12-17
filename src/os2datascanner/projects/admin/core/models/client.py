@@ -24,8 +24,36 @@ class Scan(ModelChoiceFlag):
     GOOGLE_DRIVESCAN = (1 << 7, _('Google - drive scan'))
     GOOGLE_MAILSCAN = (1 << 8, _('Google - mail scan'))
     MSGRAPH_TEAMS_FILESCAN = (1 << 9, _('Microsoft Graph - Teams file scan'))
+    # Scanner job types that had no flag of their own (T61)
+    MSGRAPH_CALENDARSCAN = (1 << 10, _('Microsoft Graph - calendar scan'))
+    MSGRAPH_SHAREPOINTSCAN = (1 << 11, _('Microsoft Graph - SharePoint scan'))
+    EXCHANGE_CALENDARSCAN = (1 << 12, _('Exchange calendar scan'))
+    GOOGLE_SHAREDDRIVESCAN = (1 << 13, _('Google - shared drive scan'))
     # NB! Int value must not exceed 2,147,483,647 (limited by the db field)
     # Thus a maximum of 31 scan types in one Flag class
+
+
+# Every scan type switched on: new customers start here, and so did every existing customer when
+# the scan types started to be enforced (T61)
+ALL_SCANS = (1 << 14) - 1
+
+# Which scan type each kind of scanner job needs, keyed by Scanner.get_type()
+SCAN_FOR_SCANNER_TYPE = {
+    "web": Scan.WEBSCAN,
+    "file": Scan.FILESCAN,
+    "exchange": Scan.EXCHANGESCAN,
+    "exchangecalendar": Scan.EXCHANGE_CALENDARSCAN,
+    "sbsys": Scan.SBSYSSCAN,
+    "dropbox": Scan.DROPBOXSCAN,
+    "msgraphmail": Scan.MSGRAPH_MAILSCAN,
+    "msgraphfile": Scan.MSGRAPH_FILESCAN,
+    "msgraphcalendar": Scan.MSGRAPH_CALENDARSCAN,
+    "msgraphteamsfile": Scan.MSGRAPH_TEAMS_FILESCAN,
+    "msgraphsharepoint": Scan.MSGRAPH_SHAREPOINTSCAN,
+    "googledrive": Scan.GOOGLE_DRIVESCAN,
+    "googleshareddrive": Scan.GOOGLE_SHAREDDRIVESCAN,
+    "gmail": Scan.GOOGLE_MAILSCAN,
+}
 
 
 class ImportSource(models.TextChoices):
@@ -76,7 +104,7 @@ class Client(models.Model):
     )
 
     scans = models.PositiveIntegerField(
-        default=0,
+        default=ALL_SCANS,
         validators=[Scan.validator],
         verbose_name=_('activated scan types'),
     )
@@ -102,6 +130,12 @@ class Client(models.Model):
     def activated_scan_types(self, flag_enum):
         self.scans = flag_enum.value
 
+    def allows_scanner_type(self, scanner_type: str) -> bool:
+        """Whether the customer's administrators may create a scanner job of this kind
+        (Scanner.get_type()). A kind with no scan type of its own is allowed."""
+        flag = SCAN_FOR_SCANNER_TYPE.get(scanner_type)
+        return flag is None or flag in self.activated_scan_types
+
     class Meta:
         verbose_name = _('client')
         verbose_name_plural = _('clients')
@@ -110,6 +144,8 @@ class Client(models.Model):
         permissions = [
             ("change_client_name", _("Can change a customer's name")),
             ("change_client_contact", _("Can change a customer's contact details")),
+            ("change_client_scan_types",
+             _("Can change which scan types are available to a customer")),
         ]
 
     def __str__(self):

@@ -8662,3 +8662,30 @@ msgstr "Promjena naziva klijenta na stranici Klijenti. Prikazuje se svugdje gdje
 
 msgid "Change the customer's e-mail and phone number on the Customers page."
 msgstr "Promjena e-pošte i telefonskog broja klijenta na stranici Klijenti."
+
+msgid "Microsoft Graph - calendar scan"
+msgstr "Microsoft Graph - skeniranje kalendara"
+
+msgid "Microsoft Graph - SharePoint scan"
+msgstr "Microsoft Graph - skeniranje SharePointa"
+
+msgid "Exchange calendar scan"
+msgstr "Skeniranje kalendara Exchange"
+
+msgid "Google - shared drive scan"
+msgstr "Google - skeniranje dijeljenih diskova"
+
+msgid "Can change which scan types are available to a customer"
+msgstr "Može mijenjati koje su vrste skeniranja dostupne klijentu"
+
+msgid "Change scan types available"
+msgstr "Promjena dostupnih vrsta skeniranja"
+
+msgid "Switch the kinds of scanner job on or off for the customer on the Customers page. The customer's administrators can only create scanner jobs of the kinds switched on; existing jobs keep running."
+msgstr "Uključivanje ili isključivanje vrsta poslova skeniranja za klijenta na stranici Klijenti. Administratori klijenta mogu stvarati samo poslove uključenih vrsta; postojeći poslovi nastavljaju raditi."
+
+msgid "This kind of scanner job isn't available to your customer."
+msgstr "Ova vrsta posla skeniranja nije dostupna vašem klijentu."
+
+msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
+msgstr "Za vas nije uključena nijedna vrsta izvora. Superkorisnik ih uključuje za vašeg klijenta na stranici Klijenti."

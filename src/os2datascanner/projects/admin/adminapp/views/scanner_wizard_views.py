@@ -14,6 +14,7 @@ from django.utils.http import urlencode
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 
+from ...core import scan_types
 from .scanner_views import SCANNER_MODELS
 
 # What each kind of source is, in a few words, keyed by Scanner.get_type()
@@ -58,6 +59,8 @@ class ScannerTypeChoiceView(LoginRequiredMixin, PermissionRequiredMixin, Templat
              "description": DESCRIPTIONS.get(model.get_type(), ""),
              "url": f"{model.get_create_url()}{suffix}",
              "type": model.get_type()}
-            for model in SCANNER_MODELS if model.enabled()]
+            for model in SCANNER_MODELS
+            # Only the kinds the user's customer has switched on (T61)
+            if model.enabled() and scan_types.may_create(self.request.user, model.get_type())]
         context["step_labels"] = STEP_LABELS
         return context

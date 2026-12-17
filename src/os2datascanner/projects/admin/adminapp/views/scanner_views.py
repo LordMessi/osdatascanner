@@ -27,6 +27,7 @@ from os2datascanner.projects.admin.utilities import UserWrapper
 from .views import RestrictedListView, RestrictedCreateView, \
     RestrictedUpdateView, RestrictedDetailView, RestrictedDeleteView, \
     OrgRestrictedMixin
+from ...core import scan_types
 from ..models.rules import Rule
 from ..models.MSGraphSharePointSite import MSGraphSharePointSite
 from ..models.scannerjobs.scanner import Scanner
@@ -197,8 +198,20 @@ class _AdminOnlyMixin:
             raise PermissionDenied(_("User is not administrator for any client"))
 
 
-class ScannerCreateDf(PermissionRequiredMixin, _AdminOnlyMixin, LoginRequiredMixin, _FormMixin,
-                      CreateView):
+class ScanTypeAllowedMixin:
+    """Refuses to create a scanner job of a kind the user's customer hasn't got switched on
+    (T61). Checked on every request, so a hand-made POST is refused too."""
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated and not scan_types.may_create(
+                request.user, self.model.get_type()):
+            raise PermissionDenied(_("This kind of scanner job isn't available to your "
+                                     "customer."))
+        return super().dispatch(request, *args, **kwargs)
+
+
+class ScannerCreateDf(ScanTypeAllowedMixin, PermissionRequiredMixin, _AdminOnlyMixin,
+                      LoginRequiredMixin, _FormMixin, CreateView):
     scanner_view_type = ScannerViewType.CREATE
     template_name = "components/forms/grouping_model_form_wrapper.html"
     permission_required = "os2datascanner.add_scanner"
@@ -446,7 +459,8 @@ class ScannerBase(object):
         return response
 
 
-class ScannerCreate(PermissionRequiredMixin, ScannerBase, RestrictedCreateView):
+class ScannerCreate(ScanTypeAllowedMixin, PermissionRequiredMixin, ScannerBase,
+                    RestrictedCreateView):
     """View for creating a new scannerjob."""
     scanner_view_type = ScannerViewType.CREATE
 

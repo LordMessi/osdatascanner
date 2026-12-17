@@ -8696,3 +8696,30 @@ msgstr "Αλλαγή του ονόματος του πελάτη στη σελί
 
 msgid "Change the customer's e-mail and phone number on the Customers page."
 msgstr "Αλλαγή του e-mail και του τηλεφώνου του πελάτη στη σελίδα Πελάτες."
+
+msgid "Microsoft Graph - calendar scan"
+msgstr "Microsoft Graph - σάρωση ημερολογίου"
+
+msgid "Microsoft Graph - SharePoint scan"
+msgstr "Microsoft Graph - σάρωση SharePoint"
+
+msgid "Exchange calendar scan"
+msgstr "Σάρωση ημερολογίου Exchange"
+
+msgid "Google - shared drive scan"
+msgstr "Google - σάρωση κοινόχρηστων μονάδων"
+
+msgid "Can change which scan types are available to a customer"
+msgstr "Μπορεί να αλλάξει ποιοι τύποι σάρωσης είναι διαθέσιμοι σε έναν πελάτη"
+
+msgid "Change scan types available"
+msgstr "Αλλαγή διαθέσιμων τύπων σάρωσης"
+
+msgid "Switch the kinds of scanner job on or off for the customer on the Customers page. The customer's administrators can only create scanner jobs of the kinds switched on; existing jobs keep running."
+msgstr "Ενεργοποίηση ή απενεργοποίηση ειδών εργασιών σάρωσης για τον πελάτη στη σελίδα Πελάτες. Οι διαχειριστές του πελάτη μπορούν να δημιουργούν μόνο εργασίες των ενεργοποιημένων ειδών· οι υπάρχουσες εργασίες συνεχίζουν να εκτελούνται."
+
+msgid "This kind of scanner job isn't available to your customer."
+msgstr "Αυτό το είδος εργασίας σάρωσης δεν είναι διαθέσιμο για τον πελάτη σας."
+
+msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
+msgstr "Δεν είναι ενεργοποιημένο κανένα είδος πηγής για εσάς. Ένας υπερχρήστης τα ενεργοποιεί για τον πελάτη σας στη σελίδα Πελάτες."

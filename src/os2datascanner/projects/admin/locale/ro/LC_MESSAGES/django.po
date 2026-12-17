@@ -8693,3 +8693,30 @@ msgstr "Modificați numele clientului pe pagina Clienți. Apare peste tot unde e
 
 msgid "Change the customer's e-mail and phone number on the Customers page."
 msgstr "Modificați e-mailul și numărul de telefon ale clientului pe pagina Clienți."
+
+msgid "Microsoft Graph - calendar scan"
+msgstr "Microsoft Graph - scanare calendar"
+
+msgid "Microsoft Graph - SharePoint scan"
+msgstr "Microsoft Graph - scanare SharePoint"
+
+msgid "Exchange calendar scan"
+msgstr "Scanare calendar Exchange"
+
+msgid "Google - shared drive scan"
+msgstr "Google - scanare drive-uri partajate"
+
+msgid "Can change which scan types are available to a customer"
+msgstr "Poate modifica tipurile de scanare disponibile unui client"
+
+msgid "Change scan types available"
+msgstr "Modificați tipurile de scanare disponibile"
+
+msgid "Switch the kinds of scanner job on or off for the customer on the Customers page. The customer's administrators can only create scanner jobs of the kinds switched on; existing jobs keep running."
+msgstr "Activați sau dezactivați tipuri de sarcini de scanare pentru client pe pagina Clienți. Administratorii clientului pot crea doar sarcini de tipurile activate; sarcinile existente continuă să ruleze."
+
+msgid "This kind of scanner job isn't available to your customer."
+msgstr "Acest tip de sarcină de scanare nu este disponibil pentru clientul dvs."
+
+msgid "No kinds of source are switched on for you. A superuser switches them on for your customer on the Customers page."
+msgstr "Niciun tip de sursă nu este activat pentru dvs. Un superutilizator le activează pentru clientul dvs. pe pagina Clienți."
