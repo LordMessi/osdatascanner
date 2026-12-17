@@ -310,3 +310,10 @@ table.recurrence-calendar {
     padding: 0 !important;
   }
 }
+
+// The widget's own stylesheet (div.recurrence-widget a.recurrence-label) makes this label black, unreadable on the dark theme's panel
+// heading (1.6:1). It takes the panel's text colour in both themes (T61)
+:root div.recurrence-widget a.recurrence-label {
+  // :root because the widget's stylesheet loads after ours
+  color: inherit;
+}

@@ -4,6 +4,10 @@
 
 ### New in this release
 
+- Help texts and warnings no longer overlap the field above them (Customers and role pages),
+  the Rules page's buttons no longer cover the rule description, and the repeat-schedule text
+  on the organisation page is readable in the dark theme.
+
 - Grants, Customers, Organisations and Roles share one list layout. In the "Klar" look Grants
   is one list with search and an organisation filter, the Roles list no longer shows a users
   column, and pages no longer start 150 px to the right of the menu.

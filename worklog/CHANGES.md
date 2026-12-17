@@ -2271,3 +2271,10 @@ automatic baseline.
 
 ## 2026-12-17 – T61d Rounded table corners on every list
 - Fixed: below 1440 px the tables on Organisations, Grants, Customers and Roles kept `.org-table`'s 70rem minimum width and stuck out up to 143 px past their card. Those cards don't clip (their row menus would be cut off), so the right side looked square. `.org-table.org-table--clear { min-width: 0 }` in `_org-list.scss`; the tables now fit their rounded card at 900–1440 px, like Scanner jobs, Rules and the audit log.
+
+## 2026-12-17 – T61e Text no longer lands on top of fields
+- Fixed: `.description` (margin-top -0.5rem, meant for help text under a heading or label) rode up onto the field above it on the Customers page (import source warning, scan queue note, administrators note) and on the role page (name field note). New global rule in `_typography.scss`: a `.description` right after a field, a summary line or anything holding a field keeps 0.5rem clear. The two Customers page cases also have their own margin in `_org-list.scss`.
+- Fixed: on the role add page, "Users can be added once the role has been saved." sat outside the tabs and showed under every tab over the last permission; it's now on the General tab.
+- Fixed: on Rules, the actions column was 8rem but holds Edit, Test and Delete (216px), so the buttons ran left over the description; now 16rem.
+- Fixed: the repeat-schedule label on the organisation page was black on the dark theme (1.6:1); it takes the panel's text colour (`_recurrence.scss`, `:root` to beat the widget's own later stylesheet).
+- Tool: `C:\osds\tools\contrast-check.js` now also reports text that overlaps text or form fields (`overlap/classic`, `overlap/clear`), skipping pinned bars, open menus and text cut off by its container. Ran on 19 admin pages with every tab and details opened: all clean.

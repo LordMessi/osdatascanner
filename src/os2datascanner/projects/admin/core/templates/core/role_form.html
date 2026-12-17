@@ -70,6 +70,9 @@
               {% include "import_services/msgraph_import_field_snippet.html" with field=form.client %}
             {% endif %}
             <p class="description">{% trans "Only the permissions you have yourself are shown." %}</p>
+            {% if not role %}
+              <p class="description">{% trans "Users can be added once the role has been saved." %}</p>
+            {% endif %}
             {% if form.permissions.errors %}{{ form.permissions.errors }}{% endif %}
           </fieldset>
 
@@ -166,8 +169,6 @@
               {% endfor %}
               {% if form.users.errors %}{{ form.users.errors }}{% endif %}
             </fieldset>
-          {% elif not role %}
-            <p class="description">{% trans "Users can be added once the role has been saved." %}</p>
           {% endif %}
         </section>
 

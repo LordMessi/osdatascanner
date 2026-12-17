@@ -157,6 +157,13 @@ pre code {
   margin-bottom: 1.5rem;
 }
 
+// The -0.5rem above tucks help text under a heading or label. Under a form field, anything
+// holding one or a summary line it made the text ride up onto them, so there it keeps clear (T61)
+:is(input, select, textarea, button, summary, :has(input, select, textarea, button)) +
+  .description {
+  margin-top: 0.5rem;
+}
+
 .prose {
   max-width: 45rem;
   line-height: 1.5;
