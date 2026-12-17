@@ -8686,3 +8686,84 @@ msgstr "Hitta en behörighet"
 
 msgid "All organizations"
 msgstr "Alla organisationer"
+
+msgid "The rules %(org)s can choose in scanner jobs. Switch a rule on to offer it. A rule that a scanner job uses can't be switched off."
+msgstr "Reglerna som %(org)s kan välja i skanningsjobb. Slå på en regel för att erbjuda den. En regel som ett skanningsjobb använder kan inte slås av."
+
+msgid "Find a rule"
+msgstr "Hitta en regel"
+
+msgid "Kind of data"
+msgstr "Typ av data"
+
+msgid "All kinds of data"
+msgstr "Alla typer av data"
+
+msgid "Show"
+msgstr "Visa"
+
+msgid "All"
+msgstr "Alla"
+
+msgid "On"
+msgstr "På"
+
+msgid "Off"
+msgstr "Av"
+
+msgid "Comes with OSdatascanner"
+msgstr "Ingår i OSdatascanner"
+
+msgid "Scanning pack, version %(version)s"
+msgstr "Skanningspaket, version %(version)s"
+
+msgid "Your own rules"
+msgstr "Era egna regler"
+
+msgid "Switch pack off"
+msgstr "Stäng av paketet"
+
+msgid "Switch pack on"
+msgstr "Slå på paketet"
+
+msgid "Finds"
+msgstr "Hittar"
+
+msgid "Used by scanner jobs"
+msgstr "Används av skanningsjobb"
+
+msgid "Offer %(rule)s in scanner jobs"
+msgstr "Erbjud %(rule)s i skanningsjobb"
+
+msgid "No rules here yet."
+msgstr "Inga regler här ännu."
+
+msgid "Switch the pack on to offer its rules."
+msgstr "Slå på paketet för att erbjuda dess regler."
+
+msgid "No rules match."
+msgstr "Inga regler matchar."
+
+msgid "Your own rules are always offered."
+msgstr "Era egna regler erbjuds alltid."
+
+msgid "Switch the pack on first."
+msgstr "Slå på paketet först."
+
+msgid "Built into OSdatascanner"
+msgstr "Inbyggda i OSdatascanner"
+
+msgid "Made by %(org)s"
+msgstr "Skapade av %(org)s"
+
+msgid "%(rule)s can't be switched off, because these scanner jobs use it: %(jobs)s"
+msgstr "%(rule)s kan inte stängas av eftersom dessa skanningsjobb använder den: %(jobs)s"
+
+msgid "Rule offered in scanner jobs"
+msgstr "Regel erbjuden i skanningsjobb"
+
+msgid "Rule no longer offered in scanner jobs"
+msgstr "Regel erbjuds inte längre i skanningsjobb"
+
+msgid "Scanning packs not switched on (%(n)s)"
+msgstr "Skanningspaket som inte är påslagna (%(n)s)"

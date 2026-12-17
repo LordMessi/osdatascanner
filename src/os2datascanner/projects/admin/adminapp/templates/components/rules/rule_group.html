@@ -1,0 +1,95 @@
+{% load i18n l10n %}
+{# One group of rules on the Rules page (T62) #}
+<section class="rule-groups__group" data-rule-group aria-labelledby="rule-group-{{ group.key }}">
+  <div class="datatablex__card-container">
+    <div class="rule-groups__head">
+      <h2 id="rule-group-{{ group.key }}">{{ group.name }}</h2>
+      <span class="rule-groups__sub">
+        {% if group.kind == "built_in" %}{% trans "Comes with OSdatascanner" %}
+        {% elif group.kind == "pack" %}{% blocktrans with version=group.pack.version %}Scanning pack, version {{ version }}{% endblocktrans %}{% if not group.on %} · {% trans "switched off" %}{% endif %}
+        {% else %}{% trans "Your own rules" %}{% endif %}
+      </span>
+      {% if group.kind == "pack" %}
+        <form method="post" action="{% url "scan_packs" %}">
+          {% csrf_token %}
+          <input type="hidden" name="selected_org" value="{{ selected_org.uuid }}">
+          <input type="hidden" name="pack" value="{{ group.pack.pk }}">
+          <input type="hidden" name="next" value="rules">
+          {% if group.on %}
+            <button type="submit" name="action" value="disable" class="button button--outline-button button--text-button">{% trans "Switch pack off" %}</button>
+          {% else %}
+            <button type="submit" name="action" value="enable" class="button button--outline-button button--text-button">{% trans "Switch pack on" %}</button>
+          {% endif %}
+        </form>
+      {% endif %}
+    </div>
+    <div class="datatablex__wrapper">
+      <table class="datatablex org-table org-table--clear rule-groups__table">
+        <colgroup>
+          <col class="rule-groups__col-switch">
+          <col class="rule-groups__col-name">
+          <col>
+          <col class="rule-groups__col-used">
+          <col class="rule-groups__col-actions">
+        </colgroup>
+        <thead>
+          <tr class="datatablex__row">
+            <th class="column rule-groups__switch-col">{% trans "On" %}</th>
+            <th class="column column--name">{% trans "rule"|capfirst %}</th>
+            <th class="column">{% trans "Finds" %}</th>
+            <th class="column rule-groups__used-col">{% trans "Used by scanner jobs" %}</th>
+            <th class="column column--actions"><span class="screen-reader-only">{% trans "Actions" %}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in group.rows %}
+            <tr class="datatablex__row{% if not row.on %} rule-groups__row--off{% endif %}"
+                data-rule-row
+                data-on="{{ row.on|yesno:"1,0" }}"
+                data-categories="{% for c in row.categories %}{{ c.identifier }} {% endfor %}"
+                data-text="{{ row.rule.name|lower }} {{ row.rule.description|lower }}">
+              <td class="column rule-groups__switch-col">
+                {% if row.own %}
+                  <span class="rule-groups__switch is-on is-locked" role="img" aria-label="{{ row.locked }}" title="{{ row.locked }}"></span>
+                {% else %}
+                  <form method="post" action="{% url "connect-rule-to-org" row.rule.pk|unlocalize %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="selected_org" value="{{ selected_org.uuid }}">
+                    <button type="submit" name="switch" value="{{ row.on|yesno:"off,on" }}"
+                            class="rule-groups__switch{% if row.on %} is-on{% endif %}"
+                            role="switch" aria-checked="{{ row.on|yesno:"true,false" }}"
+                            aria-label="{% blocktrans with rule=row.rule.name %}Offer {{ rule }} in scanner jobs{% endblocktrans %}"
+                            {% if row.locked %}disabled title="{{ row.locked }}"{% endif %}></button>
+                  </form>
+                {% endif %}
+              </td>
+              <td class="column column--name">
+                <span class="org-table__name">{{ row.rule.name }}</span>
+                <div>{% for c in row.categories %}<span class="category tag">{{ c.name|capfirst }}</span>{% endfor %}</div>
+              </td>
+              <td class="column rule-groups__desc">{{ row.rule.description }}</td>
+              <td class="column">
+                {% if row.used_by %}
+                  <span title="{{ row.used_by|join:", " }}">{{ row.used_by|length }}</span>
+                {% else %}—{% endif %}
+              </td>
+              <td class="column column--actions">
+                <div class="org-list__row-actions">
+                  <a class="button button--outline-button button--text-button" href="{% url "rule_try" row.rule.pk|unlocalize %}">{% trans "test"|capfirst %}</a>
+                  {% if row.own %}
+                    <a class="button button--outline-button button--text-button" href="{% url "customrule_update" row.rule.pk|unlocalize %}">{% trans "Edit" %}</a>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% empty %}
+            <tr class="datatablex__row"><td class="column" colspan="5">{% trans "No rules here yet." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if group.kind == "pack" and not group.on %}
+      <p class="rule-groups__note">{% trans "Switch the pack on to offer its rules." %}</p>
+    {% endif %}
+  </div>
+</section>

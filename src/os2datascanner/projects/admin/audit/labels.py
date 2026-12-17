@@ -36,6 +36,8 @@ ACTIONS = {
     "scan_pack.exported": _("Scanning pack exported"),
     "scan_pack.previewed": _("Text tried against scanning packs"),
     "rule.tried": _("Text tried against a rule"),
+    "rule.offered": _("Rule offered in scanner jobs"),
+    "rule.withdrawn": _("Rule no longer offered in scanner jobs"),
     "scan_pack.enabled": _("Scanning pack switched on"),
     "scan_pack.disabled": _("Scanning pack switched off"),
     "scan_pack.rule_added": _("Rule added by a scanning pack"),

@@ -8695,3 +8695,84 @@ msgstr "Pronađi dopuštenje"
 
 msgid "All organizations"
 msgstr "Sve organizacije"
+
+msgid "The rules %(org)s can choose in scanner jobs. Switch a rule on to offer it. A rule that a scanner job uses can't be switched off."
+msgstr "Pravila koja %(org)s može odabrati u poslovima skeniranja. Uključite pravilo kako biste ga ponudili. Pravilo koje koristi posao skeniranja ne može se isključiti."
+
+msgid "Find a rule"
+msgstr "Pronađi pravilo"
+
+msgid "Kind of data"
+msgstr "Vrsta podataka"
+
+msgid "All kinds of data"
+msgstr "Sve vrste podataka"
+
+msgid "Show"
+msgstr "Prikaži"
+
+msgid "All"
+msgstr "Sve"
+
+msgid "On"
+msgstr "Uključeno"
+
+msgid "Off"
+msgstr "Isključeno"
+
+msgid "Comes with OSdatascanner"
+msgstr "Dolazi s OSdatascannerom"
+
+msgid "Scanning pack, version %(version)s"
+msgstr "Paket skeniranja, verzija %(version)s"
+
+msgid "Your own rules"
+msgstr "Vaša vlastita pravila"
+
+msgid "Switch pack off"
+msgstr "Isključi paket"
+
+msgid "Switch pack on"
+msgstr "Uključi paket"
+
+msgid "Finds"
+msgstr "Pronalazi"
+
+msgid "Used by scanner jobs"
+msgstr "Koriste poslovi skeniranja"
+
+msgid "Offer %(rule)s in scanner jobs"
+msgstr "Ponudi %(rule)s u poslovima skeniranja"
+
+msgid "No rules here yet."
+msgstr "Ovdje još nema pravila."
+
+msgid "Switch the pack on to offer its rules."
+msgstr "Uključite paket kako biste ponudili njegova pravila."
+
+msgid "No rules match."
+msgstr "Nijedno pravilo ne odgovara."
+
+msgid "Your own rules are always offered."
+msgstr "Vaša vlastita pravila uvijek su ponuđena."
+
+msgid "Switch the pack on first."
+msgstr "Najprije uključite paket."
+
+msgid "Built into OSdatascanner"
+msgstr "Ugrađena u OSdatascanner"
+
+msgid "Made by %(org)s"
+msgstr "Izradio/la %(org)s"
+
+msgid "%(rule)s can't be switched off, because these scanner jobs use it: %(jobs)s"
+msgstr "%(rule)s ne može se isključiti jer ga koriste ovi poslovi skeniranja: %(jobs)s"
+
+msgid "Rule offered in scanner jobs"
+msgstr "Pravilo ponuđeno u poslovima skeniranja"
+
+msgid "Rule no longer offered in scanner jobs"
+msgstr "Pravilo više nije ponuđeno u poslovima skeniranja"
+
+msgid "Scanning packs not switched on (%(n)s)"
+msgstr "Paketi skeniranja koji nisu uključeni (%(n)s)"

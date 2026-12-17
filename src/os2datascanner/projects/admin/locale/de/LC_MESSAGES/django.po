@@ -8728,3 +8728,84 @@ msgstr "Berechtigung suchen"
 
 msgid "All organizations"
 msgstr "Alle Organisationen"
+
+msgid "The rules %(org)s can choose in scanner jobs. Switch a rule on to offer it. A rule that a scanner job uses can't be switched off."
+msgstr "Die Regeln, die %(org)s in Scannerjobs wählen kann. Schalten Sie eine Regel ein, um sie anzubieten. Eine Regel, die ein Scannerjob verwendet, kann nicht ausgeschaltet werden."
+
+msgid "Find a rule"
+msgstr "Regel suchen"
+
+msgid "Kind of data"
+msgstr "Art der Daten"
+
+msgid "All kinds of data"
+msgstr "Alle Arten von Daten"
+
+msgid "Show"
+msgstr "Anzeigen"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "On"
+msgstr "Ein"
+
+msgid "Off"
+msgstr "Aus"
+
+msgid "Comes with OSdatascanner"
+msgstr "Wird mit OSdatascanner geliefert"
+
+msgid "Scanning pack, version %(version)s"
+msgstr "Scanpaket, Version %(version)s"
+
+msgid "Your own rules"
+msgstr "Ihre eigenen Regeln"
+
+msgid "Switch pack off"
+msgstr "Paket ausschalten"
+
+msgid "Switch pack on"
+msgstr "Paket einschalten"
+
+msgid "Finds"
+msgstr "Findet"
+
+msgid "Used by scanner jobs"
+msgstr "Von Scannerjobs verwendet"
+
+msgid "Offer %(rule)s in scanner jobs"
+msgstr "%(rule)s in Scannerjobs anbieten"
+
+msgid "No rules here yet."
+msgstr "Hier gibt es noch keine Regeln."
+
+msgid "Switch the pack on to offer its rules."
+msgstr "Schalten Sie das Paket ein, um seine Regeln anzubieten."
+
+msgid "No rules match."
+msgstr "Keine Regeln passen."
+
+msgid "Your own rules are always offered."
+msgstr "Ihre eigenen Regeln werden immer angeboten."
+
+msgid "Switch the pack on first."
+msgstr "Schalten Sie zuerst das Paket ein."
+
+msgid "Built into OSdatascanner"
+msgstr "In OSdatascanner integriert"
+
+msgid "Made by %(org)s"
+msgstr "Erstellt von %(org)s"
+
+msgid "%(rule)s can't be switched off, because these scanner jobs use it: %(jobs)s"
+msgstr "%(rule)s kann nicht ausgeschaltet werden, weil diese Scannerjobs sie verwenden: %(jobs)s"
+
+msgid "Rule offered in scanner jobs"
+msgstr "Regel in Scannerjobs angeboten"
+
+msgid "Rule no longer offered in scanner jobs"
+msgstr "Regel nicht mehr in Scannerjobs angeboten"
+
+msgid "Scanning packs not switched on (%(n)s)"
+msgstr "Nicht eingeschaltete Scanpakete (%(n)s)"

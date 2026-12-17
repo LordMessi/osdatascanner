@@ -1,0 +1,47 @@
+{% load i18n l10n %}
+{# The Rules page of the "Klar" look (T62): every rule the organisation can use, grouped by where it comes from #}
+<div class="content-header org-list__header">
+  <h1 class="page-title">{% trans "rules"|capfirst %}</h1>
+  {% if organizations|length > 1 %}
+    <form method="get" class="org-list__filters">
+      <label class="screen-reader-only" for="selected_org">{% trans "select organization"|capfirst %}</label>
+      <select id="selected_org" name="selected_org" onchange="this.form.submit()">
+        {% for organization in organizations %}
+          <option value="{{ organization.uuid }}" {% if organization == selected_org %}selected{% endif %}>{{ organization.name }}</option>
+        {% endfor %}
+      </select>
+      <noscript><button type="submit" class="button button--outline-button button--text-button">{% trans "Show" %}</button></noscript>
+    </form>
+  {% endif %}
+  <a class="button button--text-button button--outline-button" href="{% url "scan_packs" %}?selected_org={{ selected_org.uuid }}">{% trans "scanning packs"|capfirst %}</a>
+  <a class="button button--cta-button button--text-button" href="{% url "customrule_add" %}">{% trans "add rule"|capfirst %}</a>
+</div>
+<p class="org-list__intro">
+  {% blocktrans with org=selected_org.name %}The rules {{ org }} can choose in scanner jobs. Switch a rule on to offer it. A rule that a scanner job uses can't be switched off.{% endblocktrans %}
+</p>
+<div class="org-list__filters rule-groups__filters" data-rule-filters>
+  <label class="screen-reader-only" for="rule-search">{% trans "Find a rule" %}</label>
+  <input type="search" id="rule-search" placeholder="{% trans "Find a rule" %}" data-rule-search>
+  <label class="screen-reader-only" for="rule-category">{% trans "Kind of data" %}</label>
+  <select id="rule-category" data-rule-category>
+    <option value="">{% trans "All kinds of data" %}</option>
+    {% for category in categories %}<option value="{{ category.identifier }}">{{ category.name|capfirst }}</option>{% endfor %}
+  </select>
+  <div class="rule-groups__show" role="group" aria-label="{% trans "Show" %}">
+    <button type="button" class="button button--outline-button button--text-button is-active" data-rule-show="all" aria-pressed="true">{% trans "All" %}</button>
+    <button type="button" class="button button--outline-button button--text-button" data-rule-show="on" aria-pressed="false">{% trans "On" %}</button>
+    <button type="button" class="button button--outline-button button--text-button" data-rule-show="off" aria-pressed="false">{% trans "Off" %}</button>
+  </div>
+</div>
+{% for group in rule_groups %}
+  {% include "components/rules/rule_group.html" %}
+{% endfor %}
+{% if off_pack_groups %}
+  <details class="rule-groups__off" data-rule-off>
+    <summary>{% blocktrans with n=off_pack_groups|length %}Scanning packs not switched on ({{ n }}){% endblocktrans %}</summary>
+    {% for group in off_pack_groups %}
+      {% include "components/rules/rule_group.html" %}
+    {% endfor %}
+  </details>
+{% endif %}
+<p class="org-list__intro" data-rule-none hidden>{% trans "No rules match." %}</p>

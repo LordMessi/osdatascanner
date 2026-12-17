@@ -6,6 +6,7 @@
   <script src="{% static "js/tables/tableBehavior.js" %}"></script>
   <script src="{% static "3rdparty/jquery.modal.js" %} "></script>
   <script src="{% static "js/index.js" %}"></script>
+  <script src="{% static "js/rules/ruleGroups.js" %}" defer></script>
 {% endblock %}
 
 {% block jquery_script %}
@@ -26,6 +27,9 @@
     {% include "components/common/main.html" with active_tab="rules" %}
 
     <div class="content">
+      {% if ui_theme == "clear" and selected_org %}
+        {% include "components/rules/rule_groups.html" %}
+      {% else %}
       <div class="content-header">
         <div class="aside">
           <h1 class="page-title">{% trans "rules"|capfirst %}</h1>
@@ -175,6 +179,7 @@
       </section>
 
       {% include "system_rules.html" %}
+      {% endif %}
 
     </div>
   </main>

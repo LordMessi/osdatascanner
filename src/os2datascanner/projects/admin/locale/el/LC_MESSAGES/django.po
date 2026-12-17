@@ -8729,3 +8729,84 @@ msgstr "Αναζήτηση άδειας"
 
 msgid "All organizations"
 msgstr "Όλοι οι οργανισμοί"
+
+msgid "The rules %(org)s can choose in scanner jobs. Switch a rule on to offer it. A rule that a scanner job uses can't be switched off."
+msgstr "Οι κανόνες που μπορεί να επιλέξει ο/η %(org)s σε εργασίες σάρωσης. Ενεργοποιήστε έναν κανόνα για να τον προσφέρετε. Ένας κανόνας που χρησιμοποιεί μια εργασία σάρωσης δεν μπορεί να απενεργοποιηθεί."
+
+msgid "Find a rule"
+msgstr "Εύρεση κανόνα"
+
+msgid "Kind of data"
+msgstr "Είδος δεδομένων"
+
+msgid "All kinds of data"
+msgstr "Όλα τα είδη δεδομένων"
+
+msgid "Show"
+msgstr "Εμφάνιση"
+
+msgid "All"
+msgstr "Όλοι"
+
+msgid "On"
+msgstr "Ενεργός"
+
+msgid "Off"
+msgstr "Ανενεργός"
+
+msgid "Comes with OSdatascanner"
+msgstr "Περιλαμβάνεται στο OSdatascanner"
+
+msgid "Scanning pack, version %(version)s"
+msgstr "Πακέτο σάρωσης, έκδοση %(version)s"
+
+msgid "Your own rules"
+msgstr "Οι δικοί σας κανόνες"
+
+msgid "Switch pack off"
+msgstr "Απενεργοποίηση πακέτου"
+
+msgid "Switch pack on"
+msgstr "Ενεργοποίηση πακέτου"
+
+msgid "Finds"
+msgstr "Εντοπίζει"
+
+msgid "Used by scanner jobs"
+msgstr "Χρησιμοποιείται από εργασίες σάρωσης"
+
+msgid "Offer %(rule)s in scanner jobs"
+msgstr "Προσφορά του %(rule)s σε εργασίες σάρωσης"
+
+msgid "No rules here yet."
+msgstr "Δεν υπάρχουν ακόμη κανόνες εδώ."
+
+msgid "Switch the pack on to offer its rules."
+msgstr "Ενεργοποιήστε το πακέτο για να προσφέρετε τους κανόνες του."
+
+msgid "No rules match."
+msgstr "Κανένας κανόνας δεν ταιριάζει."
+
+msgid "Your own rules are always offered."
+msgstr "Οι δικοί σας κανόνες προσφέρονται πάντα."
+
+msgid "Switch the pack on first."
+msgstr "Ενεργοποιήστε πρώτα το πακέτο."
+
+msgid "Built into OSdatascanner"
+msgstr "Ενσωματωμένοι στο OSdatascanner"
+
+msgid "Made by %(org)s"
+msgstr "Δημιουργήθηκαν από %(org)s"
+
+msgid "%(rule)s can't be switched off, because these scanner jobs use it: %(jobs)s"
+msgstr "Ο κανόνας %(rule)s δεν μπορεί να απενεργοποιηθεί, επειδή τον χρησιμοποιούν αυτές οι εργασίες σάρωσης: %(jobs)s"
+
+msgid "Rule offered in scanner jobs"
+msgstr "Κανόνας προσφέρεται σε εργασίες σάρωσης"
+
+msgid "Rule no longer offered in scanner jobs"
+msgstr "Ο κανόνας δεν προσφέρεται πλέον σε εργασίες σάρωσης"
+
+msgid "Scanning packs not switched on (%(n)s)"
+msgstr "Πακέτα σάρωσης που δεν είναι ενεργοποιημένα (%(n)s)"

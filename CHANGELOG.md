@@ -4,6 +4,10 @@
 
 ### New in this release
 
+- The Rules page in the "Klar" look shows every rule an organisation can use in one list,
+  grouped by where it comes from, with an on/off switch, how many scanner jobs use each rule,
+  and search and filters. A rule that a scanner job uses can no longer be switched off, and
+  switching rules on and off is written to the audit log.
 - List cards keep their rounded corners in browser windows narrower than 1200 px.
 
 - Help texts and warnings no longer overlap the field above them (Customers and role pages),

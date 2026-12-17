@@ -8711,3 +8711,84 @@ msgstr "Een machtiging zoeken"
 
 msgid "All organizations"
 msgstr "Alle organisaties"
+
+msgid "The rules %(org)s can choose in scanner jobs. Switch a rule on to offer it. A rule that a scanner job uses can't be switched off."
+msgstr "De regels die %(org)s kan kiezen in scantaken. Zet een regel aan om hem aan te bieden. Een regel die een scantaak gebruikt, kan niet worden uitgezet."
+
+msgid "Find a rule"
+msgstr "Regel zoeken"
+
+msgid "Kind of data"
+msgstr "Soort gegevens"
+
+msgid "All kinds of data"
+msgstr "Alle soorten gegevens"
+
+msgid "Show"
+msgstr "Tonen"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "On"
+msgstr "Aan"
+
+msgid "Off"
+msgstr "Uit"
+
+msgid "Comes with OSdatascanner"
+msgstr "Wordt meegeleverd met OSdatascanner"
+
+msgid "Scanning pack, version %(version)s"
+msgstr "Scanpakket, versie %(version)s"
+
+msgid "Your own rules"
+msgstr "Uw eigen regels"
+
+msgid "Switch pack off"
+msgstr "Pakket uitzetten"
+
+msgid "Switch pack on"
+msgstr "Pakket aanzetten"
+
+msgid "Finds"
+msgstr "Vindt"
+
+msgid "Used by scanner jobs"
+msgstr "Gebruikt door scantaken"
+
+msgid "Offer %(rule)s in scanner jobs"
+msgstr "%(rule)s aanbieden in scantaken"
+
+msgid "No rules here yet."
+msgstr "Hier zijn nog geen regels."
+
+msgid "Switch the pack on to offer its rules."
+msgstr "Zet het pakket aan om de regels ervan aan te bieden."
+
+msgid "No rules match."
+msgstr "Geen regels gevonden."
+
+msgid "Your own rules are always offered."
+msgstr "Uw eigen regels worden altijd aangeboden."
+
+msgid "Switch the pack on first."
+msgstr "Zet eerst het pakket aan."
+
+msgid "Built into OSdatascanner"
+msgstr "Ingebouwd in OSdatascanner"
+
+msgid "Made by %(org)s"
+msgstr "Gemaakt door %(org)s"
+
+msgid "%(rule)s can't be switched off, because these scanner jobs use it: %(jobs)s"
+msgstr "%(rule)s kan niet worden uitgezet, omdat deze scantaken hem gebruiken: %(jobs)s"
+
+msgid "Rule offered in scanner jobs"
+msgstr "Regel aangeboden in scantaken"
+
+msgid "Rule no longer offered in scanner jobs"
+msgstr "Regel niet meer aangeboden in scantaken"
+
+msgid "Scanning packs not switched on (%(n)s)"
+msgstr "Scanpakketten die niet aanstaan (%(n)s)"

@@ -8798,3 +8798,84 @@ msgstr "Find en bevilling"
 
 msgid "All organizations"
 msgstr "Alle organisationer"
+
+msgid "The rules %(org)s can choose in scanner jobs. Switch a rule on to offer it. A rule that a scanner job uses can't be switched off."
+msgstr "De regler, %(org)s kan vælge i scannerjobs. Slå en regel til for at tilbyde den. En regel, som et scannerjob bruger, kan ikke slås fra."
+
+msgid "Find a rule"
+msgstr "Find en regel"
+
+msgid "Kind of data"
+msgstr "Type af data"
+
+msgid "All kinds of data"
+msgstr "Alle typer data"
+
+msgid "Show"
+msgstr "Vis"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "On"
+msgstr "Til"
+
+msgid "Off"
+msgstr "Fra"
+
+msgid "Comes with OSdatascanner"
+msgstr "Følger med OSdatascanner"
+
+msgid "Scanning pack, version %(version)s"
+msgstr "Scanningspakke, version %(version)s"
+
+msgid "Your own rules"
+msgstr "Jeres egne regler"
+
+msgid "Switch pack off"
+msgstr "Slå pakken fra"
+
+msgid "Switch pack on"
+msgstr "Slå pakken til"
+
+msgid "Finds"
+msgstr "Finder"
+
+msgid "Used by scanner jobs"
+msgstr "Bruges af scannerjobs"
+
+msgid "Offer %(rule)s in scanner jobs"
+msgstr "Tilbyd %(rule)s i scannerjobs"
+
+msgid "No rules here yet."
+msgstr "Ingen regler her endnu."
+
+msgid "Switch the pack on to offer its rules."
+msgstr "Slå pakken til for at tilbyde dens regler."
+
+msgid "No rules match."
+msgstr "Ingen regler passer."
+
+msgid "Your own rules are always offered."
+msgstr "Jeres egne regler tilbydes altid."
+
+msgid "Switch the pack on first."
+msgstr "Slå pakken til først."
+
+msgid "Built into OSdatascanner"
+msgstr "Indbygget i OSdatascanner"
+
+msgid "Made by %(org)s"
+msgstr "Lavet af %(org)s"
+
+msgid "%(rule)s can't be switched off, because these scanner jobs use it: %(jobs)s"
+msgstr "%(rule)s kan ikke slås fra, fordi disse scannerjobs bruger den: %(jobs)s"
+
+msgid "Rule offered in scanner jobs"
+msgstr "Regel tilbudt i scannerjobs"
+
+msgid "Rule no longer offered in scanner jobs"
+msgstr "Regel ikke længere tilbudt i scannerjobs"
+
+msgid "Scanning packs not switched on (%(n)s)"
+msgstr "Scanningspakker, der ikke er slået til (%(n)s)"

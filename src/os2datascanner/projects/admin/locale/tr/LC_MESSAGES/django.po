@@ -8683,3 +8683,84 @@ msgstr "İzin bul"
 
 msgid "All organizations"
 msgstr "Tüm kuruluşlar"
+
+msgid "The rules %(org)s can choose in scanner jobs. Switch a rule on to offer it. A rule that a scanner job uses can't be switched off."
+msgstr "%(org)s kuruluşunun tarama işlerinde seçebileceği kurallar. Sunmak için bir kuralı açın. Bir tarama işinin kullandığı kural kapatılamaz."
+
+msgid "Find a rule"
+msgstr "Kural bul"
+
+msgid "Kind of data"
+msgstr "Veri türü"
+
+msgid "All kinds of data"
+msgstr "Tüm veri türleri"
+
+msgid "Show"
+msgstr "Göster"
+
+msgid "All"
+msgstr "Tümü"
+
+msgid "On"
+msgstr "Açık"
+
+msgid "Off"
+msgstr "Kapalı"
+
+msgid "Comes with OSdatascanner"
+msgstr "OSdatascanner ile gelir"
+
+msgid "Scanning pack, version %(version)s"
+msgstr "Tarama paketi, sürüm %(version)s"
+
+msgid "Your own rules"
+msgstr "Kendi kurallarınız"
+
+msgid "Switch pack off"
+msgstr "Paketi kapat"
+
+msgid "Switch pack on"
+msgstr "Paketi aç"
+
+msgid "Finds"
+msgstr "Bulur"
+
+msgid "Used by scanner jobs"
+msgstr "Tarama işlerince kullanılıyor"
+
+msgid "Offer %(rule)s in scanner jobs"
+msgstr "%(rule)s kuralını tarama işlerinde sun"
+
+msgid "No rules here yet."
+msgstr "Burada henüz kural yok."
+
+msgid "Switch the pack on to offer its rules."
+msgstr "Kurallarını sunmak için paketi açın."
+
+msgid "No rules match."
+msgstr "Eşleşen kural yok."
+
+msgid "Your own rules are always offered."
+msgstr "Kendi kurallarınız her zaman sunulur."
+
+msgid "Switch the pack on first."
+msgstr "Önce paketi açın."
+
+msgid "Built into OSdatascanner"
+msgstr "OSdatascanner'a yerleşik"
+
+msgid "Made by %(org)s"
+msgstr "%(org)s tarafından oluşturuldu"
+
+msgid "%(rule)s can't be switched off, because these scanner jobs use it: %(jobs)s"
+msgstr "%(rule)s kapatılamaz, çünkü bu tarama işleri onu kullanıyor: %(jobs)s"
+
+msgid "Rule offered in scanner jobs"
+msgstr "Kural tarama işlerinde sunuldu"
+
+msgid "Rule no longer offered in scanner jobs"
+msgstr "Kural artık tarama işlerinde sunulmuyor"
+
+msgid "Scanning packs not switched on (%(n)s)"
+msgstr "Açılmamış tarama paketleri (%(n)s)"

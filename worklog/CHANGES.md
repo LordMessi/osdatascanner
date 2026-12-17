@@ -2287,3 +2287,10 @@ automatic baseline.
 
 ## 2026-12-17 – T61h Same add button on Customers and Roles
 - Changed: "Add customer" and "Add role" use the plain button of Grants and Organisations (34 px, no "+" icon) instead of the taller icon button.
+
+## 2026-12-17 — T62 Rules page rework
+- Added: the Rules page in the "Klar" look lists every rule an organisation can use, grouped by where it comes from (built in, each switched-on scanning pack, the organisation's own), with an on/off switch, kind-of-data tags, how many scanner jobs use it, and Test/Edit buttons. Switched-off packs are folded at the bottom. Search, kind of data and All/On/Off filter in place. (`components/rules/rule_groups.html`, `rule_group.html`, `static/js/rules/ruleGroups.js`, `_org-list.scss`)
+- Added: a pack's group has "Switch pack on/off", which returns to the Rules page; the Scanning packs page stays as a second way in.
+- Fixed: a system rule used by a scanner job can no longer be switched off for the organisation (refused in both looks; the classic checkbox gets 409).
+- Added: switching a rule on or off is audited (`rule.offered`, `rule.withdrawn`); it wasn't before.
+- Classic look unchanged. No migration. Tests: `adminapp/tests/test_rule_groups.py`; rule, pack, cross-org and audit tests passed (384).

@@ -8729,3 +8729,84 @@ msgstr "Rechercher une autorisation"
 
 msgid "All organizations"
 msgstr "Toutes les organisations"
+
+msgid "The rules %(org)s can choose in scanner jobs. Switch a rule on to offer it. A rule that a scanner job uses can't be switched off."
+msgstr "Les règles que %(org)s peut choisir dans les tâches d'analyse. Activez une règle pour la proposer. Une règle utilisée par une tâche d'analyse ne peut pas être désactivée."
+
+msgid "Find a rule"
+msgstr "Rechercher une règle"
+
+msgid "Kind of data"
+msgstr "Type de données"
+
+msgid "All kinds of data"
+msgstr "Tous les types de données"
+
+msgid "Show"
+msgstr "Afficher"
+
+msgid "All"
+msgstr "Toutes"
+
+msgid "On"
+msgstr "Activée"
+
+msgid "Off"
+msgstr "Désactivée"
+
+msgid "Comes with OSdatascanner"
+msgstr "Fourni avec OSdatascanner"
+
+msgid "Scanning pack, version %(version)s"
+msgstr "Pack d'analyse, version %(version)s"
+
+msgid "Your own rules"
+msgstr "Vos propres règles"
+
+msgid "Switch pack off"
+msgstr "Désactiver le pack"
+
+msgid "Switch pack on"
+msgstr "Activer le pack"
+
+msgid "Finds"
+msgstr "Détecte"
+
+msgid "Used by scanner jobs"
+msgstr "Utilisée par des tâches d'analyse"
+
+msgid "Offer %(rule)s in scanner jobs"
+msgstr "Proposer %(rule)s dans les tâches d'analyse"
+
+msgid "No rules here yet."
+msgstr "Aucune règle ici pour l'instant."
+
+msgid "Switch the pack on to offer its rules."
+msgstr "Activez le pack pour proposer ses règles."
+
+msgid "No rules match."
+msgstr "Aucune règle ne correspond."
+
+msgid "Your own rules are always offered."
+msgstr "Vos propres règles sont toujours proposées."
+
+msgid "Switch the pack on first."
+msgstr "Activez d'abord le pack."
+
+msgid "Built into OSdatascanner"
+msgstr "Intégrées à OSdatascanner"
+
+msgid "Made by %(org)s"
+msgstr "Créées par %(org)s"
+
+msgid "%(rule)s can't be switched off, because these scanner jobs use it: %(jobs)s"
+msgstr "%(rule)s ne peut pas être désactivée, car ces tâches d'analyse l'utilisent : %(jobs)s"
+
+msgid "Rule offered in scanner jobs"
+msgstr "Règle proposée dans les tâches d'analyse"
+
+msgid "Rule no longer offered in scanner jobs"
+msgstr "Règle plus proposée dans les tâches d'analyse"
+
+msgid "Scanning packs not switched on (%(n)s)"
+msgstr "Packs d'analyse non activés (%(n)s)"

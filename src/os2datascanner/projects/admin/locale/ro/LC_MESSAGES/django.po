@@ -8726,3 +8726,84 @@ msgstr "Căutați o autorizare"
 
 msgid "All organizations"
 msgstr "Toate organizațiile"
+
+msgid "The rules %(org)s can choose in scanner jobs. Switch a rule on to offer it. A rule that a scanner job uses can't be switched off."
+msgstr "Regulile pe care %(org)s le poate alege în lucrările de scanare. Activați o regulă pentru a o oferi. O regulă folosită de o lucrare de scanare nu poate fi dezactivată."
+
+msgid "Find a rule"
+msgstr "Căutați o regulă"
+
+msgid "Kind of data"
+msgstr "Tip de date"
+
+msgid "All kinds of data"
+msgstr "Toate tipurile de date"
+
+msgid "Show"
+msgstr "Afișați"
+
+msgid "All"
+msgstr "Toate"
+
+msgid "On"
+msgstr "Activat"
+
+msgid "Off"
+msgstr "Dezactivat"
+
+msgid "Comes with OSdatascanner"
+msgstr "Vine cu OSdatascanner"
+
+msgid "Scanning pack, version %(version)s"
+msgstr "Pachet de scanare, versiunea %(version)s"
+
+msgid "Your own rules"
+msgstr "Regulile proprii"
+
+msgid "Switch pack off"
+msgstr "Dezactivați pachetul"
+
+msgid "Switch pack on"
+msgstr "Activați pachetul"
+
+msgid "Finds"
+msgstr "Găsește"
+
+msgid "Used by scanner jobs"
+msgstr "Folosită de lucrări de scanare"
+
+msgid "Offer %(rule)s in scanner jobs"
+msgstr "Oferiți %(rule)s în lucrările de scanare"
+
+msgid "No rules here yet."
+msgstr "Încă nu există reguli aici."
+
+msgid "Switch the pack on to offer its rules."
+msgstr "Activați pachetul pentru a-i oferi regulile."
+
+msgid "No rules match."
+msgstr "Nicio regulă nu se potrivește."
+
+msgid "Your own rules are always offered."
+msgstr "Regulile proprii sunt întotdeauna oferite."
+
+msgid "Switch the pack on first."
+msgstr "Activați mai întâi pachetul."
+
+msgid "Built into OSdatascanner"
+msgstr "Integrate în OSdatascanner"
+
+msgid "Made by %(org)s"
+msgstr "Create de %(org)s"
+
+msgid "%(rule)s can't be switched off, because these scanner jobs use it: %(jobs)s"
+msgstr "%(rule)s nu poate fi dezactivată, deoarece aceste lucrări de scanare o folosesc: %(jobs)s"
+
+msgid "Rule offered in scanner jobs"
+msgstr "Regulă oferită în lucrările de scanare"
+
+msgid "Rule no longer offered in scanner jobs"
+msgstr "Regulă nu mai este oferită în lucrările de scanare"
+
+msgid "Scanning packs not switched on (%(n)s)"
+msgstr "Pachete de scanare neactivate (%(n)s)"

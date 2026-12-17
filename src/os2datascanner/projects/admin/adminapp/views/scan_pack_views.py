@@ -7,6 +7,7 @@
 organisation has switched on. Installing and removing packs is for the operator (the
 scan_pack management command), because a pack changes the whole installation."""
 
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Exists, OuterRef
 from django.http import Http404
@@ -88,6 +89,13 @@ class ScanPackListView(LoginRequiredMixin, TemplateView):
                                                    actor_for_request(request))
             except PackError as ex:
                 error = _("Nothing was changed: %(reason)s") % {"reason": ex}
+        if request.POST.get("next") == "rules":
+            # Switched from its group on the Rules page (T62): back there
+            if error:
+                messages.add_message(request, messages.WARNING, error,
+                                     extra_tags="manual_close")
+            return redirect(reverse("rules") + "?"
+                            + urlencode({"selected_org": str(organization.uuid)}))
         if error:
             return self.render_to_response(
                     self.get_context_data(error=error, organization=organization), status=409)

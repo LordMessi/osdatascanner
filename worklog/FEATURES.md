@@ -326,3 +326,5 @@ Each entry links to its task ID in `TASKS.md`.
 - Every change audited.
 - Scan types are enforced (2026-12-17): a customer's administrators can only create scanner jobs of the kinds switched on for the customer; every kind of scanner job now has its own scan type. Permission "Change scan types available" lets a customer's administrators change them.
 - One list layout for Grants, Customers, Organisations and Roles (2026-12-17): title, search and filters, one add button and one rounded card; content lines up on every page.
+
+- T62 (2026-12-17): simpler Rules page: one grouped list with on/off switches, used-by counts, in-place filters; rules in use can't be switched off; rule switches audited.
