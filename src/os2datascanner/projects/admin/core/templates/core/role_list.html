@@ -15,10 +15,7 @@
       <div class="content-header org-list__header">
         <h1 class="page-title">{% trans "roles"|capfirst %}</h1>
         {% if may_create %}
-          <a class="button button--cta-button button--icon-text-button" href="{% url 'role-add' %}">
-            <i class="material-symbols" aria-hidden="true">add</i>
-            <span>{% trans "add role"|capfirst %}</span>
-          </a>
+          <a class="button button--cta-button button--text-button" href="{% url 'role-add' %}">{% trans "add role"|capfirst %}</a>
         {% endif %}
       </div>
       <p class="description org-list__intro">

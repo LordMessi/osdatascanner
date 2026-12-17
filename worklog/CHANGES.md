@@ -2284,3 +2284,6 @@ automatic baseline.
 
 ## 2026-12-17 – T61g Rounded corners on Grants, Customers, Organisations and Roles (the real cause)
 - Fixed: the card was rounded (20px) but the table's `.datatablex__wrapper` paints square white scroll-shadow backgrounds. Other lists clip them with the card's `overflow: hidden`; these four cards don't clip (their row menus would be cut off), so the square backgrounds covered the rounded corners. `.datatablex__wrapper { border-radius: inherit }` in `_datatable.scss`. Checked magnified at the top-left and bottom-right corners; row menus still open past the card. Earlier checks read computed styles only, which said 20px, so they missed it; corners are now checked by looking at them magnified.
+
+## 2026-12-17 – T61h Same add button on Customers and Roles
+- Changed: "Add customer" and "Add role" use the plain button of Grants and Organisations (34 px, no "+" icon) instead of the taller icon button.

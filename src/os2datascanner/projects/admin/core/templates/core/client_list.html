@@ -20,10 +20,7 @@
           <button type="submit" class="button button--outline-button button--text-button">{% trans "Search" %}</button>
         </form>
         {% if may_add %}
-          <a class="button button--cta-button button--icon-text-button" href="{% url 'client-add' %}">
-            <i class="material-symbols" aria-hidden="true">add</i>
-            <span>{% trans "Add customer" %}</span>
-          </a>
+          <a class="button button--cta-button button--text-button" href="{% url 'client-add' %}">{% trans "Add customer" %}</a>
         {% endif %}
       </div>
 
