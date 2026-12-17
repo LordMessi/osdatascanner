@@ -313,3 +313,7 @@ Each entry links to its task ID in `TASKS.md`.
 - Every permission has an (i) explaining what it gives.
 - "Entra ID groups" and "AD groups" tabs list the groups that give the role (both when both are used), with links to change them or link a new group.
 - "Users" lists only administrators who sign in with a password.
+
+## T60 Calmer organisations page (2026-12-17)
+- In the "Klar" look the organisations page is one list: search, a customer filter when you see several customers, and one "Add new organization" button.
+- Each row shows contact details under the name, the import source with its last run and a sync button, an edit button and one grouped "More" menu.

@@ -8546,3 +8546,27 @@ msgstr "Achtergehouden resultaten als afgehandeld markeren."
 
 msgid "Release withheld results, so the people they belong to can see and handle them."
 msgstr "Achtergehouden resultaten vrijgeven zodat de mensen van wie ze zijn, ze kunnen zien en afhandelen."
+
+msgid "Find an organization"
+msgstr "Organisatie zoeken"
+
+msgid "All clients"
+msgstr "Alle klanten"
+
+msgid "Import"
+msgstr "Import"
+
+msgid "Sync now"
+msgstr "Nu synchroniseren"
+
+msgid "Set up import"
+msgstr "Import instellen"
+
+msgid "No contact details"
+msgstr "Geen contactgegevens"
+
+msgid "%(name)s has no organizations yet."
+msgstr "%(name)s heeft nog geen organisaties."
+
+msgid "No organizations match."
+msgstr "Geen organisaties gevonden."

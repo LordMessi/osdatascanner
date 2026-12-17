@@ -1,11 +1,10 @@
 {% load static %}
 {% load i18n %}
-
-{% block scripts %}
-  <script src="{% static '3rdparty/jquery.modal.js' %} "></script>
-  <script src="{% static 'js/index.js' %}"></script>
-{% endblock scripts %}
-
+{% comment %}jquery.modal.js and index.js come from organizations/base.html; loading them here
+  again put them before jQuery and gave a console error (T60).{% endcomment %}
+{% if ui_theme == "clear" %}
+  {% include "organizations/org_table_clear.html" %}
+{% else %}
 {% for client in client_list %}
   <div class="content-header">
     <div class="aside">
@@ -406,3 +405,4 @@
   {% endblock modal %}
 
 {% endfor %}
+{% endif %}

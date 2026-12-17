@@ -8530,3 +8530,27 @@ msgstr "Označavanje zadržanih rezultata kao obrađenih."
 
 msgid "Release withheld results, so the people they belong to can see and handle them."
 msgstr "Otpuštanje zadržanih rezultata kako bi ih osobe kojima pripadaju mogle vidjeti i obraditi."
+
+msgid "Find an organization"
+msgstr "Pronađi organizaciju"
+
+msgid "All clients"
+msgstr "Svi klijenti"
+
+msgid "Import"
+msgstr "Uvoz"
+
+msgid "Sync now"
+msgstr "Sinkroniziraj sada"
+
+msgid "Set up import"
+msgstr "Postavi uvoz"
+
+msgid "No contact details"
+msgstr "Nema kontaktnih podataka"
+
+msgid "%(name)s has no organizations yet."
+msgstr "%(name)s još nema organizacija."
+
+msgid "No organizations match."
+msgstr "Nijedna organizacija ne odgovara."

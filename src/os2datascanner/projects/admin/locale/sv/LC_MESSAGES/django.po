@@ -8521,3 +8521,27 @@ msgstr "Markera undanhållna resultat som hanterade."
 
 msgid "Release withheld results, so the people they belong to can see and handle them."
 msgstr "Släpp undanhållna resultat så att de personer de tillhör kan se och hantera dem."
+
+msgid "Find an organization"
+msgstr "Hitta en organisation"
+
+msgid "All clients"
+msgstr "Alla kunder"
+
+msgid "Import"
+msgstr "Import"
+
+msgid "Sync now"
+msgstr "Synkronisera nu"
+
+msgid "Set up import"
+msgstr "Ställ in import"
+
+msgid "No contact details"
+msgstr "Inga kontaktuppgifter"
+
+msgid "%(name)s has no organizations yet."
+msgstr "%(name)s har inga organisationer ännu."
+
+msgid "No organizations match."
+msgstr "Inga organisationer matchar."

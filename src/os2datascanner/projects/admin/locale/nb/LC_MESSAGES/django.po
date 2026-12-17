@@ -8516,3 +8516,27 @@ msgstr "Merk tilbakeholdte resultater som håndtert."
 
 msgid "Release withheld results, so the people they belong to can see and handle them."
 msgstr "Frigi tilbakeholdte resultater slik at personene de tilhører, kan se og håndtere dem."
+
+msgid "Find an organization"
+msgstr "Finn en organisasjon"
+
+msgid "All clients"
+msgstr "Alle kunder"
+
+msgid "Import"
+msgstr "Import"
+
+msgid "Sync now"
+msgstr "Synkroniser nå"
+
+msgid "Set up import"
+msgstr "Sett opp import"
+
+msgid "No contact details"
+msgstr "Ingen kontaktinformasjon"
+
+msgid "%(name)s has no organizations yet."
+msgstr "%(name)s har ingen organisasjoner ennå."
+
+msgid "No organizations match."
+msgstr "Ingen organisasjoner passer."

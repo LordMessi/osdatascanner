@@ -8564,3 +8564,27 @@ msgstr "Σήμανση αποτελεσμάτων σε αναμονή ως δι�
 
 msgid "Release withheld results, so the people they belong to can see and handle them."
 msgstr "Αποδέσμευση αποτελεσμάτων σε αναμονή ώστε τα άτομα στα οποία ανήκουν να τα βλέπουν και να τα χειρίζονται."
+
+msgid "Find an organization"
+msgstr "Εύρεση οργανισμού"
+
+msgid "All clients"
+msgstr "Όλοι οι πελάτες"
+
+msgid "Import"
+msgstr "Εισαγωγή"
+
+msgid "Sync now"
+msgstr "Συγχρονισμός τώρα"
+
+msgid "Set up import"
+msgstr "Ρύθμιση εισαγωγής"
+
+msgid "No contact details"
+msgstr "Χωρίς στοιχεία επικοινωνίας"
+
+msgid "%(name)s has no organizations yet."
+msgstr "Ο πελάτης %(name)s δεν έχει ακόμη οργανισμούς."
+
+msgid "No organizations match."
+msgstr "Κανένας οργανισμός δεν ταιριάζει."

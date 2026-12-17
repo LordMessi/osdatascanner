@@ -8564,3 +8564,27 @@ msgstr "Marquer des résultats retenus comme traités."
 
 msgid "Release withheld results, so the people they belong to can see and handle them."
 msgstr "Libérer des résultats retenus pour que les personnes concernées puissent les voir et les traiter."
+
+msgid "Find an organization"
+msgstr "Trouver une organisation"
+
+msgid "All clients"
+msgstr "Tous les clients"
+
+msgid "Import"
+msgstr "Import"
+
+msgid "Sync now"
+msgstr "Synchroniser maintenant"
+
+msgid "Set up import"
+msgstr "Configurer l'import"
+
+msgid "No contact details"
+msgstr "Aucune coordonnée"
+
+msgid "%(name)s has no organizations yet."
+msgstr "%(name)s n'a pas encore d'organisation."
+
+msgid "No organizations match."
+msgstr "Aucune organisation ne correspond."

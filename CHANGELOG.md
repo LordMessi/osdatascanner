@@ -4,6 +4,10 @@
 
 ### New in this release
 
+- In the "Klar" look the organisations page is one list with search, a customer filter and
+  one add button. Each row shows the import's last run with a sync button, and the other
+  actions are grouped in one menu.
+
 - The role page is split into tabs: one per permission group, showing how many permissions it
   has and how many are selected, with an explanation of every permission. New tabs list the
   Entra ID and AD groups that give the role, and the password users who have it.

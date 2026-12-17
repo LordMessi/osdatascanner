@@ -8561,3 +8561,27 @@ msgstr "Marchează rezultatele reținute ca gestionate."
 
 msgid "Release withheld results, so the people they belong to can see and handle them."
 msgstr "Eliberează rezultatele reținute, ca persoanele cărora le aparțin să le poată vedea și gestiona."
+
+msgid "Find an organization"
+msgstr "Găsește o organizație"
+
+msgid "All clients"
+msgstr "Toți clienții"
+
+msgid "Import"
+msgstr "Import"
+
+msgid "Sync now"
+msgstr "Sincronizează acum"
+
+msgid "Set up import"
+msgstr "Configurează importul"
+
+msgid "No contact details"
+msgstr "Fără date de contact"
+
+msgid "%(name)s has no organizations yet."
+msgstr "%(name)s nu are încă organizații."
+
+msgid "No organizations match."
+msgstr "Nicio organizație nu corespunde."

@@ -1,0 +1,84 @@
+{% load i18n %}
+{% comment %}One organisation's import in the "Klar" look (T60): where it comes from, how the last
+  run went, and a sync button; "Set up import" when there's none.{% endcomment %}
+{% if client.import_source == IMPORT_SOURCE.MS_GRAPH %}
+  {% if organization.importservice %}
+    <div class="org-import">
+      <span class="org-import__source">Entra ID</span>
+      {% if organization.msimportjobs %}{% include "components/background_job.html" with job=organization.msimportjobs.first %}{% endif %}
+      <button type="button"
+              class="button button--outline-button button--icon-button"
+              aria-label="{% trans "Sync now" %}"
+              title="{% trans "Sync now" %}"
+              data-sync-for="{{ organization.pk }}"
+              hx-post="{% url "import-msgraph" pk=organization.pk %}"
+              hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+              hx-trigger="click"
+              hx-target=".organizations-overview"
+              hx-swap="innerHTML"><i class="material-symbols" aria-hidden="true">sync</i></button>
+    </div>
+  {% elif tenant_id %}
+    <a href="{% url "add-msgraph" org_id=organization.pk tenant_id=tenant_id %}">{% trans "Set up import" %}</a>
+  {% else %}
+    <a href="{% url "add-msgraph" org_id=organization.pk %}">{% trans "Set up import" %}</a>
+  {% endif %}
+{% elif client.import_source == IMPORT_SOURCE.LDAP %}
+  {% if organization.importservice %}
+    <div class="org-import">
+      <span class="org-import__source">LDAP</span>
+      {% if organization.realm.importjobs %}{% include "components/background_job.html" with job=organization.realm.importjobs.first %}{% endif %}
+      <button type="button"
+              class="button button--outline-button button--icon-button"
+              aria-label="{% trans "Sync now" %}"
+              title="{% trans "Sync now" %}"
+              data-sync-for="{{ organization.pk }}"
+              hx-post="{% url "import-ldap" pk=organization.pk %}"
+              hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+              hx-trigger="click"
+              hx-target=".organizations-overview"
+              hx-swap="innerHTML"><i class="material-symbols" aria-hidden="true">sync</i></button>
+    </div>
+  {% else %}
+    <a href="{% url 'add-ldap' org_id=organization.pk %}">{% trans "Set up import" %}</a>
+  {% endif %}
+{% elif client.import_source == IMPORT_SOURCE.GOOGLE_WORKSPACE %}
+  {% if organization.importservice %}
+    <div class="org-import">
+      <span class="org-import__source">Google Workspace</span>
+      {% if organization.googleworkspaceimportjobs %}{% include "components/background_job.html" with job=organization.googleworkspaceimportjobs.first %}{% endif %}
+      <button type="button"
+              class="button button--outline-button button--icon-button"
+              aria-label="{% trans "Sync now" %}"
+              title="{% trans "Sync now" %}"
+              data-sync-for="{{ organization.pk }}"
+              hx-post="{% url "import-googleworkspace" pk=organization.pk %}"
+              hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+              hx-trigger="click"
+              hx-target=".organizations-overview"
+              hx-swap="innerHTML"><i class="material-symbols" aria-hidden="true">sync</i></button>
+    </div>
+  {% else %}
+    <a href="{% url 'add-googleworkspace' org_id=organization.pk %}">{% trans "Set up import" %}</a>
+  {% endif %}
+{% elif client.import_source == IMPORT_SOURCE.OS2MO %}
+  {% if organization.importservice %}
+    <div class="org-import">
+      <span class="org-import__source">OS2mo</span>
+      {% if organization.os2moimportjobs %}{% include "components/background_job.html" with job=organization.os2moimportjobs.first %}{% endif %}
+      <button type="button"
+              class="button button--outline-button button--icon-button"
+              aria-label="{% trans "Sync now" %}"
+              title="{% trans "Sync now" %}"
+              data-sync-for="{{ organization.pk }}"
+              hx-post="{% url "import-os2mo" pk=organization.pk %}"
+              hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+              hx-trigger="click"
+              hx-target=".organizations-overview"
+              hx-swap="innerHTML"><i class="material-symbols" aria-hidden="true">sync</i></button>
+    </div>
+  {% else %}
+    <a href="{% url 'add-os2mo' org_id=organization.pk %}">{% trans "Set up import" %}</a>
+  {% endif %}
+{% else %}
+  <span class="org-import__none">—</span>
+{% endif %}

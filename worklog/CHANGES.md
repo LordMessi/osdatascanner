@@ -2238,3 +2238,11 @@ automatic baseline.
 - Changed: `msgraph_scope_views.py`, `admin_sign_in_views.py` – "Link a group" from the role page opens with the role ticked.
 - Added: translations for 62 texts in all ten languages; `locale_versions.json` updated.
 - Tests: `core/tests/test_role_tabs.py`.
+
+## 2026-12-17 – T60 Calmer organisations page ("Klar" look)
+- Added: `org_table_clear.html`, `org_import_cell.html`, `org_row_menu.html` – one title, search, customer filter (only with several customers), one add button, one table with a customer column, the import as one line with a sync button, and a grouped "More" menu (People, Import, Organisation; Delete last in red).
+- Changed: `org_table.html` – the "Klar" look uses the new table; the classic look is unchanged. Removed the table's own script tags, which loaded jquery.modal before jQuery and gave a console error.
+- Changed: `org_views.py` – search (`q`) and customer filter (`client`) narrow only the customers the user may already see; a broken customer ID gives an empty list.
+- Fixed: the organisation name in the delete question is now escaped for JavaScript (a name with a backtick could break out of the text).
+- Added: `static/scss/components/_org-list.scss`; translations for 8 texts in ten languages.
+- Tests: `organizations/tests/test_org_list_clear.py` (8).

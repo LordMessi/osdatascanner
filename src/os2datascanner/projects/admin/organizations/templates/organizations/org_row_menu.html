@@ -1,0 +1,64 @@
+{% load i18n %}
+{% comment %}An organisation's other actions in the "Klar" look (T60), grouped by topic. Each link
+  keeps the permission check it had in the classic table.{% endcomment %}
+<details class="row-menu">
+  <summary class="button button--outline-button button--text-button">{% trans "More" %}</summary>
+  <div class="row-menu__list">
+    <p class="row-menu__group">{% trans "people"|capfirst %}</p>
+    {% if perms.organizations.view_organizationalunit %}
+      <a class="button" href="{% url "orgunit-list" organization.slug %}">{% include "../components/svg-icons/org.svg" %}<span class="row-menu__label">{% trans "View organizational units." %}</span></a>
+    {% endif %}
+    <a class="button" href="{% url 'accounts' organization.slug %}">{% include "../components/svg-icons/people.svg" %}<span class="row-menu__label">{% trans "View accounts." %}</span></a>
+    <a class="button" href="{% url 'people' organization.slug %}"><i class="material-symbols" aria-hidden="true">search</i><span class="row-menu__label">{% trans "Find a person" %}</span></a>
+    {% if perms.organizations.change_permissions_account %}
+      <a class="button" href="{% url 'direct-permissions' organization.slug %}"><i class="material-symbols" aria-hidden="true">key</i><span class="row-menu__label">{% trans "Permissions given directly" %}</span></a>
+    {% endif %}
+    {% if client.import_source == IMPORT_SOURCE.MS_GRAPH or client.import_source == IMPORT_SOURCE.LDAP %}
+      <a class="button" href="{% url 'manage-shared' organization.slug %}"><i class="material-symbols" aria-hidden="true">forward_to_inbox</i><span class="row-menu__label">{% trans "configure shared mailboxes"|capfirst %}</span></a>
+    {% endif %}
+
+    {% if organization.importservice %}
+      <p class="row-menu__group">{% trans "Import" %}</p>
+      {% if client.import_source == IMPORT_SOURCE.MS_GRAPH %}
+        <a class="button" href="{% url 'edit-msgraph' pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">settings</i><span class="row-menu__label">{% trans "Edit Microsoft Graph configuration" %}</span></a>
+        {% if perms.import_services.change_msgraphconfiguration %}
+          <a class="button" href="{% url 'msgraph-scope' pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">diversity_3</i><span class="row-menu__label">{% trans "groups and roles from Entra"|capfirst %}</span></a>
+        {% endif %}
+        {% if perms.organizations.change_adminsigninprovider %}
+          <a class="button" href="{% url 'admin-sign-in' org_id=organization.pk %}"><i class="material-symbols" aria-hidden="true">key</i><span class="row-menu__label">{% trans "Sign in with Microsoft" %}</span></a>
+        {% endif %}
+      {% elif client.import_source == IMPORT_SOURCE.LDAP %}
+        <a class="button" href="{% url 'edit-ldap' pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">settings</i><span class="row-menu__label">{% trans "Edit LDAP configuration" %}</span></a>
+      {% elif client.import_source == IMPORT_SOURCE.OS2MO %}
+        <a class="button" href="{% url "edit-os2mo" pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">settings</i><span class="row-menu__label">{% trans "edit OS2mo configuration"|capfirst %}</span></a>
+      {% elif client.import_source == IMPORT_SOURCE.GOOGLE_WORKSPACE %}
+        <a class="button" href="{% url "edit-googleworkspace" pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">settings</i><span class="row-menu__label">{% trans "Edit Google Workspace configuration" %}</span></a>
+      {% endif %}
+    {% endif %}
+
+    <p class="row-menu__group">{% trans "Organization" %}</p>
+    {% if perms.organizations.change_organization and client.import_source == IMPORT_SOURCE.MS_GRAPH and organization.importservice %}
+      <a class="button" href="{% url 'organization-language' org_id=organization.pk %}"><i class="material-symbols" aria-hidden="true">flag</i><span class="row-menu__label">{% trans "Language" %}</span></a>
+    {% endif %}
+    {% if organization.realm and organization.realm.providers.exists %}
+      <a class="button" href="{% url "edit-sso" organization.pk %}"><i class="material-symbols" aria-hidden="true">cloud</i><span class="row-menu__label">{% trans "Edit Single SignOn configuration" %}</span></a>
+    {% else %}
+      <a class="button" href="{% url 'add-sso' organization.pk %}"><i class="material-symbols" aria-hidden="true">cloud</i><span class="row-menu__label">{% trans "Configure Single SignOn" %}</span></a>
+    {% endif %}
+    {% if perms.organizations.delete_organization %}
+      {% if organization.scanners_running %}
+        <a class="button row-menu__danger"
+           href="#delete-org-blocked"
+           data-modal="modal:open"
+           data-src="{% url 'org_delete_block' slug=organization.slug %}"><i class="material-symbols" aria-hidden="true">delete_forever</i><span class="row-menu__label">{% trans "Delete" %}</span></a>
+      {% else %}
+        <form action="{% url 'delete-organization' slug=organization.slug %}" method="post">
+          {% csrf_token %}
+          <button type="submit"
+                  class="button row-menu__danger"
+                  onclick="return confirm(`{% trans "Do you really want to delete this organization?" %}\n\n{{ organization.name|escapejs }}\n\n{% trans "This will delete all associated import- and scannerjobs. The action cannot be reversed" %}`)"><i class="material-symbols" aria-hidden="true">delete_forever</i><span class="row-menu__label">{% trans "Delete" %}</span></button>
+        </form>
+      {% endif %}
+    {% endif %}
+  </div>
+</details>

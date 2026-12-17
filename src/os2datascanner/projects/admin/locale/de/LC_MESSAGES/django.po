@@ -8563,3 +8563,27 @@ msgstr "Zurückgehaltene Ergebnisse als bearbeitet markieren."
 
 msgid "Release withheld results, so the people they belong to can see and handle them."
 msgstr "Zurückgehaltene Ergebnisse freigeben, damit die betroffenen Personen sie sehen und bearbeiten können."
+
+msgid "Find an organization"
+msgstr "Organisation suchen"
+
+msgid "All clients"
+msgstr "Alle Mandanten"
+
+msgid "Import"
+msgstr "Import"
+
+msgid "Sync now"
+msgstr "Jetzt synchronisieren"
+
+msgid "Set up import"
+msgstr "Import einrichten"
+
+msgid "No contact details"
+msgstr "Keine Kontaktdaten"
+
+msgid "%(name)s has no organizations yet."
+msgstr "%(name)s hat noch keine Organisationen."
+
+msgid "No organizations match."
+msgstr "Keine Organisation passt."

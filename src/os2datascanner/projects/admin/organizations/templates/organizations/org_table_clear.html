@@ -1,0 +1,114 @@
+{% load i18n %}
+{% comment %}The organisations page in the "Klar" look (T60): one title, one add button, one table
+  with a customer column when several customers are visible, the import as one status line, and
+  the rest of the actions in a grouped menu. The classic look keeps org_table.html.{% endcomment %}
+<div class="content-header org-list__header">
+  <h1 class="page-title">{% trans "organizations"|capfirst %}</h1>
+  <form class="org-list__filters" method="get" action="{% url 'organization-list' %}">
+    <label class="screen-reader-only" for="org-search">{% trans "Find an organization" %}</label>
+    <input type="search"
+           id="org-search"
+           name="q"
+           value="{{ org_search }}"
+           placeholder="{% trans "Find an organization" %}">
+    {% if several_clients %}
+      <label class="screen-reader-only" for="org-client">{% trans "client"|capfirst %}</label>
+      <select id="org-client" name="client" onchange="this.form.submit()">
+        <option value="">{% trans "All clients" %}</option>
+        {% for c in all_clients %}
+          <option value="{{ c.pk }}" {% if client_filter == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    {% endif %}
+    <button type="submit" class="button button--outline-button button--text-button">{% trans "Search" %}</button>
+  </form>
+  {% if perms.organizations.add_organization and all_clients %}
+    {% if several_clients %}
+      <details class="row-menu org-list__add">
+        <summary class="button button--cta-button button--text-button">{% trans "Add new organization" %}</summary>
+        <div class="row-menu__list">
+          <p class="row-menu__group">{% trans "client"|capfirst %}</p>
+          {% for c in all_clients %}
+            <a class="button" href="{% url 'add-organization-for' client_id=c.pk %}"><i class="material-symbols" aria-hidden="true">add</i><span class="row-menu__label">{{ c.name }}</span></a>
+          {% endfor %}
+        </div>
+      </details>
+    {% else %}
+      <a href="{% url 'add-organization-for' client_id=all_clients.0.pk %}"
+         class="button button--cta-button button--icon-text-button">
+        <i class="material-symbols" aria-hidden="true">add</i>
+        <span>{% trans "Add new organization" %}</span>
+      </a>
+    {% endif %}
+  {% endif %}
+</div>
+
+<div class="datatablex__card-container">
+  <div class="datatablex__wrapper">
+    <table class="datatablex org-table org-table--clear">
+      <thead>
+        <tr class="datatablex__row">
+          <th class="column column--name">{% trans "Organization" %}</th>
+          {% if several_clients %}<th class="column column--customer">{% trans "client"|capfirst %}</th>{% endif %}
+          <th class="column column--import">{% trans "Import" %}</th>
+          <th class="column column--actions"><span class="screen-reader-only">{% trans "Actions" %}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for client in client_list %}
+          {% for organization in client.organizations.all %}
+            <tr class="datatablex__row">
+              <td class="column column--name">
+                {% if perms.organizations.change_organization %}
+                  <a class="org-table__name" href="{% url 'edit-organization' slug=organization.slug %}">{{ organization.name }}</a>
+                {% else %}
+                  <span class="org-table__name">{{ organization.name }}</span>
+                {% endif %}
+                <div class="org-table__contact">
+                  {% if organization.contact_email or organization.contact_phone %}
+                    {% if organization.contact_email %}<span><i class="material-symbols" aria-hidden="true">mail</i>{{ organization.contact_email }}</span>{% endif %}
+                    {% if organization.contact_phone %}<span><i class="material-symbols" aria-hidden="true">call</i>{{ organization.contact_phone }}</span>{% endif %}
+                  {% else %}
+                    {% trans "No contact details" %}
+                  {% endif %}
+                </div>
+              </td>
+              {% if several_clients %}<td class="column column--customer">{{ client.name }}</td>{% endif %}
+              <td id="import_column__{{ organization.slug }}" class="column column--import">
+                {% include "organizations/org_import_cell.html" %}
+              </td>
+              <td class="column column--actions">
+                <div class="row-actions">
+                  {% if perms.organizations.change_organization %}
+                    <a href="{% url 'edit-organization' slug=organization.slug %}"
+                       class="button button--outline-button button--icon-button"
+                       aria-label="{% trans "Edit" %}"
+                       title="{% trans "Edit" %}"><i class="material-symbols" aria-hidden="true">edit</i></a>
+                  {% endif %}
+                  {% include "organizations/org_row_menu.html" %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% for client in client_list %}
+  {% if not client.organizations.all and not org_search %}
+    <p class="org-list__empty">{% blocktrans with name=client.name %}{{ name }} has no organizations yet.{% endblocktrans %}</p>
+  {% endif %}
+{% empty %}
+  <p class="org-list__empty">{% trans "No organizations match." %}</p>
+{% endfor %}
+
+<div class="modal"
+     id="delete-org-blocked"
+     tabindex="-1"
+     role="dialog"
+     aria-labelledby="delete-org-blocked-title"
+     aria-hidden="true">
+  <iframe src="about:blank" frameborder="0"></iframe>
+</div>

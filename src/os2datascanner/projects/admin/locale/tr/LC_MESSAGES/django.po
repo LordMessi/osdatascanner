@@ -8518,3 +8518,27 @@ msgstr "Bekletilen sonuçları ele alındı olarak işaretleme."
 
 msgid "Release withheld results, so the people they belong to can see and handle them."
 msgstr "Bekletilen sonuçları, ait oldukları kişilerin görüp ele alabilmesi için serbest bırakma."
+
+msgid "Find an organization"
+msgstr "Kuruluş bul"
+
+msgid "All clients"
+msgstr "Tüm müşteriler"
+
+msgid "Import"
+msgstr "İçe aktarma"
+
+msgid "Sync now"
+msgstr "Şimdi eşitle"
+
+msgid "Set up import"
+msgstr "İçe aktarmayı ayarla"
+
+msgid "No contact details"
+msgstr "İletişim bilgisi yok"
+
+msgid "%(name)s has no organizations yet."
+msgstr "%(name)s henüz kuruluşa sahip değil."
+
+msgid "No organizations match."
+msgstr "Eşleşen kuruluş yok."

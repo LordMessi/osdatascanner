@@ -1,0 +1,129 @@
+// The organisations page in the "Klar" look (T60): one header with search, customer filter and
+// one add button; a quiet contact line under each name; the import as one line; grouped row menu.
+:root[data-ui-theme="clear"] {
+  .org-list__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+
+    .page-title {
+      flex: 1 1 auto;
+      margin: 0;
+    }
+  }
+
+  .org-list__filters {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+
+    input[type="search"] {
+      width: 14rem;
+    }
+
+    select {
+      max-width: 14rem;
+    }
+  }
+
+  .org-list__empty {
+    margin: 0.75rem 0.25rem 0;
+    color: var(--clear-muted);
+  }
+
+  .org-table--clear {
+    .column--name {
+      min-width: 14rem;
+    }
+
+    .column--customer {
+      color: var(--clear-muted);
+      white-space: nowrap;
+    }
+
+    .column--actions {
+      width: 1%;
+      white-space: nowrap;
+    }
+  }
+
+  .org-table__name {
+    font-weight: 600;
+  }
+
+  .org-table__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.125rem;
+    color: var(--clear-muted);
+    font-size: 0.8125rem;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .material-symbols {
+      font-size: 1rem;
+    }
+  }
+
+  .org-import {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+
+    // The job status snippet draws its own button group; keep it on the same line
+    .response {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin: 0;
+    }
+
+    .response-text {
+      color: var(--clear-muted);
+      font-size: 0.8125rem;
+    }
+  }
+
+  .org-import__source {
+    font-weight: 500;
+  }
+
+  .org-import__none {
+    color: var(--clear-muted);
+  }
+
+  .row-menu .row-menu__group {
+    margin: 0.5rem 0.625rem 0.125rem;
+    color: var(--clear-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+
+    &:first-child {
+      margin-top: 0.125rem;
+    }
+  }
+
+  // The darker red: the plain one is 3.9:1 on white; in dark mode both are the same light red
+  .row-menu .row-menu__list .button.row-menu__danger {
+    color: var(--color-error-dark-fg);
+  }
+
+  .org-list__add > .row-menu__list {
+    min-width: 14rem;
+  }
+
+  // An open row menu greys its button; the add button keeps its own colour
+  .row-menu.org-list__add[open] > summary {
+    background-color: var(--color-primary-dark);
+  }
+}

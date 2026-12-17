@@ -9,6 +9,7 @@ from django import forms
 from django.contrib.auth.models import User
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.core.files.uploadedfile import UploadedFile
+from django.db.models import Prefetch
 from django.urls import reverse, reverse_lazy
 from django.utils.translation import gettext_lazy as _
 from os2datascanner.projects.admin.adminapp.views.views import (
@@ -49,11 +50,34 @@ class OrganizationListView(RestrictedListView):
         elif hasattr(user, 'administrator_for'):
             client_id = user.administrator_for.client_id
             queryset = Client.objects.filter(pk=client_id)
-        return queryset.prefetch_related('organizations')
+        self.visible_clients = queryset
+        return self._filtered(queryset)
+
+    def _filtered(self, queryset):
+        """The "Klar" look's search and customer filter (T60). Both only narrow the customers
+        the user may see already; a customer ID that isn't one of them gives an empty list."""
+        organizations = Organization.objects.order_by("name")
+        search = self.request.GET.get("q", "").strip()[:200]
+        if search:
+            organizations = organizations.filter(name__icontains=search)
+            queryset = queryset.filter(organizations__name__icontains=search).distinct()
+        client_id = self.request.GET.get("client", "").strip()
+        if client_id:
+            try:
+                queryset = queryset.filter(pk=client_id)
+            except (ValueError, ValidationError):
+                queryset = queryset.none()
+        return queryset.order_by("name").prefetch_related(
+                Prefetch("organizations", queryset=organizations))
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data()
         context['IMPORT_SOURCE'] = ImportSource
+        clients = list(self.visible_clients.order_by("name"))
+        context['all_clients'] = clients
+        context['several_clients'] = len(clients) > 1
+        context['org_search'] = self.request.GET.get("q", "").strip()[:200]
+        context['client_filter'] = self.request.GET.get("client", "").strip()
         return context
 
     @override
