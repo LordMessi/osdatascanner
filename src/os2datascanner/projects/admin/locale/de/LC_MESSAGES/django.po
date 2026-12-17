@@ -8587,3 +8587,111 @@ msgstr "%(name)s hat noch keine Organisationen."
 
 msgid "No organizations match."
 msgstr "Keine Organisation passt."
+
+msgid "Customers"
+msgstr "Mandanten"
+
+msgid "Customer"
+msgstr "Mandant"
+
+msgid "Find a customer"
+msgstr "Mandanten suchen"
+
+msgid "Add customer"
+msgstr "Mandanten hinzufügen"
+
+msgid "Scan types"
+msgstr "Scan-Typen"
+
+msgid "No customers match."
+msgstr "Keine Mandanten gefunden."
+
+msgid "%(n)s of %(total)s"
+msgstr "%(n)s von %(total)s"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "A customer with this name already exists."
+msgstr "Ein Mandant mit diesem Namen existiert bereits."
+
+msgid "The administrator was added."
+msgstr "Der Administrator wurde hinzugefügt."
+
+msgid "The administrator was removed."
+msgstr "Der Administrator wurde entfernt."
+
+msgid "The customer was saved."
+msgstr "Der Mandant wurde gespeichert."
+
+msgid "A customer with organisations can't be deleted."
+msgstr "Ein Mandant mit Organisationen kann nicht gelöscht werden."
+
+msgid "Type the customer's name to confirm."
+msgstr "Geben Sie zur Bestätigung den Namen des Mandanten ein."
+
+msgid "The customer was deleted."
+msgstr "Der Mandant wurde gelöscht."
+
+msgid "This customer's organisations are already imported. If you change the import source, the next import replaces their people and units."
+msgstr "Die Organisationen dieses Mandanten sind bereits importiert. Wenn Sie die Importquelle ändern, ersetzt der nächste Import ihre Personen und Einheiten."
+
+msgid "Advanced: scan queues"
+msgstr "Erweitert: Scan-Warteschlangen"
+
+msgid "Only for installations that send customers' scans to separate queues."
+msgstr "Nur für Installationen, die die Scans der Mandanten an getrennte Warteschlangen senden."
+
+msgid "Remove %(name)s as administrator"
+msgstr "%(name)s als Administrator entfernen"
+
+msgid "Add administrator"
+msgstr "Administrator hinzufügen"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "Only users who administer no customer yet are offered. A user who signs in with a password is created in Django's user pages first."
+msgstr "Nur Benutzer, die noch keinen Mandanten verwalten, werden angeboten. Ein Benutzer, der sich mit Passwort anmeldet, wird zuerst in den Benutzerseiten von Django angelegt."
+
+msgid "No administrators yet."
+msgstr "Noch keine Administratoren."
+
+msgid "No organisations yet."
+msgstr "Noch keine Organisationen."
+
+msgid "Open on Organisations"
+msgstr "Unter Organisationen öffnen"
+
+msgid "Delete customer"
+msgstr "Mandanten löschen"
+
+msgid "Delete the customer %(name)s?"
+msgstr "Mandanten %(name)s löschen?"
+
+msgid "This customer still has organisations. Move or delete them on Organisations first: deleting a customer would also delete its organisations' people, scanner jobs and results."
+msgstr "Dieser Mandant hat noch Organisationen. Verschieben oder löschen Sie sie zuerst unter Organisationen: Das Löschen eines Mandanten würde auch die Personen, Scannerjobs und Ergebnisse seiner Organisationen löschen."
+
+msgid "The customer's roles and administrator links are deleted too. This can't be undone."
+msgstr "Die Rollen und Administratorverknüpfungen des Mandanten werden ebenfalls gelöscht. Dies kann nicht rückgängig gemacht werden."
+
+msgid "Type %(name)s to confirm"
+msgstr "Geben Sie zur Bestätigung %(name)s ein"
+
+msgid "Can change a customer's name"
+msgstr "Kann den Namen eines Mandanten ändern"
+
+msgid "Can change a customer's contact details"
+msgstr "Kann die Kontaktdaten eines Mandanten ändern"
+
+msgid "Change the customer's name"
+msgstr "Namen des Mandanten ändern"
+
+msgid "Change the customer's contact details"
+msgstr "Kontaktdaten des Mandanten ändern"
+
+msgid "Change the customer's name on the Customers page. Shown everywhere the customer is named."
+msgstr "Den Namen des Mandanten auf der Seite Mandanten ändern. Er wird überall angezeigt, wo der Mandant genannt wird."
+
+msgid "Change the customer's e-mail and phone number on the Customers page."
+msgstr "E-Mail und Telefonnummer des Mandanten auf der Seite Mandanten ändern."

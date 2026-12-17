@@ -317,3 +317,10 @@ Each entry links to its task ID in `TASKS.md`.
 ## T60 Calmer organisations page (2026-12-17)
 - In the "Klar" look the organisations page is one list: search, a customer filter when you see several customers, and one "Add new organization" button.
 - Each row shows contact details under the name, the import source with its last run and a sync button, an edit button and one grouped "More" menu.
+
+## Customers page (T61, 2026-12-17)
+- List of customers with organisations, import source, scan types (n of total) and administrators; search.
+- Edit page with tabs: General (name, contact, import source with a warning once imported, advanced scan queues), Scan types with counts, Administrators (link existing users, sign-in method shown), Organisations.
+- Superusers do everything. A customer's own administrators can change its name and/or contact details through two separate permissions.
+- Delete only for customers without organisations, superuser only, typing the name to confirm.
+- Every change audited.

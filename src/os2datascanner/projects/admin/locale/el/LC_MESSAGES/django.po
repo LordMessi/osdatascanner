@@ -8588,3 +8588,111 @@ msgstr "Ο πελάτης %(name)s δεν έχει ακόμη οργανισμο
 
 msgid "No organizations match."
 msgstr "Κανένας οργανισμός δεν ταιριάζει."
+
+msgid "Customers"
+msgstr "Πελάτες"
+
+msgid "Customer"
+msgstr "Πελάτης"
+
+msgid "Find a customer"
+msgstr "Αναζήτηση πελάτη"
+
+msgid "Add customer"
+msgstr "Προσθήκη πελάτη"
+
+msgid "Scan types"
+msgstr "Τύποι σάρωσης"
+
+msgid "No customers match."
+msgstr "Δεν βρέθηκαν πελάτες."
+
+msgid "%(n)s of %(total)s"
+msgstr "%(n)s από %(total)s"
+
+msgid "Password"
+msgstr "Κωδικός πρόσβασης"
+
+msgid "A customer with this name already exists."
+msgstr "Υπάρχει ήδη πελάτης με αυτό το όνομα."
+
+msgid "The administrator was added."
+msgstr "Ο διαχειριστής προστέθηκε."
+
+msgid "The administrator was removed."
+msgstr "Ο διαχειριστής αφαιρέθηκε."
+
+msgid "The customer was saved."
+msgstr "Ο πελάτης αποθηκεύτηκε."
+
+msgid "A customer with organisations can't be deleted."
+msgstr "Πελάτης με οργανισμούς δεν μπορεί να διαγραφεί."
+
+msgid "Type the customer's name to confirm."
+msgstr "Πληκτρολογήστε το όνομα του πελάτη για επιβεβαίωση."
+
+msgid "The customer was deleted."
+msgstr "Ο πελάτης διαγράφηκε."
+
+msgid "This customer's organisations are already imported. If you change the import source, the next import replaces their people and units."
+msgstr "Οι οργανισμοί αυτού του πελάτη έχουν ήδη εισαχθεί. Αν αλλάξετε την πηγή εισαγωγής, η επόμενη εισαγωγή αντικαθιστά τα άτομα και τις μονάδες τους."
+
+msgid "Advanced: scan queues"
+msgstr "Για προχωρημένους: ουρές σάρωσης"
+
+msgid "Only for installations that send customers' scans to separate queues."
+msgstr "Μόνο για εγκαταστάσεις που στέλνουν τις σαρώσεις των πελατών σε ξεχωριστές ουρές."
+
+msgid "Remove %(name)s as administrator"
+msgstr "Αφαίρεση του %(name)s ως διαχειριστή"
+
+msgid "Add administrator"
+msgstr "Προσθήκη διαχειριστή"
+
+msgid "Add"
+msgstr "Προσθήκη"
+
+msgid "Only users who administer no customer yet are offered. A user who signs in with a password is created in Django's user pages first."
+msgstr "Προσφέρονται μόνο χρήστες που δεν διαχειρίζονται ακόμη κάποιον πελάτη. Ένας χρήστης που συνδέεται με κωδικό δημιουργείται πρώτα στις σελίδες χρηστών του Django."
+
+msgid "No administrators yet."
+msgstr "Δεν υπάρχουν ακόμη διαχειριστές."
+
+msgid "No organisations yet."
+msgstr "Δεν υπάρχουν ακόμη οργανισμοί."
+
+msgid "Open on Organisations"
+msgstr "Άνοιγμα στους Οργανισμούς"
+
+msgid "Delete customer"
+msgstr "Διαγραφή πελάτη"
+
+msgid "Delete the customer %(name)s?"
+msgstr "Διαγραφή του πελάτη %(name)s;"
+
+msgid "This customer still has organisations. Move or delete them on Organisations first: deleting a customer would also delete its organisations' people, scanner jobs and results."
+msgstr "Αυτός ο πελάτης έχει ακόμη οργανισμούς. Μετακινήστε ή διαγράψτε τους πρώτα στους Οργανισμούς: η διαγραφή ενός πελάτη θα διέγραφε και τα άτομα, τις εργασίες σάρωσης και τα αποτελέσματα των οργανισμών του."
+
+msgid "The customer's roles and administrator links are deleted too. This can't be undone."
+msgstr "Διαγράφονται επίσης οι ρόλοι και οι συνδέσεις διαχειριστών του πελάτη. Αυτό δεν αναιρείται."
+
+msgid "Type %(name)s to confirm"
+msgstr "Πληκτρολογήστε %(name)s για επιβεβαίωση"
+
+msgid "Can change a customer's name"
+msgstr "Μπορεί να αλλάξει το όνομα ενός πελάτη"
+
+msgid "Can change a customer's contact details"
+msgstr "Μπορεί να αλλάξει τα στοιχεία επικοινωνίας ενός πελάτη"
+
+msgid "Change the customer's name"
+msgstr "Αλλαγή του ονόματος του πελάτη"
+
+msgid "Change the customer's contact details"
+msgstr "Αλλαγή των στοιχείων επικοινωνίας του πελάτη"
+
+msgid "Change the customer's name on the Customers page. Shown everywhere the customer is named."
+msgstr "Αλλαγή του ονόματος του πελάτη στη σελίδα Πελάτες. Εμφανίζεται παντού όπου αναφέρεται ο πελάτης."
+
+msgid "Change the customer's e-mail and phone number on the Customers page."
+msgstr "Αλλαγή του e-mail και του τηλεφώνου του πελάτη στη σελίδα Πελάτες."

@@ -8570,3 +8570,111 @@ msgstr "%(name)s heeft nog geen organisaties."
 
 msgid "No organizations match."
 msgstr "Geen organisaties gevonden."
+
+msgid "Customers"
+msgstr "Klanten"
+
+msgid "Customer"
+msgstr "Klant"
+
+msgid "Find a customer"
+msgstr "Een klant zoeken"
+
+msgid "Add customer"
+msgstr "Klant toevoegen"
+
+msgid "Scan types"
+msgstr "Scantypen"
+
+msgid "No customers match."
+msgstr "Geen klanten gevonden."
+
+msgid "%(n)s of %(total)s"
+msgstr "%(n)s van %(total)s"
+
+msgid "Password"
+msgstr "Wachtwoord"
+
+msgid "A customer with this name already exists."
+msgstr "Er bestaat al een klant met deze naam."
+
+msgid "The administrator was added."
+msgstr "De beheerder is toegevoegd."
+
+msgid "The administrator was removed."
+msgstr "De beheerder is verwijderd."
+
+msgid "The customer was saved."
+msgstr "De klant is opgeslagen."
+
+msgid "A customer with organisations can't be deleted."
+msgstr "Een klant met organisaties kan niet worden verwijderd."
+
+msgid "Type the customer's name to confirm."
+msgstr "Typ de naam van de klant om te bevestigen."
+
+msgid "The customer was deleted."
+msgstr "De klant is verwijderd."
+
+msgid "This customer's organisations are already imported. If you change the import source, the next import replaces their people and units."
+msgstr "De organisaties van deze klant zijn al geïmporteerd. Als u de importbron wijzigt, vervangt de volgende import hun personen en eenheden."
+
+msgid "Advanced: scan queues"
+msgstr "Geavanceerd: scanwachtrijen"
+
+msgid "Only for installations that send customers' scans to separate queues."
+msgstr "Alleen voor installaties die de scans van klanten naar aparte wachtrijen sturen."
+
+msgid "Remove %(name)s as administrator"
+msgstr "%(name)s als beheerder verwijderen"
+
+msgid "Add administrator"
+msgstr "Beheerder toevoegen"
+
+msgid "Add"
+msgstr "Toevoegen"
+
+msgid "Only users who administer no customer yet are offered. A user who signs in with a password is created in Django's user pages first."
+msgstr "Alleen gebruikers die nog geen klant beheren, worden aangeboden. Een gebruiker die met een wachtwoord inlogt, wordt eerst in de gebruikerspagina's van Django aangemaakt."
+
+msgid "No administrators yet."
+msgstr "Nog geen beheerders."
+
+msgid "No organisations yet."
+msgstr "Nog geen organisaties."
+
+msgid "Open on Organisations"
+msgstr "Openen bij Organisaties"
+
+msgid "Delete customer"
+msgstr "Klant verwijderen"
+
+msgid "Delete the customer %(name)s?"
+msgstr "De klant %(name)s verwijderen?"
+
+msgid "This customer still has organisations. Move or delete them on Organisations first: deleting a customer would also delete its organisations' people, scanner jobs and results."
+msgstr "Deze klant heeft nog organisaties. Verplaats of verwijder ze eerst bij Organisaties: als u een klant verwijdert, worden ook de personen, scantaken en resultaten van zijn organisaties verwijderd."
+
+msgid "The customer's roles and administrator links are deleted too. This can't be undone."
+msgstr "De rollen en beheerderskoppelingen van de klant worden ook verwijderd. Dit kan niet ongedaan worden gemaakt."
+
+msgid "Type %(name)s to confirm"
+msgstr "Typ %(name)s om te bevestigen"
+
+msgid "Can change a customer's name"
+msgstr "Kan de naam van een klant wijzigen"
+
+msgid "Can change a customer's contact details"
+msgstr "Kan de contactgegevens van een klant wijzigen"
+
+msgid "Change the customer's name"
+msgstr "De naam van de klant wijzigen"
+
+msgid "Change the customer's contact details"
+msgstr "De contactgegevens van de klant wijzigen"
+
+msgid "Change the customer's name on the Customers page. Shown everywhere the customer is named."
+msgstr "De naam van de klant wijzigen op de pagina Klanten. Wordt overal getoond waar de klant wordt genoemd."
+
+msgid "Change the customer's e-mail and phone number on the Customers page."
+msgstr "Het e-mailadres en telefoonnummer van de klant wijzigen op de pagina Klanten."

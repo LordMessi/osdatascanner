@@ -1,0 +1,44 @@
+{% extends 'components/common/base.html' %}
+{% load i18n %}
+
+{% block title %}
+  {{ customer.name }}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="customers" %}
+
+    <div class="content">
+      <div class="content-header">
+        <div class="breadcrumb">
+          <a href="{% url 'client-list' %}" class="link-color">{% trans "Customers" %}</a>
+          <i class="material-symbols">chevron_right</i>
+          <a href="{% url 'client-edit' customer.pk %}" class="link-color">{{ customer.name }}</a>
+        </div>
+        <h1 class="page-title">{% blocktrans with name=customer.name %}Delete the customer {{ name }}?{% endblocktrans %}</h1>
+      </div>
+
+      {% if org_count %}
+        <p>{% trans "This customer still has organisations. Move or delete them on Organisations first: deleting a customer would also delete its organisations' people, scanner jobs and results." %}</p>
+        <a class="button button--outline-button" href="{% url 'client-edit' customer.pk %}">{% trans "Back" %}</a>
+      {% else %}
+        <form class="form" method="post">
+          {% csrf_token %}
+          <p>{% trans "The customer's roles and administrator links are deleted too. This can't be undone." %}</p>
+          <div class="form__group">
+            <label for="confirm-name">{% blocktrans with name=customer.name %}Type {{ name }} to confirm{% endblocktrans %}</label>
+            <input type="text" id="confirm-name" name="confirm_name" autocomplete="off" required>
+          </div>
+          <div class="content-footer">
+            <div class="form__group">
+              <a class="button button--outline-button" href="{% url 'client-edit' customer.pk %}">{% trans "Cancel" %}</a>
+              <button type="submit" class="button button--cta-button" name="delete">{% trans "Delete" %}</button>
+            </div>
+          </div>
+        </form>
+      {% endif %}
+    </div>
+  </main>
+{% endblock body %}

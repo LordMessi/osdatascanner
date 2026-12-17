@@ -8588,3 +8588,111 @@ msgstr "%(name)s n'a pas encore d'organisation."
 
 msgid "No organizations match."
 msgstr "Aucune organisation ne correspond."
+
+msgid "Customers"
+msgstr "Clients"
+
+msgid "Customer"
+msgstr "Client"
+
+msgid "Find a customer"
+msgstr "Rechercher un client"
+
+msgid "Add customer"
+msgstr "Ajouter un client"
+
+msgid "Scan types"
+msgstr "Types d'analyse"
+
+msgid "No customers match."
+msgstr "Aucun client ne correspond."
+
+msgid "%(n)s of %(total)s"
+msgstr "%(n)s sur %(total)s"
+
+msgid "Password"
+msgstr "Mot de passe"
+
+msgid "A customer with this name already exists."
+msgstr "Un client portant ce nom existe déjà."
+
+msgid "The administrator was added."
+msgstr "L'administrateur a été ajouté."
+
+msgid "The administrator was removed."
+msgstr "L'administrateur a été retiré."
+
+msgid "The customer was saved."
+msgstr "Le client a été enregistré."
+
+msgid "A customer with organisations can't be deleted."
+msgstr "Un client ayant des organisations ne peut pas être supprimé."
+
+msgid "Type the customer's name to confirm."
+msgstr "Saisissez le nom du client pour confirmer."
+
+msgid "The customer was deleted."
+msgstr "Le client a été supprimé."
+
+msgid "This customer's organisations are already imported. If you change the import source, the next import replaces their people and units."
+msgstr "Les organisations de ce client sont déjà importées. Si vous changez la source d'importation, la prochaine importation remplacera leurs personnes et unités."
+
+msgid "Advanced: scan queues"
+msgstr "Avancé : files d'analyse"
+
+msgid "Only for installations that send customers' scans to separate queues."
+msgstr "Uniquement pour les installations qui envoient les analyses des clients dans des files séparées."
+
+msgid "Remove %(name)s as administrator"
+msgstr "Retirer %(name)s comme administrateur"
+
+msgid "Add administrator"
+msgstr "Ajouter un administrateur"
+
+msgid "Add"
+msgstr "Ajouter"
+
+msgid "Only users who administer no customer yet are offered. A user who signs in with a password is created in Django's user pages first."
+msgstr "Seuls les utilisateurs qui n'administrent encore aucun client sont proposés. Un utilisateur qui se connecte avec un mot de passe est d'abord créé dans les pages utilisateurs de Django."
+
+msgid "No administrators yet."
+msgstr "Aucun administrateur pour l'instant."
+
+msgid "No organisations yet."
+msgstr "Aucune organisation pour l'instant."
+
+msgid "Open on Organisations"
+msgstr "Ouvrir dans Organisations"
+
+msgid "Delete customer"
+msgstr "Supprimer le client"
+
+msgid "Delete the customer %(name)s?"
+msgstr "Supprimer le client %(name)s ?"
+
+msgid "This customer still has organisations. Move or delete them on Organisations first: deleting a customer would also delete its organisations' people, scanner jobs and results."
+msgstr "Ce client a encore des organisations. Déplacez-les ou supprimez-les d'abord dans Organisations : supprimer un client supprimerait aussi les personnes, tâches d'analyse et résultats de ses organisations."
+
+msgid "The customer's roles and administrator links are deleted too. This can't be undone."
+msgstr "Les rôles et liens d'administrateurs du client sont également supprimés. Cette action est irréversible."
+
+msgid "Type %(name)s to confirm"
+msgstr "Saisissez %(name)s pour confirmer"
+
+msgid "Can change a customer's name"
+msgstr "Peut modifier le nom d'un client"
+
+msgid "Can change a customer's contact details"
+msgstr "Peut modifier les coordonnées d'un client"
+
+msgid "Change the customer's name"
+msgstr "Modifier le nom du client"
+
+msgid "Change the customer's contact details"
+msgstr "Modifier les coordonnées du client"
+
+msgid "Change the customer's name on the Customers page. Shown everywhere the customer is named."
+msgstr "Modifier le nom du client sur la page Clients. Il s'affiche partout où le client est nommé."
+
+msgid "Change the customer's e-mail and phone number on the Customers page."
+msgstr "Modifier l'e-mail et le numéro de téléphone du client sur la page Clients."

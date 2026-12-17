@@ -68,6 +68,7 @@ SUBJECTS = {
     "account": _("Account"),
     "alias": _("Alias"),
     "administrator": _("Administrator"),
+    "client": _("Customer"),
     "config": _("Import configuration"),
     "config_scope": _("Import scope"),
     "organization": _("Organization"),

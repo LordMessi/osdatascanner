@@ -4,6 +4,11 @@
 
 ### New in this release
 
+- A new Customers page in the admin module lists customers with their organisations, import
+  source, scan types and administrators, and edits them in tabs. Two new permissions let a
+  customer's own administrators change its name or its contact details. Every change to a
+  customer is now written to the audit log, also from Django's admin pages.
+
 - In the "Klar" look the organisations page is one list with search, a customer filter and
   one add button. Each row shows the import's last run with a sync button, and the other
   actions are grouped in one menu.

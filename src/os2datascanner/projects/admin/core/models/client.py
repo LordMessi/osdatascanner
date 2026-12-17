@@ -105,6 +105,12 @@ class Client(models.Model):
     class Meta:
         verbose_name = _('client')
         verbose_name_plural = _('clients')
+        # For the Customers page (T61): a customer's own administrators may be let change
+        # its name, its contact details, or both
+        permissions = [
+            ("change_client_name", _("Can change a customer's name")),
+            ("change_client_contact", _("Can change a customer's contact details")),
+        ]
 
     def __str__(self):
         """Return the name of the client"""

@@ -5,8 +5,18 @@
 
 import pytest
 
+from ...core.models import Client
 from ...organizations.models import Organization
 from ..context import audited_in_bulk
+
+
+@pytest.fixture
+def test_client():
+    """The customer, made without an audit event (customers are audited since T61), so these
+    tests' audit chains hold only what they record themselves."""
+    with audited_in_bulk():
+        return Client.objects.create(name="test_client", contact_email="test@magenta.dk",
+                                     contact_phone="12345678")
 
 
 @pytest.fixture

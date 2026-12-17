@@ -19,6 +19,8 @@ from django.utils.translation import gettext_lazy as _
 from .models import ClientRole
 
 MANAGE_ROLES = "core.manage_roles"
+CHANGE_CLIENT_NAME = "core.change_client_name"
+CHANGE_CLIENT_CONTACT = "core.change_client_contact"
 # Report module permissions (T35) are given to accounts, not to administrators: whoever may give
 # them to people may also put them into roles
 GIVE_REPORT_PERMISSIONS = "organizations.change_permissions_account"
@@ -96,6 +98,8 @@ ROLE_PERMISSIONS = (
     )),
     (_("Administration"), (
         (MANAGE_ROLES, _("Manage roles")),
+        (CHANGE_CLIENT_NAME, _("Change the customer's name")),
+        (CHANGE_CLIENT_CONTACT, _("Change the customer's contact details")),
     )),
     (_("Report module"), REPORT_PERMISSIONS),
 )
@@ -183,6 +187,11 @@ DESCRIPTIONS = {
     "audit.change_auditretentionpolicy": _(
         "Change how long audit events are kept before they're deleted."),
     # Administration
+    CHANGE_CLIENT_NAME: _(
+        "Change the customer's name on the Customers page. Shown everywhere the customer is "
+        "named."),
+    CHANGE_CLIENT_CONTACT: _(
+        "Change the customer's e-mail and phone number on the Customers page."),
     MANAGE_ROLES: _(
         "Create, change and delete roles, and choose which password users have them. Only "
         "permissions you have yourself can be put into a role."),

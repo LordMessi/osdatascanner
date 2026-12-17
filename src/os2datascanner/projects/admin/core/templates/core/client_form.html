@@ -1,0 +1,152 @@
+{% extends 'components/common/base.html' %}
+{% load i18n static %}
+
+{% block title %}
+  {% if customer %}{{ customer.name }}{% else %}{% trans "Add customer" %}{% endif %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="customers" %}
+
+    <div class="content">
+      <div class="content-header">
+        <div class="breadcrumb">
+          <a href="{% url 'client-list' %}" class="link-color">{% trans "Customers" %}</a>
+          <i class="material-symbols">chevron_right</i>
+          <span class="text-grey">{% if customer %}{{ customer.name }}{% else %}{% trans "Add customer" %}{% endif %}</span>
+        </div>
+        <h1 class="page-title">{% if customer %}{{ customer.name }}{% else %}{% trans "Add customer" %}{% endif %}</h1>
+      </div>
+
+      {# One form: the administrator buttons post with it, under their own names (T61) #}
+      <form method="post" class="form" role="form">
+        {% csrf_token %}
+        {% include "components/form_fields/errors.html" %}
+        <section class="data-form role-tabs" data-role-tabs>
+          <div class="tabs role-tabs__bar" role="tablist" hidden>
+            <button type="button" class="tabs__control" role="tab" aria-controls="tab-general">{% trans "General" %}</button>
+            {% if form.scan_types %}
+              <button type="button" class="tabs__control" role="tab" aria-controls="tab-scans">
+                {% trans "Scan types" %}
+                <span class="role-tabs__total">{{ scan_total }}</span>
+                <span class="role-tabs__selected{% if scan_selected %} role-tabs__selected--some{% endif %}" data-selected-count>({{ scan_selected }})</span>
+              </button>
+            {% endif %}
+            {% if customer %}
+              <button type="button" class="tabs__control" role="tab" aria-controls="tab-admins">
+                {% trans "administrators"|capfirst %} <span class="role-tabs__total">({{ administrators|length }})</span>
+              </button>
+              <button type="button" class="tabs__control" role="tab" aria-controls="tab-orgs">
+                {% trans "organizations"|capfirst %} <span class="role-tabs__total">({{ organizations|length }})</span>
+              </button>
+            {% endif %}
+          </div>
+
+          <fieldset class="form__fieldset role-tabs__panel" id="tab-general" role="tabpanel">
+            <h3>{% trans "General" %}</h3>
+            {% include "components/form_fields/input.html" with field=form.name %}
+            {% include "components/form_fields/input.html" with field=form.contact_email %}
+            {% include "components/form_fields/input.html" with field=form.contact_phone %}
+            {% if form.import_source %}
+              {% include "import_services/msgraph_import_field_snippet.html" with field=form.import_source %}
+              {% if has_imported %}
+                <p class="description client-form__warning">
+                  <i class="material-symbols" aria-hidden="true">warning</i>
+                  {% trans "This customer's organisations are already imported. If you change the import source, the next import replaces their people and units." %}
+                </p>
+              {% endif %}
+            {% endif %}
+            {% if form.explorer_delta_queue %}
+              <details class="client-form__advanced">
+                <summary>{% trans "Advanced: scan queues" %}</summary>
+                <p class="description">{% trans "Only for installations that send customers' scans to separate queues." %}</p>
+                {% include "components/form_fields/input.html" with field=form.explorer_delta_queue %}
+                {% include "components/form_fields/input.html" with field=form.explorer_full_queue %}
+                {% include "components/form_fields/input.html" with field=form.conversion_delta_queue %}
+                {% include "components/form_fields/input.html" with field=form.conversion_full_queue %}
+              </details>
+            {% endif %}
+          </fieldset>
+
+          {% if form.scan_types %}
+            <fieldset class="form__fieldset role-tabs__panel" id="tab-scans" role="tabpanel" data-count-panel>
+              <h3>{% trans "Scan types" %}</h3>
+              <p class="description">{% trans "Select a scan type to activate it for this client." %}</p>
+              {% for choice in form.scan_types %}
+                <div class="form__group">
+                  <div class="ds-checkbox">
+                    {{ choice.tag }}
+                    <label for="{{ choice.id_for_label }}">{{ choice.choice_label|capfirst }}</label>
+                  </div>
+                </div>
+              {% endfor %}
+            </fieldset>
+          {% endif %}
+
+          {% if customer %}
+            <fieldset class="form__fieldset role-tabs__panel" id="tab-admins" role="tabpanel">
+              <h3>{% trans "administrators"|capfirst %}</h3>
+              <ul class="role-tabs__groups">
+                {% for admin, method in administrators %}
+                  <li>
+                    <i class="material-symbols" aria-hidden="true">person</i>
+                    <span class="role-tabs__group-name">{{ admin.user.username }}</span>
+                    <span class="category tag">{{ method }}</span>
+                    {% if user.is_superuser %}
+                      <button type="submit" class="button button--icon-button" name="remove_admin" value="{{ admin.pk }}"
+                              aria-label="{% blocktrans with name=admin.user.username %}Remove {{ name }} as administrator{% endblocktrans %}"
+                              title="{% trans "Remove" %}"><i class="material-symbols" aria-hidden="true">person_off</i></button>
+                    {% endif %}
+                  </li>
+                {% empty %}
+                  <li class="description">{% trans "No administrators yet." %}</li>
+                {% endfor %}
+              </ul>
+              {% if user.is_superuser %}
+                <div class="form__group client-form__add-admin">
+                  <label for="add-admin-user">{% trans "Add administrator" %}</label>
+                  <div class="client-form__add-row">
+                    <select id="add-admin-user" name="user">
+                      {% for u in addable_users %}<option value="{{ u.pk }}">{{ u.username }}</option>{% endfor %}
+                    </select>
+                    <button type="submit" class="button button--outline-button" name="add_admin" value="1" {% if not addable_users %}disabled{% endif %}>
+                      <i class="material-symbols" aria-hidden="true">person_add</i> {% trans "Add" %}
+                    </button>
+                  </div>
+                  <p class="description">{% trans "Only users who administer no customer yet are offered. A user who signs in with a password is created in Django's user pages first." %}</p>
+                </div>
+              {% endif %}
+            </fieldset>
+
+            <fieldset class="form__fieldset role-tabs__panel" id="tab-orgs" role="tabpanel">
+              <h3>{% trans "organizations"|capfirst %}</h3>
+              <ul class="role-tabs__groups">
+                {% for org in organizations %}
+                  <li><i class="material-symbols" aria-hidden="true">folder</i><span class="role-tabs__group-name">{{ org.name }}</span></li>
+                {% empty %}
+                  <li class="description">{% trans "No organisations yet." %}</li>
+                {% endfor %}
+              </ul>
+              <a class="button button--outline-button" href="{% url 'organization-list' %}?client={{ customer.pk }}">{% trans "Open on Organisations" %}</a>
+            </fieldset>
+          {% endif %}
+        </section>
+
+        <div class="content-footer">
+          <div class="form__group">
+            <a class="button button--outline-button" href="{% url 'client-list' %}">{% trans "Cancel" %}</a>
+            {% if not form.read_only %}
+              <button type="submit" class="button button--cta-button" name="save">{% trans "Save" %}</button>
+            {% endif %}
+            {% if customer and user.is_superuser %}
+              <a class="button button--outline-button client-form__delete" href="{% url 'client-delete' customer.pk %}">{% trans "Delete customer" %}</a>
+            {% endif %}
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script src="{% static 'js/forms/roleTabs.js' %}"></script>
+{% endblock body %}

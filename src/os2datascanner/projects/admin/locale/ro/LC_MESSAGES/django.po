@@ -8585,3 +8585,111 @@ msgstr "%(name)s nu are încă organizații."
 
 msgid "No organizations match."
 msgstr "Nicio organizație nu corespunde."
+
+msgid "Customers"
+msgstr "Clienți"
+
+msgid "Customer"
+msgstr "Client"
+
+msgid "Find a customer"
+msgstr "Căutați un client"
+
+msgid "Add customer"
+msgstr "Adăugați client"
+
+msgid "Scan types"
+msgstr "Tipuri de scanare"
+
+msgid "No customers match."
+msgstr "Niciun client nu corespunde."
+
+msgid "%(n)s of %(total)s"
+msgstr "%(n)s din %(total)s"
+
+msgid "Password"
+msgstr "Parolă"
+
+msgid "A customer with this name already exists."
+msgstr "Există deja un client cu acest nume."
+
+msgid "The administrator was added."
+msgstr "Administratorul a fost adăugat."
+
+msgid "The administrator was removed."
+msgstr "Administratorul a fost eliminat."
+
+msgid "The customer was saved."
+msgstr "Clientul a fost salvat."
+
+msgid "A customer with organisations can't be deleted."
+msgstr "Un client cu organizații nu poate fi șters."
+
+msgid "Type the customer's name to confirm."
+msgstr "Introduceți numele clientului pentru a confirma."
+
+msgid "The customer was deleted."
+msgstr "Clientul a fost șters."
+
+msgid "This customer's organisations are already imported. If you change the import source, the next import replaces their people and units."
+msgstr "Organizațiile acestui client sunt deja importate. Dacă schimbați sursa de import, următorul import le înlocuiește persoanele și unitățile."
+
+msgid "Advanced: scan queues"
+msgstr "Avansat: cozi de scanare"
+
+msgid "Only for installations that send customers' scans to separate queues."
+msgstr "Doar pentru instalările care trimit scanările clienților în cozi separate."
+
+msgid "Remove %(name)s as administrator"
+msgstr "Eliminați %(name)s ca administrator"
+
+msgid "Add administrator"
+msgstr "Adăugați administrator"
+
+msgid "Add"
+msgstr "Adăugați"
+
+msgid "Only users who administer no customer yet are offered. A user who signs in with a password is created in Django's user pages first."
+msgstr "Sunt oferiți doar utilizatorii care nu administrează încă niciun client. Un utilizator care se conectează cu parolă se creează mai întâi în paginile de utilizatori Django."
+
+msgid "No administrators yet."
+msgstr "Niciun administrator încă."
+
+msgid "No organisations yet."
+msgstr "Nicio organizație încă."
+
+msgid "Open on Organisations"
+msgstr "Deschideți în Organizații"
+
+msgid "Delete customer"
+msgstr "Ștergeți clientul"
+
+msgid "Delete the customer %(name)s?"
+msgstr "Ștergeți clientul %(name)s?"
+
+msgid "This customer still has organisations. Move or delete them on Organisations first: deleting a customer would also delete its organisations' people, scanner jobs and results."
+msgstr "Acest client are încă organizații. Mutați-le sau ștergeți-le mai întâi în Organizații: ștergerea unui client ar șterge și persoanele, sarcinile de scanare și rezultatele organizațiilor sale."
+
+msgid "The customer's roles and administrator links are deleted too. This can't be undone."
+msgstr "Rolurile și legăturile de administratori ale clientului sunt șterse și ele. Acțiunea nu poate fi anulată."
+
+msgid "Type %(name)s to confirm"
+msgstr "Introduceți %(name)s pentru a confirma"
+
+msgid "Can change a customer's name"
+msgstr "Poate modifica numele unui client"
+
+msgid "Can change a customer's contact details"
+msgstr "Poate modifica datele de contact ale unui client"
+
+msgid "Change the customer's name"
+msgstr "Modificați numele clientului"
+
+msgid "Change the customer's contact details"
+msgstr "Modificați datele de contact ale clientului"
+
+msgid "Change the customer's name on the Customers page. Shown everywhere the customer is named."
+msgstr "Modificați numele clientului pe pagina Clienți. Apare peste tot unde este numit clientul."
+
+msgid "Change the customer's e-mail and phone number on the Customers page."
+msgstr "Modificați e-mailul și numărul de telefon ale clientului pe pagina Clienți."

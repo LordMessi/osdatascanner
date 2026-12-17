@@ -8554,3 +8554,111 @@ msgstr "%(name)s još nema organizacija."
 
 msgid "No organizations match."
 msgstr "Nijedna organizacija ne odgovara."
+
+msgid "Customers"
+msgstr "Klijenti"
+
+msgid "Customer"
+msgstr "Klijent"
+
+msgid "Find a customer"
+msgstr "Pronađi klijenta"
+
+msgid "Add customer"
+msgstr "Dodaj klijenta"
+
+msgid "Scan types"
+msgstr "Vrste skeniranja"
+
+msgid "No customers match."
+msgstr "Nijedan klijent ne odgovara."
+
+msgid "%(n)s of %(total)s"
+msgstr "%(n)s od %(total)s"
+
+msgid "Password"
+msgstr "Lozinka"
+
+msgid "A customer with this name already exists."
+msgstr "Klijent s tim nazivom već postoji."
+
+msgid "The administrator was added."
+msgstr "Administrator je dodan."
+
+msgid "The administrator was removed."
+msgstr "Administrator je uklonjen."
+
+msgid "The customer was saved."
+msgstr "Klijent je spremljen."
+
+msgid "A customer with organisations can't be deleted."
+msgstr "Klijent s organizacijama ne može se izbrisati."
+
+msgid "Type the customer's name to confirm."
+msgstr "Upišite naziv klijenta za potvrdu."
+
+msgid "The customer was deleted."
+msgstr "Klijent je izbrisan."
+
+msgid "This customer's organisations are already imported. If you change the import source, the next import replaces their people and units."
+msgstr "Organizacije ovog klijenta već su uvezene. Ako promijenite izvor uvoza, sljedeći uvoz zamjenjuje njihove osobe i jedinice."
+
+msgid "Advanced: scan queues"
+msgstr "Napredno: redovi skeniranja"
+
+msgid "Only for installations that send customers' scans to separate queues."
+msgstr "Samo za instalacije koje skeniranja klijenata šalju u zasebne redove."
+
+msgid "Remove %(name)s as administrator"
+msgstr "Ukloni %(name)s kao administratora"
+
+msgid "Add administrator"
+msgstr "Dodaj administratora"
+
+msgid "Add"
+msgstr "Dodaj"
+
+msgid "Only users who administer no customer yet are offered. A user who signs in with a password is created in Django's user pages first."
+msgstr "Nude se samo korisnici koji još ne administriraju nijednog klijenta. Korisnik koji se prijavljuje lozinkom najprije se stvara na Djangovim stranicama korisnika."
+
+msgid "No administrators yet."
+msgstr "Još nema administratora."
+
+msgid "No organisations yet."
+msgstr "Još nema organizacija."
+
+msgid "Open on Organisations"
+msgstr "Otvori u Organizacijama"
+
+msgid "Delete customer"
+msgstr "Izbriši klijenta"
+
+msgid "Delete the customer %(name)s?"
+msgstr "Izbrisati klijenta %(name)s?"
+
+msgid "This customer still has organisations. Move or delete them on Organisations first: deleting a customer would also delete its organisations' people, scanner jobs and results."
+msgstr "Ovaj klijent još ima organizacije. Najprije ih premjestite ili izbrišite u Organizacijama: brisanjem klijenta izbrisale bi se i osobe, poslovi skeniranja i rezultati njegovih organizacija."
+
+msgid "The customer's roles and administrator links are deleted too. This can't be undone."
+msgstr "Uloge i poveznice administratora klijenta također se brišu. To se ne može poništiti."
+
+msgid "Type %(name)s to confirm"
+msgstr "Upišite %(name)s za potvrdu"
+
+msgid "Can change a customer's name"
+msgstr "Može mijenjati naziv klijenta"
+
+msgid "Can change a customer's contact details"
+msgstr "Može mijenjati kontaktne podatke klijenta"
+
+msgid "Change the customer's name"
+msgstr "Promjena naziva klijenta"
+
+msgid "Change the customer's contact details"
+msgstr "Promjena kontaktnih podataka klijenta"
+
+msgid "Change the customer's name on the Customers page. Shown everywhere the customer is named."
+msgstr "Promjena naziva klijenta na stranici Klijenti. Prikazuje se svugdje gdje se klijent spominje."
+
+msgid "Change the customer's e-mail and phone number on the Customers page."
+msgstr "Promjena e-pošte i telefonskog broja klijenta na stranici Klijenti."

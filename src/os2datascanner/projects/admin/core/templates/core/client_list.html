@@ -1,0 +1,79 @@
+{% extends 'components/common/base.html' %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "Customers" %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="customers" %}
+
+    <div class="content">
+      {# The Customers page (T61) #}
+      <div class="content-header org-list__header">
+        <h1 class="page-title">{% trans "Customers" %}</h1>
+        <form class="org-list__filters" method="get">
+          <label class="screen-reader-only" for="client-search">{% trans "Find a customer" %}</label>
+          <input type="search" id="client-search" name="q" value="{{ search }}" placeholder="{% trans "Find a customer" %}">
+          <button type="submit" class="button button--outline-button button--text-button">{% trans "Search" %}</button>
+        </form>
+        {% if may_add %}
+          <a class="button button--cta-button button--icon-text-button" href="{% url 'client-add' %}">
+            <i class="material-symbols" aria-hidden="true">add</i>
+            <span>{% trans "Add customer" %}</span>
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="datatablex__card-container">
+        <div class="datatablex__wrapper">
+          <table class="datatablex org-table org-table--clear client-table">
+            <thead>
+              <tr class="datatablex__row">
+                <th class="column column--name">{% trans "Customer" %}</th>
+                <th class="column">{% trans "organizations"|capfirst %}</th>
+                <th class="column">{% trans "import source"|capfirst %}</th>
+                <th class="column">{% trans "Scan types" %}</th>
+                <th class="column">{% trans "administrators"|capfirst %}</th>
+                <th class="column column--actions"><span class="screen-reader-only">{% trans "Actions" %}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in clients %}
+                <tr class="datatablex__row">
+                  <td class="column column--name">
+                    <a class="org-table__name" href="{% url 'client-edit' c.pk %}">{{ c.name }}</a>
+                    <div class="org-table__contact">
+                      {% if c.contact_email or c.contact_phone %}
+                        {% if c.contact_email %}<span><i class="material-symbols" aria-hidden="true">mail</i>{{ c.contact_email }}</span>{% endif %}
+                        {% if c.contact_phone %}<span><i class="material-symbols" aria-hidden="true">call</i>{{ c.contact_phone }}</span>{% endif %}
+                      {% else %}
+                        {% trans "No contact details" %}
+                      {% endif %}
+                    </div>
+                  </td>
+                  <td class="column">{{ c.org_count }}</td>
+                  <td class="column">{{ c.get_import_source_display }}</td>
+                  <td class="column">{% blocktrans with n=c.scan_count total=total_scans %}{{ n }} of {{ total }}{% endblocktrans %}</td>
+                  <td class="column">{{ c.admin_count }}</td>
+                  <td class="column column--actions">
+                    <a class="button button--outline-button button--icon-button"
+                       href="{% url 'client-edit' c.pk %}"
+                       aria-label="{% trans "Edit" %}"
+                       title="{% trans "Edit" %}"><i class="material-symbols" aria-hidden="true">edit</i></a>
+                  </td>
+                </tr>
+              {% empty %}
+                <tr class="datatablex__row">
+                  <td class="column" colspan="6">{% trans "No customers match." %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+{% endblock body %}

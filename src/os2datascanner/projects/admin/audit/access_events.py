@@ -235,8 +235,42 @@ def audit_client_role_delete(sender, instance, **kwargs):
                                    "name": [instance.name, None]})])
 
 
+# --- customers (clients) (T61) ---------------------------------------------------------------
+
+CLIENT_FIELDS = ("name", "contact_email", "contact_phone", "import_source", "scans",
+                 "explorer_delta_queue", "explorer_full_queue",
+                 "conversion_delta_queue", "conversion_full_queue")
+
+
+def _client_target(client):
+    return Target("client", str(client.pk), client.name)
+
+
+def audit_client_save(sender, instance, **kwargs):
+    """A customer created or changed, from any page (Django's admin pages included)."""
+    if _skip(instance, kwargs):
+        return
+    before = sender.objects.filter(pk=instance.pk).values(*CLIENT_FIELDS).first()
+    after = {f: getattr(instance, f) for f in CLIENT_FIELDS}
+    if before == after:
+        return
+    changes = {f: [before[f] if before else None, v] for f, v in after.items()
+               if before is None or before[f] != v}
+    _record([PendingEvent("client.created" if before is None else "client.updated", _actor(),
+                          target=_client_target(instance), changes=changes)])
+
+
+def audit_client_delete(sender, instance, **kwargs):
+    if _skip(instance, kwargs):
+        return
+    _record([PendingEvent("client.deleted", _actor(), target=_client_target(instance),
+                          changes={"name": [instance.name, None]})])
+
+
 def connect():
-    from ..core.models import Administrator, ClientRole
+    from ..core.models import Administrator, Client, ClientRole
+    pre_save.connect(audit_client_save, sender=Client, dispatch_uid="audit_client_save")
+    pre_delete.connect(audit_client_delete, sender=Client, dispatch_uid="audit_client_delete")
     user_model = get_user_model()
     pre_save.connect(audit_user_save, sender=user_model, dispatch_uid="audit_user_save")
     pre_delete.connect(audit_user_delete, sender=user_model, dispatch_uid="audit_user_delete")

@@ -67,6 +67,7 @@ Priority order agreed so far: T4, T7, T3 → T1, T2 → T6 → T5.
 | T58 | Done 2026-12-16 (Denmark 1.3.0) | Scanning packs | Danish absence and health rules in the built-in Denmark pack (absence: a Danish word pattern; health: upstream's Laegehaandbogen word list), new pack version added by the normal upgrade; add both to the test text | Only used where the Denmark pack is switched on and the rules are chosen in a job |
 | T59 | Role page as tabs: General, one tab per permission group ("total (selected)"), Entra ID groups, AD groups, password users; (i) explanation on every permission | Done (2026-12-17) | 2026-12-17 | Mockup approved by the user; texts checked against the code; all UI languages |
 | T60 | Organisations page is too busy: title and name repeat, "Add new organization", Settings/Sync/Edit/More buttons and status crowd each row. Make it calmer; mockup first | Done (2026-12-17) | 2026-12-17 | User request with screenshot; mockup before code |
+| T61 | Customers page in the admin module: list of clients (organisations, import source, scan types, administrators), add and edit with audit logging, replacing Django's admin page for clients | Done (2026-12-17) | 2026-12-17 | Superusers only for add/delete; deleting a client with organisations is refused |
 
 ## History
 

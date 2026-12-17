@@ -62,6 +62,16 @@
           </a>
         </li>
       {% endif %}
+      {% if user.is_superuser or perms.core.view_client or perms.core.change_client_name or perms.core.change_client_contact %}
+        {# The Customers page (T61); the page itself checks which customers the user may see #}
+        <li>
+          <a href="{% url "client-list" %}"
+             class="{% if active_tab == 'customers' %}active{% endif %}">
+            <i class="material-symbols" aria-hidden="true">frame_person</i>
+            <span class="width">{% trans "Customers" %}</span>
+          </a>
+        </li>
+      {% endif %}
       <li>
         <a href="{% url "organization-list" %}"
            class="{% if active_tab == 'organizations' %}active{% endif %}">

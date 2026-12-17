@@ -8542,3 +8542,111 @@ msgstr "%(name)s henüz kuruluşa sahip değil."
 
 msgid "No organizations match."
 msgstr "Eşleşen kuruluş yok."
+
+msgid "Customers"
+msgstr "Müşteriler"
+
+msgid "Customer"
+msgstr "Müşteri"
+
+msgid "Find a customer"
+msgstr "Müşteri bul"
+
+msgid "Add customer"
+msgstr "Müşteri ekle"
+
+msgid "Scan types"
+msgstr "Tarama türleri"
+
+msgid "No customers match."
+msgstr "Eşleşen müşteri yok."
+
+msgid "%(n)s of %(total)s"
+msgstr "%(total)s içinde %(n)s"
+
+msgid "Password"
+msgstr "Parola"
+
+msgid "A customer with this name already exists."
+msgstr "Bu adda bir müşteri zaten var."
+
+msgid "The administrator was added."
+msgstr "Yönetici eklendi."
+
+msgid "The administrator was removed."
+msgstr "Yönetici kaldırıldı."
+
+msgid "The customer was saved."
+msgstr "Müşteri kaydedildi."
+
+msgid "A customer with organisations can't be deleted."
+msgstr "Kuruluşları olan bir müşteri silinemez."
+
+msgid "Type the customer's name to confirm."
+msgstr "Onaylamak için müşterinin adını yazın."
+
+msgid "The customer was deleted."
+msgstr "Müşteri silindi."
+
+msgid "This customer's organisations are already imported. If you change the import source, the next import replaces their people and units."
+msgstr "Bu müşterinin kuruluşları zaten içe aktarıldı. İçe aktarma kaynağını değiştirirseniz, sonraki içe aktarma kişilerini ve birimlerini değiştirir."
+
+msgid "Advanced: scan queues"
+msgstr "Gelişmiş: tarama kuyrukları"
+
+msgid "Only for installations that send customers' scans to separate queues."
+msgstr "Yalnızca müşterilerin taramalarını ayrı kuyruklara gönderen kurulumlar için."
+
+msgid "Remove %(name)s as administrator"
+msgstr "%(name)s yönetici olarak kaldır"
+
+msgid "Add administrator"
+msgstr "Yönetici ekle"
+
+msgid "Add"
+msgstr "Ekle"
+
+msgid "Only users who administer no customer yet are offered. A user who signs in with a password is created in Django's user pages first."
+msgstr "Yalnızca henüz bir müşteriyi yönetmeyen kullanıcılar sunulur. Parolayla oturum açan bir kullanıcı önce Django'nun kullanıcı sayfalarında oluşturulur."
+
+msgid "No administrators yet."
+msgstr "Henüz yönetici yok."
+
+msgid "No organisations yet."
+msgstr "Henüz kuruluş yok."
+
+msgid "Open on Organisations"
+msgstr "Kuruluşlar'da aç"
+
+msgid "Delete customer"
+msgstr "Müşteriyi sil"
+
+msgid "Delete the customer %(name)s?"
+msgstr "%(name)s müşterisi silinsin mi?"
+
+msgid "This customer still has organisations. Move or delete them on Organisations first: deleting a customer would also delete its organisations' people, scanner jobs and results."
+msgstr "Bu müşterinin hâlâ kuruluşları var. Önce bunları Kuruluşlar'da taşıyın veya silin: bir müşteriyi silmek, kuruluşlarının kişilerini, tarama işlerini ve sonuçlarını da siler."
+
+msgid "The customer's roles and administrator links are deleted too. This can't be undone."
+msgstr "Müşterinin rolleri ve yönetici bağlantıları da silinir. Bu işlem geri alınamaz."
+
+msgid "Type %(name)s to confirm"
+msgstr "Onaylamak için %(name)s yazın"
+
+msgid "Can change a customer's name"
+msgstr "Bir müşterinin adını değiştirebilir"
+
+msgid "Can change a customer's contact details"
+msgstr "Bir müşterinin iletişim bilgilerini değiştirebilir"
+
+msgid "Change the customer's name"
+msgstr "Müşterinin adını değiştir"
+
+msgid "Change the customer's contact details"
+msgstr "Müşterinin iletişim bilgilerini değiştir"
+
+msgid "Change the customer's name on the Customers page. Shown everywhere the customer is named."
+msgstr "Müşteriler sayfasında müşterinin adını değiştirin. Müşterinin anıldığı her yerde gösterilir."
+
+msgid "Change the customer's e-mail and phone number on the Customers page."
+msgstr "Müşteriler sayfasında müşterinin e-postasını ve telefon numarasını değiştirin."

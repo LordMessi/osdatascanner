@@ -8657,3 +8657,111 @@ msgstr "%(name)s har ingen organisationer endnu."
 
 msgid "No organizations match."
 msgstr "Ingen organisationer passer."
+
+msgid "Customers"
+msgstr "Kunder"
+
+msgid "Customer"
+msgstr "Kunde"
+
+msgid "Find a customer"
+msgstr "Find en kunde"
+
+msgid "Add customer"
+msgstr "Tilføj kunde"
+
+msgid "Scan types"
+msgstr "Scanningstyper"
+
+msgid "No customers match."
+msgstr "Ingen kunder passer."
+
+msgid "%(n)s of %(total)s"
+msgstr "%(n)s af %(total)s"
+
+msgid "Password"
+msgstr "Adgangskode"
+
+msgid "A customer with this name already exists."
+msgstr "Der findes allerede en kunde med dette navn."
+
+msgid "The administrator was added."
+msgstr "Administratoren blev tilføjet."
+
+msgid "The administrator was removed."
+msgstr "Administratoren blev fjernet."
+
+msgid "The customer was saved."
+msgstr "Kunden blev gemt."
+
+msgid "A customer with organisations can't be deleted."
+msgstr "En kunde med organisationer kan ikke slettes."
+
+msgid "Type the customer's name to confirm."
+msgstr "Skriv kundens navn for at bekræfte."
+
+msgid "The customer was deleted."
+msgstr "Kunden blev slettet."
+
+msgid "This customer's organisations are already imported. If you change the import source, the next import replaces their people and units."
+msgstr "Kundens organisationer er allerede importeret. Hvis du ændrer importkilden, erstatter næste import deres personer og enheder."
+
+msgid "Advanced: scan queues"
+msgstr "Avanceret: scanningskøer"
+
+msgid "Only for installations that send customers' scans to separate queues."
+msgstr "Kun til installationer, der sender kundernes scanninger til separate køer."
+
+msgid "Remove %(name)s as administrator"
+msgstr "Fjern %(name)s som administrator"
+
+msgid "Add administrator"
+msgstr "Tilføj administrator"
+
+msgid "Add"
+msgstr "Tilføj"
+
+msgid "Only users who administer no customer yet are offered. A user who signs in with a password is created in Django's user pages first."
+msgstr "Kun brugere, der endnu ikke administrerer en kunde, vises. En bruger, der logger ind med adgangskode, oprettes først i Djangos brugersider."
+
+msgid "No administrators yet."
+msgstr "Ingen administratorer endnu."
+
+msgid "No organisations yet."
+msgstr "Ingen organisationer endnu."
+
+msgid "Open on Organisations"
+msgstr "Åbn under Organisationer"
+
+msgid "Delete customer"
+msgstr "Slet kunde"
+
+msgid "Delete the customer %(name)s?"
+msgstr "Slet kunden %(name)s?"
+
+msgid "This customer still has organisations. Move or delete them on Organisations first: deleting a customer would also delete its organisations' people, scanner jobs and results."
+msgstr "Kunden har stadig organisationer. Flyt eller slet dem under Organisationer først: sletning af en kunde ville også slette organisationernes personer, scannerjob og resultater."
+
+msgid "The customer's roles and administrator links are deleted too. This can't be undone."
+msgstr "Kundens roller og administratorkoblinger slettes også. Det kan ikke fortrydes."
+
+msgid "Type %(name)s to confirm"
+msgstr "Skriv %(name)s for at bekræfte"
+
+msgid "Can change a customer's name"
+msgstr "Kan ændre en kundes navn"
+
+msgid "Can change a customer's contact details"
+msgstr "Kan ændre en kundes kontaktoplysninger"
+
+msgid "Change the customer's name"
+msgstr "Ændre kundens navn"
+
+msgid "Change the customer's contact details"
+msgstr "Ændre kundens kontaktoplysninger"
+
+msgid "Change the customer's name on the Customers page. Shown everywhere the customer is named."
+msgstr "Ændre kundens navn på siden Kunder. Navnet vises overalt, hvor kunden nævnes."
+
+msgid "Change the customer's e-mail and phone number on the Customers page."
+msgstr "Ændre kundens e-mail og telefonnummer på siden Kunder."

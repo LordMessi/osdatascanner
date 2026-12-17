@@ -2246,3 +2246,11 @@ automatic baseline.
 - Fixed: the organisation name in the delete question is now escaped for JavaScript (a name with a backtick could break out of the text).
 - Added: `static/scss/components/_org-list.scss`; translations for 8 texts in ten languages.
 - Tests: `organizations/tests/test_org_list_clear.py` (8).
+
+## 2026-12-17 – T61 Customers page
+- Added: `core/client_views.py`, templates `client_list.html`, `client_form.html`, `client_delete.html`; URLs `customers/`, `customers/add/`, `customers/<uuid>/`, `customers/<uuid>/delete/`; "Customers" menu item.
+- Added: permissions `core.change_client_name` and `core.change_client_contact` (migration `core/0014_client_permissions`, nobody gets them by the upgrade); offered on the role page's Administration tab with (i) texts.
+- Added: audit events `client.created/updated/deleted` from any page, Django's admin pages included (`audit/access_events.py`).
+- Changed: contact details are optional in the new form (the database already allowed empty values).
+- Fixed (wrong answer earlier): clients CAN be added and deleted in Django's admin pages; there is no `create_client` command.
+- Tests: `core/tests/test_customers.py` (20).
