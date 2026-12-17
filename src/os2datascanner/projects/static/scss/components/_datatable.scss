@@ -762,9 +762,10 @@ $font-size_subtitle: 0.875rem;
     // Layout
     position: relative;
 
-    // Box model
-    margin-bottom: 0;
-    border-radius: 0;
+    // Box model: rounded on narrow screens too, with room at the sides so the corners show, like
+    // on wide screens (T61; it used to go square and edge to edge below $break-lg)
+    margin: 0 1rem 1rem;
+    border-radius: var(--border-radius-widget);
 
     // Visual
     background-color: var(--color-widget-bg);
@@ -772,8 +773,7 @@ $font-size_subtitle: 0.875rem;
 
     @media (min-width: $break-lg) {
       // Box model
-      margin-bottom: calc(2 * var(--datatable-cell-padding));
-      border-radius: var(--border-radius-widget);
+      margin: 0 0 calc(2 * var(--datatable-cell-padding));
     }
   }
 

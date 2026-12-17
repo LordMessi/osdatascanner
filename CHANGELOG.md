@@ -4,6 +4,8 @@
 
 ### New in this release
 
+- List cards keep their rounded corners in browser windows narrower than 1200 px.
+
 - Help texts and warnings no longer overlap the field above them (Customers and role pages),
   the Rules page's buttons no longer cover the rule description, and the repeat-schedule text
   on the organisation page is readable in the dark theme.

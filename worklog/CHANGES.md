@@ -2278,3 +2278,6 @@ automatic baseline.
 - Fixed: on Rules, the actions column was 8rem but holds Edit, Test and Delete (216px), so the buttons ran left over the description; now 16rem.
 - Fixed: the repeat-schedule label on the organisation page was black on the dark theme (1.6:1); it takes the panel's text colour (`_recurrence.scss`, `:root` to beat the widget's own later stylesheet).
 - Tool: `C:\osds\tools\contrast-check.js` now also reports text that overlaps text or form fields (`overlap/classic`, `overlap/clear`), skipping pinned bars, open menus and text cut off by its container. Ran on 19 admin pages with every tab and details opened: all clean.
+
+## 2026-12-17 – T61f Rounded list cards on narrow screens
+- Fixed: below 1200 px wide ($break-lg) every list card went square and edge to edge, so browsers in a smaller window saw no rounded corners. `.datatablex__card-container` now keeps `--border-radius-widget` at every width, with 1rem at the sides below 1200 px so the corners show and the card lines up under the page title. Checked at 400, 800, 1100, 1199 and 1440 px on Organisations, Roles and Scanner jobs.
