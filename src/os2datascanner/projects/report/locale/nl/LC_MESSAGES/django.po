@@ -2916,3 +2916,75 @@ msgstr "Menu inklappen"
 
 msgid "Expand menu"
 msgstr "Menu uitklappen"
+
+msgid "After you sign in, the start page shows what needs your attention: your results to handle, what you have handled lately and, depending on your roles, results waiting to be distributed and the results of the people you lead or of the whole organization. Each card links to the page with the details."
+msgstr "Na het aanmelden toont de startpagina wat uw aandacht nodig heeft: uw af te handelen resultaten, wat u onlangs hebt afgehandeld en, afhankelijk van uw rollen, achtergehouden resultaten die wachten op vrijgave en de resultaten van de mensen die u leidt of van de hele organisatie. Elke kaart leidt naar de pagina met de details."
+
+msgid "The start page"
+msgstr "De startpagina"
+
+msgid "Finding your results"
+msgstr "Uw resultaten vinden"
+
+msgid "\"Results\" lists the files, emails and web pages where the scanners found something that may be personal data. The newest results come first."
+msgstr "“Resultaten” toont de bestanden, e-mails en webpagina's waarin de scanners iets hebben gevonden dat persoonsgegevens kan zijn. De nieuwste resultaten staan bovenaan."
+
+msgid "Search finds results by file name, path, mailbox or scanner job. It doesn't search the contents of the files."
+msgstr "Zoeken vindt resultaten op bestandsnaam, pad, postvak of scantaak. Er wordt niet in de inhoud van de bestanden gezocht."
+
+msgid "The filters narrow the list down by source type, scanner job, type of data and when the result was found. Each choice shows how many results it gives."
+msgstr "De filters beperken de lijst op brontype, scantaak, soort gegevens en wanneer het resultaat is gevonden. Elke keuze toont hoeveel resultaten die geeft."
+
+msgid "“Sort by” puts the newest or oldest first, the results with most matches first, or sorts by path."
+msgstr "“Sorteren op” zet de nieuwste of oudste eerst, de resultaten met de meeste treffers eerst, of sorteert op pad."
+
+msgid "The filters you choose are shown as tags above the list. Remove one with its ×, or all of them with “Clear all filters”. The address of the page keeps your filters, so you can bookmark a view."
+msgstr "De gekozen filters worden als labels boven de lijst getoond. Verwijder er één met het ×, of allemaal met “Alle filters wissen”. Het adres van de pagina bewaart uw filters, zodat u een weergave als bladwijzer kunt opslaan."
+
+msgid "The results list with search and filters"
+msgstr "De resultatenlijst met zoeken en filters"
+
+msgid "Each row shows the name, the type of data found, where it was found and how likely it is to be personal data, as a percentage. Use the buttons on the row to open the file or its folder, or to copy its link or path. Open the row with the arrow on the right to see the matches in their context."
+msgstr "Elke rij toont de naam, het soort gevonden gegevens, waar het is gevonden en hoe waarschijnlijk het persoonsgegevens zijn, als percentage. Met de knoppen op de rij opent u het bestand of de map, of kopieert u de link of het pad. Open de rij met de pijl rechts om de treffers in hun context te zien."
+
+msgid "A result opened to show its matches"
+msgstr "Een geopend resultaat met zijn treffers"
+
+msgid "Point at \"Handle\" on the row and choose what you did with the result: deleted it, journalized and deleted it, edited it, or something else. Your choice is saved with the result."
+msgstr "Wijs “Afhandelen” op de rij aan en kies wat u met het resultaat hebt gedaan: verwijderd, gearchiveerd en verwijderd, bewerkt of iets anders. Uw keuze wordt bij het resultaat opgeslagen."
+
+msgid "OSdatascanner never deletes anything in the system that was scanned. Marking a result as handled only removes it from your list."
+msgstr "OSdatascanner verwijdert nooit iets in het gescande systeem. Een resultaat als afgehandeld markeren haalt het alleen uit uw lijst."
+
+msgid "Handling a result"
+msgstr "Een resultaat afhandelen"
+
+msgid "Click “Handle selected” at the top of the list."
+msgstr "Klik bovenaan de lijst op “Geselecteerde afhandelen”."
+
+msgid "Withheld results"
+msgstr "Achtergehouden resultaten"
+
+msgid "Some scanner jobs withhold their results until someone has looked at them. You can see them because you are allowed to see withheld results. Use the \"User\" filter to see one person's withheld results, and \"Distribute results\" to release them, for one user or for a whole scanner job. Released results go to the people they belong to."
+msgstr "Sommige scantaken houden hun resultaten achter tot iemand ze heeft bekeken. U ziet ze omdat u achtergehouden resultaten mag zien. Gebruik het filter “Gebruiker” om de achtergehouden resultaten van één persoon te zien, en “Resultaten vrijgeven” om ze vrij te geven, voor één gebruiker of een hele scantaak. Vrijgegeven resultaten gaan naar de mensen bij wie ze horen."
+
+msgid "Withheld results with the User filter"
+msgstr "Achtergehouden resultaten met het filter Gebruiker"
+
+msgid "My overview"
+msgstr "Mijn overzicht"
+
+msgid "The leader overview"
+msgstr "Het overzicht voor leidinggevenden"
+
+msgid "The DPO overview shows the results of the whole organization: how many there are, how old they are, where they were found and how they develop over time. It doesn't show what the results contain. The numbers can be downloaded as a CSV file."
+msgstr "Het FG-overzicht toont de resultaten van de hele organisatie: hoeveel het er zijn, hoe oud ze zijn, waar ze zijn gevonden en hoe ze zich in de tijd ontwikkelen. Het toont niet wat de resultaten bevatten. De cijfers kunnen als CSV-bestand worden gedownload."
+
+msgid "The DPO overview"
+msgstr "Het FG-overzicht"
+
+msgid "Theme and menu"
+msgstr "Thema en menu"
+
+msgid "The button with the half-filled circle at the top switches between a light and a dark theme, or follows your computer's setting. The screenshots in this guide follow the theme you choose. In the menu, \"Collapse menu\" shows only the icons; point at an icon to see its name. Your choices are remembered."
+msgstr "De knop met de half gevulde cirkel bovenaan wisselt tussen een licht en een donker thema, of volgt de instelling van uw computer. De schermafbeeldingen in deze handleiding volgen het thema dat u kiest. In het menu toont “Menu inklappen” alleen de pictogrammen; wijs een pictogram aan om de naam te zien. Uw keuzes worden onthouden."

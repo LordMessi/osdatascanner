@@ -2928,3 +2928,75 @@ msgstr "Restrângeți meniul"
 
 msgid "Expand menu"
 msgstr "Extindeți meniul"
+
+msgid "After you sign in, the start page shows what needs your attention: your results to handle, what you have handled lately and, depending on your roles, results waiting to be distributed and the results of the people you lead or of the whole organization. Each card links to the page with the details."
+msgstr "După autentificare, pagina de start arată ce necesită atenția dvs.: rezultatele de gestionat, ce ați gestionat recent și, în funcție de rolurile dvs., rezultatele reținute care așteaptă să fie eliberate și rezultatele persoanelor pe care le conduceți sau ale întregii organizații. Fiecare card duce la pagina cu detalii."
+
+msgid "The start page"
+msgstr "Pagina de start"
+
+msgid "Finding your results"
+msgstr "Găsirea rezultatelor"
+
+msgid "\"Results\" lists the files, emails and web pages where the scanners found something that may be personal data. The newest results come first."
+msgstr "„Rezultate” listează fișierele, e-mailurile și paginile web în care scanerele au găsit ceva ce ar putea fi date personale. Cele mai noi rezultate apar primele."
+
+msgid "Search finds results by file name, path, mailbox or scanner job. It doesn't search the contents of the files."
+msgstr "Căutarea găsește rezultate după numele fișierului, cale, cutia poștală sau lucrarea de scanare. Nu caută în conținutul fișierelor."
+
+msgid "The filters narrow the list down by source type, scanner job, type of data and when the result was found. Each choice shows how many results it gives."
+msgstr "Filtrele restrâng lista după tipul sursei, lucrarea de scanare, tipul de date și momentul găsirii. Fiecare opțiune arată câte rezultate oferă."
+
+msgid "“Sort by” puts the newest or oldest first, the results with most matches first, or sorts by path."
+msgstr "„Sortare după” pune primele cele mai noi sau cele mai vechi, rezultatele cu cele mai multe potriviri sau sortează după cale."
+
+msgid "The filters you choose are shown as tags above the list. Remove one with its ×, or all of them with “Clear all filters”. The address of the page keeps your filters, so you can bookmark a view."
+msgstr "Filtrele alese apar ca etichete deasupra listei. Eliminați unul cu × sau pe toate cu „Șterge toate filtrele”. Adresa paginii păstrează filtrele, astfel încât puteți salva o vizualizare ca marcaj."
+
+msgid "The results list with search and filters"
+msgstr "Lista de rezultate cu căutare și filtre"
+
+msgid "Each row shows the name, the type of data found, where it was found and how likely it is to be personal data, as a percentage. Use the buttons on the row to open the file or its folder, or to copy its link or path. Open the row with the arrow on the right to see the matches in their context."
+msgstr "Fiecare rând arată numele, tipul de date găsit, unde a fost găsit și cât de probabil este să fie date personale, în procente. Butoanele rândului deschid fișierul sau dosarul său ori copiază linkul sau calea. Deschideți rândul cu săgeata din dreapta pentru a vedea potrivirile în context."
+
+msgid "A result opened to show its matches"
+msgstr "Un rezultat deschis care își arată potrivirile"
+
+msgid "Point at \"Handle\" on the row and choose what you did with the result: deleted it, journalized and deleted it, edited it, or something else. Your choice is saved with the result."
+msgstr "Indicați „Gestionați” pe rând și alegeți ce ați făcut cu rezultatul: l-ați șters, l-ați arhivat și șters, l-ați editat sau altceva. Alegerea este salvată împreună cu rezultatul."
+
+msgid "OSdatascanner never deletes anything in the system that was scanned. Marking a result as handled only removes it from your list."
+msgstr "OSdatascanner nu șterge niciodată nimic din sistemul scanat. Marcarea unui rezultat ca gestionat îl elimină doar din lista dvs."
+
+msgid "Handling a result"
+msgstr "Gestionarea unui rezultat"
+
+msgid "Click “Handle selected” at the top of the list."
+msgstr "Faceți clic pe „Gestionați selecția” în partea de sus a listei."
+
+msgid "Withheld results"
+msgstr "Rezultate reținute"
+
+msgid "Some scanner jobs withhold their results until someone has looked at them. You can see them because you are allowed to see withheld results. Use the \"User\" filter to see one person's withheld results, and \"Distribute results\" to release them, for one user or for a whole scanner job. Released results go to the people they belong to."
+msgstr "Unele lucrări de scanare rețin rezultatele până când cineva le-a examinat. Le vedeți pentru că aveți dreptul să vedeți rezultatele reținute. Folosiți filtrul „Utilizator” pentru a vedea rezultatele reținute ale unei persoane și „Eliberați rezultatele” pentru a le elibera, pentru un utilizator sau pentru o întreagă lucrare de scanare. Rezultatele eliberate ajung la persoanele cărora le aparțin."
+
+msgid "Withheld results with the User filter"
+msgstr "Rezultate reținute cu filtrul Utilizator"
+
+msgid "My overview"
+msgstr "Prezentarea mea generală"
+
+msgid "The leader overview"
+msgstr "Prezentarea generală pentru manageri"
+
+msgid "The DPO overview shows the results of the whole organization: how many there are, how old they are, where they were found and how they develop over time. It doesn't show what the results contain. The numbers can be downloaded as a CSV file."
+msgstr "Prezentarea generală DPO arată rezultatele întregii organizații: câte sunt, cât de vechi sunt, unde au fost găsite și cum evoluează în timp. Nu arată ce conțin rezultatele. Cifrele pot fi descărcate ca fișier CSV."
+
+msgid "The DPO overview"
+msgstr "Prezentarea generală DPO"
+
+msgid "Theme and menu"
+msgstr "Temă și meniu"
+
+msgid "The button with the half-filled circle at the top switches between a light and a dark theme, or follows your computer's setting. The screenshots in this guide follow the theme you choose. In the menu, \"Collapse menu\" shows only the icons; point at an icon to see its name. Your choices are remembered."
+msgstr "Butonul cu cercul pe jumătate plin din partea de sus comută între o temă luminoasă și una întunecată sau urmează setarea computerului. Capturile de ecran din acest ghid urmează tema aleasă. În meniu, „Restrângeți meniul” arată doar pictogramele; indicați o pictogramă pentru a-i vedea numele. Alegerile dvs. sunt memorate."

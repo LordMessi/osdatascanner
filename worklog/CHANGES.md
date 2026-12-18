@@ -2294,3 +2294,11 @@ automatic baseline.
 - Fixed: a system rule used by a scanner job can no longer be switched off for the organisation (refused in both looks; the classic checkbox gets 409).
 - Added: switching a rule on or off is audited (`rule.offered`, `rule.withdrawn`); it wasn't before.
 - Classic look unchanged. No migration. Tests: `adminapp/tests/test_rule_groups.py`; rule, pack, cross-org and audit tests passed (384).
+
+## 2026-12-18 — T63 Report module Help page
+- Changed: the Help page describes the current report module: the start page, finding results (search, filters, sort, filter tags), the row and its matches, handling (including the status menu and mass handling), handled results, withheld results (User filter, releasing per user or job), My overview, the leader and DPO overviews, and the theme and menu.
+- Added: 9 new screenshots, each in both looks (classic, "Klar"), both themes and Danish and English: 72 webp files of about 45 KB in `static/manualimages/help/`. The page shows the user's look and language (Danish, else English) and swaps to the dark screenshots when the dark theme is on, also when it follows the computer.
+- Fixed: the old screenshots no longer matched the pages; the new page no longer refers to them (the files stay).
+- Fixed: in the report module's classic look on wide screens, the menu's "Theme: Automatic" item ran over the user name. The top bar's theme icon is used there instead, and the menu's labels wrap rather than run into it (checked in Danish, German and Greek). The small-screen menu keeps the labelled item.
+- Translations: 24 new texts in all ten languages; language versions bumped.
+- Tests: `report/tests/test_manual.py` (look, language fallback, every named screenshot exists, sections follow access); Help, page-frame, start page and language tests passed (21). Contrast and overlap check clean in both looks and themes.

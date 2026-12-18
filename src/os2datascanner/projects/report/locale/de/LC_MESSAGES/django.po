@@ -2917,3 +2917,75 @@ msgstr "Menü einklappen"
 
 msgid "Expand menu"
 msgstr "Menü ausklappen"
+
+msgid "After you sign in, the start page shows what needs your attention: your results to handle, what you have handled lately and, depending on your roles, results waiting to be distributed and the results of the people you lead or of the whole organization. Each card links to the page with the details."
+msgstr "Nach der Anmeldung zeigt die Startseite, was Ihre Aufmerksamkeit erfordert: Ihre zu erledigenden Ergebnisse, was Sie zuletzt erledigt haben und, je nach Ihren Rollen, zurückgehaltene Ergebnisse, die auf Freigabe warten, sowie die Ergebnisse der Personen, die Sie leiten, oder der ganzen Organisation. Jede Karte führt zur Seite mit den Einzelheiten."
+
+msgid "The start page"
+msgstr "Die Startseite"
+
+msgid "Finding your results"
+msgstr "Ihre Ergebnisse finden"
+
+msgid "\"Results\" lists the files, emails and web pages where the scanners found something that may be personal data. The newest results come first."
+msgstr "„Ergebnisse“ listet die Dateien, E-Mails und Webseiten auf, in denen die Scanner etwas gefunden haben, das personenbezogene Daten sein könnten. Die neuesten Ergebnisse stehen oben."
+
+msgid "Search finds results by file name, path, mailbox or scanner job. It doesn't search the contents of the files."
+msgstr "Die Suche findet Ergebnisse nach Dateiname, Pfad, Postfach oder Scannerjob. Sie durchsucht nicht den Inhalt der Dateien."
+
+msgid "The filters narrow the list down by source type, scanner job, type of data and when the result was found. Each choice shows how many results it gives."
+msgstr "Die Filter grenzen die Liste nach Quelltyp, Scannerjob, Art der Daten und Fundzeitpunkt ein. Jede Auswahl zeigt, wie viele Ergebnisse sie ergibt."
+
+msgid "“Sort by” puts the newest or oldest first, the results with most matches first, or sorts by path."
+msgstr "„Sortieren nach“ stellt die neuesten oder ältesten, die Ergebnisse mit den meisten Treffern nach vorn oder sortiert nach Pfad."
+
+msgid "The filters you choose are shown as tags above the list. Remove one with its ×, or all of them with “Clear all filters”. The address of the page keeps your filters, so you can bookmark a view."
+msgstr "Die gewählten Filter werden als Markierungen über der Liste angezeigt. Entfernen Sie einen mit seinem × oder alle mit „Alle Filter zurücksetzen“. Die Adresse der Seite enthält Ihre Filter, sodass Sie eine Ansicht als Lesezeichen speichern können."
+
+msgid "The results list with search and filters"
+msgstr "Die Ergebnisliste mit Suche und Filtern"
+
+msgid "Each row shows the name, the type of data found, where it was found and how likely it is to be personal data, as a percentage. Use the buttons on the row to open the file or its folder, or to copy its link or path. Open the row with the arrow on the right to see the matches in their context."
+msgstr "Jede Zeile zeigt den Namen, die gefundene Art von Daten, den Fundort und wie wahrscheinlich es sich um personenbezogene Daten handelt, in Prozent. Mit den Schaltflächen der Zeile öffnen Sie die Datei oder ihren Ordner oder kopieren ihren Link oder Pfad. Öffnen Sie die Zeile mit dem Pfeil rechts, um die Treffer im Zusammenhang zu sehen."
+
+msgid "A result opened to show its matches"
+msgstr "Ein geöffnetes Ergebnis mit seinen Treffern"
+
+msgid "Point at \"Handle\" on the row and choose what you did with the result: deleted it, journalized and deleted it, edited it, or something else. Your choice is saved with the result."
+msgstr "Zeigen Sie auf „Erledigen“ in der Zeile und wählen Sie, was Sie mit dem Ergebnis getan haben: gelöscht, archiviert und gelöscht, bearbeitet oder etwas anderes. Ihre Auswahl wird mit dem Ergebnis gespeichert."
+
+msgid "OSdatascanner never deletes anything in the system that was scanned. Marking a result as handled only removes it from your list."
+msgstr "OSdatascanner löscht nie etwas in dem gescannten System. Wenn Sie ein Ergebnis als erledigt markieren, wird es nur aus Ihrer Liste entfernt."
+
+msgid "Handling a result"
+msgstr "Ein Ergebnis erledigen"
+
+msgid "Click “Handle selected” at the top of the list."
+msgstr "Klicken Sie oben in der Liste auf „Ausgewählte erledigen“."
+
+msgid "Withheld results"
+msgstr "Zurückgehaltene Ergebnisse"
+
+msgid "Some scanner jobs withhold their results until someone has looked at them. You can see them because you are allowed to see withheld results. Use the \"User\" filter to see one person's withheld results, and \"Distribute results\" to release them, for one user or for a whole scanner job. Released results go to the people they belong to."
+msgstr "Manche Scannerjobs halten ihre Ergebnisse zurück, bis jemand sie angesehen hat. Sie sehen sie, weil Sie zurückgehaltene Ergebnisse sehen dürfen. Mit dem Filter „Benutzer“ sehen Sie die zurückgehaltenen Ergebnisse einer Person, und mit „Ergebnisse freigeben“ geben Sie sie für einen Benutzer oder einen ganzen Scannerjob frei. Freigegebene Ergebnisse gehen an die Personen, zu denen sie gehören."
+
+msgid "Withheld results with the User filter"
+msgstr "Zurückgehaltene Ergebnisse mit dem Filter Benutzer"
+
+msgid "My overview"
+msgstr "Meine Übersicht"
+
+msgid "The leader overview"
+msgstr "Die Führungsübersicht"
+
+msgid "The DPO overview shows the results of the whole organization: how many there are, how old they are, where they were found and how they develop over time. It doesn't show what the results contain. The numbers can be downloaded as a CSV file."
+msgstr "Die DSB-Übersicht zeigt die Ergebnisse der ganzen Organisation: wie viele es gibt, wie alt sie sind, wo sie gefunden wurden und wie sie sich entwickeln. Sie zeigt nicht, was die Ergebnisse enthalten. Die Zahlen können als CSV-Datei heruntergeladen werden."
+
+msgid "The DPO overview"
+msgstr "Die DSB-Übersicht"
+
+msgid "Theme and menu"
+msgstr "Design und Menü"
+
+msgid "The button with the half-filled circle at the top switches between a light and a dark theme, or follows your computer's setting. The screenshots in this guide follow the theme you choose. In the menu, \"Collapse menu\" shows only the icons; point at an icon to see its name. Your choices are remembered."
+msgstr "Die Schaltfläche mit dem halb gefüllten Kreis oben wechselt zwischen hellem und dunklem Design oder folgt der Einstellung Ihres Computers. Die Bildschirmfotos in diesem Handbuch folgen dem gewählten Design. Im Menü zeigt „Menü einklappen“ nur die Symbole; zeigen Sie auf ein Symbol, um seinen Namen zu sehen. Ihre Auswahl wird gespeichert."

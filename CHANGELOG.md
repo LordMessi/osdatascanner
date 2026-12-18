@@ -4,6 +4,10 @@
 
 ### New in this release
 
+- The report module's Help page describes the current pages, with new screenshots that
+  follow the look and theme the user sees, in Danish or English.
+- In the report module's classic look, the theme button in the top menu no longer overlaps
+  the user name on wide screens.
 - The Rules page in the "Klar" look shows every rule an organisation can use in one list,
   grouped by where it comes from, with an on/off switch, how many scanner jobs use each rule,
   and search and filters. A rule that a scanner job uses can no longer be switched off, and

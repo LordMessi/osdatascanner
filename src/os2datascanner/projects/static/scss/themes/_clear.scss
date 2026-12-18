@@ -67,6 +67,64 @@
   display: none;
 }
 
+// The report module's classic look has its menu across the top on wide screens. There the
+// menu's labelled theme item ran into the user menu, so the top bar's icon button is used
+// instead; the small-screen menu keeps the labelled item (T63)
+@media (min-width: $break-lg) {
+  :root:not([data-ui-theme="clear"]) {
+    .theme-toggle--top-menu {
+      display: none;
+    }
+
+    // The menu takes the room up to the theme button, and its labels wrap rather than run
+    // into it, in languages with long labels too
+    .banner_menu {
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+
+      .navi {
+        min-width: 0;
+      }
+
+      .navi li {
+        min-width: 0;
+        flex: 0 1 auto;
+        margin-left: 0.5rem;
+        margin-right: 0.5rem;
+      }
+    }
+
+    .banner__theme--classic-wide {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      margin-left: auto;
+      margin-right: 0.5rem;
+      padding: 0;
+      border: 0;
+      border-radius: 0.5rem;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
+
+      svg {
+        width: 1.5rem;
+        height: 1.5rem;
+        fill: currentColor;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+      }
+    }
+  }
+}
+
 :root[data-ui-theme="clear"] {
   .banner {
     background-color: var(--color-header-bg);

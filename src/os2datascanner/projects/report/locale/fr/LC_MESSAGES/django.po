@@ -2920,3 +2920,75 @@ msgstr "Réduire le menu"
 
 msgid "Expand menu"
 msgstr "Développer le menu"
+
+msgid "After you sign in, the start page shows what needs your attention: your results to handle, what you have handled lately and, depending on your roles, results waiting to be distributed and the results of the people you lead or of the whole organization. Each card links to the page with the details."
+msgstr "Après la connexion, la page d'accueil montre ce qui demande votre attention : vos résultats à traiter, ce que vous avez traité récemment et, selon vos rôles, les résultats retenus en attente de libération ainsi que les résultats des personnes que vous encadrez ou de toute l'organisation. Chaque carte mène à la page détaillée."
+
+msgid "The start page"
+msgstr "La page d'accueil"
+
+msgid "Finding your results"
+msgstr "Trouver vos résultats"
+
+msgid "\"Results\" lists the files, emails and web pages where the scanners found something that may be personal data. The newest results come first."
+msgstr "« Résultats » liste les fichiers, e-mails et pages web où les analyses ont trouvé ce qui pourrait être des données personnelles. Les résultats les plus récents viennent en premier."
+
+msgid "Search finds results by file name, path, mailbox or scanner job. It doesn't search the contents of the files."
+msgstr "La recherche trouve les résultats par nom de fichier, chemin, boîte aux lettres ou tâche d'analyse. Elle ne cherche pas dans le contenu des fichiers."
+
+msgid "The filters narrow the list down by source type, scanner job, type of data and when the result was found. Each choice shows how many results it gives."
+msgstr "Les filtres réduisent la liste par type de source, tâche d'analyse, type de données et date de détection. Chaque choix indique le nombre de résultats obtenus."
+
+msgid "“Sort by” puts the newest or oldest first, the results with most matches first, or sorts by path."
+msgstr "« Trier par » place les plus récents ou les plus anciens en premier, les résultats ayant le plus de correspondances en premier, ou trie par chemin."
+
+msgid "The filters you choose are shown as tags above the list. Remove one with its ×, or all of them with “Clear all filters”. The address of the page keeps your filters, so you can bookmark a view."
+msgstr "Les filtres choisis apparaissent sous forme d'étiquettes au-dessus de la liste. Retirez-en un avec son ×, ou tous avec « Effacer tous les filtres ». L'adresse de la page conserve vos filtres, vous pouvez donc mettre une vue en favori."
+
+msgid "The results list with search and filters"
+msgstr "La liste des résultats avec recherche et filtres"
+
+msgid "Each row shows the name, the type of data found, where it was found and how likely it is to be personal data, as a percentage. Use the buttons on the row to open the file or its folder, or to copy its link or path. Open the row with the arrow on the right to see the matches in their context."
+msgstr "Chaque ligne indique le nom, le type de données trouvé, l'endroit où il a été trouvé et la probabilité, en pourcentage, qu'il s'agisse de données personnelles. Les boutons de la ligne ouvrent le fichier ou son dossier, ou copient son lien ou son chemin. Ouvrez la ligne avec la flèche à droite pour voir les correspondances dans leur contexte."
+
+msgid "A result opened to show its matches"
+msgstr "Un résultat ouvert affichant ses correspondances"
+
+msgid "Point at \"Handle\" on the row and choose what you did with the result: deleted it, journalized and deleted it, edited it, or something else. Your choice is saved with the result."
+msgstr "Pointez sur « Traiter » sur la ligne et choisissez ce que vous avez fait du résultat : supprimé, archivé et supprimé, modifié ou autre chose. Votre choix est enregistré avec le résultat."
+
+msgid "OSdatascanner never deletes anything in the system that was scanned. Marking a result as handled only removes it from your list."
+msgstr "OSdatascanner ne supprime jamais rien dans le système analysé. Marquer un résultat comme traité le retire seulement de votre liste."
+
+msgid "Handling a result"
+msgstr "Traiter un résultat"
+
+msgid "Click “Handle selected” at the top of the list."
+msgstr "Cliquez sur « Traiter la sélection » en haut de la liste."
+
+msgid "Withheld results"
+msgstr "Résultats retenus"
+
+msgid "Some scanner jobs withhold their results until someone has looked at them. You can see them because you are allowed to see withheld results. Use the \"User\" filter to see one person's withheld results, and \"Distribute results\" to release them, for one user or for a whole scanner job. Released results go to the people they belong to."
+msgstr "Certaines tâches d'analyse retiennent leurs résultats jusqu'à ce que quelqu'un les ait examinés. Vous les voyez parce que vous êtes autorisé à voir les résultats retenus. Utilisez le filtre « Utilisateur » pour voir les résultats retenus d'une personne, et « Libérer les résultats » pour les libérer, pour un utilisateur ou pour toute une tâche d'analyse. Les résultats libérés vont aux personnes concernées."
+
+msgid "Withheld results with the User filter"
+msgstr "Résultats retenus avec le filtre Utilisateur"
+
+msgid "My overview"
+msgstr "Ma vue d'ensemble"
+
+msgid "The leader overview"
+msgstr "La vue d'ensemble des responsables"
+
+msgid "The DPO overview shows the results of the whole organization: how many there are, how old they are, where they were found and how they develop over time. It doesn't show what the results contain. The numbers can be downloaded as a CSV file."
+msgstr "La vue d'ensemble DPD montre les résultats de toute l'organisation : leur nombre, leur âge, où ils ont été trouvés et leur évolution dans le temps. Elle ne montre pas le contenu des résultats. Les chiffres peuvent être téléchargés en fichier CSV."
+
+msgid "The DPO overview"
+msgstr "La vue d'ensemble DPD"
+
+msgid "Theme and menu"
+msgstr "Thème et menu"
+
+msgid "The button with the half-filled circle at the top switches between a light and a dark theme, or follows your computer's setting. The screenshots in this guide follow the theme you choose. In the menu, \"Collapse menu\" shows only the icons; point at an icon to see its name. Your choices are remembered."
+msgstr "Le bouton au cercle à moitié rempli en haut bascule entre un thème clair et un thème sombre, ou suit le réglage de votre ordinateur. Les captures d'écran de ce guide suivent le thème choisi. Dans le menu, « Réduire le menu » n'affiche que les icônes ; pointez une icône pour voir son nom. Vos choix sont mémorisés."

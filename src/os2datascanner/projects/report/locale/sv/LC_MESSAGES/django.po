@@ -2906,3 +2906,75 @@ msgstr "Fäll ihop menyn"
 
 msgid "Expand menu"
 msgstr "Fäll ut menyn"
+
+msgid "After you sign in, the start page shows what needs your attention: your results to handle, what you have handled lately and, depending on your roles, results waiting to be distributed and the results of the people you lead or of the whole organization. Each card links to the page with the details."
+msgstr "När du har loggat in visar startsidan vad som behöver din uppmärksamhet: dina resultat att hantera, vad du har hanterat nyligen och, beroende på dina roller, kvarhållna resultat som väntar på att släppas och resultaten för dem du är chef för eller för hela organisationen. Varje kort länkar till sidan med detaljerna."
+
+msgid "The start page"
+msgstr "Startsidan"
+
+msgid "Finding your results"
+msgstr "Hitta dina resultat"
+
+msgid "\"Results\" lists the files, emails and web pages where the scanners found something that may be personal data. The newest results come first."
+msgstr "”Resultat” listar filerna, e-postmeddelandena och webbsidorna där skannrarna hittat något som kan vara personuppgifter. De nyaste resultaten visas först."
+
+msgid "Search finds results by file name, path, mailbox or scanner job. It doesn't search the contents of the files."
+msgstr "Sök hittar resultat efter filnamn, sökväg, postlåda eller skanningsjobb. Den söker inte i filernas innehåll."
+
+msgid "The filters narrow the list down by source type, scanner job, type of data and when the result was found. Each choice shows how many results it gives."
+msgstr "Filtren begränsar listan efter källtyp, skanningsjobb, typ av data och när resultatet hittades. Varje val visar hur många resultat det ger."
+
+msgid "“Sort by” puts the newest or oldest first, the results with most matches first, or sorts by path."
+msgstr "”Sortera efter” visar de nyaste eller äldsta först, resultaten med flest träffar först eller sorterar efter sökväg."
+
+msgid "The filters you choose are shown as tags above the list. Remove one with its ×, or all of them with “Clear all filters”. The address of the page keeps your filters, so you can bookmark a view."
+msgstr "Filtren du väljer visas som etiketter ovanför listan. Ta bort ett med dess × eller alla med ”Rensa alla filter”. Sidans adress behåller dina filter, så du kan bokmärka en vy."
+
+msgid "The results list with search and filters"
+msgstr "Resultatlistan med sökning och filter"
+
+msgid "Each row shows the name, the type of data found, where it was found and how likely it is to be personal data, as a percentage. Use the buttons on the row to open the file or its folder, or to copy its link or path. Open the row with the arrow on the right to see the matches in their context."
+msgstr "Varje rad visar namnet, vilken typ av data som hittades, var den hittades och hur sannolikt det är att det är personuppgifter, i procent. Med knapparna på raden öppnar du filen eller dess mapp eller kopierar dess länk eller sökväg. Öppna raden med pilen till höger för att se träffarna i sitt sammanhang."
+
+msgid "A result opened to show its matches"
+msgstr "Ett resultat öppnat för att visa dess träffar"
+
+msgid "Point at \"Handle\" on the row and choose what you did with the result: deleted it, journalized and deleted it, edited it, or something else. Your choice is saved with the result."
+msgstr "Peka på ”Hantera” på raden och välj vad du gjorde med resultatet: raderade det, diarieförde och raderade det, redigerade det eller något annat. Ditt val sparas med resultatet."
+
+msgid "OSdatascanner never deletes anything in the system that was scanned. Marking a result as handled only removes it from your list."
+msgstr "OSdatascanner raderar aldrig något i systemet som skannades. Att markera ett resultat som hanterat tar bara bort det från din lista."
+
+msgid "Handling a result"
+msgstr "Hantera ett resultat"
+
+msgid "Click “Handle selected” at the top of the list."
+msgstr "Klicka på ”Hantera valda” överst i listan."
+
+msgid "Withheld results"
+msgstr "Kvarhållna resultat"
+
+msgid "Some scanner jobs withhold their results until someone has looked at them. You can see them because you are allowed to see withheld results. Use the \"User\" filter to see one person's withheld results, and \"Distribute results\" to release them, for one user or for a whole scanner job. Released results go to the people they belong to."
+msgstr "Vissa skanningsjobb håller kvar sina resultat tills någon har tittat på dem. Du ser dem eftersom du får se kvarhållna resultat. Använd filtret ”Användare” för att se en persons kvarhållna resultat och ”Släpp resultat” för att släppa dem, för en användare eller ett helt skanningsjobb. Släppta resultat går till de personer de tillhör."
+
+msgid "Withheld results with the User filter"
+msgstr "Kvarhållna resultat med filtret Användare"
+
+msgid "My overview"
+msgstr "Min översikt"
+
+msgid "The leader overview"
+msgstr "Chefsöversikten"
+
+msgid "The DPO overview shows the results of the whole organization: how many there are, how old they are, where they were found and how they develop over time. It doesn't show what the results contain. The numbers can be downloaded as a CSV file."
+msgstr "Översikten för dataskyddsombud visar resultaten för hela organisationen: hur många de är, hur gamla de är, var de hittades och hur de utvecklas över tid. Den visar inte vad resultaten innehåller. Siffrorna kan laddas ner som en CSV-fil."
+
+msgid "The DPO overview"
+msgstr "Översikten för dataskyddsombud"
+
+msgid "Theme and menu"
+msgstr "Tema och meny"
+
+msgid "The button with the half-filled circle at the top switches between a light and a dark theme, or follows your computer's setting. The screenshots in this guide follow the theme you choose. In the menu, \"Collapse menu\" shows only the icons; point at an icon to see its name. Your choices are remembered."
+msgstr "Knappen med den halvfyllda cirkeln överst växlar mellan ett ljust och ett mörkt tema eller följer datorns inställning. Skärmbilderna i den här handboken följer det tema du väljer. I menyn visar ”Fäll ihop menyn” bara ikonerna; peka på en ikon för att se dess namn. Dina val sparas."

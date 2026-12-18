@@ -328,3 +328,5 @@ Each entry links to its task ID in `TASKS.md`.
 - One list layout for Grants, Customers, Organisations and Roles (2026-12-17): title, search and filters, one add button and one rounded card; content lines up on every page.
 
 - T62 (2026-12-17): simpler Rules page: one grouped list with on/off switches, used-by counts, in-place filters; rules in use can't be switched off; rule switches audited.
+
+- T63 (2026-12-18): up-to-date Help page in the report module, with screenshots that follow the user's look, theme and language (Danish or English).

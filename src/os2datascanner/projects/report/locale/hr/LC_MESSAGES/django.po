@@ -2918,3 +2918,75 @@ msgstr "Sažmi izbornik"
 
 msgid "Expand menu"
 msgstr "Proširi izbornik"
+
+msgid "After you sign in, the start page shows what needs your attention: your results to handle, what you have handled lately and, depending on your roles, results waiting to be distributed and the results of the people you lead or of the whole organization. Each card links to the page with the details."
+msgstr "Nakon prijave početna stranica prikazuje što zahtijeva vašu pozornost: vaše rezultate za obradu, što ste nedavno obradili te, ovisno o vašim ulogama, zadržane rezultate koji čekaju oslobađanje i rezultate osoba koje vodite ili cijele organizacije. Svaka kartica vodi na stranicu s pojedinostima."
+
+msgid "The start page"
+msgstr "Početna stranica"
+
+msgid "Finding your results"
+msgstr "Pronalaženje vaših rezultata"
+
+msgid "\"Results\" lists the files, emails and web pages where the scanners found something that may be personal data. The newest results come first."
+msgstr "„Rezultati” prikazuju datoteke, e-poruke i web-stranice u kojima su skeneri pronašli nešto što bi mogli biti osobni podaci. Najnoviji rezultati prikazani su prvi."
+
+msgid "Search finds results by file name, path, mailbox or scanner job. It doesn't search the contents of the files."
+msgstr "Pretraživanje pronalazi rezultate po nazivu datoteke, putanji, poštanskom sandučiću ili poslu skeniranja. Ne pretražuje sadržaj datoteka."
+
+msgid "The filters narrow the list down by source type, scanner job, type of data and when the result was found. Each choice shows how many results it gives."
+msgstr "Filtri sužavaju popis po vrsti izvora, poslu skeniranja, vrsti podataka i vremenu pronalaska. Svaki izbor prikazuje koliko rezultata daje."
+
+msgid "“Sort by” puts the newest or oldest first, the results with most matches first, or sorts by path."
+msgstr "„Poredaj po” stavlja najnovije ili najstarije na vrh, rezultate s najviše podudaranja na vrh ili poreda po putanji."
+
+msgid "The filters you choose are shown as tags above the list. Remove one with its ×, or all of them with “Clear all filters”. The address of the page keeps your filters, so you can bookmark a view."
+msgstr "Odabrani filtri prikazuju se kao oznake iznad popisa. Uklonite jedan njegovim × ili sve pomoću „Očisti sve filtre”. Adresa stranice čuva vaše filtre pa prikaz možete spremiti kao oznaku."
+
+msgid "The results list with search and filters"
+msgstr "Popis rezultata s pretraživanjem i filtrima"
+
+msgid "Each row shows the name, the type of data found, where it was found and how likely it is to be personal data, as a percentage. Use the buttons on the row to open the file or its folder, or to copy its link or path. Open the row with the arrow on the right to see the matches in their context."
+msgstr "Svaki redak prikazuje naziv, vrstu pronađenih podataka, gdje su pronađeni i koliko je vjerojatno da je riječ o osobnim podacima, u postotku. Gumbima u retku otvarate datoteku ili njezinu mapu ili kopirate njezinu poveznicu ili putanju. Otvorite redak strelicom desno kako biste vidjeli podudaranja u kontekstu."
+
+msgid "A result opened to show its matches"
+msgstr "Otvoren rezultat s prikazom podudaranja"
+
+msgid "Point at \"Handle\" on the row and choose what you did with the result: deleted it, journalized and deleted it, edited it, or something else. Your choice is saved with the result."
+msgstr "Pokažite na „Obradi” u retku i odaberite što ste učinili s rezultatom: izbrisali ga, urudžbirali i izbrisali, uredili ili nešto drugo. Vaš se izbor sprema uz rezultat."
+
+msgid "OSdatascanner never deletes anything in the system that was scanned. Marking a result as handled only removes it from your list."
+msgstr "OSdatascanner nikada ništa ne briše u skeniranom sustavu. Označavanje rezultata obrađenim samo ga uklanja s vašeg popisa."
+
+msgid "Handling a result"
+msgstr "Obrada rezultata"
+
+msgid "Click “Handle selected” at the top of the list."
+msgstr "Kliknite „Obradi odabrano” na vrhu popisa."
+
+msgid "Withheld results"
+msgstr "Zadržani rezultati"
+
+msgid "Some scanner jobs withhold their results until someone has looked at them. You can see them because you are allowed to see withheld results. Use the \"User\" filter to see one person's withheld results, and \"Distribute results\" to release them, for one user or for a whole scanner job. Released results go to the people they belong to."
+msgstr "Neki poslovi skeniranja zadržavaju rezultate dok ih netko ne pregleda. Vidite ih jer smijete vidjeti zadržane rezultate. Filtrom „Korisnik” vidite zadržane rezultate jedne osobe, a pomoću „Oslobodi rezultate” oslobađate ih za jednog korisnika ili cijeli posao skeniranja. Oslobođeni rezultati idu osobama kojima pripadaju."
+
+msgid "Withheld results with the User filter"
+msgstr "Zadržani rezultati s filtrom Korisnik"
+
+msgid "My overview"
+msgstr "Moj pregled"
+
+msgid "The leader overview"
+msgstr "Pregled za voditelje"
+
+msgid "The DPO overview shows the results of the whole organization: how many there are, how old they are, where they were found and how they develop over time. It doesn't show what the results contain. The numbers can be downloaded as a CSV file."
+msgstr "Pregled za službenika za zaštitu podataka prikazuje rezultate cijele organizacije: koliko ih je, koliko su stari, gdje su pronađeni i kako se mijenjaju kroz vrijeme. Ne prikazuje što rezultati sadrže. Brojke se mogu preuzeti kao CSV datoteka."
+
+msgid "The DPO overview"
+msgstr "Pregled za službenika za zaštitu podataka"
+
+msgid "Theme and menu"
+msgstr "Tema i izbornik"
+
+msgid "The button with the half-filled circle at the top switches between a light and a dark theme, or follows your computer's setting. The screenshots in this guide follow the theme you choose. In the menu, \"Collapse menu\" shows only the icons; point at an icon to see its name. Your choices are remembered."
+msgstr "Gumb s napola ispunjenim krugom na vrhu prebacuje između svijetle i tamne teme ili prati postavku računala. Snimke zaslona u ovom priručniku prate temu koju odaberete. U izborniku „Sažmi izbornik” prikazuje samo ikone; pokažite na ikonu da vidite njezin naziv. Vaši se izbori pamte."

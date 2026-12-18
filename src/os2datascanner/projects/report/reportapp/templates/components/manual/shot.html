@@ -1,0 +1,15 @@
+{% load static %}
+{# A Help page screenshot (T63) in the user's look and language; the light or dark one is shown after the theme #}
+{% with base="manualimages/help/"|add:name|add:"_"|add:shot_look %}
+  <figure class="manual-shot">
+    {% with light=base|add:"_light_"|add:shot_lang|add:".webp" dark=base|add:"_dark_"|add:shot_lang|add:".webp" %}
+      <a class="manual-shot__light" href="{% static light %}" target="_blank" rel="noopener">
+        <img src="{% static light %}" alt="{{ caption }}" loading="lazy" width="1400" height="860">
+      </a>
+      <a class="manual-shot__dark" href="{% static dark %}" target="_blank" rel="noopener">
+        <img src="{% static dark %}" alt="{{ caption }}" loading="lazy" width="1400" height="860">
+      </a>
+    {% endwith %}
+    <figcaption>{{ caption }}</figcaption>
+  </figure>
+{% endwith %}

@@ -2919,3 +2919,75 @@ msgstr "Σύμπτυξη μενού"
 
 msgid "Expand menu"
 msgstr "Ανάπτυξη μενού"
+
+msgid "After you sign in, the start page shows what needs your attention: your results to handle, what you have handled lately and, depending on your roles, results waiting to be distributed and the results of the people you lead or of the whole organization. Each card links to the page with the details."
+msgstr "Μετά τη σύνδεση, η αρχική σελίδα δείχνει τι χρειάζεται την προσοχή σας: τα αποτελέσματα προς διεκπεραίωση, όσα διεκπεραιώσατε πρόσφατα και, ανάλογα με τους ρόλους σας, αποτελέσματα σε αναμονή για αποδέσμευση και τα αποτελέσματα των ατόμων που διοικείτε ή ολόκληρου του οργανισμού. Κάθε κάρτα οδηγεί στη σελίδα με τις λεπτομέρειες."
+
+msgid "The start page"
+msgstr "Η αρχική σελίδα"
+
+msgid "Finding your results"
+msgstr "Εύρεση των αποτελεσμάτων σας"
+
+msgid "\"Results\" lists the files, emails and web pages where the scanners found something that may be personal data. The newest results come first."
+msgstr "Τα «Αποτελέσματα» παραθέτουν τα αρχεία, τα email και τις ιστοσελίδες όπου οι σαρωτές βρήκαν κάτι που μπορεί να είναι προσωπικά δεδομένα. Τα νεότερα αποτελέσματα εμφανίζονται πρώτα."
+
+msgid "Search finds results by file name, path, mailbox or scanner job. It doesn't search the contents of the files."
+msgstr "Η αναζήτηση βρίσκει αποτελέσματα κατά όνομα αρχείου, διαδρομή, γραμματοκιβώτιο ή εργασία σάρωσης. Δεν αναζητά στο περιεχόμενο των αρχείων."
+
+msgid "The filters narrow the list down by source type, scanner job, type of data and when the result was found. Each choice shows how many results it gives."
+msgstr "Τα φίλτρα περιορίζουν τη λίστα κατά τύπο πηγής, εργασία σάρωσης, είδος δεδομένων και πότε βρέθηκε το αποτέλεσμα. Κάθε επιλογή δείχνει πόσα αποτελέσματα δίνει."
+
+msgid "“Sort by” puts the newest or oldest first, the results with most matches first, or sorts by path."
+msgstr "Η «Ταξινόμηση κατά» βάζει πρώτα τα νεότερα ή τα παλαιότερα, τα αποτελέσματα με τις περισσότερες αντιστοιχίες ή ταξινομεί κατά διαδρομή."
+
+msgid "The filters you choose are shown as tags above the list. Remove one with its ×, or all of them with “Clear all filters”. The address of the page keeps your filters, so you can bookmark a view."
+msgstr "Τα φίλτρα που επιλέγετε εμφανίζονται ως ετικέτες πάνω από τη λίστα. Αφαιρέστε ένα με το × του ή όλα με «Εκκαθάριση όλων των φίλτρων». Η διεύθυνση της σελίδας κρατά τα φίλτρα σας, ώστε να μπορείτε να αποθηκεύσετε μια προβολή ως σελιδοδείκτη."
+
+msgid "The results list with search and filters"
+msgstr "Η λίστα αποτελεσμάτων με αναζήτηση και φίλτρα"
+
+msgid "Each row shows the name, the type of data found, where it was found and how likely it is to be personal data, as a percentage. Use the buttons on the row to open the file or its folder, or to copy its link or path. Open the row with the arrow on the right to see the matches in their context."
+msgstr "Κάθε γραμμή δείχνει το όνομα, το είδος δεδομένων που βρέθηκε, πού βρέθηκε και πόσο πιθανό είναι να πρόκειται για προσωπικά δεδομένα, ως ποσοστό. Με τα κουμπιά της γραμμής ανοίγετε το αρχείο ή τον φάκελό του ή αντιγράφετε τον σύνδεσμο ή τη διαδρομή του. Ανοίξτε τη γραμμή με το βέλος δεξιά για να δείτε τις αντιστοιχίες στο πλαίσιό τους."
+
+msgid "A result opened to show its matches"
+msgstr "Ένα αποτέλεσμα ανοιχτό με τις αντιστοιχίες του"
+
+msgid "Point at \"Handle\" on the row and choose what you did with the result: deleted it, journalized and deleted it, edited it, or something else. Your choice is saved with the result."
+msgstr "Δείξτε τη «Διεκπεραίωση» στη γραμμή και επιλέξτε τι κάνατε με το αποτέλεσμα: το διαγράψατε, το πρωτοκολλήσατε και το διαγράψατε, το επεξεργαστήκατε ή κάτι άλλο. Η επιλογή σας αποθηκεύεται με το αποτέλεσμα."
+
+msgid "OSdatascanner never deletes anything in the system that was scanned. Marking a result as handled only removes it from your list."
+msgstr "Το OSdatascanner δεν διαγράφει ποτέ τίποτα στο σύστημα που σαρώθηκε. Η σήμανση ενός αποτελέσματος ως διεκπεραιωμένου απλώς το αφαιρεί από τη λίστα σας."
+
+msgid "Handling a result"
+msgstr "Διεκπεραίωση αποτελέσματος"
+
+msgid "Click “Handle selected” at the top of the list."
+msgstr "Κάντε κλικ στη «Διεκπεραίωση επιλεγμένων» στην κορυφή της λίστας."
+
+msgid "Withheld results"
+msgstr "Αποτελέσματα σε αναμονή"
+
+msgid "Some scanner jobs withhold their results until someone has looked at them. You can see them because you are allowed to see withheld results. Use the \"User\" filter to see one person's withheld results, and \"Distribute results\" to release them, for one user or for a whole scanner job. Released results go to the people they belong to."
+msgstr "Ορισμένες εργασίες σάρωσης κρατούν σε αναμονή τα αποτελέσματά τους μέχρι να τα εξετάσει κάποιος. Τα βλέπετε επειδή σας επιτρέπεται να βλέπετε αποτελέσματα σε αναμονή. Χρησιμοποιήστε το φίλτρο «Χρήστης» για να δείτε τα αποτελέσματα ενός ατόμου και την «Αποδέσμευση αποτελεσμάτων» για να τα αποδεσμεύσετε, για έναν χρήστη ή για ολόκληρη εργασία σάρωσης. Τα αποδεσμευμένα αποτελέσματα πηγαίνουν στα άτομα στα οποία ανήκουν."
+
+msgid "Withheld results with the User filter"
+msgstr "Αποτελέσματα σε αναμονή με το φίλτρο Χρήστης"
+
+msgid "My overview"
+msgstr "Η επισκόπησή μου"
+
+msgid "The leader overview"
+msgstr "Η επισκόπηση προϊσταμένων"
+
+msgid "The DPO overview shows the results of the whole organization: how many there are, how old they are, where they were found and how they develop over time. It doesn't show what the results contain. The numbers can be downloaded as a CSV file."
+msgstr "Η επισκόπηση ΥΠΔ δείχνει τα αποτελέσματα ολόκληρου του οργανισμού: πόσα είναι, πόσο παλιά είναι, πού βρέθηκαν και πώς εξελίσσονται με τον χρόνο. Δεν δείχνει τι περιέχουν τα αποτελέσματα. Οι αριθμοί μπορούν να ληφθούν ως αρχείο CSV."
+
+msgid "The DPO overview"
+msgstr "Η επισκόπηση ΥΠΔ"
+
+msgid "Theme and menu"
+msgstr "Θέμα και μενού"
+
+msgid "The button with the half-filled circle at the top switches between a light and a dark theme, or follows your computer's setting. The screenshots in this guide follow the theme you choose. In the menu, \"Collapse menu\" shows only the icons; point at an icon to see its name. Your choices are remembered."
+msgstr "Το κουμπί με τον μισογεμάτο κύκλο επάνω εναλλάσσει ανάμεσα σε φωτεινό και σκούρο θέμα ή ακολουθεί τη ρύθμιση του υπολογιστή σας. Τα στιγμιότυπα οθόνης σε αυτόν τον οδηγό ακολουθούν το θέμα που επιλέγετε. Στο μενού, η «Σύμπτυξη μενού» δείχνει μόνο τα εικονίδια· δείξτε ένα εικονίδιο για να δείτε το όνομά του. Οι επιλογές σας απομνημονεύονται."

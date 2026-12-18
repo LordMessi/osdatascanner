@@ -19,8 +19,14 @@
         <a href="#walkthrough">
           <li>{% trans "User Interface Walkthrough" %}</li>
         </a>
+        <a href="#start_page">
+          <li>{% trans "Start page" %}</li>
+        </a>
         <a href="#login">
           <li>{% trans "How to Sign in" %}</li>
+        </a>
+        <a href="#results">
+          <li>{% trans "Finding your results" %}</li>
         </a>
         <a href="#handling">
           <li>{% trans "Handling Matches" %}</li>
@@ -28,6 +34,11 @@
         {% if settings.HANDLED_TAB %}
           <a href="#handled">
             <li>{% trans "Handled" %}</li>
+          </a>
+        {% endif %}
+        {% if perms.organizations.view_withheld_results %}
+          <a href="#withheld">
+            <li>{% trans "Withheld results" %}</li>
           </a>
         {% endif %}
         <a href="#user_overview">
@@ -38,6 +49,14 @@
             <li>{% trans "Leader Overview" %}</li>
           </a>
         {% endif %}
+        {% if request.user.account.dpotab_access %}
+          <a href="#dpo_overview">
+            <li>{% trans "DPO Overview" %}</li>
+          </a>
+        {% endif %}
+        <a href="#appearance">
+          <li>{% trans "Theme and menu" %}</li>
+        </a>
         {% if categorization %}
           <a href="#categorize">
             <li>{% trans "Categorization in Outlook" %}</li>
@@ -59,19 +78,16 @@
 
       <h1 id="manual" class="page-title">{% trans "Manual" %}</h1>
 
-      <h2 id="walkthrough">{% trans "User Interface Walkthrough" %}</h2>
-      <div id="figure-20" class="figure-container">
-        <a href="{% static 'manualimages/figur20_' %}{{ lang_code }}.png">
-          <img src="{% static 'manualimages/figur20_' %}{{ lang_code }}.png" />
-        </a>
-        <p>{% trans "Figure 20: Functional overview 1 - Report module" %}</p>
-      </div>
-      <div id="figure-21" class="figure-container">
-        <a href="{% static 'manualimages/figur21_' %}{{ lang_code }}.png">
-          <img src="{% static 'manualimages/figur21_' %}{{ lang_code }}.png" />
-        </a>
-        <p>{% trans "Figure 21: Functional overview 2 - Report module" %}</p>
-      </div>
+      <h2 id="start_page">{% trans "Start page" %}</h2>
+      <p>
+        {% blocktrans trimmed %}
+          After you sign in, the start page shows what needs your attention: your results to
+          handle, what you have handled lately and, depending on your roles, results waiting to
+          be distributed and the results of the people you lead or of the whole organization.
+          Each card links to the page with the details.
+        {% endblocktrans %}
+      </p>
+      {% include "components/manual/shot.html" with name="start" caption=_("The start page") %}
 
       <h2 id="login">{% trans "How to Sign in" %}</h2>
       <p>{% trans "Open your browser (for instance Chrome, Edge, or Firefox) and go to:" %}</p>
@@ -94,12 +110,6 @@
           one username and password for all programs, a different page will be displayed.
         {% endblocktrans %}
       </p>
-      <div id="figure-22" class="figure-container">
-        <a href="{% static 'manualimages/figur22_' %}{{ lang_code }}.png">
-          <img src="{% static 'manualimages/figur22_' %}{{ lang_code }}.png" />
-        </a>
-        <p>{% trans "Figure 22: Sign in - Report module" %}</p>
-      </div>
       <p>
         {% blocktrans trimmed %}
           When signing in, all matches assigned to you will be displayed. From the report module,
@@ -108,32 +118,31 @@
         {% endblocktrans %}
       </p>
 
+      <h2 id="results">{% trans "Finding your results" %}</h2>
+      <p>
+        {% blocktrans trimmed %}
+          "Results" lists the files, emails and web pages where the scanners found something
+          that may be personal data. The newest results come first.
+        {% endblocktrans %}
+      </p>
+      <ul>
+        <li>{% trans "Search finds results by file name, path, mailbox or scanner job. It doesn't search the contents of the files." %}</li>
+        <li>{% trans "The filters narrow the list down by source type, scanner job, type of data and when the result was found. Each choice shows how many results it gives." %}</li>
+        <li>{% trans "“Sort by” puts the newest or oldest first, the results with most matches first, or sorts by path." %}</li>
+        <li>{% trans "The filters you choose are shown as tags above the list. Remove one with its ×, or all of them with “Clear all filters”. The address of the page keeps your filters, so you can bookmark a view." %}</li>
+      </ul>
+      {% include "components/manual/shot.html" with name="results" caption=_("The results list with search and filters") %}
+      <p>
+        {% blocktrans trimmed %}
+          Each row shows the name, the type of data found, where it was found and how likely it
+          is to be personal data, as a percentage. Use the buttons on the row to open the file or
+          its folder, or to copy its link or path. Open the row with the arrow on the right to see
+          the matches in their context.
+        {% endblocktrans %}
+      </p>
+      {% include "components/manual/shot.html" with name="result-open" caption=_("A result opened to show its matches") %}
+
       <h2 id="handling">{% trans "Handling Matches" %}</h2>
-      <div id="figure-23" class="figure-container">
-        <a href="{% static 'manualimages/figur23_' %}{{ lang_code }}.png">
-          <img src="{% static 'manualimages/figur23_' %}{{ lang_code }}.png" />
-        </a>
-        <p>{% trans "Figure 23: Office365 mailscan - Report module" %}</p>
-      </div>
-      <p>
-        {% blocktrans trimmed %}
-          Matches generated from scanners like Web- or Office365-scans on cloud services,
-          can be opened from the report module.
-        {% endblocktrans %}
-      </p>
-      <div id="figure-27" class="figure-container">
-        <a href="{% static 'manualimages/figur27_' %}{{ lang_code }}.png">
-          <img src="{% static 'manualimages/figur27_' %}{{ lang_code }}.png" />
-        </a>
-        <p>{% trans "Figure 27: Filescan - Report module" %}</p>
-      </div>
-      <p>
-        {% blocktrans trimmed %}
-          For matches generated from File- or Exchange-scans on an on-premise services to be opened,
-          some configurations have to be set. If this isn't an option, the path to the file or
-          folder where the match is found, can be copied from the report module.
-        {% endblocktrans %}
-      </p>
       <p>{% trans "Matches found be the scanners have to be manually removed." %}</p>
       <p>
         {% blocktrans trimmed %}
@@ -142,6 +151,22 @@
         {% endblocktrans %}
       </p>
       <p>{% trans "When this has been done, mark the match as handled in the report module." %}</p>
+      {% if settings.HANDLE_DROPDOWN %}
+        <p>
+          {% blocktrans trimmed %}
+            Point at "Handle" on the row and choose what you did with the result: deleted it,
+            journalized and deleted it, edited it, or something else. Your choice is saved with
+            the result.
+          {% endblocktrans %}
+        </p>
+      {% endif %}
+      <p>
+        {% blocktrans trimmed %}
+          OSdatascanner never deletes anything in the system that was scanned. Marking a result
+          as handled only removes it from your list.
+        {% endblocktrans %}
+      </p>
+      {% include "components/manual/shot.html" with name="handle" caption=_("Handling a result") %}
       <h3>{% trans "Mass handling matches" %}</h3>
       <p>{% trans "If you want to handle more than one match at a time, you have to: " %}</p>
       <ol>
@@ -151,21 +176,21 @@
             to select all matches on that page.
           {% endblocktrans %}
         </li>
-        <li>{% trans "Click mark as handled at the top of the list." %}</li>
+        <li>{% trans "Click “Handle selected” at the top of the list." %}</li>
       </ol>
-      <div id="figur-26" class="figure-container">
-        <a href="{% static 'manualimages/figur26_' %}{{ lang_code }}.png">
-          <img src="{% static 'manualimages/figur26_' %}{{ lang_code }}.png" />
-        </a>
-        <p>{% trans "Figure 26: Homepage - Report module" %}</p>
-      </div>
       <p>
         {% blocktrans trimmed %}
           If a file or mail has been deleted but not marked as handled in the report module,
           it will be done automatically next time the same scannerjob is run.
         {% endblocktrans %}
       </p>
-
+      <p>
+        {% blocktrans trimmed %}
+          For matches generated from File- or Exchange-scans on an on-premise services to be opened,
+          some configurations have to be set. If this isn't an option, the path to the file or
+          folder where the match is found, can be copied from the report module.
+        {% endblocktrans %}
+      </p>
       {% if settings.HANDLED_TAB %}
         <h2 id="handled">{% trans "Handled" %}</h2>
         <p>
@@ -174,14 +199,20 @@
             a match marked as handled, in case of a mistake.
           {% endblocktrans %}
         </p>
-        <div id="figure-24" class="figure-container">
-          <a href="{% static 'manualimages/figur24_' %}{{ lang_code }}.png">
-            <img src="{% static 'manualimages/figur24_' %}{{ lang_code }}.png" />
-          </a>
-          <p>{% trans "Figure 24: Handled - Report module" %}</p>
-        </div>
+        {% include "components/manual/shot.html" with name="handled" caption=_("Handled results") %}
       {% endif %}
-
+      {% if perms.organizations.view_withheld_results %}
+        <h2 id="withheld">{% trans "Withheld results" %}</h2>
+        <p>
+          {% blocktrans trimmed %}
+            Some scanner jobs withhold their results until someone has looked at them. You can
+            see them because you are allowed to see withheld results. Use the "User" filter to
+            see one person's withheld results, and "Distribute results" to release them, for one
+            user or for a whole scanner job. Released results go to the people they belong to.
+          {% endblocktrans %}
+        </p>
+        {% include "components/manual/shot.html" with name="withheld" caption=_("Withheld results with the User filter") %}
+      {% endif %}
       <h2 id="user_overview">{% trans "My Overview" %}</h2>
       <p>{% trans "On my overview, the amount of unhandled matches per week is displayed." %}</p>
       <p>
@@ -191,16 +222,10 @@
         {% endblocktrans %}
       </p>
       <p>{% trans "The graph showcases the development of matches during the past year." %}</p>
-      <div id="figur-25" class="figure-container">
-        <a href="{% static 'manualimages/figur25_' %}{{ lang_code }}.png">
-          <img src="{% static 'manualimages/figur25_' %}{{ lang_code }}.png" />
-        </a>
-        <p>{% trans "Figure 25: My overview - Report module" %}</p>
-      </div>
+      {% include "components/manual/shot.html" with name="my-overview" caption=_("My overview") %}
       <p>
         {% trans "Note that, matches will be assigned to you over the course of a scan so keep an eye out for new matches to be handled." %}
       </p>
-
       {% url "account-me" as my-account %}
 
       {% if request.user.account.leadertab_access %}
@@ -215,6 +240,7 @@
             expanded to show that user's "my overview" page.
           {% endblocktrans %}
         </p>
+        {% include "components/manual/shot.html" with name="leader" caption=_("The leader overview") %}
 
         <h3>{% trans "Status" %}</h3>
 
@@ -295,6 +321,26 @@
 
       {% endif %}
 
+      {% if request.user.account.dpotab_access %}
+        <h2 id="dpo_overview">{% trans "DPO Overview" %}</h2>
+        <p>
+          {% blocktrans trimmed %}
+            The DPO overview shows the results of the whole organization: how many there are, how
+            old they are, where they were found and how they develop over time. It doesn't show
+            what the results contain. The numbers can be downloaded as a CSV file.
+          {% endblocktrans %}
+        </p>
+        {% include "components/manual/shot.html" with name="dpo" caption=_("The DPO overview") %}
+      {% endif %}
+      <h2 id="appearance">{% trans "Theme and menu" %}</h2>
+      <p>
+        {% blocktrans trimmed %}
+          The button with the half-filled circle at the top switches between a light and a dark
+          theme, or follows your computer's setting. The screenshots in this guide follow the
+          theme you choose. In the menu, "Collapse menu" shows only the icons; point at an icon
+          to see its name. Your choices are remembered.
+        {% endblocktrans %}
+      </p>
       {% if categorization %}
         <h2 id="categorize">{% trans "Categorization in Outlook" %}</h2>
         <p>
