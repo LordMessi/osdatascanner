@@ -2302,3 +2302,8 @@ automatic baseline.
 - Fixed: in the report module's classic look on wide screens, the menu's "Theme: Automatic" item ran over the user name. The top bar's theme icon is used there instead, and the menu's labels wrap rather than run into it (checked in Danish, German and Greek). The small-screen menu keeps the labelled item.
 - Translations: 24 new texts in all ten languages; language versions bumped.
 - Tests: `report/tests/test_manual.py` (look, language fallback, every named screenshot exists, sections follow access); Help, page-frame, start page and language tests passed (21). Contrast and overlap check clean in both looks and themes.
+
+## 2026-12-18 — T63b Help page on the shared page frame
+- Fixed: the Help page was a loose fragment (no doctype, scripts loaded before the page body), so it had no left menu in the "Klar" look and `snackBars.js` failed with "Cannot read properties of null" in the console. It now extends the report module's `base.html` like every other page: the menu shows, scripts load after the content, and the console is clean.
+- Fixed: the Help page's anchor highlighting threw on links that aren't headings on the page (the menu's links); it now only reacts to `#` links inside the Help page.
+- Tests: `test_manual.py` checks the page is a whole page with scripts after the content and the menu in the "Klar" look; Help, page-frame and sign-in tests passed (11). Contrast and overlap check clean in both looks and themes.

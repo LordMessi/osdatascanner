@@ -60,3 +60,12 @@ class TestManual:
         for language, expected in (("da", "da"), ("de", "en"), ("tr", "en"), ("en", "en")):
             with translation.override(language):
                 assert view.get_context_data()["shot_lang"] == expected
+
+    def test_on_the_shared_page_frame(self, client, drizzt, waterdeep):  # noqa: F811
+        waterdeep.report_theme = "clear"
+        waterdeep.save()
+        page = self.get(client, drizzt)
+        # A whole page, with its scripts after the content, and the menu in the "Klar" look
+        assert page.lstrip().lower().startswith("<!doctype html>")
+        assert page.index('class="manual"') < page.index("js/modals/snackBars")
+        assert 'id="sidemenu"' in page

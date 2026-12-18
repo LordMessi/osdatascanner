@@ -6,6 +6,8 @@
 
 - The report module's Help page describes the current pages, with new screenshots that
   follow the look and theme the user sees, in Danish or English.
+- The Help page has the left menu in the "Klar" look, like the other pages, and no longer
+  logs a script error.
 - In the report module's classic look, the theme button in the top menu no longer overlaps
   the user name on wide screens.
 - The Rules page in the "Klar" look shows every rule an organisation can use in one list,

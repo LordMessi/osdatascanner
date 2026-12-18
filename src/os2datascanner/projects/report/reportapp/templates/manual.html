@@ -1,15 +1,12 @@
+{% extends "components/common/base.html" %}
 {% load i18n %}
 {% load static %}
-{% include "components/common/scripts.html" %}
-{% include "components/common/header.html" %}
-{% include "components/common/banner.html" %}
-{% get_current_language as lang_code %}
 
-<script src="{% static 'js/manual/manualHighlighting.js' %} "></script>
-
-<body>
-
-  <main class="manual wrapper">
+{% block body %}
+  {% get_current_language as lang_code %}
+  {# On the shared page frame (T63): the menu shows in both looks, and the scripts load after #}
+  {# the page, as on every other page #}
+  <div class="manual">
 
     <aside class="table-of-content">
       <a href="#manual">
@@ -433,7 +430,10 @@
       {% endif %}
     </div>
 
-  </main>
+  </div>
+{% endblock body %}
 
-  {% include "components/common/scripts.html" %}
-</body>
+{% block scripts %}
+  {{ block.super }}
+  <script src="{% static 'js/manual/manualHighlighting.js' %}"></script>
+{% endblock scripts %}
