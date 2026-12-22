@@ -4,6 +4,11 @@
 
 ### New in this release
 
+- With `REPORT_URL` set in admin, the report client in Keycloak only accepts sign-ins that
+return to `<REPORT_URL>/oidc/callback/`. Check that `REPORT_URL` is exactly the address users
+use (also `http`/`https`), then run `django-admin keycloakctl sync-report-clients` to apply it
+to existing realms.
+
 - Single sign-on setup now also creates the report module's client in the organization's
 Keycloak realm, with a secret from the new admin setting `OIDC_RP_CLIENT_SECRET`. The setting
 must match the report module's, or report logins fail. After upgrading, run

@@ -64,6 +64,8 @@ CSRF_TRUSTED_ORIGINS = []
 USE_X_FORWARDED_HOST = false
 SECURE_PROXY_SSL_HEADER = []
 
+# The address users open the report module at, such as "https://report.example.org". With
+# single sign-on it is also the only address Keycloak may send them back to; "*" leaves that open.
 REPORT_URL = "*"
 
 # [keycloak]

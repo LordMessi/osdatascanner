@@ -77,6 +77,16 @@ OIDC_RP_CLIENT_SECRET = ""
     sends no secret to a confidential client.
     `django-admin keycloakctl sync-report-clients` applies it to existing realms.
 
+* **REPORT_URL**
+
+    The address users open the report module at, such as `https://report.example.org`. When it
+    is set, `<REPORT_URL>/oidc/callback/` is the only redirect URI of the report client, so
+    Keycloak never sends a sign-in anywhere else. It must be exactly the address the report
+    module sees: behind a TLS proxy, set `SECURE_PROXY_SSL_HEADER` in the report module, or it
+    asks for an `http://` address and sign-in is refused. When `REPORT_URL` is `*`, any
+    redirect URI is accepted. A list of redirect URIs that someone has changed in Keycloak is
+    left as it is. `django-admin keycloakctl sync-report-clients` applies it to existing realms.
+
 ### Report settings
 
 ```yaml

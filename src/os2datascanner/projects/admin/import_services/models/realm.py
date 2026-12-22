@@ -175,10 +175,23 @@ class KeycloakClient(models.Model):
         other_clients = cls.objects.exclude(realm=realm)
         return other_clients.filter(client_id=settings.OIDC_RP_CLIENT_ID).exists()
 
+    @staticmethod
+    def report_redirect_uri() -> str | None:
+        """The only address Keycloak has to send report users back to after signing in, or
+        None if REPORT_URL doesn't name one (such as its default, "*")."""
+        url = urlsplit(settings.REPORT_URL)
+        if (url.scheme not in ("http", "https") or not url.netloc or url.query or url.fragment
+                or "*" in settings.REPORT_URL):
+            return None
+        return settings.REPORT_URL.rstrip("/") + "/oidc/callback/"
+
     @classmethod
     def sync_report_client(cls, realm: Realm) -> "KeycloakClient":
         """Creates the report client in @realm in Keycloak and admin, or updates its
-        secret. A client that only one of them has is created in the other."""
+        secret and redirect URI. A client that only one of them has is created in the other.
+
+        The redirect URI is restricted to the report module's address when REPORT_URL names
+        one. Redirect URIs that someone has changed in Keycloak are left as they are."""
         client = (cls.objects.filter(realm=realm, client_id=settings.OIDC_RP_CLIENT_ID).first()
                   or cls(realm=realm, client_id=settings.OIDC_RP_CLIENT_ID))
         if not client.pk and cls.lacks_shared_secret(realm):
@@ -193,9 +206,20 @@ class KeycloakClient(models.Model):
         if settings.OIDC_RP_CLIENT_SECRET:
             body = {"publicClient": False, "secret": settings.OIDC_RP_CLIENT_SECRET}
         is_new = not client.pk
+        wanted = cls.report_redirect_uri()
+        redirect_change = None
         if existing:
+            uris = existing[0].get("redirectUris") or []
+            # Ours to change: the wildcard, or what admin itself set before. The row only
+            # ever holds that, never an address found in Keycloak
+            ours = "*" in uris or (not is_new and uris == [client.redirect_uri])
             if is_new:
                 client.root_url = existing[0].get("rootUrl", "")
+            if wanted and uris != [wanted] and ours:
+                body["redirectUris"] = [wanted]
+                redirect_change = [uris, [wanted]]
+            if wanted and (ours or uris == [wanted]):
+                client.redirect_uri = wanted
             if body:
                 caller.put(f"/clients/{existing[0]['id']}", json=body)
         else:
@@ -203,6 +227,7 @@ class KeycloakClient(models.Model):
             # Keycloak rejects a root URL without a scheme, such as REPORT_URL's default "*"
             if urlsplit(client.root_url).scheme:
                 body["rootUrl"] = client.root_url
+            client.redirect_uri = wanted or client.redirect_uri
             caller.post("/clients", json=body | {
                 "protocol": client.protocol,
                 "clientId": client.client_id,
@@ -212,10 +237,11 @@ class KeycloakClient(models.Model):
         with transaction.atomic():
             client.save()  # a new row, or a changed one, is audited by the audit signals
             if not is_new and (body or not existing):
-                client._record_sync(secret_sent="secret" in body)
+                client._record_sync(secret_sent="secret" in body,
+                                    redirect_change=redirect_change)
         return client
 
-    def _record_sync(self, *, secret_sent: bool):
+    def _record_sync(self, *, secret_sent: bool, redirect_change: list | None):
         """Records that the client was changed in Keycloak although its row wasn't."""
         from ...audit import organization_events
         from ...audit.context import current
@@ -223,6 +249,8 @@ class KeycloakClient(models.Model):
         from ...audit.signals import UNATTRIBUTED
 
         changes = {}
+        if redirect_change:
+            changes["redirect_uris_in_keycloak"] = redirect_change
         if secret_sent:
             changes["client_secret"] = [organization_events.SECRET,
                                         organization_events.SECRET_CHANGED]

@@ -12,7 +12,9 @@ Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
   (nothing renamed). Demo admin database backed up and migrated.
 - Ours: the report client is now audited, also when only its secret is sent to Keycloak
   (never the value). 2 new admin texts translated.
-- Security note (upstream, unchanged): the report client keeps the redirect URI `*`.
+- Redirect URI (2026-12-22, user request): with a full `REPORT_URL`, the report client only
+  returns to `<REPORT_URL>/oidc/callback/`; `*` and lists changed by hand in Keycloak are left.
+  Existing realms: `keycloakctl sync-report-clients`.
 
 ## 2026-12-22 — T39 step 5: word and name lists in scanning packs
 - New `engine2/rules/pack_lists.py`: rule types `pack-wordlist` and `pack-name`; lists verified

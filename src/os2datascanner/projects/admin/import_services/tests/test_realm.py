@@ -341,8 +341,9 @@ class TestSyncReportClientsCommand:
         assert keycloak.clients[0]["secret"] == "generated"
         assert not waterdeep_realm.clients.exists()
 
-    def test_fails_without_secret(self, report_client, keycloak, settings):
+    def test_fails_with_nothing_to_synchronise(self, report_client, keycloak, settings):
         settings.OIDC_RP_CLIENT_SECRET = ""
+        settings.REPORT_URL = "*"
 
         with pytest.raises(CommandError):
             call_command("keycloakctl", "sync-report-clients", stdout=io.StringIO())
@@ -419,3 +420,65 @@ class TestBroadcastUpdateOrgs:
         assert organizations["test_org"]["realm_id"] == "waterdeep"
         assert organizations["test_org"]["sso_enabled"]
         assert organizations["Baldur's Gate"]["slug"] == "baldurs-gate"
+
+
+CALLBACK = "https://report.sword-coast.test/oidc/callback/"
+
+
+@pytest.mark.django_db
+class TestRestrictedRedirectURI:
+
+    def sync(self, realm):
+        return KeycloakClient.sync_report_client(realm)
+
+    def test_a_new_client_only_returns_to_the_report_module(self, waterdeep_realm, keycloak):
+        client = self.sync(waterdeep_realm)
+
+        assert keycloak.clients[0]["redirectUris"] == [CALLBACK]
+        assert client.redirect_uri == CALLBACK
+
+    @pytest.mark.parametrize("report_url", [
+        "*", "", "report.sword-coast.test", "https://*.sword-coast.test",
+        "https://report.sword-coast.test/?a=1"])
+    def test_without_a_full_address_it_stays_open(
+            self, waterdeep_realm, keycloak, settings, report_url):
+        settings.REPORT_URL = report_url
+
+        self.sync(waterdeep_realm)
+
+        assert keycloak.clients[0]["redirectUris"] == ["*"]
+
+    def test_a_wildcard_is_replaced_and_later_follows_report_url(
+            self, waterdeep_realm, keycloak, settings):
+        keycloak.clients = [{"id": "1", "clientId": settings.OIDC_RP_CLIENT_ID,
+                             "redirectUris": ["*"]}]
+        self.sync(waterdeep_realm)
+        assert keycloak.clients[0]["redirectUris"] == [CALLBACK]
+
+        settings.REPORT_URL = "https://new.sword-coast.test/"
+        self.sync(waterdeep_realm)
+        assert keycloak.clients[0]["redirectUris"] == [
+            "https://new.sword-coast.test/oidc/callback/"]
+
+    @pytest.mark.parametrize("uris", [
+        ["https://old.test/*"], [CALLBACK, "https://second.test/oidc/callback/"]])
+    def test_addresses_changed_in_keycloak_are_left(
+            self, waterdeep_realm, keycloak, settings, uris):
+        keycloak.clients = [{"id": "1", "clientId": settings.OIDC_RP_CLIENT_ID,
+                             "redirectUris": list(uris)}]
+        self.sync(waterdeep_realm)
+        self.sync(waterdeep_realm)
+
+        assert keycloak.clients[0]["redirectUris"] == uris
+
+    def test_it_is_applied_without_a_secret(self, waterdeep_realm, keycloak, settings):
+        settings.OIDC_RP_CLIENT_SECRET = ""
+        keycloak.clients = [{"id": "1", "clientId": settings.OIDC_RP_CLIENT_ID,
+                             "redirectUris": ["*"]}]
+        KeycloakClient.objects.create(
+                realm=waterdeep_realm, client_id=settings.OIDC_RP_CLIENT_ID)
+
+        call_command("keycloakctl", "sync-report-clients", stdout=io.StringIO())
+
+        assert keycloak.clients[0]["redirectUris"] == [CALLBACK]
+        assert "secret" not in keycloak.clients[0]

@@ -152,8 +152,10 @@ class Command(BaseCommand):
                 return
 
             case "sync-report-clients":
-                if not settings.OIDC_RP_CLIENT_SECRET:
-                    raise CommandError("OIDC_RP_CLIENT_SECRET is not set.")
+                if not (settings.OIDC_RP_CLIENT_SECRET
+                        or KeycloakClient.report_redirect_uri()):
+                    raise CommandError("Nothing to synchronise: set OIDC_RP_CLIENT_SECRET or "
+                                       "REPORT_URL.")
                 realms = Realm.objects.all()
                 if realm_id:
                     realms = realms.filter(realm_id=realm_id)
