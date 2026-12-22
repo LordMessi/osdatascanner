@@ -8767,3 +8767,9 @@ msgstr "Açılmamış tarama paketleri (%(n)s)"
 
 msgid "Names that have a first name from the list %(first)s or a last name from the list %(last)s."
 msgstr "%(first)s listesinden bir ada veya %(last)s listesinden bir soyada sahip adlar."
+
+msgid "Single sign-on cannot be set up for this organization yet, because a system setting is missing. Contact your system administrator."
+msgstr "Bir sistem ayarı eksik olduğu için bu kuruluşta tek oturum açma henüz kurulamıyor. Sistem yöneticinize başvurun."
+
+msgid "Single sign-on was saved, but could not be fully activated. Save again, and contact your system administrator if it keeps failing."
+msgstr "Tek oturum açma kaydedildi, ancak tam olarak etkinleştirilemedi. Yeniden kaydedin ve sorun sürerse sistem yöneticinize başvurun."

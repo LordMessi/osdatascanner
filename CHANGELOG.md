@@ -4,6 +4,13 @@
 
 ### New in this release
 
+- Single sign-on setup now also creates the report module's client in the organization's
+Keycloak realm, with a secret from the new admin setting `OIDC_RP_CLIENT_SECRET`. The setting
+must match the report module's, or report logins fail. After upgrading, run
+`django-admin keycloakctl sync-report-clients` to create the clients in existing realms.
+
+- Moved all results templates in the report module into one `results/` folder with a shared base
+  template, and gave them simpler names.
 - Scanning packs can bring their own word lists and first and last name lists. Packs with
   lists need the new setting `SCAN_PACK_DIR` in the admin module and the engine, pointing to a
   shared volume (read-only for the engine). Upgrade all engine workers before installing such a

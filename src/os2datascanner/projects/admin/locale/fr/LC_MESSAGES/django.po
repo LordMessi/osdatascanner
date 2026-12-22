@@ -8813,3 +8813,9 @@ msgstr "Packs d'analyse non activés (%(n)s)"
 
 msgid "Names that have a first name from the list %(first)s or a last name from the list %(last)s."
 msgstr "Les noms dont le prénom figure dans la liste %(first)s ou le nom de famille dans la liste %(last)s."
+
+msgid "Single sign-on cannot be set up for this organization yet, because a system setting is missing. Contact your system administrator."
+msgstr "L'authentification unique ne peut pas encore être configurée pour cette organisation, car un paramètre système est manquant. Contactez votre administrateur système."
+
+msgid "Single sign-on was saved, but could not be fully activated. Save again, and contact your system administrator if it keeps failing."
+msgstr "L'authentification unique a été enregistrée, mais n'a pas pu être entièrement activée. Enregistrez à nouveau et contactez votre administrateur système si le problème persiste."

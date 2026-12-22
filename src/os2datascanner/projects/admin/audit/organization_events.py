@@ -75,6 +75,9 @@ AUDITED_FIELDS = {
             "post_binding_logout", "authn_requests_signed", "assertions_signed",
             "allowed_clock_skew"),
     "IdPMappers": ("idp_id", "saml_attr", "keycloak_attr"),
+    # The report module's client in the realm. Its secret is a setting, not a field: that it
+    # was sent to Keycloak is recorded by KeycloakClient.sync_report_client
+    "KeycloakClient": ("realm_id", "client_id", "protocol", "root_url", "redirect_uri"),
 
     # Admin sign-in with permissions from security groups (T14). Which permission groups a
     # mapping gives is audited by audit_admin_group_mapping in signals.py.
@@ -100,7 +103,7 @@ ACTION_PREFIXES = {
     "LDAPConfig": "config", "MSGraphConfiguration": "config",
     "OS2moConfiguration": "config", "GoogleWorkspaceConfig": "config",
     "MSGraphGroupScope": "config_scope",
-    "IdentityProvider": "sso", "IdPMappers": "sso_mapper",
+    "IdentityProvider": "sso", "IdPMappers": "sso_mapper", "KeycloakClient": "sso",
     "AdminSignInProvider": "admin_sign_in", "AdminGroupMapping": "admin_group_mapping",
     "AdminIdentity": "admin_identity",
 }

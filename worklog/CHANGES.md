@@ -5,6 +5,15 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-22 — T38: merged upstream 4b4c5149 (#73208, #73493)
+- SSO report client per realm (`OIDC_RP_CLIENT_SECRET`, `keycloakctl sync-report-clients`);
+  results templates moved to `results/` (our result-count change is in `results/base.html`).
+- Migrations: upstream `import_services/0045` and ours joined by `0048_merge_unique_flow_name`
+  (nothing renamed). Demo admin database backed up and migrated.
+- Ours: the report client is now audited, also when only its secret is sent to Keycloak
+  (never the value). 2 new admin texts translated.
+- Security note (upstream, unchanged): the report client keeps the redirect URI `*`.
+
 ## 2026-12-22 — T39 step 5: word and name lists in scanning packs
 - New `engine2/rules/pack_lists.py`: rule types `pack-wordlist` and `pack-name`; lists verified
   against their SHA-256. New setting `SCAN_PACK_DIR` (engine and admin, default empty).

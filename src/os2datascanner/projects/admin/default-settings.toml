@@ -77,8 +77,11 @@ KEYCLOAK_ADMIN_SECRET = ""
 # import, and every user when the last full read is this many days old, or the
 # LDAP configuration has changed. 0: always read every user.
 KEYCLOAK_FULL_SYNC_DAYS = 7
-# It's important that this corresponds to the same value in the report module!
+# It's important that these correspond to the same values in the report module!
 OIDC_RP_CLIENT_ID = "OSdatascanner Report"
+# Secret given to the report client of every realm, which makes it confidential. When empty,
+# Keycloak's default client type applies.
+OIDC_RP_CLIENT_SECRET = ""
 OIDC_CREATE_USER = false
 
 # [msgraph]

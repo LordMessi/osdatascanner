@@ -8812,3 +8812,9 @@ msgstr "Nicht eingeschaltete Scanpakete (%(n)s)"
 
 msgid "Names that have a first name from the list %(first)s or a last name from the list %(last)s."
 msgstr "Namen mit einem Vornamen aus der Liste %(first)s oder einem Nachnamen aus der Liste %(last)s."
+
+msgid "Single sign-on cannot be set up for this organization yet, because a system setting is missing. Contact your system administrator."
+msgstr "Single Sign-on kann für diese Organisation noch nicht eingerichtet werden, weil eine Systemeinstellung fehlt. Wenden Sie sich an Ihren Systemadministrator."
+
+msgid "Single sign-on was saved, but could not be fully activated. Save again, and contact your system administrator if it keeps failing."
+msgstr "Single Sign-on wurde gespeichert, konnte aber nicht vollständig aktiviert werden. Speichern Sie erneut und wenden Sie sich an Ihren Systemadministrator, wenn es weiterhin fehlschlägt."

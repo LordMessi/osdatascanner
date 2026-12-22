@@ -8795,3 +8795,9 @@ msgstr "Scanpakketten die niet aanstaan (%(n)s)"
 
 msgid "Names that have a first name from the list %(first)s or a last name from the list %(last)s."
 msgstr "Namen met een voornaam uit de lijst %(first)s of een achternaam uit de lijst %(last)s."
+
+msgid "Single sign-on cannot be set up for this organization yet, because a system setting is missing. Contact your system administrator."
+msgstr "Single sign-on kan nog niet worden ingesteld voor deze organisatie, omdat een systeeminstelling ontbreekt. Neem contact op met uw systeembeheerder."
+
+msgid "Single sign-on was saved, but could not be fully activated. Save again, and contact your system administrator if it keeps failing."
+msgstr "Single sign-on is opgeslagen, maar kon niet volledig worden geactiveerd. Sla opnieuw op en neem contact op met uw systeembeheerder als dit blijft mislukken."

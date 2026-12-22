@@ -94,7 +94,7 @@
           {% comment %}How likely the result is a real find, without opening the row (T53){% endcomment %}
           {% if document_report.probability %}
             <div class="result-probability" title="{% trans "Probability" %}">
-              {% include "components/report_table/probability.html" with match=document_report %}
+              {% include "results/report_table/probability.html" with match=document_report %}
             </div>
           {% endif %}
         </div>
@@ -163,7 +163,7 @@
           <tbody>
             {% with document_report.pk as pk %}
               {% with None as interval %}
-                {% include "components/report_table/row_matches_list.html" %}
+                {% include "results/report_table/row_matches_list.html" %}
               {% endwith %}
             {% endwith %}
           </tbody>

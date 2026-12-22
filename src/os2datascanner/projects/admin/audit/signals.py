@@ -49,7 +49,7 @@ def _organization(instance):
             return instance
         case "Position" | "Alias":
             return instance.account.organization
-        case "IdentityProvider":
+        case "IdentityProvider" | "KeycloakClient":
             return instance.realm.organization
         case "IdPMappers":
             return instance.idp.realm.organization

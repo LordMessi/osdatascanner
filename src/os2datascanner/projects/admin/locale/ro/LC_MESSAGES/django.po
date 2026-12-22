@@ -8810,3 +8810,9 @@ msgstr "Pachete de scanare neactivate (%(n)s)"
 
 msgid "Names that have a first name from the list %(first)s or a last name from the list %(last)s."
 msgstr "Nume care au un prenume din lista %(first)s sau un nume de familie din lista %(last)s."
+
+msgid "Single sign-on cannot be set up for this organization yet, because a system setting is missing. Contact your system administrator."
+msgstr "Autentificarea unică nu poate fi încă configurată pentru această organizație, deoarece lipsește o setare de sistem. Contactați administratorul de sistem."
+
+msgid "Single sign-on was saved, but could not be fully activated. Save again, and contact your system administrator if it keeps failing."
+msgstr "Autentificarea unică a fost salvată, dar nu a putut fi activată complet. Salvați din nou și contactați administratorul de sistem dacă eroarea persistă."

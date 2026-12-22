@@ -8765,3 +8765,9 @@ msgstr "Skannepakker som ikke er slått på (%(n)s)"
 
 msgid "Names that have a first name from the list %(first)s or a last name from the list %(last)s."
 msgstr "Navn som har et fornavn fra listen %(first)s eller et etternavn fra listen %(last)s."
+
+msgid "Single sign-on cannot be set up for this organization yet, because a system setting is missing. Contact your system administrator."
+msgstr "Enkel pålogging kan ikke settes opp for denne organisasjonen ennå, fordi en systeminnstilling mangler. Kontakt systemadministratoren din."
+
+msgid "Single sign-on was saved, but could not be fully activated. Save again, and contact your system administrator if it keeps failing."
+msgstr "Enkel pålogging ble lagret, men kunne ikke aktiveres helt. Lagre på nytt, og kontakt systemadministratoren din hvis det fortsetter å mislykkes."
