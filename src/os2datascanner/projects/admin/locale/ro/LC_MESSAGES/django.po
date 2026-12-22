@@ -9316,3 +9316,6 @@ msgstr "Configurarea și rularea importului organizației din Google Workspace."
 
 msgid "Type the password again: the server address or the service account has changed, and the saved password is only used where it was saved for."
 msgstr "Introduceți din nou parola: adresa serverului sau contul de serviciu s-a schimbat, iar parola salvată se folosește numai acolo pentru care a fost salvată."
+
+msgid "The customer was saved. Add its first organisation to open the setup guide."
+msgstr "Clientul a fost salvat. Adăugați prima sa organizație pentru a deschide ghidul de configurare."

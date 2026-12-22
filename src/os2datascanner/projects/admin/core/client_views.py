@@ -45,7 +45,11 @@ def visible_clients(user):
 
 
 def may_see_customers(user) -> bool:
-    return user.is_authenticated and visible_clients(user).exists()
+    if not user.is_authenticated:
+        return False
+    # Those who see every customer also when there is none yet, to add the first
+    return (user.is_superuser or user.has_perm(VIEW_CLIENT)
+            or visible_clients(user).exists())
 
 
 def sign_in_method(user) -> str:
@@ -209,6 +213,12 @@ class ClientFormView(CustomerMixin, FormView):
 
     def form_valid(self, form):
         customer = form.save()
+        # A new customer has nothing to set up before it has an organisation, whose setup guide
+        # opens when it is added (T65)
+        if self.client_obj is None and self.request.user.has_perm("organizations.add_organization"):
+            messages.success(self.request, _(
+                "The customer was saved. Add its first organisation to open the setup guide."))
+            return redirect("add-organization-for", client_id=customer.pk)
         messages.success(self.request, _("The customer was saved."))
         return redirect("client-edit", pk=customer.pk)
 

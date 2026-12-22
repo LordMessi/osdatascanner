@@ -74,7 +74,7 @@ class TestOrganizationListViews:
 class TestAddOrganizationViews:
 
     def test_superuser_create_unique_name_organization(self, client, superuser, test_client):
-        """Successfully creating an organization redirects to the list view."""
+        """Successfully creating an organization opens its setup guide."""
         client.force_login(superuser)
         num_org_pre = Organization.objects.count()
         url = reverse_lazy('add-organization-for',
@@ -85,9 +85,9 @@ class TestAddOrganizationViews:
             'contact_phone': '12341234',
         })
 
-        success_url = reverse_lazy('organization-list')
         num_org_post = Organization.objects.count()
         new_org = Organization.objects.get(name="Unique")
+        success_url = reverse_lazy('customer_wizard', args=[new_org.pk])
         expected_code = 302
 
         assert response.status_code == expected_code

@@ -5,6 +5,12 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-22 — First customer on an empty installation (T61)
+- The Customers page answered 403 to everyone while there were no customers.
+
+## 2026-12-22 — The setup guide opens after creating (T65)
+- New organisation → its customer guide; new customer → "add organisation". Editing is unchanged.
+
 ## 2026-12-22 — "Klar" styling for System setup and the wizards (T65)
 - New `static/scss/components/_setup-klar.scss`, only for the Klar look. Contrast and overlap
   checks pass in both looks, light and dark.

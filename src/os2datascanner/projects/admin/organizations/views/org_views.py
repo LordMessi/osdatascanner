@@ -113,6 +113,12 @@ class AddOrganizationView(PermissionRequiredMixin, RestrictedCreateView):
         else:
             return super().form_valid(form)
 
+    def get_success_url(self):
+        """A new organisation goes straight to its setup guide (T65)."""
+        if self.request.user.has_perm("organizations.view_organization"):
+            return reverse("customer_wizard", args=[self.object.pk])
+        return super().get_success_url()
+
     def get_queryset(self):
         return super().get_queryset(org_path="uuid")
 

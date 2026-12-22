@@ -9276,3 +9276,6 @@ msgstr "Konfigurera och köra importen av organisationen från Google Workspace.
 
 msgid "Type the password again: the server address or the service account has changed, and the saved password is only used where it was saved for."
 msgstr "Skriv lösenordet igen: serveradressen eller tjänstkontot har ändrats, och det sparade lösenordet används bara där det sparades för."
+
+msgid "The customer was saved. Add its first organisation to open the setup guide."
+msgstr "Kunden har sparats. Lägg till dess första organisation för att öppna konfigurationsguiden."

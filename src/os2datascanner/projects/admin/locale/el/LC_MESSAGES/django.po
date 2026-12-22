@@ -9319,3 +9319,6 @@ msgstr "Ρύθμιση και εκτέλεση της εισαγωγής του 
 
 msgid "Type the password again: the server address or the service account has changed, and the saved password is only used where it was saved for."
 msgstr "Πληκτρολογήστε ξανά τον κωδικό: η διεύθυνση του διακομιστή ή ο λογαριασμός υπηρεσίας άλλαξε, και ο αποθηκευμένος κωδικός χρησιμοποιείται μόνο εκεί για το οποίο αποθηκεύτηκε."
+
+msgid "The customer was saved. Add its first organisation to open the setup guide."
+msgstr "Ο πελάτης αποθηκεύτηκε. Προσθέστε τον πρώτο του οργανισμό για να ανοίξει ο οδηγός ρύθμισης."

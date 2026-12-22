@@ -4,6 +4,10 @@
 
 ### New in this release
 
+- **The first customer can be added**: with no customers yet, the Customers page refused even
+  superusers.
+- **Creating an organisation opens its setup guide.** After creating a customer you are taken to
+  adding its first organisation.
 - **The System setup page and the setup guides have their own styling in the "Klar" look**:
   boxed sections, readable help texts, status labels and a numbered list of steps.
 - **The Microsoft, OS2mo and Google Workspace import pages need a permission too**, one for

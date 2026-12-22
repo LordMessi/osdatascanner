@@ -9285,3 +9285,6 @@ msgstr "Postavljanje i pokretanje uvoza organizacije iz Google Workspacea."
 
 msgid "Type the password again: the server address or the service account has changed, and the saved password is only used where it was saved for."
 msgstr "Ponovno upišite lozinku: adresa poslužitelja ili servisni račun su promijenjeni, a spremljena lozinka koristi se samo ondje za što je spremljena."
+
+msgid "The customer was saved. Add its first organisation to open the setup guide."
+msgstr "Kupac je spremljen. Dodajte njegovu prvu organizaciju kako biste otvorili vodič za postavljanje."

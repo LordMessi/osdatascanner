@@ -9319,3 +9319,6 @@ msgstr "Configurer et lancer l'importation de l'organisation depuis Google Works
 
 msgid "Type the password again: the server address or the service account has changed, and the saved password is only used where it was saved for."
 msgstr "Saisissez à nouveau le mot de passe : l'adresse du serveur ou le compte de service a changé, et le mot de passe enregistré n'est utilisé que là où il a été enregistré."
+
+msgid "The customer was saved. Add its first organisation to open the setup guide."
+msgstr "Le client a été enregistré. Ajoutez sa première organisation pour ouvrir le guide de configuration."
