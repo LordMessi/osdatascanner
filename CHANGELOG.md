@@ -4,6 +4,10 @@
 
 ### New in this release
 
+- Single sign-on for an organisation can now only be set up and changed with the new
+  permission "Set up single sign-on". Before, anyone signed in to the admin module who saw
+  the organisation could. On upgrade (`migrate`), roles and users that may set up sign-in
+  for administrators get the permission; give it to anyone else who needs it.
 - When Keycloak does not answer, saving single sign-on now stops within seconds with an error.
 - A System setup page for superusers in the admin module shows whether the sign-in, proxy and
   scanning pack settings are set, what each does and how to set it. It changes no settings. Its

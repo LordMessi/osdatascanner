@@ -3,10 +3,12 @@
 # v. 2.0. If a copy of the MPL was not distributed with this file, you can
 # obtain one at http://mozilla.org/MPL/2.0/.
 
+from importlib import import_module
 from unittest.mock import patch
 
 import pytest
-from django.contrib.auth.models import Permission
+from django.apps import apps as global_apps
+from django.contrib.auth.models import Group, Permission
 from django.urls import reverse
 from django.utils.timezone import now
 
@@ -156,6 +158,40 @@ class TestSSOViewScoping:
         idp.refresh_from_db()
         assert idp.metadata_url is None
 
+    @patch("os2datascanner.projects.admin.organizations.views.keycloak_sso_views.create_realm")
+    def test_sso_needs_the_permission(
+            self, create_realm, client, user_admin, test_org):
+        test_org.client.import_source = ImportSource.LDAP
+        test_org.client.save()
+        client.force_login(user_admin)
+        kwargs = {"org_id": test_org.pk}
+
+        assert client.get(reverse("add-sso", kwargs=kwargs)).status_code == 403
+        assert not Realm.objects.exists()
+        create_realm.assert_not_called()
+
+        idp = make_idp(test_org)
+        url = reverse("edit-sso", kwargs=kwargs)
+        assert client.get(url).status_code == 403
+        assert client.post(url, {"metadata_url": "https://zhentarim.faerun"}).status_code == 403
+        idp.refresh_from_db()
+        assert idp.metadata_url is None
+
+    def test_sso_permission_is_given_to_who_may_set_up_admin_sign_in(self, user_admin):
+        migration = import_module(
+            "os2datascanner.projects.admin.organizations.migrations"
+            ".0092_single_sign_on_permission")
+        role = Group.objects.create(name="sign-in role")
+        other = Group.objects.create(name="other role")
+        role.permissions.add(Permission.objects.get(
+            content_type__app_label="organizations", codename="change_adminsigninprovider"))
+
+        migration.give(global_apps, None)
+
+        assert role.permissions.filter(codename="change_identityprovider").exists()
+        assert not other.permissions.exists()
+
+    @pytest.mark.usefixtures("may_change_sso")
     def test_sso_edit_for_own_org(self, client, user_admin, test_org):
         make_idp(test_org)
         client.force_login(user_admin)

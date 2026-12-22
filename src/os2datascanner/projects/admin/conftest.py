@@ -10,6 +10,7 @@ from uuid import UUID
 from datetime import timedelta, datetime
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
 from django.contrib.auth.models import AnonymousUser
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.conf import settings
@@ -107,6 +108,13 @@ def user_admin(test_org):
     )
     Administrator.objects.create(user=user, client=test_org.client)
     return user
+
+
+@pytest.fixture
+def may_change_sso(user_admin):
+    """Lets user_admin set up single sign-on."""
+    user_admin.user_permissions.add(Permission.objects.get(
+        content_type__app_label="import_services", codename="change_identityprovider"))
 
 
 @pytest.fixture

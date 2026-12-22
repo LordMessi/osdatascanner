@@ -10,6 +10,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.core.exceptions import ImproperlyConfigured
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.exceptions import PermissionDenied
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 
@@ -33,6 +34,17 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework.reverse import reverse_lazy
 
 logger = structlog.get_logger("import_services")
+
+# Whoever sets the identity provider decides who people are when they sign in
+MANAGE_SSO = "import_services.change_identityprovider"
+
+
+def sso_organization_or_refuse(user, org_id):
+    """The organisation, for a user who may set up its single sign-on."""
+    org = get_user_org_or_404(user, org_id)
+    if not user.has_perm(MANAGE_SSO):
+        raise PermissionDenied
+    return org
 
 
 def try_sync_report_client(request: HttpRequest, realm: Realm) -> bool:
@@ -170,7 +182,7 @@ class SSOCreateView(LoginRequiredMixin, FetchMetadataUrlMixin, CreateView):
     def dispatch(self, request, *args, **kwargs):
         if not request.user.is_authenticated:
             return self.handle_no_permission()
-        org = get_user_org_or_404(request.user, kwargs["org_id"])
+        org = sso_organization_or_refuse(request.user, kwargs["org_id"])
         self.kwargs["organization"] = org
 
         # Yikes.. But basically, if not Keycloak enabled,
@@ -292,7 +304,7 @@ class SSOUpdateView(LoginRequiredMixin, FetchMetadataUrlMixin, UpdateView):
     def dispatch(self, request, *args, **kwargs):
         if not request.user.is_authenticated:
             return self.handle_no_permission()
-        org = get_user_org_or_404(request.user, kwargs["org_id"])
+        org = sso_organization_or_refuse(request.user, kwargs["org_id"])
         self.kwargs["organization"] = org
 
         # Yikes.. But basically, if not Keycloak enabled,

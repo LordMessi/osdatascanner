@@ -8932,3 +8932,9 @@ msgstr "Keycloak svarade inte, så inget synkroniserades. Serverloggen visar var
 
 msgid "Keycloak didn't answer, so nothing was saved. Contact your system administrator if it keeps failing."
 msgstr "Keycloak svarade inte, så inget sparades. Kontakta er systemadministratör om det fortsätter att misslyckas."
+
+msgid "Set up single sign-on"
+msgstr "Konfigurera enkel inloggning"
+
+msgid "Set up and change single sign-on for the organisation. This decides which server is trusted to say who people are when they sign in."
+msgstr "Konfigurera och ändra enkel inloggning för organisationen. Det avgör vilken server som litas på för att säga vem som loggar in."

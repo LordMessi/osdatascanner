@@ -343,7 +343,8 @@
                           </form>
                         {% endif %}
                       {% endif %}
-                      {% if organization.realm and organization.realm.providers.exists %}
+                      {% if not perms.import_services.change_identityprovider %}
+                      {% elif organization.realm and organization.realm.providers.exists %}
                         <a href="{% url "edit-sso" organization.pk %}"
                            class="button button--icon-button"
                            aria-label="{% trans "Edit Single SignOn configuration" %}"

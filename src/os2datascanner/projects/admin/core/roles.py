@@ -77,6 +77,7 @@ ROLE_PERMISSIONS = (
         ("import_services.view_msgraphconfiguration", _("See the Microsoft import setup")),
         ("import_services.change_msgraphconfiguration", _("Change the Microsoft import setup")),
         ("organizations.change_adminsigninprovider", _("Set up sign-in for administrators")),
+        ("import_services.change_identityprovider", _("Set up single sign-on")),
     )),
     (_("Grants"), (
         ("grants.view_graphgrant", _("See Microsoft Graph grants")),
@@ -168,6 +169,9 @@ DESCRIPTIONS = {
     "organizations.change_adminsigninprovider": _(
         "Set up sign-in to the admin module with Entra ID or Active Directory, and link "
         "groups to roles."),
+    "import_services.change_identityprovider": _(
+        "Set up and change single sign-on for the organisation. This decides which server is "
+        "trusted to say who people are when they sign in."),
     # Grants
     "grants.view_graphgrant": _("See the Microsoft Graph grants used to scan Microsoft 365."),
     "grants.add_graphgrant": _("Add Microsoft Graph grants, so Microsoft 365 can be scanned."),

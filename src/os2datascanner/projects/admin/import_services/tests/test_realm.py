@@ -234,6 +234,7 @@ class TestAuthenticationFlow:
 
 
 @pytest.mark.django_db
+@pytest.mark.usefixtures("may_change_sso")
 class TestSSOViewsReportClient:
 
     @pytest.fixture(autouse=True)

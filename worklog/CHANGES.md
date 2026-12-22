@@ -5,6 +5,13 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-22 — T66: single sign-on needs a permission
+- **Security fix (was in upstream):** any signed-in admin user who saw an organisation could
+  change its identity provider, and so sign in to the report module as someone else.
+- Now needs `import_services.change_identityprovider`; migration organizations 0092 gives it
+  to holders of `change_adminsigninprovider` (not audited: it runs during `migrate`).
+- **Not fixed:** the LDAP configuration pages have no permission check either.
+
 ## 2026-12-22 — T38: single sign-on save gives up quickly
 - **Fixed:** with Keycloak down, saving single sign-on retried for many minutes. It now asks
   once (10 s) before anything is saved and shows an error. Ten languages.

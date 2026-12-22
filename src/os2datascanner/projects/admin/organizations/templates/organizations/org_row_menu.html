@@ -40,7 +40,8 @@
     {% if perms.organizations.change_organization and client.import_source == IMPORT_SOURCE.MS_GRAPH and organization.importservice %}
       <a class="button" href="{% url 'organization-language' org_id=organization.pk %}"><i class="material-symbols" aria-hidden="true">flag</i><span class="row-menu__label">{% trans "Language" %}</span></a>
     {% endif %}
-    {% if organization.realm and organization.realm.providers.exists %}
+    {% if not perms.import_services.change_identityprovider %}
+    {% elif organization.realm and organization.realm.providers.exists %}
       <a class="button" href="{% url "edit-sso" organization.pk %}"><i class="material-symbols" aria-hidden="true">cloud</i><span class="row-menu__label">{% trans "Edit Single SignOn configuration" %}</span></a>
     {% else %}
       <a class="button" href="{% url 'add-sso' organization.pk %}"><i class="material-symbols" aria-hidden="true">cloud</i><span class="row-menu__label">{% trans "Configure Single SignOn" %}</span></a>
