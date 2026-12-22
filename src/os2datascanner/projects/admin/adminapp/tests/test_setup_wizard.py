@@ -75,7 +75,7 @@ class TestInstallationWizard:
 
         nav = client.get(url("keys")).context["nav"]
 
-        assert next(s for s in nav if s["slug"] == "keys")["done"]
+        assert next(s for s in nav if s["url"] == url("keys"))["done"]
 
     def test_the_way_back_is_offered_until_leaving(self, client, superuser):
         client.force_login(superuser)

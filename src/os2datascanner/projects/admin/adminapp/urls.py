@@ -47,6 +47,7 @@ from .views.package_views import (PackageListView, PackDocsView, PackExampleView
                                   PackExportView, PackImportView, PackPreviewView,
                                   PackTestView)
 from .views.scan_pack_views import ScanPackDetailView, ScanPackListView
+from .views.customer_wizard_views import CustomerWizardView
 from .views.setup_wizard_views import InstallationWizardView
 from .views.system_setup_views import SystemSetupView
 from .views.status_views import (StatusOverview, StatusCompletedView, StatusCompletedCSVView,
@@ -105,6 +106,9 @@ urlpatterns = [
     path('system-setup/wizard/', InstallationWizardView.as_view(), name='setup_wizard'),
     path('system-setup/wizard/<slug:slug>/', InstallationWizardView.as_view(),
          name='setup_wizard_step'),
+    path('setup/<uuid:org_id>/', CustomerWizardView.as_view(), name='customer_wizard'),
+    path('setup/<uuid:org_id>/<slug:slug>/', CustomerWizardView.as_view(),
+         name='customer_wizard_step'),
     path('packages/', PackageListView.as_view(), name='packages'),
     path('packages/docs/', PackDocsView.as_view(), name='pack_docs'),
     path('packages/examples/<str:kind>/', PackExampleView.as_view(), name='pack_example'),

@@ -9139,3 +9139,141 @@ msgstr "Paquets (facultatif)"
 
 msgid "First customer"
 msgstr "Premier client"
+
+msgid "Setup guide"
+msgstr "Guide de configuration"
+
+#, python-format
+msgid "Customer setup: %(name)s"
+msgstr "Configuration du client : %(name)s"
+
+msgid "Customer and language"
+msgstr "Client et langue"
+
+msgid "Where users come from"
+msgstr "D'où viennent les utilisateurs"
+
+msgid "Connection"
+msgstr "Connexion"
+
+msgid "Who to import"
+msgstr "Qui importer"
+
+msgid "First import"
+msgstr "Première importation"
+
+msgid "Groups and roles"
+msgstr "Groupes et rôles"
+
+msgid "Sign-in"
+msgstr "Connexion des utilisateurs"
+
+msgid "First scanner job"
+msgstr "Première tâche d'analyse"
+
+msgid "Someone with more permissions has to do this."
+msgstr "Une personne disposant de plus d'autorisations doit le faire."
+
+msgid "Not done yet"
+msgstr "Pas encore fait"
+
+msgid "Edit customer"
+msgstr "Modifier le client"
+
+msgid "Contact details and the types of scan the customer may use."
+msgstr "Coordonnées et types d'analyse que le client peut utiliser."
+
+msgid "Choose Active Directory (LDAP) or Microsoft Entra ID (Microsoft Graph). The next steps depend on the choice."
+msgstr "Choisissez Active Directory (LDAP) ou Microsoft Entra ID (Microsoft Graph). Les étapes suivantes en dépendent."
+
+msgid "The server address, where the users are, and a read-only service account. Test the connection before saving."
+msgstr "L'adresse du serveur, l'emplacement des utilisateurs et un compte de service en lecture seule. Testez la connexion avant d'enregistrer."
+
+msgid "An administrator of the customer's Microsoft tenant approves read access once."
+msgstr "Un administrateur du locataire Microsoft du client approuve une fois l'accès en lecture."
+
+msgid "How users are read from the chosen source."
+msgstr "Comment les utilisateurs sont lus depuis la source choisie."
+
+msgid "Open the import configuration"
+msgstr "Ouvrir la configuration d'importation"
+
+msgid "Arrange users by groups"
+msgstr "Organiser les utilisateurs par groupes"
+
+msgid "Needed for roles from security groups and for administrator sign-in."
+msgstr "Nécessaire pour les rôles issus des groupes de sécurité et pour la connexion des administrateurs."
+
+msgid "Limit on removed accounts"
+msgstr "Limite de comptes supprimés"
+
+msgid "An Active Directory import has no limit on how many accounts it may remove. Check the user filter carefully."
+msgstr "Une importation Active Directory n'a aucune limite au nombre de comptes qu'elle peut supprimer. Vérifiez soigneusement le filtre d'utilisateurs."
+
+msgid "Who to import, and limits"
+msgstr "Qui importer, et limites"
+
+msgid "Choose the groups to import, how many accounts an import may remove, and who is told about each import."
+msgstr "Choisissez les groupes à importer, le nombre de comptes qu'une importation peut supprimer et qui est informé de chaque importation."
+
+msgid "Open groups and limits"
+msgstr "Ouvrir les groupes et les limites"
+
+msgid "Preview the import"
+msgstr "Prévisualiser l'importation"
+
+msgid "Start the import from the organisation's row in the list of organisations."
+msgstr "Lancez l'importation depuis la ligne de l'organisation dans la liste des organisations."
+
+#, python-format
+msgid "Imported accounts: %(count)s"
+msgstr "Comptes importés : %(count)s"
+
+msgid "Open administrator sign-in"
+msgstr "Ouvrir la connexion des administrateurs"
+
+msgid "Open groups and roles from Entra"
+msgstr "Ouvrir les groupes et rôles d'Entra"
+
+msgid "Members of a security group get the role linked to it."
+msgstr "Les membres d'un groupe de sécurité reçoivent le rôle qui lui est associé."
+
+#, python-format
+msgid "Linked groups: %(count)s"
+msgstr "Groupes associés : %(count)s"
+
+msgid "Check what each role may do, and who has it."
+msgstr "Vérifiez ce que chaque rôle permet et qui le détient."
+
+msgid "For you to check"
+msgstr "À vérifier par vous"
+
+msgid "Open roles"
+msgstr "Ouvrir les rôles"
+
+msgid "No passwords are imported, so users need single sign-on."
+msgstr "Aucun mot de passe n'est importé, les utilisateurs ont donc besoin de l'authentification unique."
+
+msgid "Users sign in with their Active Directory password. Single sign-on is optional."
+msgstr "Les utilisateurs se connectent avec leur mot de passe Active Directory. L'authentification unique est facultative."
+
+msgid "How the users of the report module sign in."
+msgstr "Comment les utilisateurs du module de rapport se connectent."
+
+msgid "Users (report module)"
+msgstr "Utilisateurs (module de rapport)"
+
+msgid "Tick the box for the organisation's single sign-on, so that no further app registration is needed."
+msgstr "Cochez l'authentification unique de l'organisation, aucune autre inscription d'application n'est alors nécessaire."
+
+msgid "Switch it on. There is nothing to type."
+msgstr "Activez-la. Il n'y a rien à saisir."
+
+msgid "Administrators (admin module)"
+msgstr "Administrateurs (module d'administration)"
+
+msgid "Set up what to scan and when."
+msgstr "Définissez quoi analyser et quand."
+
+msgid "Open scanner jobs"
+msgstr "Ouvrir les tâches d'analyse"

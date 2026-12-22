@@ -4,6 +4,9 @@
 <details class="row-menu">
   <summary class="button button--outline-button button--text-button">{% trans "More" %}</summary>
   <div class="row-menu__list">
+    {% if perms.organizations.view_organization %}
+      <a class="button" href="{% url 'customer_wizard' organization.pk %}"><i class="material-symbols" aria-hidden="true">task_alt</i><span class="row-menu__label">{% trans "Setup guide" %}</span></a>
+    {% endif %}
     <p class="row-menu__group">{% trans "people"|capfirst %}</p>
     {% if perms.organizations.view_organizationalunit %}
       <a class="button" href="{% url "orgunit-list" organization.slug %}">{% include "../components/svg-icons/org.svg" %}<span class="row-menu__label">{% trans "View organizational units." %}</span></a>

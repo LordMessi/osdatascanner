@@ -56,22 +56,29 @@
         <div class="form__group">
           <button class="button button--cta-button button--login-button" type="submit">{% trans "Login" %}</button>
           {% if entra_providers or ad_providers %}<p id="sso-or">{% trans "or" %}</p>{% endif %}
-          {% for provider in entra_providers %}
-            {# Sign in with Microsoft Entra ID, permissions from security groups (T14) #}
-            <a class="button button--login-button"
-               href="{% url "admin-sign-in-entra" provider.pk %}{% if next %}?next={{ next|urlencode }}{% endif %}">
-              {% include "components/common/logo-microsoft.html" %}
-              {% trans "Sign in with Microsoft" %}{% if entra_providers|length > 1 %} ({{ provider.organization.name }}){% endif %}
-            </a>
-          {% endfor %}
-          {% for provider in ad_providers %}
-            {# Sign in with Active Directory through Keycloak (T14) #}
-            <a class="button button--login-button"
-               href="{% url "admin-sign-in-ad-start" provider.pk %}{% if next %}?next={{ next|urlencode }}{% endif %}">
-              {% include "components/common/logo-directory.html" %}
-              {% trans "Sign in with Active Directory" %}{% if ad_providers|length > 1 %} ({{ provider.organization.name }}){% endif %}
-            </a>
-          {% endfor %}
+          {% if entra_providers or ad_providers %}
+            {# Logo buttons side by side; the text shows on hover and is read by screen readers (T14) #}
+            <div class="sso-buttons">
+              {% for provider in entra_providers %}
+                {% trans "Sign in with Microsoft" as label %}
+                <a class="button sso-button"
+                   href="{% url "admin-sign-in-entra" provider.pk %}{% if next %}?next={{ next|urlencode }}{% endif %}"
+                   title="{{ label }}{% if entra_providers|length > 1 %} ({{ provider.organization.name }}){% endif %}"
+                   aria-label="{{ label }}{% if entra_providers|length > 1 %} ({{ provider.organization.name }}){% endif %}">
+                  {% include "components/common/logo-microsoft.html" %}
+                </a>
+              {% endfor %}
+              {% for provider in ad_providers %}
+                {% trans "Sign in with Active Directory" as label %}
+                <a class="button sso-button"
+                   href="{% url "admin-sign-in-ad-start" provider.pk %}{% if next %}?next={{ next|urlencode }}{% endif %}"
+                   title="{{ label }}{% if ad_providers|length > 1 %} ({{ provider.organization.name }}){% endif %}"
+                   aria-label="{{ label }}{% if ad_providers|length > 1 %} ({{ provider.organization.name }}){% endif %}">
+                  {% include "components/common/logo-directory.html" %}
+                </a>
+              {% endfor %}
+            </div>
+          {% endif %}
         </div>
 
         <div class="form__group">

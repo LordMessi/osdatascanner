@@ -9139,3 +9139,141 @@ msgstr "Πακέτα (προαιρετικά)"
 
 msgid "First customer"
 msgstr "Πρώτος πελάτης"
+
+msgid "Setup guide"
+msgstr "Οδηγός ρύθμισης"
+
+#, python-format
+msgid "Customer setup: %(name)s"
+msgstr "Ρύθμιση πελάτη: %(name)s"
+
+msgid "Customer and language"
+msgstr "Πελάτης και γλώσσα"
+
+msgid "Where users come from"
+msgstr "Από πού προέρχονται οι χρήστες"
+
+msgid "Connection"
+msgstr "Σύνδεση με την πηγή"
+
+msgid "Who to import"
+msgstr "Ποιοι εισάγονται"
+
+msgid "First import"
+msgstr "Πρώτη εισαγωγή"
+
+msgid "Groups and roles"
+msgstr "Ομάδες και ρόλοι"
+
+msgid "Sign-in"
+msgstr "Σύνδεση χρηστών"
+
+msgid "First scanner job"
+msgstr "Πρώτη εργασία σάρωσης"
+
+msgid "Someone with more permissions has to do this."
+msgstr "Αυτό πρέπει να το κάνει κάποιος με περισσότερα δικαιώματα."
+
+msgid "Not done yet"
+msgstr "Δεν έχει γίνει ακόμη"
+
+msgid "Edit customer"
+msgstr "Επεξεργασία πελάτη"
+
+msgid "Contact details and the types of scan the customer may use."
+msgstr "Στοιχεία επικοινωνίας και τα είδη σάρωσης που μπορεί να χρησιμοποιεί ο πελάτης."
+
+msgid "Choose Active Directory (LDAP) or Microsoft Entra ID (Microsoft Graph). The next steps depend on the choice."
+msgstr "Επιλέξτε Active Directory (LDAP) ή Microsoft Entra ID (Microsoft Graph). Τα επόμενα βήματα εξαρτώνται από την επιλογή."
+
+msgid "The server address, where the users are, and a read-only service account. Test the connection before saving."
+msgstr "Η διεύθυνση του διακομιστή, πού βρίσκονται οι χρήστες και ένας λογαριασμός υπηρεσίας μόνο για ανάγνωση. Δοκιμάστε τη σύνδεση πριν από την αποθήκευση."
+
+msgid "An administrator of the customer's Microsoft tenant approves read access once."
+msgstr "Ένας διαχειριστής του μισθωτή Microsoft του πελάτη εγκρίνει μία φορά την πρόσβαση ανάγνωσης."
+
+msgid "How users are read from the chosen source."
+msgstr "Πώς διαβάζονται οι χρήστες από την επιλεγμένη πηγή."
+
+msgid "Open the import configuration"
+msgstr "Άνοιγμα της διαμόρφωσης εισαγωγής"
+
+msgid "Arrange users by groups"
+msgstr "Οργάνωση των χρηστών σε ομάδες"
+
+msgid "Needed for roles from security groups and for administrator sign-in."
+msgstr "Απαιτείται για ρόλους από ομάδες ασφαλείας και για τη σύνδεση διαχειριστών."
+
+msgid "Limit on removed accounts"
+msgstr "Όριο αφαιρούμενων λογαριασμών"
+
+msgid "An Active Directory import has no limit on how many accounts it may remove. Check the user filter carefully."
+msgstr "Η εισαγωγή από το Active Directory δεν έχει όριο στο πόσους λογαριασμούς μπορεί να αφαιρέσει. Ελέγξτε προσεκτικά το φίλτρο χρηστών."
+
+msgid "Who to import, and limits"
+msgstr "Ποιοι εισάγονται, και όρια"
+
+msgid "Choose the groups to import, how many accounts an import may remove, and who is told about each import."
+msgstr "Επιλέξτε τις ομάδες προς εισαγωγή, πόσους λογαριασμούς μπορεί να αφαιρέσει μια εισαγωγή και ποιος ενημερώνεται για κάθε εισαγωγή."
+
+msgid "Open groups and limits"
+msgstr "Άνοιγμα ομάδων και ορίων"
+
+msgid "Preview the import"
+msgstr "Προεπισκόπηση της εισαγωγής"
+
+msgid "Start the import from the organisation's row in the list of organisations."
+msgstr "Ξεκινήστε την εισαγωγή από τη γραμμή του οργανισμού στη λίστα των οργανισμών."
+
+#, python-format
+msgid "Imported accounts: %(count)s"
+msgstr "Εισαγμένοι λογαριασμοί: %(count)s"
+
+msgid "Open administrator sign-in"
+msgstr "Άνοιγμα της σύνδεσης διαχειριστών"
+
+msgid "Open groups and roles from Entra"
+msgstr "Άνοιγμα ομάδων και ρόλων από το Entra"
+
+msgid "Members of a security group get the role linked to it."
+msgstr "Τα μέλη μιας ομάδας ασφαλείας λαμβάνουν τον ρόλο που συνδέεται με αυτήν."
+
+#, python-format
+msgid "Linked groups: %(count)s"
+msgstr "Συνδεδεμένες ομάδες: %(count)s"
+
+msgid "Check what each role may do, and who has it."
+msgstr "Ελέγξτε τι επιτρέπεται σε κάθε ρόλο και ποιος τον έχει."
+
+msgid "For you to check"
+msgstr "Για δικό σας έλεγχο"
+
+msgid "Open roles"
+msgstr "Άνοιγμα ρόλων"
+
+msgid "No passwords are imported, so users need single sign-on."
+msgstr "Δεν εισάγονται κωδικοί, επομένως οι χρήστες χρειάζονται ενιαία σύνδεση."
+
+msgid "Users sign in with their Active Directory password. Single sign-on is optional."
+msgstr "Οι χρήστες συνδέονται με τον κωδικό τους του Active Directory. Η ενιαία σύνδεση είναι προαιρετική."
+
+msgid "How the users of the report module sign in."
+msgstr "Πώς συνδέονται οι χρήστες της λειτουργικής μονάδας αναφορών."
+
+msgid "Users (report module)"
+msgstr "Χρήστες (μονάδα αναφορών)"
+
+msgid "Tick the box for the organisation's single sign-on, so that no further app registration is needed."
+msgstr "Επιλέξτε την ενιαία σύνδεση του οργανισμού, ώστε να μη χρειάζεται άλλη καταχώριση εφαρμογής."
+
+msgid "Switch it on. There is nothing to type."
+msgstr "Ενεργοποιήστε την. Δεν χρειάζεται να πληκτρολογήσετε τίποτα."
+
+msgid "Administrators (admin module)"
+msgstr "Διαχειριστές (μονάδα διαχείρισης)"
+
+msgid "Set up what to scan and when."
+msgstr "Ορίστε τι θα σαρώνεται και πότε."
+
+msgid "Open scanner jobs"
+msgstr "Άνοιγμα εργασιών σάρωσης"

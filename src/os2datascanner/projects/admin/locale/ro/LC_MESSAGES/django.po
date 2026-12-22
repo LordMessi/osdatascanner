@@ -9136,3 +9136,141 @@ msgstr "Pachete (opțional)"
 
 msgid "First customer"
 msgstr "Primul client"
+
+msgid "Setup guide"
+msgstr "Ghid de configurare"
+
+#, python-format
+msgid "Customer setup: %(name)s"
+msgstr "Configurarea clientului: %(name)s"
+
+msgid "Customer and language"
+msgstr "Client și limbă"
+
+msgid "Where users come from"
+msgstr "De unde vin utilizatorii"
+
+msgid "Connection"
+msgstr "Conexiune"
+
+msgid "Who to import"
+msgstr "Cine se importă"
+
+msgid "First import"
+msgstr "Primul import"
+
+msgid "Groups and roles"
+msgstr "Grupuri și roluri"
+
+msgid "Sign-in"
+msgstr "Autentificare"
+
+msgid "First scanner job"
+msgstr "Prima sarcină de scanare"
+
+msgid "Someone with more permissions has to do this."
+msgstr "Cineva cu mai multe permisiuni trebuie să facă acest lucru."
+
+msgid "Not done yet"
+msgstr "Încă nefăcut"
+
+msgid "Edit customer"
+msgstr "Editați clientul"
+
+msgid "Contact details and the types of scan the customer may use."
+msgstr "Datele de contact și tipurile de scanare pe care clientul le poate folosi."
+
+msgid "Choose Active Directory (LDAP) or Microsoft Entra ID (Microsoft Graph). The next steps depend on the choice."
+msgstr "Alegeți Active Directory (LDAP) sau Microsoft Entra ID (Microsoft Graph). Pașii următori depind de alegere."
+
+msgid "The server address, where the users are, and a read-only service account. Test the connection before saving."
+msgstr "Adresa serverului, unde se află utilizatorii și un cont de serviciu doar pentru citire. Testați conexiunea înainte de salvare."
+
+msgid "An administrator of the customer's Microsoft tenant approves read access once."
+msgstr "Un administrator al tenantului Microsoft al clientului aprobă o singură dată accesul de citire."
+
+msgid "How users are read from the chosen source."
+msgstr "Cum sunt citiți utilizatorii din sursa aleasă."
+
+msgid "Open the import configuration"
+msgstr "Deschideți configurarea importului"
+
+msgid "Arrange users by groups"
+msgstr "Organizați utilizatorii pe grupuri"
+
+msgid "Needed for roles from security groups and for administrator sign-in."
+msgstr "Necesar pentru rolurile din grupuri de securitate și pentru autentificarea administratorilor."
+
+msgid "Limit on removed accounts"
+msgstr "Limita conturilor eliminate"
+
+msgid "An Active Directory import has no limit on how many accounts it may remove. Check the user filter carefully."
+msgstr "Un import din Active Directory nu are nicio limită a numărului de conturi pe care le poate elimina. Verificați atent filtrul de utilizatori."
+
+msgid "Who to import, and limits"
+msgstr "Cine se importă și limite"
+
+msgid "Choose the groups to import, how many accounts an import may remove, and who is told about each import."
+msgstr "Alegeți grupurile de importat, câte conturi poate elimina un import și cine este anunțat despre fiecare import."
+
+msgid "Open groups and limits"
+msgstr "Deschideți grupurile și limitele"
+
+msgid "Preview the import"
+msgstr "Previzualizați importul"
+
+msgid "Start the import from the organisation's row in the list of organisations."
+msgstr "Porniți importul din rândul organizației din lista de organizații."
+
+#, python-format
+msgid "Imported accounts: %(count)s"
+msgstr "Conturi importate: %(count)s"
+
+msgid "Open administrator sign-in"
+msgstr "Deschideți autentificarea administratorilor"
+
+msgid "Open groups and roles from Entra"
+msgstr "Deschideți grupurile și rolurile din Entra"
+
+msgid "Members of a security group get the role linked to it."
+msgstr "Membrii unui grup de securitate primesc rolul asociat."
+
+#, python-format
+msgid "Linked groups: %(count)s"
+msgstr "Grupuri asociate: %(count)s"
+
+msgid "Check what each role may do, and who has it."
+msgstr "Verificați ce poate face fiecare rol și cine îl are."
+
+msgid "For you to check"
+msgstr "De verificat de dvs."
+
+msgid "Open roles"
+msgstr "Deschideți rolurile"
+
+msgid "No passwords are imported, so users need single sign-on."
+msgstr "Nu se importă parole, deci utilizatorii au nevoie de single sign-on."
+
+msgid "Users sign in with their Active Directory password. Single sign-on is optional."
+msgstr "Utilizatorii se autentifică cu parola Active Directory. Single sign-on este opțional."
+
+msgid "How the users of the report module sign in."
+msgstr "Cum se autentifică utilizatorii modulului de raportare."
+
+msgid "Users (report module)"
+msgstr "Utilizatori (modulul de raportare)"
+
+msgid "Tick the box for the organisation's single sign-on, so that no further app registration is needed."
+msgstr "Bifați single sign-on-ul organizației, astfel nu mai este necesară altă înregistrare de aplicație."
+
+msgid "Switch it on. There is nothing to type."
+msgstr "Activați-l. Nu este nimic de completat."
+
+msgid "Administrators (admin module)"
+msgstr "Administratori (modulul de administrare)"
+
+msgid "Set up what to scan and when."
+msgstr "Stabiliți ce se scanează și când."
+
+msgid "Open scanner jobs"
+msgstr "Deschideți sarcinile de scanare"

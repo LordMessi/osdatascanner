@@ -2,17 +2,17 @@
 {% load i18n %}
 
 {% block title %}
-  {% trans "Installation setup" %}
+  {{ heading }}
 {% endblock title %}
 
 {% block body %}
   {% include "components/common/header.html" %}
   <main class="wrapper">
-    {% include "components/common/main.html" with active_tab="system_setup" %}
+    {% include "components/common/main.html" %}
 
     <div class="content">
       <div class="content-header">
-        <h1 class="page-title">{% trans "Installation setup" %}</h1>
+        <h1 class="page-title">{{ heading }}</h1>
       </div>
 
       <div class="setup-wizard">
@@ -20,7 +20,7 @@
           <ol>
             {% for step in nav %}
               <li>
-                <a href="{% url "setup_wizard_step" step.slug %}"
+                <a href="{{ step.url }}"
                    {% if step.current %}aria-current="step"{% endif %}>
                   {{ step.title }}
                   {% if step.done %}
@@ -42,7 +42,7 @@
             </div>
             <div class="card__body">
               {% for item in items %}
-                <h3>{% if item.name == "customer" %}{% trans "Customer" %}{% else %}<code>{{ item.name }}</code>{% endif %}</h3>
+                <h3>{% if item.title %}{{ item.title }}{% else %}<code>{{ item.name }}</code>{% endif %}</h3>
                 <p>{{ item.what }}</p>
                 <p {% if item.level %}class="alert alert--{{ item.level }}"{% endif %}>{{ item.status }}</p>
                 {% if item.from_environment %}
@@ -51,13 +51,19 @@
                 {% if item.where %}<p><strong>{% trans "Set in:" %}</strong> {{ item.where }}</p>{% endif %}
                 {% if item.example %}<pre><code>{{ item.example }}</code></pre>{% endif %}
                 {% if item.note %}<p>{{ item.note }}</p>{% endif %}
-                {% if item.name == "customer" %}
-                  <p><a class="button button--outline-button button--text-button" href="{% url "client-list" %}">{% trans "Customers" %}</a></p>
+                {% if item.actions %}
+                  <p>
+                    {% for label, url in item.actions %}
+                      <a class="button button--outline-button button--text-button" href="{{ url }}">{{ label }}</a>
+                    {% endfor %}
+                  </p>
                 {% endif %}
               {% endfor %}
               <p>
                 <a class="button button--outline-button button--text-button" href="">{% trans "Check again" %}</a>
-                <a class="button button--outline-button button--text-button" href="{% url "system_setup" %}">{% trans "How to change a setting" %}</a>
+                {% if active_tab == "system_setup" %}
+                  <a class="button button--outline-button button--text-button" href="{% url "system_setup" %}">{% trans "How to change a setting" %}</a>
+                {% endif %}
               </p>
             </div>
           </section>
@@ -66,7 +72,7 @@
             {% csrf_token %}
             <span>
               {% if previous %}
-                <a class="button button--outline-button button--text-button" href="{% url "setup_wizard_step" previous %}">{% trans "Back" %}</a>
+                <a class="button button--outline-button button--text-button" href="{{ previous }}">{% trans "Back" %}</a>
               {% endif %}
             </span>
             <span>

@@ -1,0 +1,93 @@
+\
+# Part of the OSdatascanner system, copyright © 2014-2026 Magenta ApS.
+# This Source Code Form is subject to the terms of the Mozilla Public License,
+# v. 2.0. If a copy of the MPL was not distributed with this file, you can
+# obtain one at http://mozilla.org/MPL/2.0/.
+
+"""The setup wizard of one organisation."""
+
+import pytest
+from django.contrib.auth.models import Permission
+from django.urls import reverse
+
+from os2datascanner.projects.admin.adminapp.models.setup_progress import SetupProgress
+from os2datascanner.projects.admin.core.models.client import ImportSource
+
+
+def url(org, slug):
+    return reverse("customer_wizard_step", args=[org.pk, slug])
+
+
+def slugs(response):
+    return [step["url"].rstrip("/").rsplit("/", 1)[1] for step in response.context["nav"]]
+
+
+def use(org, source):
+    org.client.import_source = source
+    org.client.save()
+
+
+@pytest.mark.django_db
+class TestCustomerWizard:
+
+    def test_without_a_source_only_the_common_steps(self, client, superuser, test_org):
+        client.force_login(superuser)
+
+        response = client.get(url(test_org, "customer"))
+
+        assert slugs(response) == ["customer", "source", "done"]
+
+    @pytest.mark.parametrize("source", [ImportSource.LDAP, ImportSource.MS_GRAPH])
+    def test_every_step_of_a_directory_shows(self, client, superuser, test_org, source):
+        use(test_org, source)
+        client.force_login(superuser)
+        steps = slugs(client.get(url(test_org, "customer")))
+
+        assert len(steps) == 9
+        for slug in steps:
+            response = client.get(url(test_org, slug))
+            assert response.status_code == 200
+            assert response.context["items"]
+
+    @pytest.mark.parametrize("source,shown,hidden", [
+        (ImportSource.LDAP, "add-ldap", "add-msgraph"),
+        (ImportSource.MS_GRAPH, "add-msgraph", "add-ldap")])
+    def test_only_the_chosen_directory(self, client, superuser, test_org, source, shown, hidden):
+        use(test_org, source)
+        client.force_login(superuser)
+
+        page = client.get(url(test_org, "connection")).content.decode()
+
+        assert reverse(shown, args=[test_org.pk]) in page
+        assert reverse(hidden, args=[test_org.pk]) not in page
+
+    def test_only_own_organisations(self, client, user_admin, test_org2):
+        user_admin.user_permissions.add(Permission.objects.get(codename="view_organization"))
+        client.force_login(user_admin)
+
+        assert client.get(url(test_org2, "customer")).status_code == 404
+        assert client.post(url(test_org2, "customer"), {"action": "skip"}).status_code == 404
+        assert not SetupProgress.objects.exists()
+
+    def test_needs_the_permission(self, client, user, test_org):
+        client.force_login(user)
+
+        assert client.get(url(test_org, "customer")).status_code in (403, 404)
+
+    def test_no_buttons_without_the_page_permission(self, client, user_admin, test_org):
+        use(test_org, ImportSource.LDAP)
+        user_admin.user_permissions.add(Permission.objects.get(codename="view_organization"))
+        client.force_login(user_admin)
+
+        response = client.get(url(test_org, "connection"))
+
+        assert response.context["items"][0]["actions"] == []
+
+    def test_resumes_per_organisation(self, client, superuser, test_org, test_org2):
+        client.force_login(superuser)
+        client.get(url(test_org, "source"))
+
+        assert client.get(reverse("customer_wizard", args=[test_org.pk])).url == url(
+            test_org, "source")
+        assert client.get(reverse("customer_wizard", args=[test_org2.pk])).url == url(
+            test_org2, "customer")

@@ -30,13 +30,15 @@ RETURN = "setup_return"
 KEY = "installation"
 
 
-def item(name, ok, *, what, where="", example="", note="", status=None, optional=False):
+def item(name, ok, *, what, where="", example="", note="", status=None, optional=False,
+         title=None, actions=()):
     """One thing a step checks. Secret values must never be given to it."""
     if status is None:
         status = _("Set") if ok else _("Not set")
     level = OK if ok else NEUTRAL if optional else WARNING
     return {"name": name, "what": what, "where": where, "example": example, "note": note,
-            "status": status, "level": level, "ok": bool(ok), "optional": optional}
+            "status": status, "level": level, "ok": bool(ok), "optional": optional,
+            "title": title, "actions": actions}
 
 
 def _cards(*names):
@@ -160,7 +162,9 @@ def _packs():
 
 def _customer():
     exists = Client.objects.exists()
-    return [item("customer", exists, what=_("The organisation that the scans are for."),
+    return [item("customer", exists, title=_("Customer"),
+                 actions=[(_("Customers"), reverse("client-list"))],
+                 what=_("The organisation that the scans are for."),
                  status=_("A customer exists") if exists else _("No customer yet"))]
 
 
@@ -176,69 +180,117 @@ STEPS = [
 ]
 SLUGS = [step["slug"] for step in STEPS]
 # Their checks call other servers, so they are only made when the step is shown
-CALLS_OUT = {"services", "sign-in"}
+for _step in STEPS:
+    _step["calls_out"] = _step["slug"] in ("services", "sign-in")
 
 
 def _done(items) -> bool:
     return all(i["ok"] or i["optional"] for i in items) and any(i["ok"] for i in items)
 
 
-class InstallationWizardView(SuperuserMixin, TemplateView):
+class WizardView(TemplateView):
+    """The steps down the side, the current one beside it, and where to resume. Subclasses say
+    what the steps are and where their pages are."""
+
     template_name = "setup_wizard.html"
+    heading = None
+    active_tab = None
+
+    def key(self) -> str:
+        raise NotImplementedError
+
+    def steps(self) -> list[dict]:
+        raise NotImplementedError
+
+    def url(self, slug=None) -> str:
+        raise NotImplementedError
+
+    def exit_url(self) -> str:
+        raise NotImplementedError
+
+    def finish_url(self) -> str:
+        return self.exit_url()
+
+    def _progress(self):
+        return SetupProgress.objects.get_or_create(key=self.key())[0]
 
     def get(self, request, *args, slug=None, **kwargs):
-        progress, _created = SetupProgress.objects.get_or_create(key=KEY)
+        slugs = [step["slug"] for step in self.steps()]
         if slug is None:  # resume
-            resume = progress.step if progress.step in SLUGS else SLUGS[0]
-            return redirect("setup_wizard_step", slug=resume)
-        if slug not in SLUGS:
+            progress = self._progress()
+            return redirect(self.url(progress.step if progress.step in slugs else slugs[0]))
+        if slug not in slugs:
             raise Http404
+        progress = self._progress()
         if progress.step != slug:
             progress.step = slug
             progress.save()
-        request.session[RETURN] = reverse("setup_wizard_step", args=[slug])
+        request.session[RETURN] = self.url(slug)
         return super().get(request, *args, slug=slug, progress=progress, **kwargs)
 
     def get_context_data(self, *, slug, progress, **kwargs):
         context = super().get_context_data(**kwargs)
-        index = SLUGS.index(slug)
-        nav = []
-        shown = []
-        for step in STEPS:
+        steps = self.steps()
+        slugs = [step["slug"] for step in steps]
+        index = slugs.index(slug)
+        nav, shown = [], []
+        for step in steps:
             current = step["slug"] == slug
             if current:
                 shown = step["items"]()
             done = None
-            if current or step["slug"] not in CALLS_OUT:
+            if current or not step.get("calls_out"):
                 done = _done(shown if current else step["items"]())
-            nav.append({"slug": step["slug"], "title": step["title"], "current": current,
-                        "done": done, "skipped": step["slug"] in progress.skipped})
+            nav.append({"title": step["title"], "url": self.url(step["slug"]),
+                        "current": current, "done": done,
+                        "skipped": step["slug"] in progress.skipped})
         context.update(
-            active_tab="system_setup", in_setup_wizard=True, nav=nav, items=shown,
-            title=STEPS[index]["title"], number=index + 1, total=len(STEPS),
-            previous=SLUGS[index - 1] if index else None,
-            last=index == len(STEPS) - 1)
+            active_tab=self.active_tab, in_setup_wizard=True, heading=self.heading,
+            nav=nav, items=shown, title=steps[index]["title"], number=index + 1,
+            total=len(steps), previous=self.url(slugs[index - 1]) if index else None,
+            last=index == len(steps) - 1)
         return context
 
     def post(self, request, *args, slug=None, **kwargs):
-        if slug not in SLUGS:
+        slugs = [step["slug"] for step in self.steps()]
+        if slug not in slugs:
             raise Http404
-        progress, _created = SetupProgress.objects.get_or_create(key=KEY)
+        progress = self._progress()
         action = request.POST.get("action")
         if action == "exit":
             request.session.pop(RETURN, None)
-            return redirect("system_setup")
+            return redirect(self.exit_url())
         skipped = set(progress.skipped)
         if action == "skip":
             skipped.add(slug)
         else:
             skipped.discard(slug)
         progress.skipped = sorted(skipped)
-        following = SLUGS.index(slug) + 1
-        if following < len(SLUGS):
-            progress.step = SLUGS[following]
+        following = slugs.index(slug) + 1
+        if following < len(slugs):
+            progress.step = slugs[following]
         progress.save()
-        if following < len(SLUGS):
-            return redirect("setup_wizard_step", slug=SLUGS[following])
+        if following < len(slugs):
+            return redirect(self.url(slugs[following]))
         request.session.pop(RETURN, None)
-        return redirect("client-list")
+        return redirect(self.finish_url())
+
+
+class InstallationWizardView(SuperuserMixin, WizardView):
+    heading = gettext_lazy("Installation setup")
+    active_tab = "system_setup"
+
+    def key(self):
+        return KEY
+
+    def steps(self):
+        return STEPS
+
+    def url(self, slug=None):
+        return reverse("setup_wizard_step", args=[slug])
+
+    def exit_url(self):
+        return reverse("system_setup")
+
+    def finish_url(self):
+        return reverse("client-list")

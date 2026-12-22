@@ -4,6 +4,9 @@
 
 ### New in this release
 
+- **Customer setup guide** under *Setup guide* in an organisation's menu: from the customer's
+  details to the first scanner job, showing only the steps for the chosen user source (Active
+  Directory or Entra ID). It links to the existing pages and can be left and resumed.
 - **Installation setup guide** for superusers, opened from *System setup*: eight steps from
   running services to the first customer, showing what is set and how to set the rest. It can
   be left and resumed. Run `migrate`.

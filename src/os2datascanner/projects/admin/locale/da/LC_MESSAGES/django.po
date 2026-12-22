@@ -9218,3 +9218,141 @@ msgstr "Pakker (valgfrit)"
 
 msgid "First customer"
 msgstr "Første kunde"
+
+msgid "Setup guide"
+msgstr "Opsætningsguide"
+
+#, python-format
+msgid "Customer setup: %(name)s"
+msgstr "Opsætning af kunde: %(name)s"
+
+msgid "Customer and language"
+msgstr "Kunde og sprog"
+
+msgid "Where users come from"
+msgstr "Hvor brugerne kommer fra"
+
+msgid "Connection"
+msgstr "Forbindelse"
+
+msgid "Who to import"
+msgstr "Hvem der importeres"
+
+msgid "First import"
+msgstr "Første import"
+
+msgid "Groups and roles"
+msgstr "Grupper og roller"
+
+msgid "Sign-in"
+msgstr "Login"
+
+msgid "First scanner job"
+msgstr "Første scannerjob"
+
+msgid "Someone with more permissions has to do this."
+msgstr "En med flere rettigheder skal gøre dette."
+
+msgid "Not done yet"
+msgstr "Ikke gjort endnu"
+
+msgid "Edit customer"
+msgstr "Redigér kunden"
+
+msgid "Contact details and the types of scan the customer may use."
+msgstr "Kontaktoplysninger og de scanningstyper, kunden må bruge."
+
+msgid "Choose Active Directory (LDAP) or Microsoft Entra ID (Microsoft Graph). The next steps depend on the choice."
+msgstr "Vælg Active Directory (LDAP) eller Microsoft Entra ID (Microsoft Graph). De næste trin afhænger af valget."
+
+msgid "The server address, where the users are, and a read-only service account. Test the connection before saving."
+msgstr "Serveradressen, hvor brugerne ligger, og en skrivebeskyttet servicekonto. Test forbindelsen, før du gemmer."
+
+msgid "An administrator of the customer's Microsoft tenant approves read access once."
+msgstr "En administrator i kundens Microsoft-tenant godkender læseadgang én gang."
+
+msgid "How users are read from the chosen source."
+msgstr "Hvordan brugerne læses fra den valgte kilde."
+
+msgid "Open the import configuration"
+msgstr "Åbn importkonfigurationen"
+
+msgid "Arrange users by groups"
+msgstr "Ordn brugerne efter grupper"
+
+msgid "Needed for roles from security groups and for administrator sign-in."
+msgstr "Nødvendigt for roller fra sikkerhedsgrupper og for administratorlogin."
+
+msgid "Limit on removed accounts"
+msgstr "Grænse for fjernede konti"
+
+msgid "An Active Directory import has no limit on how many accounts it may remove. Check the user filter carefully."
+msgstr "En Active Directory-import har ingen grænse for, hvor mange konti den kan fjerne. Kontrollér brugerfilteret grundigt."
+
+msgid "Who to import, and limits"
+msgstr "Hvem der importeres, og grænser"
+
+msgid "Choose the groups to import, how many accounts an import may remove, and who is told about each import."
+msgstr "Vælg, hvilke grupper der importeres, hvor mange konti en import må fjerne, og hvem der får besked om hver import."
+
+msgid "Open groups and limits"
+msgstr "Åbn grupper og grænser"
+
+msgid "Preview the import"
+msgstr "Forhåndsvis importen"
+
+msgid "Start the import from the organisation's row in the list of organisations."
+msgstr "Start importen fra organisationens række på listen over organisationer."
+
+#, python-format
+msgid "Imported accounts: %(count)s"
+msgstr "Importerede konti: %(count)s"
+
+msgid "Open administrator sign-in"
+msgstr "Åbn administratorlogin"
+
+msgid "Open groups and roles from Entra"
+msgstr "Åbn grupper og roller fra Entra"
+
+msgid "Members of a security group get the role linked to it."
+msgstr "Medlemmer af en sikkerhedsgruppe får den rolle, der er knyttet til den."
+
+#, python-format
+msgid "Linked groups: %(count)s"
+msgstr "Tilknyttede grupper: %(count)s"
+
+msgid "Check what each role may do, and who has it."
+msgstr "Kontrollér, hvad hver rolle må, og hvem der har den."
+
+msgid "For you to check"
+msgstr "Til din kontrol"
+
+msgid "Open roles"
+msgstr "Åbn roller"
+
+msgid "No passwords are imported, so users need single sign-on."
+msgstr "Der importeres ingen adgangskoder, så brugerne skal bruge single sign-on."
+
+msgid "Users sign in with their Active Directory password. Single sign-on is optional."
+msgstr "Brugerne logger ind med deres Active Directory-adgangskode. Single sign-on er valgfrit."
+
+msgid "How the users of the report module sign in."
+msgstr "Hvordan rapportmodulets brugere logger ind."
+
+msgid "Users (report module)"
+msgstr "Brugere (rapportmodulet)"
+
+msgid "Tick the box for the organisation's single sign-on, so that no further app registration is needed."
+msgstr "Sæt kryds ved organisationens single sign-on, så der ikke skal bruges en ekstra appregistrering."
+
+msgid "Switch it on. There is nothing to type."
+msgstr "Slå det til. Der skal ikke skrives noget."
+
+msgid "Administrators (admin module)"
+msgstr "Administratorer (administrationsmodulet)"
+
+msgid "Set up what to scan and when."
+msgstr "Opsæt, hvad der skal scannes og hvornår."
+
+msgid "Open scanner jobs"
+msgstr "Åbn scannerjob"

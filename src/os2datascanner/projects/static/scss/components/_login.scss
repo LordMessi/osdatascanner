@@ -48,15 +48,25 @@ $bg: transparent linear-gradient(180deg, #5ca4cd 0%, #21759c 100%) 0% 0%
     text-align: center;
   }
 
-  a.button.button--login-button {
-    margin-top: 0.75rem;
+  .sso-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  a.button.sso-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3rem;
+    padding: 0;
   }
 
   .sso-logo {
-    width: 1.25em;
-    height: 1.25em;
-    margin-right: 0.75em;
-    vertical-align: -0.25em;
+    width: 1.5rem;
+    height: 1.5rem;
     flex: none;
   }
 

@@ -9121,3 +9121,141 @@ msgstr "Pakketten (optioneel)"
 
 msgid "First customer"
 msgstr "Eerste klant"
+
+msgid "Setup guide"
+msgstr "Installatiegids"
+
+#, python-format
+msgid "Customer setup: %(name)s"
+msgstr "Klant instellen: %(name)s"
+
+msgid "Customer and language"
+msgstr "Klant en taal"
+
+msgid "Where users come from"
+msgstr "Waar gebruikers vandaan komen"
+
+msgid "Connection"
+msgstr "Verbinding"
+
+msgid "Who to import"
+msgstr "Wie wordt geïmporteerd"
+
+msgid "First import"
+msgstr "Eerste import"
+
+msgid "Groups and roles"
+msgstr "Groepen en rollen"
+
+msgid "Sign-in"
+msgstr "Aanmelden"
+
+msgid "First scanner job"
+msgstr "Eerste scantaak"
+
+msgid "Someone with more permissions has to do this."
+msgstr "Iemand met meer rechten moet dit doen."
+
+msgid "Not done yet"
+msgstr "Nog niet gedaan"
+
+msgid "Edit customer"
+msgstr "Klant bewerken"
+
+msgid "Contact details and the types of scan the customer may use."
+msgstr "Contactgegevens en de soorten scans die de klant mag gebruiken."
+
+msgid "Choose Active Directory (LDAP) or Microsoft Entra ID (Microsoft Graph). The next steps depend on the choice."
+msgstr "Kies Active Directory (LDAP) of Microsoft Entra ID (Microsoft Graph). De volgende stappen hangen van de keuze af."
+
+msgid "The server address, where the users are, and a read-only service account. Test the connection before saving."
+msgstr "Het serveradres, waar de gebruikers staan en een alleen-lezen serviceaccount. Test de verbinding voordat u opslaat."
+
+msgid "An administrator of the customer's Microsoft tenant approves read access once."
+msgstr "Een beheerder van de Microsoft-tenant van de klant keurt de leestoegang eenmaal goed."
+
+msgid "How users are read from the chosen source."
+msgstr "Hoe gebruikers uit de gekozen bron worden gelezen."
+
+msgid "Open the import configuration"
+msgstr "De importconfiguratie openen"
+
+msgid "Arrange users by groups"
+msgstr "Gebruikers in groepen ordenen"
+
+msgid "Needed for roles from security groups and for administrator sign-in."
+msgstr "Nodig voor rollen uit beveiligingsgroepen en voor het aanmelden van beheerders."
+
+msgid "Limit on removed accounts"
+msgstr "Grens voor verwijderde accounts"
+
+msgid "An Active Directory import has no limit on how many accounts it may remove. Check the user filter carefully."
+msgstr "Een import uit Active Directory heeft geen grens voor het aantal accounts dat kan worden verwijderd. Controleer het gebruikersfilter zorgvuldig."
+
+msgid "Who to import, and limits"
+msgstr "Wie wordt geïmporteerd, en grenzen"
+
+msgid "Choose the groups to import, how many accounts an import may remove, and who is told about each import."
+msgstr "Kies de te importeren groepen, hoeveel accounts een import mag verwijderen en wie over elke import wordt ingelicht."
+
+msgid "Open groups and limits"
+msgstr "Groepen en grenzen openen"
+
+msgid "Preview the import"
+msgstr "De import vooraf bekijken"
+
+msgid "Start the import from the organisation's row in the list of organisations."
+msgstr "Start de import vanuit de regel van de organisatie in de lijst met organisaties."
+
+#, python-format
+msgid "Imported accounts: %(count)s"
+msgstr "Geïmporteerde accounts: %(count)s"
+
+msgid "Open administrator sign-in"
+msgstr "Aanmelden van beheerders openen"
+
+msgid "Open groups and roles from Entra"
+msgstr "Groepen en rollen uit Entra openen"
+
+msgid "Members of a security group get the role linked to it."
+msgstr "Leden van een beveiligingsgroep krijgen de gekoppelde rol."
+
+#, python-format
+msgid "Linked groups: %(count)s"
+msgstr "Gekoppelde groepen: %(count)s"
+
+msgid "Check what each role may do, and who has it."
+msgstr "Controleer wat elke rol mag en wie deze heeft."
+
+msgid "For you to check"
+msgstr "Door u te controleren"
+
+msgid "Open roles"
+msgstr "Rollen openen"
+
+msgid "No passwords are imported, so users need single sign-on."
+msgstr "Er worden geen wachtwoorden geïmporteerd, dus gebruikers hebben single sign-on nodig."
+
+msgid "Users sign in with their Active Directory password. Single sign-on is optional."
+msgstr "Gebruikers melden zich aan met hun Active Directory-wachtwoord. Single sign-on is optioneel."
+
+msgid "How the users of the report module sign in."
+msgstr "Hoe de gebruikers van de rapportmodule zich aanmelden."
+
+msgid "Users (report module)"
+msgstr "Gebruikers (rapportmodule)"
+
+msgid "Tick the box for the organisation's single sign-on, so that no further app registration is needed."
+msgstr "Vink de single sign-on van de organisatie aan, dan is geen extra app-registratie nodig."
+
+msgid "Switch it on. There is nothing to type."
+msgstr "Schakel het in. Er hoeft niets te worden ingevuld."
+
+msgid "Administrators (admin module)"
+msgstr "Beheerders (beheermodule)"
+
+msgid "Set up what to scan and when."
+msgstr "Stel in wat wanneer wordt gescand."
+
+msgid "Open scanner jobs"
+msgstr "Scantaken openen"

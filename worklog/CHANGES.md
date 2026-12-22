@@ -5,6 +5,13 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-22 — T65 (part 2): customer setup wizard
+- `/setup/<organisation>/` for users with `view_organization` in their own organisations; a
+  button only where the user has the page's permission. Only the chosen source's steps; the
+  choice stays on the customer page (superusers). Status is read from what exists; resume and
+  skip per organisation. Forms are not embedded: each step links to the existing page.
+- **Still to do:** saved scanner job drafts (the last step links to Scanner jobs).
+
 ## 2026-12-22 — T65 (part 1): installation setup wizard; login logos
 - `/system-setup/wizard/` (superusers): eight steps, resume and skip (model `SetupProgress`,
   migration os2datascanner 0202), "Back to the setup guide" on the pages it links to. Changes

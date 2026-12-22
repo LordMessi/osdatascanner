@@ -9105,3 +9105,141 @@ msgstr "Paketi (neobavezno)"
 
 msgid "First customer"
 msgstr "Prvi klijent"
+
+msgid "Setup guide"
+msgstr "Vodič za postavljanje"
+
+#, python-format
+msgid "Customer setup: %(name)s"
+msgstr "Postavljanje klijenta: %(name)s"
+
+msgid "Customer and language"
+msgstr "Klijent i jezik"
+
+msgid "Where users come from"
+msgstr "Odakle dolaze korisnici"
+
+msgid "Connection"
+msgstr "Veza"
+
+msgid "Who to import"
+msgstr "Tko se uvozi"
+
+msgid "First import"
+msgstr "Prvi uvoz"
+
+msgid "Groups and roles"
+msgstr "Grupe i uloge"
+
+msgid "Sign-in"
+msgstr "Prijava"
+
+msgid "First scanner job"
+msgstr "Prvi zadatak skeniranja"
+
+msgid "Someone with more permissions has to do this."
+msgstr "To mora napraviti netko s više ovlasti."
+
+msgid "Not done yet"
+msgstr "Još nije napravljeno"
+
+msgid "Edit customer"
+msgstr "Uredi klijenta"
+
+msgid "Contact details and the types of scan the customer may use."
+msgstr "Podaci za kontakt i vrste skeniranja koje klijent smije koristiti."
+
+msgid "Choose Active Directory (LDAP) or Microsoft Entra ID (Microsoft Graph). The next steps depend on the choice."
+msgstr "Odaberite Active Directory (LDAP) ili Microsoft Entra ID (Microsoft Graph). Sljedeći koraci ovise o izboru."
+
+msgid "The server address, where the users are, and a read-only service account. Test the connection before saving."
+msgstr "Adresa poslužitelja, gdje se nalaze korisnici i servisni račun samo za čitanje. Ispitajte vezu prije spremanja."
+
+msgid "An administrator of the customer's Microsoft tenant approves read access once."
+msgstr "Administrator Microsoftovog klijenta (tenanta) jednom odobrava pristup za čitanje."
+
+msgid "How users are read from the chosen source."
+msgstr "Kako se korisnici čitaju iz odabranog izvora."
+
+msgid "Open the import configuration"
+msgstr "Otvori konfiguraciju uvoza"
+
+msgid "Arrange users by groups"
+msgstr "Rasporedi korisnike po grupama"
+
+msgid "Needed for roles from security groups and for administrator sign-in."
+msgstr "Potrebno za uloge iz sigurnosnih grupa i za prijavu administratora."
+
+msgid "Limit on removed accounts"
+msgstr "Ograničenje uklonjenih računa"
+
+msgid "An Active Directory import has no limit on how many accounts it may remove. Check the user filter carefully."
+msgstr "Uvoz iz Active Directoryja nema ograničenja koliko računa može ukloniti. Pažljivo provjerite filtar korisnika."
+
+msgid "Who to import, and limits"
+msgstr "Tko se uvozi i ograničenja"
+
+msgid "Choose the groups to import, how many accounts an import may remove, and who is told about each import."
+msgstr "Odaberite grupe za uvoz, koliko računa uvoz smije ukloniti i tko se obavještava o svakom uvozu."
+
+msgid "Open groups and limits"
+msgstr "Otvori grupe i ograničenja"
+
+msgid "Preview the import"
+msgstr "Pregledaj uvoz"
+
+msgid "Start the import from the organisation's row in the list of organisations."
+msgstr "Pokrenite uvoz iz retka organizacije na popisu organizacija."
+
+#, python-format
+msgid "Imported accounts: %(count)s"
+msgstr "Uvezeni računi: %(count)s"
+
+msgid "Open administrator sign-in"
+msgstr "Otvori prijavu administratora"
+
+msgid "Open groups and roles from Entra"
+msgstr "Otvori grupe i uloge iz Entre"
+
+msgid "Members of a security group get the role linked to it."
+msgstr "Članovi sigurnosne grupe dobivaju ulogu povezanu s njom."
+
+#, python-format
+msgid "Linked groups: %(count)s"
+msgstr "Povezane grupe: %(count)s"
+
+msgid "Check what each role may do, and who has it."
+msgstr "Provjerite što svaka uloga smije i tko je ima."
+
+msgid "For you to check"
+msgstr "Za vašu provjeru"
+
+msgid "Open roles"
+msgstr "Otvori uloge"
+
+msgid "No passwords are imported, so users need single sign-on."
+msgstr "Lozinke se ne uvoze pa korisnici trebaju jedinstvenu prijavu."
+
+msgid "Users sign in with their Active Directory password. Single sign-on is optional."
+msgstr "Korisnici se prijavljuju svojom lozinkom za Active Directory. Jedinstvena prijava nije obavezna."
+
+msgid "How the users of the report module sign in."
+msgstr "Kako se prijavljuju korisnici modula za izvješća."
+
+msgid "Users (report module)"
+msgstr "Korisnici (modul za izvješća)"
+
+msgid "Tick the box for the organisation's single sign-on, so that no further app registration is needed."
+msgstr "Označite jedinstvenu prijavu organizacije pa nije potrebna dodatna registracija aplikacije."
+
+msgid "Switch it on. There is nothing to type."
+msgstr "Uključite je. Ne treba ništa upisivati."
+
+msgid "Administrators (admin module)"
+msgstr "Administratori (administracijski modul)"
+
+msgid "Set up what to scan and when."
+msgstr "Postavite što se skenira i kada."
+
+msgid "Open scanner jobs"
+msgstr "Otvori zadatke skeniranja"

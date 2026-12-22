@@ -9093,3 +9093,141 @@ msgstr "Paketler (isteğe bağlı)"
 
 msgid "First customer"
 msgstr "İlk müşteri"
+
+msgid "Setup guide"
+msgstr "Kurulum kılavuzu"
+
+#, python-format
+msgid "Customer setup: %(name)s"
+msgstr "Müşteri kurulumu: %(name)s"
+
+msgid "Customer and language"
+msgstr "Müşteri ve dil"
+
+msgid "Where users come from"
+msgstr "Kullanıcıların kaynağı"
+
+msgid "Connection"
+msgstr "Bağlantı"
+
+msgid "Who to import"
+msgstr "Kimler içe aktarılacak"
+
+msgid "First import"
+msgstr "İlk içe aktarma"
+
+msgid "Groups and roles"
+msgstr "Gruplar ve roller"
+
+msgid "Sign-in"
+msgstr "Oturum açma"
+
+msgid "First scanner job"
+msgstr "İlk tarama işi"
+
+msgid "Someone with more permissions has to do this."
+msgstr "Bunu daha fazla yetkisi olan birinin yapması gerekir."
+
+msgid "Not done yet"
+msgstr "Henüz yapılmadı"
+
+msgid "Edit customer"
+msgstr "Müşteriyi düzenle"
+
+msgid "Contact details and the types of scan the customer may use."
+msgstr "İletişim bilgileri ve müşterinin kullanabileceği tarama türleri."
+
+msgid "Choose Active Directory (LDAP) or Microsoft Entra ID (Microsoft Graph). The next steps depend on the choice."
+msgstr "Active Directory (LDAP) veya Microsoft Entra ID (Microsoft Graph) seçin. Sonraki adımlar bu seçime bağlıdır."
+
+msgid "The server address, where the users are, and a read-only service account. Test the connection before saving."
+msgstr "Sunucu adresi, kullanıcıların bulunduğu yer ve salt okunur bir hizmet hesabı. Kaydetmeden önce bağlantıyı sınayın."
+
+msgid "An administrator of the customer's Microsoft tenant approves read access once."
+msgstr "Müşterinin Microsoft kiracısının bir yöneticisi okuma erişimini bir kez onaylar."
+
+msgid "How users are read from the chosen source."
+msgstr "Kullanıcıların seçilen kaynaktan nasıl okunduğu."
+
+msgid "Open the import configuration"
+msgstr "İçe aktarma yapılandırmasını aç"
+
+msgid "Arrange users by groups"
+msgstr "Kullanıcıları gruplara göre düzenle"
+
+msgid "Needed for roles from security groups and for administrator sign-in."
+msgstr "Güvenlik gruplarından gelen roller ve yönetici oturum açması için gereklidir."
+
+msgid "Limit on removed accounts"
+msgstr "Kaldırılan hesap sınırı"
+
+msgid "An Active Directory import has no limit on how many accounts it may remove. Check the user filter carefully."
+msgstr "Active Directory içe aktarmasında kaldırılabilecek hesap sayısı için bir sınır yoktur. Kullanıcı filtresini dikkatle denetleyin."
+
+msgid "Who to import, and limits"
+msgstr "Kimler içe aktarılacak ve sınırlar"
+
+msgid "Choose the groups to import, how many accounts an import may remove, and who is told about each import."
+msgstr "İçe aktarılacak grupları, bir içe aktarmanın kaç hesap kaldırabileceğini ve her içe aktarmadan kimin haberdar edileceğini seçin."
+
+msgid "Open groups and limits"
+msgstr "Grupları ve sınırları aç"
+
+msgid "Preview the import"
+msgstr "İçe aktarmayı önizle"
+
+msgid "Start the import from the organisation's row in the list of organisations."
+msgstr "İçe aktarmayı kuruluş listesindeki kuruluş satırından başlatın."
+
+#, python-format
+msgid "Imported accounts: %(count)s"
+msgstr "İçe aktarılan hesaplar: %(count)s"
+
+msgid "Open administrator sign-in"
+msgstr "Yönetici oturum açmasını aç"
+
+msgid "Open groups and roles from Entra"
+msgstr "Entra'daki grupları ve rolleri aç"
+
+msgid "Members of a security group get the role linked to it."
+msgstr "Bir güvenlik grubunun üyeleri, gruba bağlanan rolü alır."
+
+#, python-format
+msgid "Linked groups: %(count)s"
+msgstr "Bağlı gruplar: %(count)s"
+
+msgid "Check what each role may do, and who has it."
+msgstr "Her rolün neler yapabildiğini ve kimde olduğunu denetleyin."
+
+msgid "For you to check"
+msgstr "Sizin denetlemeniz için"
+
+msgid "Open roles"
+msgstr "Rolleri aç"
+
+msgid "No passwords are imported, so users need single sign-on."
+msgstr "Parolalar içe aktarılmaz, bu nedenle kullanıcıların çoklu oturum açmaya ihtiyacı vardır."
+
+msgid "Users sign in with their Active Directory password. Single sign-on is optional."
+msgstr "Kullanıcılar Active Directory parolalarıyla oturum açar. Çoklu oturum açma isteğe bağlıdır."
+
+msgid "How the users of the report module sign in."
+msgstr "Rapor modülü kullanıcılarının nasıl oturum açtığı."
+
+msgid "Users (report module)"
+msgstr "Kullanıcılar (rapor modülü)"
+
+msgid "Tick the box for the organisation's single sign-on, so that no further app registration is needed."
+msgstr "Kuruluşun çoklu oturum açmasını işaretleyin, böylece başka bir uygulama kaydı gerekmez."
+
+msgid "Switch it on. There is nothing to type."
+msgstr "Açın. Yazılacak bir şey yok."
+
+msgid "Administrators (admin module)"
+msgstr "Yöneticiler (yönetim modülü)"
+
+msgid "Set up what to scan and when."
+msgstr "Neyin ne zaman taranacağını ayarlayın."
+
+msgid "Open scanner jobs"
+msgstr "Tarama işlerini aç"
