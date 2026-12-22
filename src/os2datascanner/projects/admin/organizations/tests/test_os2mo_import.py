@@ -324,9 +324,9 @@ class TestOS2moImport:
 
         # Assert
 
-        # Assuming results are ordered
-        chuck, jackie = top_level_unit.get_employees()
-        _chuck_again, eddie = unit1.get_employees()
+        # The database returns employees in no particular order, so sort them by username
+        chuck, jackie = top_level_unit.get_employees().order_by("username")
+        _chuck_again, eddie = unit1.get_employees().order_by("username")
 
         assert chuck.imported_id == "b5d2cc7b-6d57-4326-9336-ce3372b6887c"
         assert chuck.organization == mo_org
