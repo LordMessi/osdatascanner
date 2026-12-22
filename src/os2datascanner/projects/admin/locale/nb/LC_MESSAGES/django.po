@@ -8943,3 +8943,21 @@ msgstr "Signaturkontrollen kunne ikke slås på for: %(realms)s. Til den er på,
 
 msgid "It also makes sure that sign-in answers from identity providers are checked for a valid signature."
 msgstr "Den sørger også for at påloggingssvar fra identitetsleverandører kontrolleres for en gyldig signatur."
+
+msgid "through the organisation's single sign-on"
+msgstr "via organisasjonens enkle pålogging"
+
+msgid "Sign in through the organisation's single sign-on"
+msgstr "Logg på via organisasjonens enkle pålogging"
+
+msgid "Administrators sign in like the users, so no app registration is needed here. The Microsoft Graph grant also needs User.Read.All."
+msgstr "Administratorer logger på som brukerne, så ingen appregistrering trengs her. Microsoft Graph-tillatelsen trenger også User.Read.All."
+
+msgid "Set up single sign-on for this organisation first."
+msgstr "Sett først opp enkel pålogging for denne organisasjonen."
+
+msgid "The organisation's single sign-on doesn't point at this Microsoft tenant with signatures checked. Its metadata address must begin with https://login.microsoftonline.com/ followed by the tenant ID."
+msgstr "Organisasjonens enkle pålogging peker ikke på denne Microsoft-leietakeren med kontroll av signaturer. Metadataadressen må begynne med https://login.microsoftonline.com/ fulgt av leietaker-ID-en."
+
+msgid "With the organisation's single sign-on, the application ID and client secret aren't used, and no redirect URI has to be registered."
+msgstr "Med organisasjonens enkle pålogging brukes ikke program-ID og klienthemmelighet, og ingen omdirigerings-URI må registreres."

@@ -8991,3 +8991,21 @@ msgstr "La vérification des signatures n'a pas pu être activée pour : %(realm
 
 msgid "It also makes sure that sign-in answers from identity providers are checked for a valid signature."
 msgstr "Elle s'assure aussi que la signature des réponses de connexion des fournisseurs d'identité est vérifiée."
+
+msgid "through the organisation's single sign-on"
+msgstr "via l'authentification unique de l'organisation"
+
+msgid "Sign in through the organisation's single sign-on"
+msgstr "Se connecter via l'authentification unique de l'organisation"
+
+msgid "Administrators sign in like the users, so no app registration is needed here. The Microsoft Graph grant also needs User.Read.All."
+msgstr "Les administrateurs se connectent comme les utilisateurs, aucune inscription d'application n'est donc nécessaire ici. L'autorisation Microsoft Graph a aussi besoin de User.Read.All."
+
+msgid "Set up single sign-on for this organisation first."
+msgstr "Configurez d'abord l'authentification unique pour cette organisation."
+
+msgid "The organisation's single sign-on doesn't point at this Microsoft tenant with signatures checked. Its metadata address must begin with https://login.microsoftonline.com/ followed by the tenant ID."
+msgstr "L'authentification unique de l'organisation ne pointe pas vers ce locataire Microsoft avec vérification des signatures. Son adresse de métadonnées doit commencer par https://login.microsoftonline.com/ suivi de l'ID du locataire."
+
+msgid "With the organisation's single sign-on, the application ID and client secret aren't used, and no redirect URI has to be registered."
+msgstr "Avec l'authentification unique de l'organisation, l'ID d'application et le secret client ne sont pas utilisés, et aucune URI de redirection n'est à enregistrer."

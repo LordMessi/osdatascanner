@@ -8990,3 +8990,21 @@ msgstr "Die Signaturprüfung konnte nicht aktiviert werden für: %(realms)s. Bis
 
 msgid "It also makes sure that sign-in answers from identity providers are checked for a valid signature."
 msgstr "Außerdem wird sichergestellt, dass Anmeldeantworten von Identitätsanbietern auf eine gültige Signatur geprüft werden."
+
+msgid "through the organisation's single sign-on"
+msgstr "über das Single Sign-On der Organisation"
+
+msgid "Sign in through the organisation's single sign-on"
+msgstr "Über das Single Sign-On der Organisation anmelden"
+
+msgid "Administrators sign in like the users, so no app registration is needed here. The Microsoft Graph grant also needs User.Read.All."
+msgstr "Administratoren melden sich wie die Benutzer an, daher ist hier keine App-Registrierung nötig. Die Microsoft-Graph-Berechtigung braucht auch User.Read.All."
+
+msgid "Set up single sign-on for this organisation first."
+msgstr "Richten Sie zuerst Single Sign-On für diese Organisation ein."
+
+msgid "The organisation's single sign-on doesn't point at this Microsoft tenant with signatures checked. Its metadata address must begin with https://login.microsoftonline.com/ followed by the tenant ID."
+msgstr "Das Single Sign-On der Organisation verweist nicht mit geprüften Signaturen auf diesen Microsoft-Mandanten. Seine Metadaten-Adresse muss mit https://login.microsoftonline.com/ und danach der Mandanten-ID beginnen."
+
+msgid "With the organisation's single sign-on, the application ID and client secret aren't used, and no redirect URI has to be registered."
+msgstr "Mit dem Single Sign-On der Organisation werden Anwendungs-ID und Clientgeheimnis nicht verwendet, und es muss keine Umleitungs-URI registriert werden."

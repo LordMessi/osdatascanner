@@ -4,6 +4,10 @@
 
 ### New in this release
 
+- Administrators can sign in with Entra ID through the organisation's single sign-on, without
+  an app registration of their own: tick the box on the *Sign in with Microsoft* page. The
+  Microsoft Graph grant then also needs `User.Read.All`. Existing setups are unchanged.
+  Run `migrate`.
 - **Security fix, act on upgrade:** Keycloak did not check the signature of single sign-on
   answers, so anyone who could reach it could sign in to the report module as any user. New and
   saved setups now check it. Run `django-admin keycloakctl secure-identity-providers` (or

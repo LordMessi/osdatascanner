@@ -8991,3 +8991,21 @@ msgstr "Ο έλεγχος υπογραφών δεν μπόρεσε να ενερ
 
 msgid "It also makes sure that sign-in answers from identity providers are checked for a valid signature."
 msgstr "Βεβαιώνεται επίσης ότι οι απαντήσεις σύνδεσης από παρόχους ταυτότητας ελέγχονται για έγκυρη υπογραφή."
+
+msgid "through the organisation's single sign-on"
+msgstr "μέσω της ενιαίας σύνδεσης του οργανισμού"
+
+msgid "Sign in through the organisation's single sign-on"
+msgstr "Σύνδεση μέσω της ενιαίας σύνδεσης του οργανισμού"
+
+msgid "Administrators sign in like the users, so no app registration is needed here. The Microsoft Graph grant also needs User.Read.All."
+msgstr "Οι διαχειριστές συνδέονται όπως οι χρήστες, επομένως εδώ δεν χρειάζεται καταχώριση εφαρμογής. Η άδεια Microsoft Graph χρειάζεται και το User.Read.All."
+
+msgid "Set up single sign-on for this organisation first."
+msgstr "Ρυθμίστε πρώτα την ενιαία σύνδεση για αυτόν τον οργανισμό."
+
+msgid "The organisation's single sign-on doesn't point at this Microsoft tenant with signatures checked. Its metadata address must begin with https://login.microsoftonline.com/ followed by the tenant ID."
+msgstr "Η ενιαία σύνδεση του οργανισμού δεν δείχνει σε αυτόν τον μισθωτή Microsoft με έλεγχο υπογραφών. Η διεύθυνση μεταδεδομένων της πρέπει να αρχίζει με https://login.microsoftonline.com/ και να ακολουθεί το αναγνωριστικό μισθωτή."
+
+msgid "With the organisation's single sign-on, the application ID and client secret aren't used, and no redirect URI has to be registered."
+msgstr "Με την ενιαία σύνδεση του οργανισμού, το αναγνωριστικό εφαρμογής και το μυστικό πελάτη δεν χρησιμοποιούνται και δεν χρειάζεται να καταχωριστεί URI ανακατεύθυνσης."

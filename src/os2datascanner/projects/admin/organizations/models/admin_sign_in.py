@@ -51,6 +51,11 @@ class AdminSignInProvider(models.Model):
     _client_secret = models.JSONField(null=True, blank=True, verbose_name=_("client secret"))
     client_secret = wrap_encrypted_field("_client_secret")
 
+    # Entra ID: sign in through the organisation's single sign-on (Keycloak) instead of an app
+    # registration of its own; client_id and client_secret are then the Keycloak client's
+    through_sso = models.BooleanField(
+        default=False, verbose_name=_("through the organisation's single sign-on"))
+
     # Entra ID: the grant used to look up group membership at sign-in
     graph_grant = models.ForeignKey(
         "grants.GraphGrant", null=True, blank=True, on_delete=models.SET_NULL,

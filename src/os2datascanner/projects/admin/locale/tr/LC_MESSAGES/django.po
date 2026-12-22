@@ -8945,3 +8945,21 @@ msgstr "Şunlar için imza denetimi açılamadı: %(realms)s. Açılana kadar ot
 
 msgid "It also makes sure that sign-in answers from identity providers are checked for a valid signature."
 msgstr "Ayrıca kimlik sağlayıcılardan gelen oturum açma yanıtlarında geçerli bir imza olup olmadığının denetlenmesini sağlar."
+
+msgid "through the organisation's single sign-on"
+msgstr "kuruluşun çoklu oturum açması üzerinden"
+
+msgid "Sign in through the organisation's single sign-on"
+msgstr "Kuruluşun çoklu oturum açması üzerinden oturum aç"
+
+msgid "Administrators sign in like the users, so no app registration is needed here. The Microsoft Graph grant also needs User.Read.All."
+msgstr "Yöneticiler kullanıcılar gibi oturum açar, bu nedenle burada uygulama kaydı gerekmez. Microsoft Graph izninde User.Read.All da gereklidir."
+
+msgid "Set up single sign-on for this organisation first."
+msgstr "Önce bu kuruluş için çoklu oturum açmayı ayarlayın."
+
+msgid "The organisation's single sign-on doesn't point at this Microsoft tenant with signatures checked. Its metadata address must begin with https://login.microsoftonline.com/ followed by the tenant ID."
+msgstr "Kuruluşun çoklu oturum açması, imzaları denetleyerek bu Microsoft kiracısını göstermiyor. Üst veri adresi https://login.microsoftonline.com/ ile başlamalı ve ardından kiracı kimliği gelmelidir."
+
+msgid "With the organisation's single sign-on, the application ID and client secret aren't used, and no redirect URI has to be registered."
+msgstr "Kuruluşun çoklu oturum açması kullanıldığında uygulama kimliği ve istemci gizli anahtarı kullanılmaz ve yeniden yönlendirme URI'si kaydedilmesi gerekmez."

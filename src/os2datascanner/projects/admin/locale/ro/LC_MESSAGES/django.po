@@ -8988,3 +8988,21 @@ msgstr "Verificarea semnăturilor nu a putut fi activată pentru: %(realms)s. P�
 
 msgid "It also makes sure that sign-in answers from identity providers are checked for a valid signature."
 msgstr "De asemenea, se asigură că răspunsurile de autentificare de la furnizorii de identitate sunt verificate pentru o semnătură validă."
+
+msgid "through the organisation's single sign-on"
+msgstr "prin single sign-on-ul organizației"
+
+msgid "Sign in through the organisation's single sign-on"
+msgstr "Autentificare prin single sign-on-ul organizației"
+
+msgid "Administrators sign in like the users, so no app registration is needed here. The Microsoft Graph grant also needs User.Read.All."
+msgstr "Administratorii se autentifică la fel ca utilizatorii, deci aici nu este necesară nicio înregistrare de aplicație. Permisiunea Microsoft Graph are nevoie și de User.Read.All."
+
+msgid "Set up single sign-on for this organisation first."
+msgstr "Configurați mai întâi single sign-on pentru această organizație."
+
+msgid "The organisation's single sign-on doesn't point at this Microsoft tenant with signatures checked. Its metadata address must begin with https://login.microsoftonline.com/ followed by the tenant ID."
+msgstr "Single sign-on-ul organizației nu indică acest tenant Microsoft cu verificarea semnăturilor. Adresa sa de metadate trebuie să înceapă cu https://login.microsoftonline.com/ urmat de ID-ul tenantului."
+
+msgid "With the organisation's single sign-on, the application ID and client secret aren't used, and no redirect URI has to be registered."
+msgstr "Cu single sign-on-ul organizației, ID-ul aplicației și secretul clientului nu sunt folosite și nu trebuie înregistrat niciun URI de redirecționare."

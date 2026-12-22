@@ -5,6 +5,15 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-22 — T67: Entra administrator sign-in through the same single sign-on
+- Option on *Sign in with Microsoft* (off by default; migration organizations 0093). New
+  backend `keycloak_entra_sign_in.py`; Graph still decides the groups.
+- At every sign-in and renewal: the realm identity provider must be that tenant with
+  signatures checked, the session must have come through it, and the account must be
+  enabled and not signed out in Entra (needs User.Read.All).
+- Verified end to end on Keycloak 26.6.0 with a second realm standing in for Entra and
+  Graph faked. **Not tried with a real Entra tenant.** Ten languages.
+
 ## 2026-12-22 — T68: single sign-on answers must be signed
 - **Security fix (also in upstream):** the SAML identity provider was created with
   `validateSignature: "false"`. Confirmed on a throwaway Keycloak 26.6.0: an unsigned,

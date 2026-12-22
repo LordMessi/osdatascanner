@@ -46,6 +46,9 @@
             </p>
           {% else %}
             <p class="form__help-text">
+              {% trans "With the organisation's single sign-on, the application ID and client secret aren't used, and no redirect URI has to be registered." %}
+            </p>
+            <p class="form__help-text">
               {% trans "Redirect URI for the app registration:" %} <code>{{ redirect_uri }}</code>
             </p>
           {% endif %}

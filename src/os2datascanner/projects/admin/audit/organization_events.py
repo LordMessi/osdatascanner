@@ -82,6 +82,7 @@ AUDITED_FIELDS = {
     # Admin sign-in with permissions from security groups (T14). Which permission groups a
     # mapping gives is audited by audit_admin_group_mapping in signals.py.
     "AdminSignInProvider": ("organization_id", "kind", "enabled", "tenant_id", "client_id",
+                            "through_sso",
                             "graph_grant_id"),
     "AdminGroupMapping": ("organization_id", "directory", "provider_id", "group_id",
                           "group_name", "group_kind", "membership", "include_nested",

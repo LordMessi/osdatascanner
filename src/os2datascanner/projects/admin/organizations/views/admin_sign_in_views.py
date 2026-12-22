@@ -36,8 +36,10 @@ from ...import_services.msgraph_directory import is_valid_id
 from ...import_services.msgraph_preview import directory_for
 from ..models import AdminGroupMapping, AdminSignInKind, AdminSignInProvider, Organization
 from ..models.admin_sign_in import forbidden_permission_groups
-from .. import keycloak_sign_in
+from .. import entra_sign_in, keycloak_entra_sign_in, keycloak_sign_in
 from ..entra_sign_in import SignInError
+from ..sign_in_backends import backend_for
+from ...import_services.keycloak_services import check_keycloak_answers
 from ...utilities import UserWrapper
 from ..utils import get_user_org_or_404
 
@@ -83,13 +85,17 @@ class EntraProviderForm(forms.ModelForm):
 
     class Meta:
         model = AdminSignInProvider
-        fields = ["enabled", "tenant_id", "client_id", "graph_grant"]
+        fields = ["enabled", "through_sso", "tenant_id", "client_id", "graph_grant"]
         labels = {
+            "through_sso": _("Sign in through the organisation's single sign-on"),
             "tenant_id": _("Tenant ID"),
             "client_id": _("Application (client) ID"),
             "graph_grant": _("Microsoft Graph grant"),
         }
         help_texts = {
+            "through_sso": _(
+                "Administrators sign in like the users, so no app registration is needed here."
+                " The Microsoft Graph grant also needs User.Read.All."),
             "client_id": _("An app registration used only for signing in to the admin module, "
                            "with the redirect URI shown below. It needs no Graph "
                            "application permissions."),
@@ -99,22 +105,53 @@ class EntraProviderForm(forms.ModelForm):
 
     def __init__(self, *args, organization, **kwargs):
         super().__init__(*args, **kwargs)
+        self.organization = organization
+        self.was_through_sso = self.instance.through_sso
+        # Not used with single sign-on: checked in clean()
+        self.fields["client_id"].required = False
         self.fields["graph_grant"].queryset = GraphGrant.objects.filter(
             organization=organization)
         self.fields["tenant_id"].required = True
 
     def clean(self):
         cleaned = super().clean()
-        if cleaned.get("enabled") and not (self.instance._client_secret
-                                           or cleaned.get("client_secret")):
-            self.add_error("client_secret", _("A client secret is required."))
         if cleaned.get("enabled") and not cleaned.get("graph_grant"):
             self.add_error("graph_grant", _("A grant is required."))
+        if cleaned.get("through_sso"):
+            self._check_single_sign_on(cleaned)
+            return cleaned
+        client_id = cleaned.get("client_id")
+        if not client_id or client_id == keycloak_entra_sign_in.CLIENT_ID:
+            self.add_error("client_id", _("This field is required."))
+        # A secret made for the single sign-on client is no use to an app registration
+        kept = self.instance._client_secret and not self.was_through_sso
+        if cleaned.get("enabled") and not (kept or cleaned.get("client_secret")):
+            self.add_error("client_secret", _("A client secret is required."))
         return cleaned
+
+    def _check_single_sign_on(self, cleaned):
+        realm = getattr(self.organization, "realm", None)
+        if realm is None or not realm.providers.exists():
+            self.add_error("through_sso", _("Set up single sign-on for this organisation first."))
+            return
+        if not (cleaned.get("enabled") and cleaned.get("tenant_id")):
+            return
+        try:
+            check_keycloak_answers()
+        except (requests.RequestException, KeyError, ValueError):
+            logger.warning("Keycloak did not answer", exc_info=True)
+            self.add_error(None, _("Keycloak could not be set up. Try again later."))
+            return
+        probe = AdminSignInProvider(organization=self.organization,
+                                    tenant_id=cleaned["tenant_id"])
+        if problem := keycloak_entra_sign_in.identity_provider_problem(
+                probe, mapper_required=False):
+            logger.warning("single sign-on can't be used for admin sign-in", problem=problem)
+            self.add_error("through_sso", keycloak_entra_sign_in.NOT_THE_TENANT)
 
     def save(self, commit=True):
         provider = super().save(commit=False)
-        if self.cleaned_data.get("client_secret"):
+        if not provider.through_sso and self.cleaned_data.get("client_secret"):
             provider.client_secret = self.cleaned_data["client_secret"]
         if commit:
             provider.save()
@@ -321,10 +358,11 @@ class AdminSignInView(ManageAdminSignInMixin, TemplateView):
             if not form.is_valid():
                 return self.render_to_response(self.get_context_data(form=form))
             provider = form.save(commit=False)
-            if self.kind == AdminSignInKind.ACTIVE_DIRECTORY and provider.enabled:
+            backend = backend_for(provider)
+            if backend is not entra_sign_in and provider.enabled:
                 try:
                     # Outside the transaction: these are calls to Keycloak
-                    keycloak_sign_in.ensure_client(provider, self._redirect_uri())
+                    backend.ensure_client(provider, self._redirect_uri())
                 except (requests.RequestException, SignInError, ValueError, KeyError,
                         IndexError) as e:
                     logger.warning("Keycloak client for admin sign-in not set up",

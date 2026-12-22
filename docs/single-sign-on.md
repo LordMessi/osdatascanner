@@ -255,6 +255,21 @@ django-admin keycloakctl secure-identity-providers
 It exits with an error and names the realms it could not repair. Sign-ins to those can still be
 forged: save single sign-on for them with a metadata address.
 
+## Administrator sign-in with Entra ID
+
+Administrators of the admin module can use the same single sign-on as the users. Set it up for
+the organisation first, then tick **Sign in through the organisation's single sign-on** on the
+*Sign in with Microsoft* page. No further app registration is needed. Security groups decide who
+gets in, as before, and the Microsoft Graph grant needs `User.ReadBasic.All`,
+`GroupMember.Read.All` and `User.Read.All`.
+
+At every sign-in, and while the administrator works, the admin module checks that the single
+sign-on still points at that Entra tenant with signatures checked (metadata address under
+`https://login.microsoftonline.com/<tenant ID>/`), and that the account is still enabled and
+has not been signed out in Entra. It adds to the realm: a client for the admin module, the user
+attribute `entra_object_id` (only Keycloak administrators can change it) and a mapper that
+fills it.
+
 ## Changing the Realm name
 
 In order to change the name/id of a realm you need to do 2 things:

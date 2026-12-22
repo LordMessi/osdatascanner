@@ -8973,3 +8973,21 @@ msgstr "De controle van handtekeningen kon niet worden ingeschakeld voor: %(real
 
 msgid "It also makes sure that sign-in answers from identity providers are checked for a valid signature."
 msgstr "Het zorgt er ook voor dat aanmeldantwoorden van identiteitsproviders op een geldige handtekening worden gecontroleerd."
+
+msgid "through the organisation's single sign-on"
+msgstr "via de single sign-on van de organisatie"
+
+msgid "Sign in through the organisation's single sign-on"
+msgstr "Aanmelden via de single sign-on van de organisatie"
+
+msgid "Administrators sign in like the users, so no app registration is needed here. The Microsoft Graph grant also needs User.Read.All."
+msgstr "Beheerders melden zich net als de gebruikers aan, dus hier is geen app-registratie nodig. De Microsoft Graph-machtiging heeft ook User.Read.All nodig."
+
+msgid "Set up single sign-on for this organisation first."
+msgstr "Stel eerst single sign-on in voor deze organisatie."
+
+msgid "The organisation's single sign-on doesn't point at this Microsoft tenant with signatures checked. Its metadata address must begin with https://login.microsoftonline.com/ followed by the tenant ID."
+msgstr "De single sign-on van de organisatie verwijst niet met controle van handtekeningen naar deze Microsoft-tenant. Het metadata-adres moet beginnen met https://login.microsoftonline.com/ gevolgd door de tenant-ID."
+
+msgid "With the organisation's single sign-on, the application ID and client secret aren't used, and no redirect URI has to be registered."
+msgstr "Met de single sign-on van de organisatie worden de toepassings-ID en het clientgeheim niet gebruikt en hoeft er geen omleidings-URI te worden geregistreerd."

@@ -78,17 +78,12 @@ def is_security_group(group: dict) -> bool:
 
 # --- setting up ------------------------------------------------------------------------------
 
-def ensure_client(provider, redirect_uri):
-    """Creates or updates the realm's confidential client for admin sign-in, and stores its ID
-    and secret on the provider (not saved). Also makes the import's group mapper copy AD's
-    groupType onto the groups, and has Keycloak read the groups again."""
-    from os2datascanner.projects.admin.import_services.models.ldap_configuration import (
-        LDAPGroupFilterMapper)
-    realm = _realm(provider)
-    caller = realm.make_caller()
+def put_client(provider, caller, client_id, name, redirect_uri) -> str:
+    """Creates or updates a confidential client of the realm, stores its ID and secret on the
+    provider (not saved) and returns Keycloak's ID of it."""
     representation = {
-        "clientId": CLIENT_ID,
-        "name": "OSdatascanner admin sign-in",
+        "clientId": client_id,
+        "name": name,
         "enabled": True,
         "protocol": "openid-connect",
         "publicClient": False,
@@ -101,16 +96,27 @@ def ensure_client(provider, redirect_uri):
         "webOrigins": [],
         "attributes": {"pkce.code.challenge.method": "S256"},
     }
-    existing = caller.get(f"/clients?clientId={CLIENT_ID}").json()
+    existing = caller.get(f"/clients?clientId={client_id}").json()
     if existing:
         client_uuid = existing[0]["id"]
         caller.put(f"/clients/{client_uuid}", json={**existing[0], **representation})
     else:
         caller.post("/clients", json=representation)
-        client_uuid = caller.get(f"/clients?clientId={CLIENT_ID}").json()[0]["id"]
+        client_uuid = caller.get(f"/clients?clientId={client_id}").json()[0]["id"]
     secret = caller.get(f"/clients/{client_uuid}/client-secret").json().get("value", "")
-    provider.client_id = CLIENT_ID
+    provider.client_id = client_id
     provider.client_secret = secret
+    return client_uuid
+
+
+def ensure_client(provider, redirect_uri):
+    """Creates or updates the realm's confidential client for admin sign-in, and stores its ID
+    and secret on the provider (not saved). Also makes the import's group mapper copy AD's
+    groupType onto the groups, and has Keycloak read the groups again."""
+    from os2datascanner.projects.admin.import_services.models.ldap_configuration import (
+        LDAPGroupFilterMapper)
+    caller = _realm(provider).make_caller()
+    put_client(provider, caller, CLIENT_ID, "OSdatascanner admin sign-in", redirect_uri)
 
     config = ldap_config_for(provider.organization)
     if config is not None and config.import_into == "group":

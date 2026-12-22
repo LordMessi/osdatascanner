@@ -280,6 +280,31 @@ def _by_ownership(gc, oid, usable, found) -> set[str]:
     return owned
 
 
+def account_state(provider, oid: str) -> dict:
+    """Whether the account is enabled, and since when its sign-ins count (Microsoft moves that
+    when sessions are revoked or the password is reset). The grant needs User.Read.All."""
+    grant = provider.graph_grant
+    if grant is None:
+        raise SignInError("no Microsoft Graph grant set up")
+    with requests.Session() as session:
+        gc = GraphCaller(lambda: make_token(str(grant.app_id), str(grant.tenant_id),
+                                            grant.client_secret), session)
+        try:
+            user = gc.get(f"users/{oid}?$select=accountEnabled,signInSessionsValidFromDateTime"
+                          ).json()
+        except requests.HTTPError as e:
+            if e.response is not None and e.response.status_code == 404:
+                raise SessionRevoked("the account no longer exists in Entra ID") from e
+            raise SignInError("the account can't be read from Microsoft Graph") from e
+        except (requests.RequestException, ValueError, KeyError) as e:
+            raise SignInError("the account can't be read from Microsoft Graph") from e
+    if not isinstance(user.get("accountEnabled"), bool):
+        raise SignInError("Graph doesn't say whether the account is enabled: the grant needs"
+                          " User.Read.All")
+    return {"enabled": user["accountEnabled"],
+            "sessions_valid_from": user.get("signInSessionsValidFromDateTime")}
+
+
 def member_groups(provider, oid: str, mappings) -> set[str]:
     """Which of the mappings' groups give the user their roles, asked of Microsoft Graph with
     the organisation's grant.
