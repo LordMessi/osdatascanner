@@ -4,6 +4,7 @@
 
 ### New in this release
 
+- When Keycloak does not answer, saving single sign-on now stops within seconds with an error.
 - A System setup page for superusers in the admin module shows whether the sign-in, proxy and
   scanning pack settings are set, what each does and how to set it. It changes no settings. Its
   "Synchronise sign-in" button does what `keycloakctl sync-report-clients` does.

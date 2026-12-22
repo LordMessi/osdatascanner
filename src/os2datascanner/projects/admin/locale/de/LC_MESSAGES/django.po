@@ -8971,3 +8971,6 @@ msgstr "Anmeldung synchronisiert"
 
 msgid "Keycloak didn't answer, so nothing was synchronised. The server log says why."
 msgstr "Keycloak hat nicht geantwortet, daher wurde nichts synchronisiert. Das Serverprotokoll nennt den Grund."
+
+msgid "Keycloak didn't answer, so nothing was saved. Contact your system administrator if it keeps failing."
+msgstr "Keycloak hat nicht geantwortet, daher wurde nichts gespeichert. Wenden Sie sich an Ihre Systemadministration, wenn es weiterhin fehlschlägt."

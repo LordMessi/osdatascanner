@@ -8954,3 +8954,6 @@ msgstr "Aanmelden gesynchroniseerd"
 
 msgid "Keycloak didn't answer, so nothing was synchronised. The server log says why."
 msgstr "Keycloak antwoordde niet, dus er is niets gesynchroniseerd. Het serverlogboek vermeldt waarom."
+
+msgid "Keycloak didn't answer, so nothing was saved. Contact your system administrator if it keeps failing."
+msgstr "Keycloak antwoordde niet, dus er is niets opgeslagen. Neem contact op met uw systeembeheerder als het blijft mislukken."

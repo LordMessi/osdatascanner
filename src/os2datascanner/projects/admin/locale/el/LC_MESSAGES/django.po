@@ -8972,3 +8972,6 @@ msgstr "Η σύνδεση συγχρονίστηκε"
 
 msgid "Keycloak didn't answer, so nothing was synchronised. The server log says why."
 msgstr "Το Keycloak δεν απάντησε, οπότε δεν συγχρονίστηκε τίποτα. Το αρχείο καταγραφής του διακομιστή εξηγεί γιατί."
+
+msgid "Keycloak didn't answer, so nothing was saved. Contact your system administrator if it keeps failing."
+msgstr "Το Keycloak δεν απάντησε, οπότε δεν αποθηκεύτηκε τίποτα. Επικοινωνήστε με τον διαχειριστή του συστήματος αν συνεχίζει να αποτυγχάνει."

@@ -8929,3 +8929,6 @@ msgstr "Inloggningen synkroniserad"
 
 msgid "Keycloak didn't answer, so nothing was synchronised. The server log says why."
 msgstr "Keycloak svarade inte, så inget synkroniserades. Serverloggen visar varför."
+
+msgid "Keycloak didn't answer, so nothing was saved. Contact your system administrator if it keeps failing."
+msgstr "Keycloak svarade inte, så inget sparades. Kontakta er systemadministratör om det fortsätter att misslyckas."

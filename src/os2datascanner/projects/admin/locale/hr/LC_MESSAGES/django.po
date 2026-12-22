@@ -8938,3 +8938,6 @@ msgstr "Prijava sinkronizirana"
 
 msgid "Keycloak didn't answer, so nothing was synchronised. The server log says why."
 msgstr "Keycloak nije odgovorio, pa ništa nije sinkronizirano. Zapisnik poslužitelja navodi razlog."
+
+msgid "Keycloak didn't answer, so nothing was saved. Contact your system administrator if it keeps failing."
+msgstr "Keycloak nije odgovorio, pa ništa nije spremljeno. Obratite se administratoru sustava ako se to nastavi."

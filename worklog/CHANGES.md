@@ -5,6 +5,10 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-22 — T38: single sign-on save gives up quickly
+- **Fixed:** with Keycloak down, saving single sign-on retried for many minutes. It now asks
+  once (10 s) before anything is saved and shows an error. Ten languages.
+
 ## 2026-12-22 — T64: single sign-on tested against Keycloak 26.6.0
 - Throwaway Keycloak on the test VM: report client created, narrowed by the button, hand-edited
   redirect URIs left, a foreign redirect URI refused, and a made-up user signed in to report.

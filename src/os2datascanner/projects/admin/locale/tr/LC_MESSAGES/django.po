@@ -8926,3 +8926,6 @@ msgstr "Oturum açma eşitlendi"
 
 msgid "Keycloak didn't answer, so nothing was synchronised. The server log says why."
 msgstr "Keycloak yanıt vermedi, bu yüzden hiçbir şey eşitlenmedi. Nedeni sunucu günlüğünde yazar."
+
+msgid "Keycloak didn't answer, so nothing was saved. Contact your system administrator if it keeps failing."
+msgstr "Keycloak yanıt vermedi, bu yüzden hiçbir şey kaydedilmedi. Sorun sürerse sistem yöneticinize başvurun."

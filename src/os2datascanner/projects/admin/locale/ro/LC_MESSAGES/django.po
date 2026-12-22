@@ -8969,3 +8969,6 @@ msgstr "Autentificare sincronizată"
 
 msgid "Keycloak didn't answer, so nothing was synchronised. The server log says why."
 msgstr "Keycloak nu a răspuns, deci nu s-a sincronizat nimic. Jurnalul serverului arată motivul."
+
+msgid "Keycloak didn't answer, so nothing was saved. Contact your system administrator if it keeps failing."
+msgstr "Keycloak nu a răspuns, deci nu s-a salvat nimic. Contactați administratorul de sistem dacă problema persistă."

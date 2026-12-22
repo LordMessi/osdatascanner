@@ -17,6 +17,8 @@ from django.views.generic import CreateView, UpdateView, TemplateView
 from django.forms import ModelForm
 from django.utils.timezone import now
 from requests import RequestException
+from os2datascanner.projects.admin.import_services.keycloak_services import (
+    check_keycloak_answers)
 from os2datascanner.projects.admin.organizations.utils import get_user_org_or_404
 from os2datascanner.projects.admin.import_services.keycloak_services import (
         create_realm)
@@ -144,6 +146,20 @@ class IdPMapperForm(ModelForm):
         self.fields["saml_attr"].required = False
 
 
+def keycloak_answers() -> bool:
+    """Asked before anything is saved: the calls that follow retry for many minutes."""
+    try:
+        check_keycloak_answers()
+    except (RequestException, KeyError, ValueError):
+        logger.exception("Keycloak did not answer, single sign-on was not saved")
+        return False
+    return True
+
+
+NO_ANSWER = _("Keycloak didn't answer, so nothing was saved. Contact your system"
+              " administrator if it keeps failing.")
+
+
 class SSOCreateView(LoginRequiredMixin, FetchMetadataUrlMixin, CreateView):
     template_name = "sso/sso_edit.html"
     success_url = '/organizations/'
@@ -164,6 +180,11 @@ class SSOCreateView(LoginRequiredMixin, FetchMetadataUrlMixin, CreateView):
                 settings.OIDC_CREATE_USER
         )):
             return HttpResponseRedirect(reverse_lazy("sso-error"))
+
+        # A new realm is created in Keycloak before the page is even shown
+        if not Realm.objects.filter(organization=org).exists() and not keycloak_answers():
+            messages.error(request, NO_ANSWER, extra_tags="manual_close")
+            return HttpResponseRedirect(self.success_url)
 
         realm, created = Realm.objects.get_or_create(
             realm_id=org.slug,
@@ -227,6 +248,10 @@ class SSOCreateView(LoginRequiredMixin, FetchMetadataUrlMixin, CreateView):
             form.add_error(None, _(
                 "Single sign-on cannot be set up for this organization yet, because a"
                 " system setting is missing. Contact your system administrator."))
+            return self.form_invalid(form)
+
+        if not keycloak_answers():
+            form.add_error(None, NO_ANSWER)
             return self.form_invalid(form)
 
         # LDAP-based import requires a different flow: Keycloak User Federation.
@@ -324,6 +349,10 @@ class SSOUpdateView(LoginRequiredMixin, FetchMetadataUrlMixin, UpdateView):
 
     @override
     def form_valid(self, form: IdPForm) -> HttpResponse:
+        if not keycloak_answers():
+            form.add_error(None, NO_ANSWER)
+            return self.form_invalid(form)
+
         # Means that the Identity Provider form has changed - not including mappers-
         if form.has_changed():
             if auth_flow := form.instance.realm.authentication_flows.first():

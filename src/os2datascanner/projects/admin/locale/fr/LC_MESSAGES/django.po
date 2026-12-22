@@ -8972,3 +8972,6 @@ msgstr "Connexion synchronisée"
 
 msgid "Keycloak didn't answer, so nothing was synchronised. The server log says why."
 msgstr "Keycloak n'a pas répondu, rien n'a donc été synchronisé. Le journal du serveur indique pourquoi."
+
+msgid "Keycloak didn't answer, so nothing was saved. Contact your system administrator if it keeps failing."
+msgstr "Keycloak n'a pas répondu, rien n'a donc été enregistré. Contactez votre administrateur système si le problème persiste."

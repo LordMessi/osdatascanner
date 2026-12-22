@@ -71,6 +71,7 @@ Priority order agreed so far: T4, T7, T3 → T1, T2 → T6 → T5.
 | T62 | Rules page rework: one simpler list for system, pack and custom rules (mockup first) | Done | User 2026-12-17: "the System rules doesn't make sense - and should be somehow be done more simple and UX friendly" |
 | T63 | Report module Help page: update to the new functions, with working screenshots that follow the selected theme and look | Done (2026-12-18) | User 2026-12-17 |
 | T64 | System setup page in the admin module: which sign-in, proxy and scanning pack settings are set, what they do and how to set them; "Synchronise sign-in" button | Done (2026-12-22) | 2026-12-22 | User request; mockup approved. Superusers only; settings are read-only and secrets never shown; the sync is audited |
+| T65 | Setup wizards: one for superadmins (whole installation), one per customer (connection, limits, groups, roles, permissions; AD or Entra ID), leading into a scanner job wizard; all resumable | Added (2026-12-22) | 2026-12-22 | User request; mockup to approve before building |
 
 ## History
 

@@ -237,7 +237,8 @@ class TestAuthenticationFlow:
 class TestSSOViewsReportClient:
 
     @pytest.fixture(autouse=True)
-    def keycloak_enabled(self, settings, test_org):
+    def keycloak_enabled(self, settings, test_org, monkeypatch):
+        monkeypatch.setattr(keycloak_sso_views, "check_keycloak_answers", lambda: None)
         settings.KEYCLOAK_ENABLED = True
         test_org.client.import_source = ImportSource.LDAP
         test_org.client.save()
@@ -280,6 +281,27 @@ class TestSSOViewsReportClient:
         assert response.status_code == 200
         assert response.context["form"].non_field_errors()
         assert not IdentityProvider.objects.exists()
+
+    def test_nothing_is_saved_when_keycloak_does_not_answer(
+            self, monkeypatch, client, user_admin, idp, waterdeep_realm, keycloak):
+        def silent():
+            raise requests.ConnectTimeout
+
+        monkeypatch.setattr(keycloak_sso_views, "check_keycloak_answers", silent)
+        idp.realm = waterdeep_realm
+        idp.save()
+        client.force_login(user_admin)
+        data = self.form_data(idp) | {
+            "single_sign_on_service_url": "https://changed.sword-coast.test/sso"}
+
+        response = client.post(
+            reverse("edit-sso", kwargs={"org_id": waterdeep_realm.organization.pk}), data)
+
+        assert response.status_code == 200
+        assert response.context["form"].non_field_errors()
+        idp.refresh_from_db()
+        assert idp.single_sign_on_service_url == "https://candlekeep.sword-coast.test/sso"
+        assert keycloak.clients == []
 
     def test_update_leaves_existing_report_client_alone(
             self, client, user_admin, idp, report_client, keycloak):
