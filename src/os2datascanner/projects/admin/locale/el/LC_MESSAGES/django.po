@@ -8819,3 +8819,153 @@ msgstr "Η ενιαία σύνδεση δεν μπορεί να ρυθμιστε
 
 msgid "Single sign-on was saved, but could not be fully activated. Save again, and contact your system administrator if it keeps failing."
 msgstr "Η ενιαία σύνδεση αποθηκεύτηκε, αλλά δεν ήταν δυνατή η πλήρης ενεργοποίησή της. Αποθηκεύστε ξανά και επικοινωνήστε με τον διαχειριστή του συστήματος αν συνεχίζει να αποτυγχάνει."
+
+msgid "Needs attention: not a full http:// or https:// address"
+msgstr "Χρειάζεται προσοχή: δεν είναι πλήρης διεύθυνση http:// ή https://"
+
+msgid "Not set"
+msgstr "Δεν έχει οριστεί"
+
+msgid "Not set in the admin module. The report module can't be checked from here."
+msgstr "Δεν έχει οριστεί στη μονάδα διαχείρισης. Η μονάδα αναφορών δεν μπορεί να ελεγχθεί από εδώ."
+
+msgid "Not set (optional)"
+msgstr "Δεν έχει οριστεί (προαιρετικό)"
+
+msgid "Needs attention: the folder is missing or can't be written to"
+msgstr "Χρειάζεται προσοχή: ο φάκελος λείπει ή δεν είναι εγγράψιμος"
+
+msgid "Set"
+msgstr "Έχει οριστεί"
+
+msgid "Set (the value is never shown)"
+msgstr "Έχει οριστεί (η τιμή δεν εμφανίζεται ποτέ)"
+
+msgid "Needs attention: several organisations use single sign-on"
+msgstr "Χρειάζεται προσοχή: πολλοί οργανισμοί χρησιμοποιούν ενιαία σύνδεση"
+
+msgid "Set in the admin module. The report module can't be checked from here."
+msgstr "Έχει οριστεί στη μονάδα διαχείρισης. Η μονάδα αναφορών δεν μπορεί να ελεγχθεί από εδώ."
+
+msgid "Needs attention: this must be a list, set in the settings file"
+msgstr "Χρειάζεται προσοχή: πρέπει να είναι λίστα, ορισμένη στο αρχείο ρυθμίσεων"
+
+msgid "Set, and the admin module can write to it"
+msgstr "Έχει οριστεί και η μονάδα διαχείρισης μπορεί να γράψει σε αυτόν"
+
+msgid "The address people open the report module at. It is used for links to the report module, and it is the only address single sign-on may send users back to. While it is \"*\", any address is accepted."
+msgstr "Η διεύθυνση όπου ανοίγει η μονάδα αναφορών. Χρησιμοποιείται για συνδέσμους προς αυτήν και είναι η μόνη διεύθυνση όπου η ενιαία σύνδεση μπορεί να στείλει πίσω τους χρήστες. Όσο είναι \"*\", γίνεται δεκτή οποιαδήποτε διεύθυνση."
+
+msgid "Admin module"
+msgstr "Μονάδα διαχείρισης"
+
+msgid "It must start with http:// or https:// and match what users type. Then synchronise sign-in below."
+msgstr "Πρέπει να αρχίζει με http:// ή https:// και να ταιριάζει με αυτό που πληκτρολογούν οι χρήστες. Στη συνέχεια συγχρονίστε τη σύνδεση παρακάτω."
+
+msgid "A password shared by the report module and Keycloak, so only your report module can complete a sign-in. Required when more than one organisation uses single sign-on."
+msgstr "Ένας κωδικός κοινός για τη μονάδα αναφορών και το Keycloak, ώστε μόνο η δική σας μονάδα αναφορών να μπορεί να ολοκληρώσει μια σύνδεση. Απαιτείται όταν περισσότεροι από ένας οργανισμοί χρησιμοποιούν ενιαία σύνδεση."
+
+msgid "Admin module and report module, with the same value"
+msgstr "Μονάδα διαχείρισης και μονάδα αναφορών, με την ίδια τιμή"
+
+msgid "Create one with: openssl rand -hex 32. Restart both, then synchronise sign-in. This page can only check the admin module's value."
+msgstr "Δημιουργήστε έναν με: openssl rand -hex 32. Επανεκκινήστε και τις δύο και μετά συγχρονίστε τη σύνδεση. Αυτή η σελίδα μπορεί να ελέγξει μόνο την τιμή της μονάδας διαχείρισης."
+
+msgid "Needed when a proxy in front of a module handles HTTPS. It tells the module that the user came over HTTPS; without it, sign-in can be refused."
+msgstr "Χρειάζεται όταν ένας διακομιστής μεσολάβησης μπροστά από μια μονάδα χειρίζεται το HTTPS. Ενημερώνει τη μονάδα ότι ο χρήστης ήρθε μέσω HTTPS· χωρίς αυτό η σύνδεση μπορεί να απορριφθεί."
+
+msgid "Report module, and admin module if it is behind the same proxy"
+msgstr "Μονάδα αναφορών, και μονάδα διαχείρισης αν βρίσκεται πίσω από τον ίδιο διακομιστή μεσολάβησης"
+
+msgid "Only set this if the proxy always overwrites the X-Forwarded-Proto header. Otherwise a visitor can fake it."
+msgstr "Ορίστε το μόνο αν ο διακομιστής μεσολάβησης αντικαθιστά πάντα την κεφαλίδα X-Forwarded-Proto. Διαφορετικά ένας επισκέπτης μπορεί να την πλαστογραφήσει."
+
+msgid "The keys whose signed scanning packs you trust. Without one, no scanning pack can be installed."
+msgstr "Τα κλειδιά των οποίων τα υπογεγραμμένα πακέτα σάρωσης εμπιστεύεστε. Χωρίς κλειδί δεν μπορεί να εγκατασταθεί κανένα πακέτο σάρωσης."
+
+msgid "Never put the private key on a server."
+msgstr "Μην τοποθετείτε ποτέ το ιδιωτικό κλειδί σε διακομιστή."
+
+msgid "The folder for the word and name lists of scanning packs. Only needed for packs that bring lists."
+msgstr "Ο φάκελος για τις λίστες λέξεων και ονομάτων των πακέτων σάρωσης. Χρειάζεται μόνο για πακέτα που φέρνουν λίστες."
+
+msgid "Admin module and every engine worker"
+msgstr "Μονάδα διαχείρισης και κάθε worker της μηχανής"
+
+msgid "Mount one shared volume there: the admin module writes to it, the workers only read it."
+msgstr "Προσαρτήστε εκεί έναν κοινό τόμο: η μονάδα διαχείρισης γράφει σε αυτόν, οι workers μόνο διαβάζουν."
+
+#, python-format
+msgid "Keys configured: %(count)s"
+msgstr "Διαμορφωμένα κλειδιά: %(count)s"
+
+msgid "Nothing to synchronise: set REPORT_URL or OIDC_RP_CLIENT_SECRET first."
+msgstr "Δεν υπάρχει τίποτα για συγχρονισμό: ορίστε πρώτα το REPORT_URL ή το OIDC_RP_CLIENT_SECRET."
+
+#, python-format
+msgid "Sign-in could not be synchronised for: %(realms)s. The server log says why."
+msgstr "Η σύνδεση δεν μπόρεσε να συγχρονιστεί για: %(realms)s. Το αρχείο καταγραφής του διακομιστή εξηγεί γιατί."
+
+#, python-format
+msgid "Organisations synchronised: %(count)s"
+msgstr "Συγχρονισμένοι οργανισμοί: %(count)s"
+
+msgid "system setup"
+msgstr "ρύθμιση συστήματος"
+
+msgid "How to change a setting"
+msgstr "Πώς αλλάζει μια ρύθμιση"
+
+msgid "Only superusers see this page. It shows settings but can't change them."
+msgstr "Μόνο οι υπερχρήστες βλέπουν αυτή τη σελίδα. Εμφανίζει ρυθμίσεις αλλά δεν μπορεί να τις αλλάξει."
+
+msgid "Open the module's settings file on the server."
+msgstr "Ανοίξτε το αρχείο ρυθμίσεων της μονάδας στον διακομιστή."
+
+msgid "Add or change the line."
+msgstr "Προσθέστε ή αλλάξτε τη γραμμή."
+
+msgid "Restart the module."
+msgstr "Επανεκκινήστε τη μονάδα."
+
+msgid "Reload this page."
+msgstr "Φορτώστε ξανά αυτή τη σελίδα."
+
+msgid "Engine workers"
+msgstr "Workers της μηχανής"
+
+msgid "These are paths inside the container. Edit the file on the host that is mounted there."
+msgstr "Αυτές είναι διαδρομές μέσα στο container. Επεξεργαστείτε το αρχείο του κεντρικού υπολογιστή που είναι προσαρτημένο εκεί."
+
+msgid "File format (TOML)"
+msgstr "Μορφή αρχείου (TOML)"
+
+msgid "Text is in double quotes"
+msgstr "Το κείμενο μπαίνει σε διπλά εισαγωγικά"
+
+msgid "A list is in square brackets"
+msgstr "Μια λίστα μπαίνει σε αγκύλες"
+
+msgid "Lines starting with # are comments"
+msgstr "Οι γραμμές που αρχίζουν με # είναι σχόλια"
+
+msgid "Put these lines above the first [section] heading in the file. Below a heading they belong to that section and are ignored. Names are case-sensitive."
+msgstr "Βάλτε αυτές τις γραμμές πάνω από την πρώτη επικεφαλίδα [section] του αρχείου. Κάτω από μια επικεφαλίδα ανήκουν σε εκείνη την ενότητα και αγνοούνται. Στα ονόματα έχει σημασία η διάκριση πεζών και κεφαλαίων."
+
+msgid "An environment variable with the same name overrides the file."
+msgstr "Μια μεταβλητή περιβάλλοντος με το ίδιο όνομα υπερισχύει του αρχείου."
+
+msgid "Set by an environment variable, which overrides the settings file."
+msgstr "Έχει οριστεί από μεταβλητή περιβάλλοντος, η οποία υπερισχύει του αρχείου ρυθμίσεων."
+
+msgid "Set in:"
+msgstr "Ορίζεται σε:"
+
+msgid "Applies the address and secret above to every organisation that uses single sign-on. The action is logged."
+msgstr "Εφαρμόζει την παραπάνω διεύθυνση και το μυστικό σε όλους τους οργανισμούς που χρησιμοποιούν ενιαία σύνδεση. Η ενέργεια καταγράφεται."
+
+msgid "Synchronise sign-in"
+msgstr "Συγχρονισμός σύνδεσης"
+
+msgid "Sign-in synchronised"
+msgstr "Η σύνδεση συγχρονίστηκε"

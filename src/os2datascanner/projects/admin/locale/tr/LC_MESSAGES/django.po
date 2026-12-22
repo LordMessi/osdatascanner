@@ -8773,3 +8773,153 @@ msgstr "Bir sistem ayarı eksik olduğu için bu kuruluşta tek oturum açma hen
 
 msgid "Single sign-on was saved, but could not be fully activated. Save again, and contact your system administrator if it keeps failing."
 msgstr "Tek oturum açma kaydedildi, ancak tam olarak etkinleştirilemedi. Yeniden kaydedin ve sorun sürerse sistem yöneticinize başvurun."
+
+msgid "Needs attention: not a full http:// or https:// address"
+msgstr "İlgilenilmesi gerekiyor: tam bir http:// veya https:// adresi değil"
+
+msgid "Not set"
+msgstr "Ayarlanmamış"
+
+msgid "Not set in the admin module. The report module can't be checked from here."
+msgstr "Yönetim modülünde ayarlanmamış. Rapor modülü buradan denetlenemez."
+
+msgid "Not set (optional)"
+msgstr "Ayarlanmamış (isteğe bağlı)"
+
+msgid "Needs attention: the folder is missing or can't be written to"
+msgstr "İlgilenilmesi gerekiyor: klasör yok veya yazılamıyor"
+
+msgid "Set"
+msgstr "Ayarlanmış"
+
+msgid "Set (the value is never shown)"
+msgstr "Ayarlanmış (değer hiçbir zaman gösterilmez)"
+
+msgid "Needs attention: several organisations use single sign-on"
+msgstr "İlgilenilmesi gerekiyor: birden fazla kuruluş çoklu oturum açma kullanıyor"
+
+msgid "Set in the admin module. The report module can't be checked from here."
+msgstr "Yönetim modülünde ayarlanmış. Rapor modülü buradan denetlenemez."
+
+msgid "Needs attention: this must be a list, set in the settings file"
+msgstr "İlgilenilmesi gerekiyor: bu, ayar dosyasında tanımlanan bir liste olmalı"
+
+msgid "Set, and the admin module can write to it"
+msgstr "Ayarlanmış ve yönetim modülü içine yazabiliyor"
+
+msgid "The address people open the report module at. It is used for links to the report module, and it is the only address single sign-on may send users back to. While it is \"*\", any address is accepted."
+msgstr "Rapor modülünün açıldığı adres. Rapor modülüne verilen bağlantılarda kullanılır ve çoklu oturum açmanın kullanıcıları geri gönderebileceği tek adrestir. \"*\" olduğu sürece her adres kabul edilir."
+
+msgid "Admin module"
+msgstr "Yönetim modülü"
+
+msgid "It must start with http:// or https:// and match what users type. Then synchronise sign-in below."
+msgstr "http:// veya https:// ile başlamalı ve kullanıcıların yazdığıyla eşleşmelidir. Ardından aşağıdan oturum açmayı eşitleyin."
+
+msgid "A password shared by the report module and Keycloak, so only your report module can complete a sign-in. Required when more than one organisation uses single sign-on."
+msgstr "Rapor modülü ile Keycloak'ın paylaştığı bir parola; böylece oturum açmayı yalnızca sizin rapor modülünüz tamamlayabilir. Birden fazla kuruluş çoklu oturum açma kullanıyorsa zorunludur."
+
+msgid "Admin module and report module, with the same value"
+msgstr "Yönetim modülü ve rapor modülü, aynı değerle"
+
+msgid "Create one with: openssl rand -hex 32. Restart both, then synchronise sign-in. This page can only check the admin module's value."
+msgstr "Şununla oluşturun: openssl rand -hex 32. İkisini de yeniden başlatın, sonra oturum açmayı eşitleyin. Bu sayfa yalnızca yönetim modülünün değerini denetleyebilir."
+
+msgid "Needed when a proxy in front of a module handles HTTPS. It tells the module that the user came over HTTPS; without it, sign-in can be refused."
+msgstr "Bir modülün önündeki proxy HTTPS'i üstlendiğinde gerekir. Modüle kullanıcının HTTPS ile geldiğini bildirir; bu olmadan oturum açma reddedilebilir."
+
+msgid "Report module, and admin module if it is behind the same proxy"
+msgstr "Rapor modülü ve aynı proxy'nin arkasındaysa yönetim modülü"
+
+msgid "Only set this if the proxy always overwrites the X-Forwarded-Proto header. Otherwise a visitor can fake it."
+msgstr "Yalnızca proxy X-Forwarded-Proto üstbilgisinin üzerine her zaman yazıyorsa ayarlayın. Aksi halde bir ziyaretçi onu taklit edebilir."
+
+msgid "The keys whose signed scanning packs you trust. Without one, no scanning pack can be installed."
+msgstr "İmzalı tarama paketlerine güvendiğiniz anahtarlar. Anahtar olmadan hiçbir tarama paketi kurulamaz."
+
+msgid "Never put the private key on a server."
+msgstr "Özel anahtarı asla bir sunucuya koymayın."
+
+msgid "The folder for the word and name lists of scanning packs. Only needed for packs that bring lists."
+msgstr "Tarama paketlerinin sözcük ve ad listelerinin klasörü. Yalnızca liste getiren paketler için gerekir."
+
+msgid "Admin module and every engine worker"
+msgstr "Yönetim modülü ve her motor çalışanı"
+
+msgid "Mount one shared volume there: the admin module writes to it, the workers only read it."
+msgstr "Oraya tek bir ortak birim bağlayın: yönetim modülü yazar, çalışanlar yalnızca okur."
+
+#, python-format
+msgid "Keys configured: %(count)s"
+msgstr "Yapılandırılmış anahtarlar: %(count)s"
+
+msgid "Nothing to synchronise: set REPORT_URL or OIDC_RP_CLIENT_SECRET first."
+msgstr "Eşitlenecek bir şey yok: önce REPORT_URL veya OIDC_RP_CLIENT_SECRET ayarlayın."
+
+#, python-format
+msgid "Sign-in could not be synchronised for: %(realms)s. The server log says why."
+msgstr "Şunlar için oturum açma eşitlenemedi: %(realms)s. Nedeni sunucu günlüğünde yazar."
+
+#, python-format
+msgid "Organisations synchronised: %(count)s"
+msgstr "Eşitlenen kuruluşlar: %(count)s"
+
+msgid "system setup"
+msgstr "sistem kurulumu"
+
+msgid "How to change a setting"
+msgstr "Bir ayar nasıl değiştirilir"
+
+msgid "Only superusers see this page. It shows settings but can't change them."
+msgstr "Bu sayfayı yalnızca süper kullanıcılar görür. Ayarları gösterir ama değiştiremez."
+
+msgid "Open the module's settings file on the server."
+msgstr "Sunucuda modülün ayar dosyasını açın."
+
+msgid "Add or change the line."
+msgstr "Satırı ekleyin veya değiştirin."
+
+msgid "Restart the module."
+msgstr "Modülü yeniden başlatın."
+
+msgid "Reload this page."
+msgstr "Bu sayfayı yeniden yükleyin."
+
+msgid "Engine workers"
+msgstr "Motor çalışanları"
+
+msgid "These are paths inside the container. Edit the file on the host that is mounted there."
+msgstr "Bunlar kapsayıcının içindeki yollardır. Oraya bağlanan, ana makinedeki dosyayı düzenleyin."
+
+msgid "File format (TOML)"
+msgstr "Dosya biçimi (TOML)"
+
+msgid "Text is in double quotes"
+msgstr "Metin çift tırnak içindedir"
+
+msgid "A list is in square brackets"
+msgstr "Liste köşeli parantez içindedir"
+
+msgid "Lines starting with # are comments"
+msgstr "# ile başlayan satırlar yorumdur"
+
+msgid "Put these lines above the first [section] heading in the file. Below a heading they belong to that section and are ignored. Names are case-sensitive."
+msgstr "Bu satırları dosyadaki ilk [section] başlığının üstüne koyun. Bir başlığın altındaysa o bölüme ait olur ve yok sayılır. Adlarda büyük/küçük harf ayrımı vardır."
+
+msgid "An environment variable with the same name overrides the file."
+msgstr "Aynı adlı bir ortam değişkeni dosyadan önceliklidir."
+
+msgid "Set by an environment variable, which overrides the settings file."
+msgstr "Ayar dosyasından öncelikli olan bir ortam değişkeniyle ayarlanmış."
+
+msgid "Set in:"
+msgstr "Ayarlanacağı yer:"
+
+msgid "Applies the address and secret above to every organisation that uses single sign-on. The action is logged."
+msgstr "Yukarıdaki adresi ve gizli anahtarı çoklu oturum açma kullanan tüm kuruluşlara uygular. İşlem günlüğe kaydedilir."
+
+msgid "Synchronise sign-in"
+msgstr "Oturum açmayı eşitle"
+
+msgid "Sign-in synchronised"
+msgstr "Oturum açma eşitlendi"

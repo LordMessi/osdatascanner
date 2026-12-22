@@ -4,6 +4,9 @@
 
 ### New in this release
 
+- A System setup page for superusers in the admin module shows whether the sign-in, proxy and
+  scanning pack settings are set, what each does and how to set it. It changes no settings. Its
+  "Synchronise sign-in" button does what `keycloakctl sync-report-clients` does.
 - With `REPORT_URL` set in admin, the report client in Keycloak only accepts sign-ins that
 return to `<REPORT_URL>/oidc/callback/`. Check that `REPORT_URL` is exactly the address users
 use (also `http`/`https`), then run `django-admin keycloakctl sync-report-clients` to apply it

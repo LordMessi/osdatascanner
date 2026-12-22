@@ -63,6 +63,7 @@ ACTIONS = {
     "user.password_changed": _("Password changed"),
     "user.language_changed": _("Language changed"),
     "email.sent": _("E-mail sent"),
+    "sso.synchronised": _("Sign-in synchronised"),
 }
 
 # What an action is about, for the "<thing>.created/updated/deleted" actions

@@ -1,0 +1,88 @@
+{% extends "components/common/base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "system setup"|capfirst %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="system_setup" %}
+
+    <div class="content">
+      <div class="content-header">
+        <h1 class="page-title">{% trans "system setup"|capfirst %}</h1>
+      </div>
+
+      <div class="system-setup">
+      <section class="card" aria-labelledby="setup-how">
+        <div class="card__header system-setup__header">
+          <h2 id="setup-how">{% trans "How to change a setting" %}</h2>
+          <p class="description">{% trans "Only superusers see this page. It shows settings but can't change them." %}</p>
+        </div>
+        <div class="card__body">
+          <ol>
+            <li>{% trans "Open the module's settings file on the server." %}</li>
+            <li>{% trans "Add or change the line." %}</li>
+            <li>{% trans "Restart the module." %}</li>
+            <li>{% trans "Reload this page." %}</li>
+          </ol>
+          <dl>
+            <dt>{% trans "Admin module" %}</dt>
+            <dd><code>{{ admin_file }}</code></dd>
+            <dt>{% trans "Report module" %}</dt>
+            <dd><code>/docker/settings/report-user.toml</code></dd>
+            <dt>{% trans "Engine workers" %}</dt>
+            <dd><code>/docker/settings/engine-user.toml</code></dd>
+          </dl>
+          <p>{% trans "These are paths inside the container. Edit the file on the host that is mounted there." %}</p>
+          <h3>{% trans "File format (TOML)" %}</h3>
+          <pre><code># {% trans "Text is in double quotes" %}
+NAME = "value"
+
+# {% trans "A list is in square brackets" %}
+NAME = ["first", "second"]
+
+# {% trans "Lines starting with # are comments" %}</code></pre>
+          <p>{% trans "Put these lines above the first [section] heading in the file. Below a heading they belong to that section and are ignored. Names are case-sensitive." %}</p>
+          <p>{% trans "An environment variable with the same name overrides the file." %}</p>
+        </div>
+      </section>
+
+      {% for card in cards %}
+        <section class="card" aria-labelledby="setup-{{ card.name }}">
+          <div class="card__header system-setup__header">
+            <h2 id="setup-{{ card.name }}"><code>{{ card.name }}</code></h2>
+            <p class="description">{{ card.what }}</p>
+          </div>
+          <div class="card__body">
+            <p {% if card.level %}class="alert alert--{{ card.level }}"{% endif %}>{{ card.status }}</p>
+            {% if card.from_environment %}
+              <p class="alert alert--warning">{% trans "Set by an environment variable, which overrides the settings file." %}</p>
+            {% endif %}
+            <p><strong>{% trans "Set in:" %}</strong> {{ card.where }}</p>
+            <pre><code>{{ card.example }}</code></pre>
+            <p>{{ card.note }}</p>
+          </div>
+        </section>
+      {% endfor %}
+
+      <section class="card" aria-labelledby="setup-sync">
+        <div class="card__header system-setup__header">
+          <h2 id="setup-sync">{% trans "Single sign-on" %}</h2>
+          <p class="description">{% trans "Applies the address and secret above to every organisation that uses single sign-on. The action is logged." %}</p>
+        </div>
+        <div class="card__body">
+          <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="button button--cta-button">
+              <span>{% trans "Synchronise sign-in" %}</span>
+            </button>
+          </form>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+{% endblock body %}

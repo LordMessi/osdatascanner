@@ -8816,3 +8816,153 @@ msgstr "Autentificarea unică nu poate fi încă configurată pentru această or
 
 msgid "Single sign-on was saved, but could not be fully activated. Save again, and contact your system administrator if it keeps failing."
 msgstr "Autentificarea unică a fost salvată, dar nu a putut fi activată complet. Salvați din nou și contactați administratorul de sistem dacă eroarea persistă."
+
+msgid "Needs attention: not a full http:// or https:// address"
+msgstr "Necesită atenție: nu este o adresă http:// sau https:// completă"
+
+msgid "Not set"
+msgstr "Nesetat"
+
+msgid "Not set in the admin module. The report module can't be checked from here."
+msgstr "Nesetat în modulul de administrare. Modulul de rapoarte nu poate fi verificat de aici."
+
+msgid "Not set (optional)"
+msgstr "Nesetat (opțional)"
+
+msgid "Needs attention: the folder is missing or can't be written to"
+msgstr "Necesită atenție: dosarul lipsește sau nu se poate scrie în el"
+
+msgid "Set"
+msgstr "Setat"
+
+msgid "Set (the value is never shown)"
+msgstr "Setat (valoarea nu este afișată niciodată)"
+
+msgid "Needs attention: several organisations use single sign-on"
+msgstr "Necesită atenție: mai multe organizații folosesc single sign-on"
+
+msgid "Set in the admin module. The report module can't be checked from here."
+msgstr "Setat în modulul de administrare. Modulul de rapoarte nu poate fi verificat de aici."
+
+msgid "Needs attention: this must be a list, set in the settings file"
+msgstr "Necesită atenție: trebuie să fie o listă, setată în fișierul de setări"
+
+msgid "Set, and the admin module can write to it"
+msgstr "Setat, iar modulul de administrare poate scrie în el"
+
+msgid "The address people open the report module at. It is used for links to the report module, and it is the only address single sign-on may send users back to. While it is \"*\", any address is accepted."
+msgstr "Adresa la care se deschide modulul de rapoarte. Este folosită pentru linkurile către acest modul și este singura adresă la care single sign-on poate trimite utilizatorii înapoi. Cât timp este \"*\", este acceptată orice adresă."
+
+msgid "Admin module"
+msgstr "Modul de administrare"
+
+msgid "It must start with http:// or https:// and match what users type. Then synchronise sign-in below."
+msgstr "Trebuie să înceapă cu http:// sau https:// și să corespundă cu ce scriu utilizatorii. Apoi sincronizați autentificarea mai jos."
+
+msgid "A password shared by the report module and Keycloak, so only your report module can complete a sign-in. Required when more than one organisation uses single sign-on."
+msgstr "O parolă comună modulului de rapoarte și Keycloak, astfel încât numai modulul dumneavoastră de rapoarte să poată finaliza o autentificare. Obligatorie când mai multe organizații folosesc single sign-on."
+
+msgid "Admin module and report module, with the same value"
+msgstr "Modulul de administrare și modulul de rapoarte, cu aceeași valoare"
+
+msgid "Create one with: openssl rand -hex 32. Restart both, then synchronise sign-in. This page can only check the admin module's value."
+msgstr "Creați una cu: openssl rand -hex 32. Reporniți ambele module, apoi sincronizați autentificarea. Această pagină poate verifica doar valoarea din modulul de administrare."
+
+msgid "Needed when a proxy in front of a module handles HTTPS. It tells the module that the user came over HTTPS; without it, sign-in can be refused."
+msgstr "Necesar când un proxy aflat în fața unui modul gestionează HTTPS. Îi spune modulului că utilizatorul a venit prin HTTPS; fără el, autentificarea poate fi refuzată."
+
+msgid "Report module, and admin module if it is behind the same proxy"
+msgstr "Modulul de rapoarte și modulul de administrare, dacă se află în spatele aceluiași proxy"
+
+msgid "Only set this if the proxy always overwrites the X-Forwarded-Proto header. Otherwise a visitor can fake it."
+msgstr "Setați-l doar dacă proxy-ul suprascrie întotdeauna antetul X-Forwarded-Proto. Altfel un vizitator îl poate falsifica."
+
+msgid "The keys whose signed scanning packs you trust. Without one, no scanning pack can be installed."
+msgstr "Cheile ale căror pachete de scanare semnate le acceptați. Fără o cheie, niciun pachet de scanare nu poate fi instalat."
+
+msgid "Never put the private key on a server."
+msgstr "Nu puneți niciodată cheia privată pe un server."
+
+msgid "The folder for the word and name lists of scanning packs. Only needed for packs that bring lists."
+msgstr "Dosarul pentru listele de cuvinte și de nume ale pachetelor de scanare. Necesar doar pentru pachetele care aduc liste."
+
+msgid "Admin module and every engine worker"
+msgstr "Modulul de administrare și fiecare worker al motorului"
+
+msgid "Mount one shared volume there: the admin module writes to it, the workers only read it."
+msgstr "Montați acolo un volum comun: modulul de administrare scrie în el, workerii doar citesc."
+
+#, python-format
+msgid "Keys configured: %(count)s"
+msgstr "Chei configurate: %(count)s"
+
+msgid "Nothing to synchronise: set REPORT_URL or OIDC_RP_CLIENT_SECRET first."
+msgstr "Nimic de sincronizat: setați mai întâi REPORT_URL sau OIDC_RP_CLIENT_SECRET."
+
+#, python-format
+msgid "Sign-in could not be synchronised for: %(realms)s. The server log says why."
+msgstr "Autentificarea nu a putut fi sincronizată pentru: %(realms)s. Jurnalul serverului arată motivul."
+
+#, python-format
+msgid "Organisations synchronised: %(count)s"
+msgstr "Organizații sincronizate: %(count)s"
+
+msgid "system setup"
+msgstr "configurarea sistemului"
+
+msgid "How to change a setting"
+msgstr "Cum se modifică o setare"
+
+msgid "Only superusers see this page. It shows settings but can't change them."
+msgstr "Doar superutilizatorii văd această pagină. Ea arată setările, dar nu le poate modifica."
+
+msgid "Open the module's settings file on the server."
+msgstr "Deschideți fișierul de setări al modulului pe server."
+
+msgid "Add or change the line."
+msgstr "Adăugați sau modificați linia."
+
+msgid "Restart the module."
+msgstr "Reporniți modulul."
+
+msgid "Reload this page."
+msgstr "Reîncărcați această pagină."
+
+msgid "Engine workers"
+msgstr "Workerii motorului"
+
+msgid "These are paths inside the container. Edit the file on the host that is mounted there."
+msgstr "Acestea sunt căi din interiorul containerului. Modificați fișierul de pe gazdă care este montat acolo."
+
+msgid "File format (TOML)"
+msgstr "Formatul fișierului (TOML)"
+
+msgid "Text is in double quotes"
+msgstr "Textul se pune între ghilimele duble"
+
+msgid "A list is in square brackets"
+msgstr "O listă se pune între paranteze drepte"
+
+msgid "Lines starting with # are comments"
+msgstr "Liniile care încep cu # sunt comentarii"
+
+msgid "Put these lines above the first [section] heading in the file. Below a heading they belong to that section and are ignored. Names are case-sensitive."
+msgstr "Puneți aceste linii deasupra primului titlu [section] din fișier. Sub un titlu, ele aparțin acelei secțiuni și sunt ignorate. Numele țin cont de majuscule."
+
+msgid "An environment variable with the same name overrides the file."
+msgstr "O variabilă de mediu cu același nume are prioritate față de fișier."
+
+msgid "Set by an environment variable, which overrides the settings file."
+msgstr "Setat de o variabilă de mediu, care are prioritate față de fișierul de setări."
+
+msgid "Set in:"
+msgstr "Se setează în:"
+
+msgid "Applies the address and secret above to every organisation that uses single sign-on. The action is logged."
+msgstr "Aplică adresa și secretul de mai sus tuturor organizațiilor care folosesc single sign-on. Acțiunea este înregistrată în jurnal."
+
+msgid "Synchronise sign-in"
+msgstr "Sincronizează autentificarea"
+
+msgid "Sign-in synchronised"
+msgstr "Autentificare sincronizată"

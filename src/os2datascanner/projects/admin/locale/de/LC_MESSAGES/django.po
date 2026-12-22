@@ -8818,3 +8818,153 @@ msgstr "Single Sign-on kann für diese Organisation noch nicht eingerichtet werd
 
 msgid "Single sign-on was saved, but could not be fully activated. Save again, and contact your system administrator if it keeps failing."
 msgstr "Single Sign-on wurde gespeichert, konnte aber nicht vollständig aktiviert werden. Speichern Sie erneut und wenden Sie sich an Ihren Systemadministrator, wenn es weiterhin fehlschlägt."
+
+msgid "Needs attention: not a full http:// or https:// address"
+msgstr "Handlung erforderlich: keine vollständige http://- oder https://-Adresse"
+
+msgid "Not set"
+msgstr "Nicht gesetzt"
+
+msgid "Not set in the admin module. The report module can't be checked from here."
+msgstr "Im Administrationsmodul nicht gesetzt. Das Berichtsmodul kann von hier aus nicht geprüft werden."
+
+msgid "Not set (optional)"
+msgstr "Nicht gesetzt (optional)"
+
+msgid "Needs attention: the folder is missing or can't be written to"
+msgstr "Handlung erforderlich: Der Ordner fehlt oder ist nicht beschreibbar"
+
+msgid "Set"
+msgstr "Gesetzt"
+
+msgid "Set (the value is never shown)"
+msgstr "Gesetzt (der Wert wird nie angezeigt)"
+
+msgid "Needs attention: several organisations use single sign-on"
+msgstr "Handlung erforderlich: Mehrere Organisationen verwenden Single Sign-On"
+
+msgid "Set in the admin module. The report module can't be checked from here."
+msgstr "Im Administrationsmodul gesetzt. Das Berichtsmodul kann von hier aus nicht geprüft werden."
+
+msgid "Needs attention: this must be a list, set in the settings file"
+msgstr "Handlung erforderlich: Dies muss eine Liste sein, gesetzt in der Einstellungsdatei"
+
+msgid "Set, and the admin module can write to it"
+msgstr "Gesetzt, und das Administrationsmodul kann darin schreiben"
+
+msgid "The address people open the report module at. It is used for links to the report module, and it is the only address single sign-on may send users back to. While it is \"*\", any address is accepted."
+msgstr "Die Adresse, unter der das Berichtsmodul geöffnet wird. Sie wird für Links zum Berichtsmodul verwendet und ist die einzige Adresse, an die Single Sign-On Benutzer zurückschicken darf. Solange sie \"*\" ist, wird jede Adresse akzeptiert."
+
+msgid "Admin module"
+msgstr "Administrationsmodul"
+
+msgid "It must start with http:// or https:// and match what users type. Then synchronise sign-in below."
+msgstr "Sie muss mit http:// oder https:// beginnen und dem entsprechen, was Benutzer eingeben. Danach unten die Anmeldung synchronisieren."
+
+msgid "A password shared by the report module and Keycloak, so only your report module can complete a sign-in. Required when more than one organisation uses single sign-on."
+msgstr "Ein Kennwort, das Berichtsmodul und Keycloak gemeinsam haben, damit nur Ihr Berichtsmodul eine Anmeldung abschließen kann. Erforderlich, wenn mehr als eine Organisation Single Sign-On verwendet."
+
+msgid "Admin module and report module, with the same value"
+msgstr "Administrationsmodul und Berichtsmodul, mit demselben Wert"
+
+msgid "Create one with: openssl rand -hex 32. Restart both, then synchronise sign-in. This page can only check the admin module's value."
+msgstr "Erzeugen mit: openssl rand -hex 32. Beide neu starten, dann die Anmeldung synchronisieren. Diese Seite kann nur den Wert des Administrationsmoduls prüfen."
+
+msgid "Needed when a proxy in front of a module handles HTTPS. It tells the module that the user came over HTTPS; without it, sign-in can be refused."
+msgstr "Nötig, wenn ein Proxy vor einem Modul HTTPS übernimmt. Es teilt dem Modul mit, dass der Benutzer über HTTPS kam; ohne diese Angabe kann die Anmeldung abgelehnt werden."
+
+msgid "Report module, and admin module if it is behind the same proxy"
+msgstr "Berichtsmodul, und Administrationsmodul, falls es hinter demselben Proxy steht"
+
+msgid "Only set this if the proxy always overwrites the X-Forwarded-Proto header. Otherwise a visitor can fake it."
+msgstr "Nur setzen, wenn der Proxy den Header X-Forwarded-Proto immer überschreibt. Sonst kann ein Besucher ihn fälschen."
+
+msgid "The keys whose signed scanning packs you trust. Without one, no scanning pack can be installed."
+msgstr "Die Schlüssel, deren signierten Scanpaketen Sie vertrauen. Ohne einen kann kein Scanpaket installiert werden."
+
+msgid "Never put the private key on a server."
+msgstr "Legen Sie den privaten Schlüssel nie auf einen Server."
+
+msgid "The folder for the word and name lists of scanning packs. Only needed for packs that bring lists."
+msgstr "Der Ordner für die Wort- und Namenslisten von Scanpaketen. Nur für Pakete nötig, die Listen mitbringen."
+
+msgid "Admin module and every engine worker"
+msgstr "Administrationsmodul und jeder Engine-Worker"
+
+msgid "Mount one shared volume there: the admin module writes to it, the workers only read it."
+msgstr "Dort ein gemeinsames Volume einhängen: Das Administrationsmodul schreibt darauf, die Worker lesen nur."
+
+#, python-format
+msgid "Keys configured: %(count)s"
+msgstr "Konfigurierte Schlüssel: %(count)s"
+
+msgid "Nothing to synchronise: set REPORT_URL or OIDC_RP_CLIENT_SECRET first."
+msgstr "Nichts zu synchronisieren: Setzen Sie zuerst REPORT_URL oder OIDC_RP_CLIENT_SECRET."
+
+#, python-format
+msgid "Sign-in could not be synchronised for: %(realms)s. The server log says why."
+msgstr "Die Anmeldung konnte nicht synchronisiert werden für: %(realms)s. Das Serverprotokoll nennt den Grund."
+
+#, python-format
+msgid "Organisations synchronised: %(count)s"
+msgstr "Synchronisierte Organisationen: %(count)s"
+
+msgid "system setup"
+msgstr "systemeinrichtung"
+
+msgid "How to change a setting"
+msgstr "So ändern Sie eine Einstellung"
+
+msgid "Only superusers see this page. It shows settings but can't change them."
+msgstr "Nur Superuser sehen diese Seite. Sie zeigt Einstellungen, kann sie aber nicht ändern."
+
+msgid "Open the module's settings file on the server."
+msgstr "Öffnen Sie die Einstellungsdatei des Moduls auf dem Server."
+
+msgid "Add or change the line."
+msgstr "Fügen Sie die Zeile hinzu oder ändern Sie sie."
+
+msgid "Restart the module."
+msgstr "Starten Sie das Modul neu."
+
+msgid "Reload this page."
+msgstr "Laden Sie diese Seite neu."
+
+msgid "Engine workers"
+msgstr "Engine-Worker"
+
+msgid "These are paths inside the container. Edit the file on the host that is mounted there."
+msgstr "Dies sind Pfade im Container. Bearbeiten Sie die Datei auf dem Host, die dort eingehängt ist."
+
+msgid "File format (TOML)"
+msgstr "Dateiformat (TOML)"
+
+msgid "Text is in double quotes"
+msgstr "Text steht in doppelten Anführungszeichen"
+
+msgid "A list is in square brackets"
+msgstr "Eine Liste steht in eckigen Klammern"
+
+msgid "Lines starting with # are comments"
+msgstr "Zeilen, die mit # beginnen, sind Kommentare"
+
+msgid "Put these lines above the first [section] heading in the file. Below a heading they belong to that section and are ignored. Names are case-sensitive."
+msgstr "Setzen Sie diese Zeilen über die erste [section]-Überschrift der Datei. Unter einer Überschrift gehören sie zu diesem Abschnitt und werden ignoriert. Bei Namen wird Groß- und Kleinschreibung unterschieden."
+
+msgid "An environment variable with the same name overrides the file."
+msgstr "Eine Umgebungsvariable mit demselben Namen hat Vorrang vor der Datei."
+
+msgid "Set by an environment variable, which overrides the settings file."
+msgstr "Durch eine Umgebungsvariable gesetzt, die Vorrang vor der Einstellungsdatei hat."
+
+msgid "Set in:"
+msgstr "Zu setzen in:"
+
+msgid "Applies the address and secret above to every organisation that uses single sign-on. The action is logged."
+msgstr "Wendet die obige Adresse und das Geheimnis auf alle Organisationen an, die Single Sign-On verwenden. Die Aktion wird protokolliert."
+
+msgid "Synchronise sign-in"
+msgstr "Anmeldung synchronisieren"
+
+msgid "Sign-in synchronised"
+msgstr "Anmeldung synchronisiert"

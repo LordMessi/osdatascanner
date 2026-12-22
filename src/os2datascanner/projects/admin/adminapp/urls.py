@@ -47,6 +47,7 @@ from .views.package_views import (PackageListView, PackDocsView, PackExampleView
                                   PackExportView, PackImportView, PackPreviewView,
                                   PackTestView)
 from .views.scan_pack_views import ScanPackDetailView, ScanPackListView
+from .views.system_setup_views import SystemSetupView
 from .views.status_views import (StatusOverview, StatusCompletedView, StatusCompletedCSVView,
                                  StatusDelete, StatusCancel, StatusTimeline)
 
@@ -99,6 +100,7 @@ urlpatterns = [
     re_path(r'^status-completed/timeline/(?P<pk>\d+)/$',
             StatusTimeline.as_view(), name='status-timeline'),
     re_path(r'^error-log/$', UserErrorLogView.as_view(), name='error-log'),
+    path('system-setup/', SystemSetupView.as_view(), name='system_setup'),
     path('packages/', PackageListView.as_view(), name='packages'),
     path('packages/docs/', PackDocsView.as_view(), name='pack_docs'),
     path('packages/examples/<str:kind>/', PackExampleView.as_view(), name='pack_example'),

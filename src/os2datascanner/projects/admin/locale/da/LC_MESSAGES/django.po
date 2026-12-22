@@ -8898,3 +8898,153 @@ msgstr "Scanningspakker, der ikke er slået til (%(n)s)"
 
 msgid "Names that have a first name from the list %(first)s or a last name from the list %(last)s."
 msgstr "Navne, der har et fornavn fra listen %(first)s eller et efternavn fra listen %(last)s."
+
+msgid "Needs attention: not a full http:// or https:// address"
+msgstr "Kræver handling: ikke en fuld http://- eller https://-adresse"
+
+msgid "Not set"
+msgstr "Ikke sat"
+
+msgid "Not set in the admin module. The report module can't be checked from here."
+msgstr "Ikke sat i administrationsmodulet. Rapportmodulet kan ikke kontrolleres herfra."
+
+msgid "Not set (optional)"
+msgstr "Ikke sat (valgfri)"
+
+msgid "Needs attention: the folder is missing or can't be written to"
+msgstr "Kræver handling: mappen mangler eller kan ikke skrives til"
+
+msgid "Set"
+msgstr "Sat"
+
+msgid "Set (the value is never shown)"
+msgstr "Sat (værdien vises aldrig)"
+
+msgid "Needs attention: several organisations use single sign-on"
+msgstr "Kræver handling: flere organisationer bruger single sign-on"
+
+msgid "Set in the admin module. The report module can't be checked from here."
+msgstr "Sat i administrationsmodulet. Rapportmodulet kan ikke kontrolleres herfra."
+
+msgid "Needs attention: this must be a list, set in the settings file"
+msgstr "Kræver handling: dette skal være en liste, sat i indstillingsfilen"
+
+msgid "Set, and the admin module can write to it"
+msgstr "Sat, og administrationsmodulet kan skrive til den"
+
+msgid "The address people open the report module at. It is used for links to the report module, and it is the only address single sign-on may send users back to. While it is \"*\", any address is accepted."
+msgstr "Den adresse, hvor man åbner rapportmodulet. Den bruges til links til rapportmodulet, og det er den eneste adresse, single sign-on må sende brugerne tilbage til. Så længe den er \"*\", accepteres enhver adresse."
+
+msgid "Admin module"
+msgstr "Administrationsmodul"
+
+msgid "It must start with http:// or https:// and match what users type. Then synchronise sign-in below."
+msgstr "Den skal begynde med http:// eller https:// og svare til det, brugerne skriver. Synkroniser derefter login nedenfor."
+
+msgid "A password shared by the report module and Keycloak, so only your report module can complete a sign-in. Required when more than one organisation uses single sign-on."
+msgstr "En adgangskode, som rapportmodulet og Keycloak deler, så kun jeres rapportmodul kan gennemføre et login. Påkrævet, når mere end én organisation bruger single sign-on."
+
+msgid "Admin module and report module, with the same value"
+msgstr "Administrationsmodulet og rapportmodulet, med samme værdi"
+
+msgid "Create one with: openssl rand -hex 32. Restart both, then synchronise sign-in. This page can only check the admin module's value."
+msgstr "Lav en med: openssl rand -hex 32. Genstart begge, og synkroniser derefter login. Denne side kan kun kontrollere administrationsmodulets værdi."
+
+msgid "Needed when a proxy in front of a module handles HTTPS. It tells the module that the user came over HTTPS; without it, sign-in can be refused."
+msgstr "Nødvendig, når en proxy foran et modul håndterer HTTPS. Den fortæller modulet, at brugeren kom via HTTPS; uden den kan login blive afvist."
+
+msgid "Report module, and admin module if it is behind the same proxy"
+msgstr "Rapportmodulet, og administrationsmodulet hvis det står bag samme proxy"
+
+msgid "Only set this if the proxy always overwrites the X-Forwarded-Proto header. Otherwise a visitor can fake it."
+msgstr "Sæt kun denne, hvis proxyen altid overskriver X-Forwarded-Proto-headeren. Ellers kan en besøgende forfalske den."
+
+msgid "The keys whose signed scanning packs you trust. Without one, no scanning pack can be installed."
+msgstr "De nøgler, hvis signerede scanningspakker I stoler på. Uden en nøgle kan ingen scanningspakke installeres."
+
+msgid "Never put the private key on a server."
+msgstr "Læg aldrig den private nøgle på en server."
+
+msgid "The folder for the word and name lists of scanning packs. Only needed for packs that bring lists."
+msgstr "Mappen til scanningspakkers ord- og navnelister. Kun nødvendig for pakker, der har lister med."
+
+msgid "Admin module and every engine worker"
+msgstr "Administrationsmodulet og hver motor-worker"
+
+msgid "Mount one shared volume there: the admin module writes to it, the workers only read it."
+msgstr "Montér én delt volume der: administrationsmodulet skriver til den, workerne læser kun."
+
+#, python-format
+msgid "Keys configured: %(count)s"
+msgstr "Konfigurerede nøgler: %(count)s"
+
+msgid "Nothing to synchronise: set REPORT_URL or OIDC_RP_CLIENT_SECRET first."
+msgstr "Der er intet at synkronisere: sæt først REPORT_URL eller OIDC_RP_CLIENT_SECRET."
+
+#, python-format
+msgid "Sign-in could not be synchronised for: %(realms)s. The server log says why."
+msgstr "Login kunne ikke synkroniseres for: %(realms)s. Serverens log fortæller hvorfor."
+
+#, python-format
+msgid "Organisations synchronised: %(count)s"
+msgstr "Synkroniserede organisationer: %(count)s"
+
+msgid "system setup"
+msgstr "systemopsætning"
+
+msgid "How to change a setting"
+msgstr "Sådan ændrer du en indstilling"
+
+msgid "Only superusers see this page. It shows settings but can't change them."
+msgstr "Kun superbrugere ser denne side. Den viser indstillinger, men kan ikke ændre dem."
+
+msgid "Open the module's settings file on the server."
+msgstr "Åbn modulets indstillingsfil på serveren."
+
+msgid "Add or change the line."
+msgstr "Tilføj eller ret linjen."
+
+msgid "Restart the module."
+msgstr "Genstart modulet."
+
+msgid "Reload this page."
+msgstr "Genindlæs denne side."
+
+msgid "Engine workers"
+msgstr "Motor-workere"
+
+msgid "These are paths inside the container. Edit the file on the host that is mounted there."
+msgstr "Det er stier inde i containeren. Ret den fil på værten, der er monteret dér."
+
+msgid "File format (TOML)"
+msgstr "Filformat (TOML)"
+
+msgid "Text is in double quotes"
+msgstr "Tekst står i dobbelte anførselstegn"
+
+msgid "A list is in square brackets"
+msgstr "En liste står i firkantede parenteser"
+
+msgid "Lines starting with # are comments"
+msgstr "Linjer, der begynder med #, er kommentarer"
+
+msgid "Put these lines above the first [section] heading in the file. Below a heading they belong to that section and are ignored. Names are case-sensitive."
+msgstr "Sæt disse linjer over den første [section]-overskrift i filen. Under en overskrift hører de til den sektion og ignoreres. Der skelnes mellem store og små bogstaver i navne."
+
+msgid "An environment variable with the same name overrides the file."
+msgstr "En miljøvariabel med samme navn går forud for filen."
+
+msgid "Set by an environment variable, which overrides the settings file."
+msgstr "Sat af en miljøvariabel, som går forud for indstillingsfilen."
+
+msgid "Set in:"
+msgstr "Sættes i:"
+
+msgid "Applies the address and secret above to every organisation that uses single sign-on. The action is logged."
+msgstr "Anvender adressen og hemmeligheden ovenfor på alle organisationer, der bruger single sign-on. Handlingen logføres."
+
+msgid "Synchronise sign-in"
+msgstr "Synkroniser login"
+
+msgid "Sign-in synchronised"
+msgstr "Login synkroniseret"

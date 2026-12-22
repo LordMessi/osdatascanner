@@ -106,6 +106,13 @@
             <span class="width">{% trans "packages"|capfirst %}</span>
           </a>
         </li>
+        <li>
+          <a href="{% url "system_setup" %}"
+             class="{% if active_tab == 'system_setup' %}active{% endif %}">
+            <i id="settings" class="material-symbols">settings</i>
+            <span class="width">{% trans "system setup"|capfirst %}</span>
+          </a>
+        </li>
       {% endif %}
       <li>
         <a href="{% report_module_url %}" target="_blank">

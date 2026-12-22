@@ -70,6 +70,7 @@ Priority order agreed so far: T4, T7, T3 → T1, T2 → T6 → T5.
 | T61 | Customers page in the admin module: list of clients (organisations, import source, scan types, administrators), add and edit with audit logging, replacing Django's admin page for clients | Done (2026-12-17) | 2026-12-17 | Superusers only for add/delete; deleting a client with organisations is refused |
 | T62 | Rules page rework: one simpler list for system, pack and custom rules (mockup first) | Done | User 2026-12-17: "the System rules doesn't make sense - and should be somehow be done more simple and UX friendly" |
 | T63 | Report module Help page: update to the new functions, with working screenshots that follow the selected theme and look | Done (2026-12-18) | User 2026-12-17 |
+| T64 | System setup page in the admin module: which sign-in, proxy and scanning pack settings are set, what they do and how to set them; "Synchronise sign-in" button | Done (2026-12-22) | 2026-12-22 | User request; mockup approved. Superusers only; settings are read-only and secrets never shown; the sync is audited |
 
 ## History
 

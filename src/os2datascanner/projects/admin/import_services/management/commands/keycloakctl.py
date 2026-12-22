@@ -152,8 +152,7 @@ class Command(BaseCommand):
                 return
 
             case "sync-report-clients":
-                if not (settings.OIDC_RP_CLIENT_SECRET
-                        or KeycloakClient.report_redirect_uri()):
+                if not KeycloakClient.can_synchronise():
                     raise CommandError("Nothing to synchronise: set OIDC_RP_CLIENT_SECRET or "
                                        "REPORT_URL.")
                 realms = Realm.objects.all()
@@ -162,18 +161,15 @@ class Command(BaseCommand):
                     if not realms.exists():
                         raise CommandError(f"No Realm with realm_id {realm_id}.")
                 failed = False
-                for realm in realms:
-                    if not realm.clients.filter(client_id=settings.OIDC_RP_CLIENT_ID).exists():
-                        self._warning(f"{realm.realm_id}: no report client, skipped")
-                        continue
-                    try:
-                        with acting_as(Actor.system("keycloakctl sync-report-clients")):
-                            KeycloakClient.sync_report_client(realm)
-                    except Exception as ex:
-                        failed = True
-                        self.stderr.write(f"{realm.realm_id}: {ex}")
-                    else:
-                        self._success(f"{realm.realm_id}: report client synchronised")
+                with acting_as(Actor.system("keycloakctl sync-report-clients")):
+                    for realm, has_client, error in KeycloakClient.sync_report_clients(realms):
+                        if not has_client:
+                            self._warning(f"{realm.realm_id}: no report client, skipped")
+                        elif error:
+                            failed = True
+                            self.stderr.write(f"{realm.realm_id}: {error}")
+                        else:
+                            self._success(f"{realm.realm_id}: report client synchronised")
                 if failed:
                     raise CommandError("Some report clients could not be synchronised.")
                 return

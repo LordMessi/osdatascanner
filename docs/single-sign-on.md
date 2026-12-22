@@ -87,6 +87,10 @@ OIDC_RP_CLIENT_SECRET = ""
     redirect URI is accepted. A list of redirect URIs that someone has changed in Keycloak is
     left as it is. `django-admin keycloakctl sync-report-clients` applies it to existing realms.
 
+Superusers can see which of these settings are set, with a guide to setting them, on the
+**System setup** page of the admin module. It changes no settings, but can synchronise the report
+clients, like the command above.
+
 ### Report settings
 
 ```yaml

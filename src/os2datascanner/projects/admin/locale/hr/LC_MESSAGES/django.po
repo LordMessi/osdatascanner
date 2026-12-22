@@ -8785,3 +8785,153 @@ msgstr "Jedinstvena prijava još se ne može postaviti za ovu organizaciju jer n
 
 msgid "Single sign-on was saved, but could not be fully activated. Save again, and contact your system administrator if it keeps failing."
 msgstr "Jedinstvena prijava je spremljena, ali nije ju bilo moguće potpuno aktivirati. Spremite ponovno i obratite se administratoru sustava ako i dalje ne uspijeva."
+
+msgid "Needs attention: not a full http:// or https:// address"
+msgstr "Potrebna pažnja: nije potpuna http:// ili https:// adresa"
+
+msgid "Not set"
+msgstr "Nije postavljeno"
+
+msgid "Not set in the admin module. The report module can't be checked from here."
+msgstr "Nije postavljeno u administracijskom modulu. Modul izvješća ne može se provjeriti odavde."
+
+msgid "Not set (optional)"
+msgstr "Nije postavljeno (neobavezno)"
+
+msgid "Needs attention: the folder is missing or can't be written to"
+msgstr "Potrebna pažnja: mapa nedostaje ili se u nju ne može pisati"
+
+msgid "Set"
+msgstr "Postavljeno"
+
+msgid "Set (the value is never shown)"
+msgstr "Postavljeno (vrijednost se nikad ne prikazuje)"
+
+msgid "Needs attention: several organisations use single sign-on"
+msgstr "Potrebna pažnja: više organizacija koristi jedinstvenu prijavu"
+
+msgid "Set in the admin module. The report module can't be checked from here."
+msgstr "Postavljeno u administracijskom modulu. Modul izvješća ne može se provjeriti odavde."
+
+msgid "Needs attention: this must be a list, set in the settings file"
+msgstr "Potrebna pažnja: ovo mora biti popis, postavljen u datoteci postavki"
+
+msgid "Set, and the admin module can write to it"
+msgstr "Postavljeno, i administracijski modul može pisati u nju"
+
+msgid "The address people open the report module at. It is used for links to the report module, and it is the only address single sign-on may send users back to. While it is \"*\", any address is accepted."
+msgstr "Adresa na kojoj se otvara modul izvješća. Koristi se za poveznice na taj modul i jedina je adresa na koju jedinstvena prijava smije vratiti korisnike. Dok je \"*\", prihvaća se bilo koja adresa."
+
+msgid "Admin module"
+msgstr "Administracijski modul"
+
+msgid "It must start with http:// or https:// and match what users type. Then synchronise sign-in below."
+msgstr "Mora počinjati s http:// ili https:// i odgovarati onome što korisnici upisuju. Zatim dolje sinkronizirajte prijavu."
+
+msgid "A password shared by the report module and Keycloak, so only your report module can complete a sign-in. Required when more than one organisation uses single sign-on."
+msgstr "Lozinka koju dijele modul izvješća i Keycloak, tako da samo vaš modul izvješća može dovršiti prijavu. Obavezna kad više organizacija koristi jedinstvenu prijavu."
+
+msgid "Admin module and report module, with the same value"
+msgstr "Administracijski modul i modul izvješća, s istom vrijednošću"
+
+msgid "Create one with: openssl rand -hex 32. Restart both, then synchronise sign-in. This page can only check the admin module's value."
+msgstr "Izradite je naredbom: openssl rand -hex 32. Ponovno pokrenite oba, zatim sinkronizirajte prijavu. Ova stranica može provjeriti samo vrijednost administracijskog modula."
+
+msgid "Needed when a proxy in front of a module handles HTTPS. It tells the module that the user came over HTTPS; without it, sign-in can be refused."
+msgstr "Potrebno kad proxy ispred modula obrađuje HTTPS. Javlja modulu da je korisnik došao preko HTTPS-a; bez toga prijava može biti odbijena."
+
+msgid "Report module, and admin module if it is behind the same proxy"
+msgstr "Modul izvješća, i administracijski modul ako je iza istog proxyja"
+
+msgid "Only set this if the proxy always overwrites the X-Forwarded-Proto header. Otherwise a visitor can fake it."
+msgstr "Postavite samo ako proxy uvijek prepisuje zaglavlje X-Forwarded-Proto. Inače ga posjetitelj može krivotvoriti."
+
+msgid "The keys whose signed scanning packs you trust. Without one, no scanning pack can be installed."
+msgstr "Ključevi čijim potpisanim paketima za skeniranje vjerujete. Bez ključa nijedan paket za skeniranje ne može se instalirati."
+
+msgid "Never put the private key on a server."
+msgstr "Privatni ključ nikad ne stavljajte na poslužitelj."
+
+msgid "The folder for the word and name lists of scanning packs. Only needed for packs that bring lists."
+msgstr "Mapa za popise riječi i imena iz paketa za skeniranje. Potrebna samo za pakete koji donose popise."
+
+msgid "Admin module and every engine worker"
+msgstr "Administracijski modul i svaki worker pogona"
+
+msgid "Mount one shared volume there: the admin module writes to it, the workers only read it."
+msgstr "Ondje montirajte jedan zajednički volumen: administracijski modul piše u njega, workeri samo čitaju."
+
+#, python-format
+msgid "Keys configured: %(count)s"
+msgstr "Konfigurirani ključevi: %(count)s"
+
+msgid "Nothing to synchronise: set REPORT_URL or OIDC_RP_CLIENT_SECRET first."
+msgstr "Nema se što sinkronizirati: najprije postavite REPORT_URL ili OIDC_RP_CLIENT_SECRET."
+
+#, python-format
+msgid "Sign-in could not be synchronised for: %(realms)s. The server log says why."
+msgstr "Prijavu nije bilo moguće sinkronizirati za: %(realms)s. Zapisnik poslužitelja navodi razlog."
+
+#, python-format
+msgid "Organisations synchronised: %(count)s"
+msgstr "Sinkronizirane organizacije: %(count)s"
+
+msgid "system setup"
+msgstr "postavljanje sustava"
+
+msgid "How to change a setting"
+msgstr "Kako promijeniti postavku"
+
+msgid "Only superusers see this page. It shows settings but can't change them."
+msgstr "Ovu stranicu vide samo superkorisnici. Prikazuje postavke, ali ih ne može mijenjati."
+
+msgid "Open the module's settings file on the server."
+msgstr "Otvorite datoteku postavki modula na poslužitelju."
+
+msgid "Add or change the line."
+msgstr "Dodajte ili izmijenite redak."
+
+msgid "Restart the module."
+msgstr "Ponovno pokrenite modul."
+
+msgid "Reload this page."
+msgstr "Ponovno učitajte ovu stranicu."
+
+msgid "Engine workers"
+msgstr "Workeri pogona"
+
+msgid "These are paths inside the container. Edit the file on the host that is mounted there."
+msgstr "To su putanje unutar spremnika. Uredite datoteku na domaćinu koja je ondje montirana."
+
+msgid "File format (TOML)"
+msgstr "Format datoteke (TOML)"
+
+msgid "Text is in double quotes"
+msgstr "Tekst je u dvostrukim navodnicima"
+
+msgid "A list is in square brackets"
+msgstr "Popis je u uglatim zagradama"
+
+msgid "Lines starting with # are comments"
+msgstr "Retci koji počinju s # su komentari"
+
+msgid "Put these lines above the first [section] heading in the file. Below a heading they belong to that section and are ignored. Names are case-sensitive."
+msgstr "Stavite ove retke iznad prvog naslova [section] u datoteci. Ispod naslova pripadaju tom odjeljku i zanemaruju se. U nazivima se razlikuju velika i mala slova."
+
+msgid "An environment variable with the same name overrides the file."
+msgstr "Varijabla okruženja istog naziva ima prednost pred datotekom."
+
+msgid "Set by an environment variable, which overrides the settings file."
+msgstr "Postavljeno varijablom okruženja, koja ima prednost pred datotekom postavki."
+
+msgid "Set in:"
+msgstr "Postavlja se u:"
+
+msgid "Applies the address and secret above to every organisation that uses single sign-on. The action is logged."
+msgstr "Primjenjuje gornju adresu i tajnu na sve organizacije koje koriste jedinstvenu prijavu. Radnja se bilježi."
+
+msgid "Synchronise sign-in"
+msgstr "Sinkroniziraj prijavu"
+
+msgid "Sign-in synchronised"
+msgstr "Prijava sinkronizirana"

@@ -11,6 +11,8 @@ Each entry links to its task ID in `TASKS.md`.
 ## Unreleased
 
 ### New
+- **System setup page** (T64, admin module, superusers): which settings are set, how to set them,
+  and a button that synchronises single sign-on.
 - **Own word and name lists in scanning packs** (T39): a signed pack can bring lists, for
   example a country's names. Needs a volume shared by admin and the engine workers.
 - **Language per organisation** (T20): the user chooses, start with a language, always one

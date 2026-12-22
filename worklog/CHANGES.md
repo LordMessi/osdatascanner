@@ -5,6 +5,15 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-22 — T64: System setup page
+- **New:** `/system-setup/` (superusers only): status and guide for `REPORT_URL`,
+  `OIDC_RP_CLIENT_SECRET`, `SECURE_PROXY_SSL_HEADER`, `SCAN_PACK_PUBLIC_KEYS`, `SCAN_PACK_DIR`.
+  Changes no settings. "Synchronise sign-in" does what `keycloakctl sync-report-clients` does,
+  logged as `sso.synchronised`. Strings in ten languages; docs and CHANGELOG.
+- Files: `adminapp/views/system_setup_views.py`, `templates/system_setup.html`,
+  `_system-setup.scss`, `realm.py`, `keycloakctl.py`, navigation, urls, audit labels.
+- Security: no secret values shown; the server log, not the page, holds sync error details.
+
 ## 2026-12-22 — T38: merged upstream 4b4c5149 (#73208, #73493)
 - SSO report client per realm (`OIDC_RP_CLIENT_SECRET`, `keycloakctl sync-report-clients`);
   results templates moved to `results/` (our result-count change is in `results/base.html`).

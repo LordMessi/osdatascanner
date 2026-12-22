@@ -1,0 +1,29 @@
+// The System setup page: one card per setting, with a readable line length.
+
+.system-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 60rem;
+
+  // Heading and help text above each other, not side by side as in other card headers
+  &__header.card__header {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .card__body {
+    gap: 0.75rem;
+    line-height: 1.5;
+  }
+
+  ol {
+    padding-left: 1.25rem;
+  }
+
+  pre {
+    padding: 0.5rem 0.75rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

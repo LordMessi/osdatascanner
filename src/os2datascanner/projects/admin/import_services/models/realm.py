@@ -186,6 +186,26 @@ class KeycloakClient(models.Model):
         return settings.REPORT_URL.rstrip("/") + "/oidc/callback/"
 
     @classmethod
+    def can_synchronise(cls) -> bool:
+        """Whether the settings say anything that sync_report_client can apply."""
+        return bool(settings.OIDC_RP_CLIENT_SECRET or cls.report_redirect_uri())
+
+    @classmethod
+    def sync_report_clients(cls, realms):
+        """Synchronises the report client of each of @realms that has one, and yields
+        (realm, had a client, the exception that stopped it or None)."""
+        for realm in realms:
+            if not realm.clients.filter(client_id=settings.OIDC_RP_CLIENT_ID).exists():
+                yield realm, False, None
+                continue
+            try:
+                cls.sync_report_client(realm)
+            except Exception as ex:
+                yield realm, True, ex
+            else:
+                yield realm, True, None
+
+    @classmethod
     def sync_report_client(cls, realm: Realm) -> "KeycloakClient":
         """Creates the report client in @realm in Keycloak and admin, or updates its
         secret and redirect URI. A client that only one of them has is created in the other.
