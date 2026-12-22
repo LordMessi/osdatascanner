@@ -26,7 +26,7 @@ imported under a name you choose. *Look up a text* shows which pack translates a
 In the admin module:
 
 ```
-django-admin language_pack install es-1.0.zip [--replace]
+django-admin language_pack install lt-1.0.zip [--replace]
 django-admin language_pack list
 django-admin language_pack remove es
 ```
@@ -123,8 +123,8 @@ Put the catalogs in a folder as `<catalog>/<domain>.po`, where catalog is `admin
 `core`, `grants` or `shared` and domain is `django` or `djangojs`, then:
 
 ```
-django-admin language_pack build ./es --language es --name "Español" --version 1.0 \
-    --private-key signing.pem --output es-1.0.zip
+django-admin language_pack build ./lt --language lt --name "Lietuvių" --version 1.0 \
+    --private-key signing.pem --output lt-1.0.zip
 ```
 
 The pack records the OSdatascanner version it was made for. Installing it on another version

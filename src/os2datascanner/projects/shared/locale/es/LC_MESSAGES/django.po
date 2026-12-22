@@ -1,0 +1,160 @@
+# Spanish translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid ""
+"Hold and drag your mouse to zoom in on part of the graph. Hold shift while "
+"using the mouse wheel to manually zoom. Use the reset button to return the "
+"graph to normal."
+msgstr ""
+"Mantenga pulsado el ratón y arrastre para ampliar una parte del gráfico. Mantenga pulsada la tecla Mayús mientras usa la rueda del ratón para ampliar manualmente. Use el botón de restablecer para devolver el gráfico a su estado normal."
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid "Click here to reset the zoom level on the graph."
+msgstr "Haga clic aquí para restablecer el nivel de zoom del gráfico."
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid "reset"
+msgstr "restablecer"
+
+#: templates/components/containers/permission_list.html
+msgid "Click to remove"
+msgstr "Haga clic para quitar"
+
+#: templates/components/containers/permission_list.html
+msgid "Are you sure you want to remove"
+msgstr "¿Seguro que desea quitar"
+
+#: templates/components/containers/permission_list.html
+msgid "Click here to add a new permission"
+msgstr "Haga clic aquí para añadir un nuevo permiso"
+
+#: templates/components/containers/permission_list.html
+msgid "add permission"
+msgstr "añadir permiso"
+
+#: templates/components/containers/permission_list.html
+msgid "Choose permission"
+msgstr "Elegir permiso"
+
+#: templates/components/credits/credits.html
+msgid "Developer credits"
+msgstr "Créditos de los desarrolladores"
+
+#: templates/components/datatables/pagination.html
+msgid "of"
+msgstr "de"
+
+#: templates/components/datatables/pagination.html
+msgid "Previous"
+msgstr "Anterior"
+
+#: templates/components/datatables/pagination.html
+msgid "Next"
+msgstr "Siguiente"
+
+#: templates/components/decoration/info-icon.html
+#, python-format
+msgid "%(tooltip)s"
+msgstr "%(tooltip)s"
+
+#: templates/components/feedback/modals/modal-dialog.html
+msgctxt "modal dialog"
+msgid "cancel"
+msgstr "cancelar"
+
+#: templates/components/feedback/password_reset_email.html
+msgid "Password reset"
+msgstr "Restablecimiento de contraseña"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+#, python-format
+msgid ""
+"You're receiving this email because you requested a password reset for your "
+"user account at %(site_name)s."
+msgstr ""
+"Recibe este correo electrónico porque ha solicitado restablecer la contraseña de su cuenta de usuario en %(site_name)s."
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Please go to the following page and choose a new password:"
+msgstr "Vaya a la siguiente página y elija una nueva contraseña:"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Your username, in case you've forgotten:"
+msgstr "Su nombre de usuario, por si lo ha olvidado:"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Thank you for using our site!"
+msgstr "¡Gracias por usar nuestro sitio!"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Regards, the OSdatascanner team."
+msgstr "Saludos, el equipo de OSdatascanner."
+
+#: templates/components/navigation/user_menu.html
+msgid "show profile"
+msgstr "ver perfil"
+
+#: templates/components/navigation/user_menu.html
+msgid "change password"
+msgstr "cambiar contraseña"
+
+#: templates/components/navigation/user_menu.html
+msgid "log out"
+msgstr "cerrar sesión"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "browse"
+msgstr "examinar"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "remove file"
+msgstr "quitar archivo"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "Click here to remove the previously saved file."
+msgstr "Haga clic aquí para quitar el archivo guardado anteriormente."
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "no file chosen"
+msgstr "no se ha elegido ningún archivo"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "remove selected file"
+msgstr "quitar el archivo seleccionado"
+
+#: shared/views/signin_views.py
+#, python-format
+msgid ""
+"Too many failed sign-ins from your network address. Try again in "
+"%(minutes)d minute."
+msgid_plural ""
+"Too many failed sign-ins from your network address. Try again in "
+"%(minutes)d minutes."
+msgstr[0] ""
+"Demasiados inicios de sesión fallidos desde su dirección de red. Inténtelo de nuevo dentro de %(minutes)d minuto."
+msgstr[1] ""
+"Demasiados inicios de sesión fallidos desde su dirección de red. Inténtelo de nuevo dentro de %(minutes)d minutos."
+
+#: T13
+msgid "language"
+msgstr "Idioma"

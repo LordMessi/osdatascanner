@@ -15,7 +15,7 @@ from os2datascanner import __version__
 from os2datascanner.projects import language_packs
 
 URL = reverse("packages")
-ES = {"language": "es", "name": "Español", "version": "1.2", "made_for": __version__,
+ES = {"language": "lt", "name": "Lietuvių", "version": "1.2", "made_for": __version__,
       "sha256": "ab" * 32}
 RESTART_BOTH = "Genstart administrations- og rapportmodulet"
 RESTART_ADMIN = "Genstart administrationsmodulet"
@@ -93,7 +93,7 @@ class TestRecordLoaded:
         monkeypatch.setattr(language_packs, "_is_web_process", lambda: True)
         language_packs.record_loaded(settings, "report")
         data = json.loads((status_dir / "report.json").read_text(encoding="utf-8"))
-        assert data["packs"] == [["es", "1.2", "ab" * 32]]
+        assert data["packs"] == [["lt", "1.2", "ab" * 32]]
         assert list(status_dir.iterdir()) == [status_dir / "report.json"]  # no temporary file
 
     def test_commands_do_not_write(self, pack_dir, status_dir, settings, monkeypatch):

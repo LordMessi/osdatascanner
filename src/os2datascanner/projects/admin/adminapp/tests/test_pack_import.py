@@ -234,10 +234,10 @@ class TestLanguagePacks:
         path = build_language(tmp_path, language_key)
         pending = uploaded(path, "language")
         assert pending.passed
-        assert pending.report["language"] == "es"
+        assert pending.report["language"] == "lt"
         pack_import.import_pending(pending, "Spanish (test)", False, ACTOR)
         assert lp.installed(pack_dir)[0]["name"] == "Spanish (test)"
-        _, data = pack_import.export("language", "es", ACTOR)
+        _, data = pack_import.export("language", "lt", ACTOR)
         assert data == path.read_bytes()
 
     def test_names_are_unique(self, tmp_path, language_key, pack_dir):
@@ -250,18 +250,18 @@ class TestLanguagePacks:
     def test_changed_translations_are_overlaps(self, tmp_path, language_key,
                                                pack_dir):
         pack_import.import_pending(uploaded(build_language(tmp_path, language_key), "language"),
-                                   "Español", False, ACTOR)
+                                   "Lietuvių", False, ACTOR)
         newer = build_language(tmp_path / "newer", language_key,
                                files={"core/django.po": po(("Signed in", "Conectado"))})
         pending = uploaded(newer, "language")
         assert pending.report["upgrade"]["changed"] == 1
         assert pending.report["overlaps"][0]["new"] == "Conectado"
         with pytest.raises(PackError, match="accept the overlap"):
-            pack_import.import_pending(pending, "Español", False, ACTOR)
+            pack_import.import_pending(pending, "Lietuvių", False, ACTOR)
 
     def test_looking_up_a_text(self, tmp_path, language_key, pack_dir):
         pack_import.import_pending(uploaded(build_language(tmp_path, language_key), "language"),
-                                   "Español", False, ACTOR)
+                                   "Lietuvių", False, ACTOR)
         found = pack_preview.look_up_translations("signed in", str(pack_dir))
         assert found[0].msgstr == "Sesión iniciada"
 

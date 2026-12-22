@@ -127,3 +127,14 @@ Status: done, nothing committed or pushed.
   `sync_translations` adds new Danish texts to the other languages as empty entries to
   translate.
 ```
+
+## 2026-12-22: more languages (es, pl, fi, it, pt)
+
+- Language lists are sorted alphabetically (user menu by each language's own name, organisation
+  setting by the translated name; accents and case ignored). Tests: `test_language_order`,
+  `test_language_choices_order`.
+- `build.py` now writes only the new languages (es, pl, fi, it, pt), and only when a language has
+  every current Danish text; the nine shipped languages are kept by other sessions in the repo.
+  `todo.py <lang> <first> <last>` lists what a language still lacks.
+- es Spanish (Spain, "usted"): 3,095 of 3,095 texts, all 8 catalogs. Version recorded in
+  `locale_versions.json`; listed in `docs/frontend/translations.md`.

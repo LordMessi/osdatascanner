@@ -18,7 +18,7 @@ URL = reverse("packages")
 
 
 def install_fake(directory, **overrides):
-    pack = {"language": "es", "name": "Español", "version": "1.2", "made_for": __version__,
+    pack = {"language": "lt", "name": "Lietuvių", "version": "1.2", "made_for": __version__,
             "sha256": "ab" * 32, "installed_at": "2026-12-15T07:00:00+00:00"} | overrides
     (directory / "installed.json").write_text(json.dumps([pack]), encoding="utf-8")
 
@@ -62,7 +62,7 @@ class TestPackagesPage:
         install_fake(pack_dir)
         client.force_login(superuser)
         page = client.get(URL).content.decode()
-        assert "Español" in page and "1.2" in page and ("ab" * 8) in page
+        assert "Lietuvių" in page and "1.2" in page and ("ab" * 8) in page
         assert "Tekster, der er kommet til" not in page
         assert "language_pack install" in page
 
@@ -111,7 +111,7 @@ class TestPackKinds:
         assert status.enabled and not status.directory_exists and status.packs == []
 
     def test_install_time_is_optional(self):
-        old = packs.InstalledPack("es", "Español", "1", __version__, "a" * 64)
+        old = packs.InstalledPack("lt", "Lietuvių", "1", __version__, "a" * 64)
         assert old.installed is None
         assert old.made_for_this_version
-        assert packs.InstalledPack("es", "E", "1", "0", "a", "garbage").installed is None
+        assert packs.InstalledPack("lt", "E", "1", "0", "a", "garbage").installed is None

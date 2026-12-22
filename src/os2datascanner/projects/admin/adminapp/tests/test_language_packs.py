@@ -56,7 +56,7 @@ def pack_dir(tmp_path, settings, key):
     return directory
 
 
-def build(tmp_path, key, files=None, language="es", name="Español"):
+def build(tmp_path, key, files=None, language="lt", name="Lietuvių"):
     source = tmp_path / f"src-{language}"
     for rel, text in (files or {"core/django.po": GOOD}).items():
         (source / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -89,16 +89,16 @@ class TestInstalling:
 
     def test_a_signed_pack_is_installed_and_audited(self, tmp_path, key, pack_dir, settings):
         install(build(tmp_path, key))
-        mo = pack_dir / "catalogs" / "core" / "es" / "LC_MESSAGES" / "django.mo"
+        mo = pack_dir / "catalogs" / "core" / "lt" / "LC_MESSAGES" / "django.mo"
         assert mo.is_file()
-        assert lp.installed(pack_dir)[0]["language"] == "es"
+        assert lp.installed(pack_dir)[0]["language"] == "lt"
         event = AuditEvent.objects.get(action="language_pack.installed")
-        assert event.target_id == "es"
+        assert event.target_id == "lt"
 
         config = {"LANGUAGE_PACK_DIR": str(pack_dir), "LANGUAGES": [("da", "Danish")],
                   "LOCALE_PATHS": []}
         lp.apply_to_settings(config, "admin")
-        assert ("es", "Español") in config["LANGUAGES"]
+        assert ("lt", "Lietuvių") in config["LANGUAGES"]
         assert str(pack_dir / "catalogs" / "core") in config["LOCALE_PATHS"]
         assert str(pack_dir / "catalogs" / "report") not in config["LOCALE_PATHS"]
 
@@ -112,9 +112,9 @@ class TestInstalling:
 
     def test_removing_is_audited(self, tmp_path, key, pack_dir):
         install(build(tmp_path, key))
-        call_command("language_pack", "remove", "es", stdout=io.StringIO())
+        call_command("language_pack", "remove", "lt", stdout=io.StringIO())
         assert lp.installed(pack_dir) == []
-        assert not (pack_dir / "catalogs" / "core" / "es").exists()
+        assert not (pack_dir / "catalogs" / "core" / "lt").exists()
         assert AuditEvent.objects.filter(action="language_pack.removed").exists()
 
 
@@ -136,11 +136,11 @@ class TestAuditFailing:
         with pytest.raises(CommandError, match="could not be recorded"):
             install(build(tmp_path, key))
         assert lp.installed(pack_dir) == []
-        assert not (pack_dir / "catalogs" / "core" / "es").exists()
+        assert not (pack_dir / "catalogs" / "core" / "lt").exists()
 
     def test_a_replaced_pack_is_put_back(self, tmp_path, key, pack_dir, monkeypatch):
         install(build(tmp_path, key))
-        mo = pack_dir / "catalogs" / "core" / "es" / "LC_MESSAGES" / "django.mo"
+        mo = pack_dir / "catalogs" / "core" / "lt" / "LC_MESSAGES" / "django.mo"
         before, listed = mo.read_bytes(), lp.installed(pack_dir)
         newer = build(tmp_path / "newer", key,
                       files={"core/django.po": po(("Signed in", "Conectado"))})
@@ -155,9 +155,9 @@ class TestAuditFailing:
         listed = lp.installed(pack_dir)
         self.make_audit_fail(monkeypatch)
         with pytest.raises(CommandError, match="could not be recorded"):
-            call_command("language_pack", "remove", "es", stdout=io.StringIO())
+            call_command("language_pack", "remove", "lt", stdout=io.StringIO())
         assert lp.installed(pack_dir) == listed
-        assert (pack_dir / "catalogs" / "core" / "es" / "LC_MESSAGES" / "django.mo").is_file()
+        assert (pack_dir / "catalogs" / "core" / "lt" / "LC_MESSAGES" / "django.mo").is_file()
 
 
 @pytest.mark.django_db

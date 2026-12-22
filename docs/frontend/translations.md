@@ -12,6 +12,7 @@ the admin module, the report module, the shared apps and the engine:
 | `nb` | Norwegian (Bokmål) |
 | `ro` | Romanian |
 | `el` | Greek |
+| `es` | Spanish (Spain, formal *usted*) |
 | `hr` | Croatian |
 | `nl` | Dutch |
 | `tr` | Turkish |
