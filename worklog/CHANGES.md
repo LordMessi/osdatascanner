@@ -5,6 +5,10 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-22 — "Klar" styling for System setup and the wizards (T65)
+- New `static/scss/components/_setup-klar.scss`, only for the Klar look. Contrast and overlap
+  checks pass in both looks, light and dark.
+
 ## 2026-12-22 — T69 (part 2): the other imports and the saved LDAP password
 - Microsoft, OS2mo and Google Workspace add/edit/import need their `change_*` permission
   (`organizations 0095`).

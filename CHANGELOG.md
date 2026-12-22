@@ -4,6 +4,8 @@
 
 ### New in this release
 
+- **The System setup page and the setup guides have their own styling in the "Klar" look**:
+  boxed sections, readable help texts, status labels and a numbered list of steps.
 - **The Microsoft, OS2mo and Google Workspace import pages need a permission too**, one for
   each. `migrate` gives them to those who may set up administrator sign-in.
 - **The saved LDAP password is only used for the server and account it was saved for**: after
