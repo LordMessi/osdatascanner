@@ -12,7 +12,7 @@ from typing import override
 
 from django import forms
 from django.conf import settings
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.http import HttpResponseRedirect
 from django.urls import reverse_lazy
 from django.utils.timezone import now
@@ -24,6 +24,9 @@ from django.views.generic.detail import SingleObjectMixin
 from os2datascanner.projects.admin.adminapp.views.views import OrgRestrictedMixin
 from os2datascanner.projects.admin.organizations.views.mixins import UserOrgFromURLMixin
 from ..models.os2mo_configuration import OS2moConfiguration
+
+# Who may set up and run this import (T69)
+CHANGE_OS2MO = "import_services.change_os2moconfiguration"
 
 
 class OS2moEditForm(forms.ModelForm):
@@ -61,11 +64,14 @@ class OS2moAddView(View):
         return handler(request, *args, **kwargs)
 
 
-class _OS2moAddView(LoginRequiredMixin, UserOrgFromURLMixin, CreateView):
+class _OS2moAddView(LoginRequiredMixin, PermissionRequiredMixin, UserOrgFromURLMixin, CreateView):
     """
     View for adding a configuration for importing organizations through
     OS2mo. Only needs organization uuid.
     """
+
+    permission_required = CHANGE_OS2MO
+
     template_name = 'import_services/os2mo_edit.html'
     success_url = reverse_lazy('organization-list')
     form_class = OS2moEditForm
@@ -88,7 +94,8 @@ class _OS2moAddView(LoginRequiredMixin, UserOrgFromURLMixin, CreateView):
         return result
 
 
-class OS2moUpdateView(OrgRestrictedMixin, UpdateView):
+class OS2moUpdateView(PermissionRequiredMixin, OrgRestrictedMixin, UpdateView):
+    permission_required = CHANGE_OS2MO
 
     model = OS2moConfiguration
     template_name = 'import_services/os2mo_edit.html'
@@ -111,10 +118,12 @@ class _OS2moErrorView(LoginRequiredMixin, TemplateView):
     redirect_kwargs = None
 
 
-class OS2moImportView(OrgRestrictedMixin, SingleObjectMixin, View):
+class OS2moImportView(PermissionRequiredMixin, OrgRestrictedMixin, SingleObjectMixin, View):
     """
     View for creating background import jobs with OS2mo.
     """
+
+    permission_required = CHANGE_OS2MO
 
     model = OS2moConfiguration
 

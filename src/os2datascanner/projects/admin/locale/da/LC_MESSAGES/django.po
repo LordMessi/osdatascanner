@@ -9383,3 +9383,18 @@ msgstr "Opsætte importen fra Active Directory (LDAP)"
 
 msgid "Set up, test and run the import from Active Directory (LDAP). This decides which directory users and their passwords are trusted from."
 msgstr "Opsætte, teste og køre importen fra Active Directory (LDAP). Det afgør, hvilket katalog brugere og deres adgangskoder betros fra."
+
+msgid "Set up the OS2mo import"
+msgstr "Opsætte OS2mo-importen"
+
+msgid "Set up the Google Workspace import"
+msgstr "Opsætte Google Workspace-importen"
+
+msgid "Set up and run the import of the organisation from OS2mo."
+msgstr "Opsætte og køre importen af organisationen fra OS2mo."
+
+msgid "Set up and run the import of the organisation from Google Workspace."
+msgstr "Opsætte og køre importen af organisationen fra Google Workspace."
+
+msgid "Type the password again: the server address or the service account has changed, and the saved password is only used where it was saved for."
+msgstr "Skriv adgangskoden igen: serveradressen eller servicekontoen er ændret, og den gemte adgangskode bruges kun der, hvor den blev gemt til."

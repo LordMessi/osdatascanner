@@ -6,6 +6,7 @@
 import uuid
 
 import pytest
+from django.contrib.auth.models import Permission
 from django.urls import reverse
 
 from os2datascanner.projects.grants.models import GraphGrant
@@ -25,6 +26,11 @@ def add_url(org):
 
 @pytest.mark.django_db
 class TestMSGraphAddView:
+    @pytest.fixture(autouse=True)
+    def may_set_up_the_import(self, user_admin):
+        user_admin.user_permissions.add(
+            Permission.objects.get(codename="change_msgraphconfiguration"))
+
     def test_anonymous_is_redirected_to_login(self, client, test_org):
         response = client.get(add_url(test_org))
 

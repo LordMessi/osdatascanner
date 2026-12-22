@@ -77,6 +77,9 @@ ROLE_PERMISSIONS = (
         ("import_services.view_msgraphconfiguration", _("See the Microsoft import setup")),
         ("import_services.change_msgraphconfiguration", _("Change the Microsoft import setup")),
         ("import_services.change_ldapconfig", _("Set up the Active Directory (LDAP) import")),
+        ("import_services.change_os2moconfiguration", _("Set up the OS2mo import")),
+        ("import_services.change_googleworkspaceconfig",
+         _("Set up the Google Workspace import")),
         ("organizations.change_adminsigninprovider", _("Set up sign-in for administrators")),
         ("import_services.change_identityprovider", _("Set up single sign-on")),
     )),
@@ -170,6 +173,10 @@ DESCRIPTIONS = {
     "import_services.change_ldapconfig": _(
         "Set up, test and run the import from Active Directory (LDAP). This decides which "
         "directory users and their passwords are trusted from."),
+    "import_services.change_os2moconfiguration": _(
+        "Set up and run the import of the organisation from OS2mo."),
+    "import_services.change_googleworkspaceconfig": _(
+        "Set up and run the import of the organisation from Google Workspace."),
     "organizations.change_adminsigninprovider": _(
         "Set up sign-in to the admin module with Entra ID or Active Directory, and link "
         "groups to roles."),

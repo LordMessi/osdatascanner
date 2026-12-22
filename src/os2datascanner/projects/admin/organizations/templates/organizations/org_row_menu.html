@@ -23,7 +23,9 @@
     {% if organization.importservice %}
       <p class="row-menu__group">{% trans "Import" %}</p>
       {% if client.import_source == IMPORT_SOURCE.MS_GRAPH %}
-        <a class="button" href="{% url 'edit-msgraph' pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">settings</i><span class="row-menu__label">{% trans "Edit Microsoft Graph configuration" %}</span></a>
+        {% if perms.import_services.change_msgraphconfiguration %}
+          <a class="button" href="{% url 'edit-msgraph' pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">settings</i><span class="row-menu__label">{% trans "Edit Microsoft Graph configuration" %}</span></a>
+        {% endif %}
         {% if perms.import_services.change_msgraphconfiguration %}
           <a class="button" href="{% url 'msgraph-scope' pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">diversity_3</i><span class="row-menu__label">{% trans "groups and roles from Entra"|capfirst %}</span></a>
         {% endif %}
@@ -35,9 +37,13 @@
           <a class="button" href="{% url 'edit-ldap' pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">settings</i><span class="row-menu__label">{% trans "Edit LDAP configuration" %}</span></a>
         {% endif %}
       {% elif client.import_source == IMPORT_SOURCE.OS2MO %}
-        <a class="button" href="{% url "edit-os2mo" pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">settings</i><span class="row-menu__label">{% trans "edit OS2mo configuration"|capfirst %}</span></a>
+        {% if perms.import_services.change_os2moconfiguration %}
+          <a class="button" href="{% url "edit-os2mo" pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">settings</i><span class="row-menu__label">{% trans "edit OS2mo configuration"|capfirst %}</span></a>
+        {% endif %}
       {% elif client.import_source == IMPORT_SOURCE.GOOGLE_WORKSPACE %}
-        <a class="button" href="{% url "edit-googleworkspace" pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">settings</i><span class="row-menu__label">{% trans "Edit Google Workspace configuration" %}</span></a>
+        {% if perms.import_services.change_googleworkspaceconfig %}
+          <a class="button" href="{% url "edit-googleworkspace" pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">settings</i><span class="row-menu__label">{% trans "Edit Google Workspace configuration" %}</span></a>
+        {% endif %}
       {% endif %}
     {% endif %}
 

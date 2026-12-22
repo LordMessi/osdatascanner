@@ -9270,3 +9270,18 @@ msgstr "Postavljanje uvoza iz Active Directoryja (LDAP)"
 
 msgid "Set up, test and run the import from Active Directory (LDAP). This decides which directory users and their passwords are trusted from."
 msgstr "Postavljanje, ispitivanje i pokretanje uvoza iz Active Directoryja (LDAP). Time se određuje kojem se imeniku vjeruje za korisnike i njihove lozinke."
+
+msgid "Set up the OS2mo import"
+msgstr "Postavljanje uvoza iz OS2moa"
+
+msgid "Set up the Google Workspace import"
+msgstr "Postavljanje uvoza iz Google Workspacea"
+
+msgid "Set up and run the import of the organisation from OS2mo."
+msgstr "Postavljanje i pokretanje uvoza organizacije iz OS2moa."
+
+msgid "Set up and run the import of the organisation from Google Workspace."
+msgstr "Postavljanje i pokretanje uvoza organizacije iz Google Workspacea."
+
+msgid "Type the password again: the server address or the service account has changed, and the saved password is only used where it was saved for."
+msgstr "Ponovno upišite lozinku: adresa poslužitelja ili servisni račun su promijenjeni, a spremljena lozinka koristi se samo ondje za što je spremljena."

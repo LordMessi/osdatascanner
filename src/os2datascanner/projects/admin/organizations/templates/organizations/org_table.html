@@ -123,7 +123,8 @@
                         class="column column--import">
                       <div class="flex">
                         <div class="button-group">
-                          {% if not organization.importservice %}
+                          {% if not perms.import_services.change_os2moconfiguration %}
+                          {% elif not organization.importservice %}
                             <a href="{% url 'add-os2mo' org_id=organization.pk %}"
                                id="button-add-os2mo-configuration"
                                aria-label="{% trans "Add OS2mo configuration" %}"
@@ -166,6 +167,7 @@
                       <div class="flex">
                         <div class="button-group">
                           {% if not organization.importservice %}
+                            {% if perms.import_services.change_msgraphconfiguration %}
                             {% if not tenant_id %}
                               <a href="{% url "add-msgraph" org_id=organization.pk %}"
                                  id="button-add-msgraph-configuration"
@@ -183,8 +185,10 @@
                                 <i id="library_add_check" class="material-symbols">library_add_check</i>
                               <span class="row-menu__label">{% trans "Add Microsoft Graph configuration" %}</span></a>
                             {% endif %}
+                            {% endif %}
                           {% else %}
                             {% if ui_theme == "clear" %}<details class="row-menu"><summary class="button button--outline-button button--text-button">{% trans "Settings" %}</summary><div class="row-menu__list">{% endif %}
+                            {% if perms.import_services.change_msgraphconfiguration %}
                             <a href="{% url 'edit-msgraph' pk=organization.pk %}"
                                id="button-add-msgraph-configuration"
                                aria-label="{% trans "Edit Microsoft Graph configuration" %}"
@@ -192,6 +196,7 @@
                                class="button button--outline-button button--icon-button">
                               <i id="library_add_check" class="material-symbols">library_add_check</i>
                             <span class="row-menu__label">{% trans "Edit Microsoft Graph configuration" %}</span></a>
+                            {% endif %}
                             {% if perms.import_services.change_msgraphconfiguration %}
                               <a href="{% url 'msgraph-scope' pk=organization.pk %}"
                                  aria-label="{% trans "groups and roles from Entra"|capfirst %}"
@@ -219,6 +224,7 @@
                               <span class="row-menu__label">{% trans "Sign in with Microsoft" %}</span></a>
                             {% endif %}
                             {% if ui_theme == "clear" %}</div></details>{% endif %}
+                            {% if perms.import_services.change_msgraphconfiguration %}
                             <button type="button"
                                     aria-label="{% trans "sync"|capfirst %}"
                                     title="{% trans "sync"|capfirst %}"
@@ -229,6 +235,7 @@
                                     hx-trigger="click"
                                     hx-target=".organizations-overview"
                                     hx-swap="innerHTML">{% trans "sync"|capfirst %}</button>
+                            {% endif %}
                             <div class="flex">
                               {% if organization.msimportjobs %}
                                 {% include "components/background_job.html" with job=organization.msimportjobs.first %}
@@ -242,7 +249,8 @@
                     <td id="import_column__{{ organization.slug }}" class="column--import">
                       <div class="flex">
                         <div class="button-group">
-                          {% if not organization.importservice %}
+                          {% if not perms.import_services.change_googleworkspaceconfig %}
+                          {% elif not organization.importservice %}
                             <a href="{% url 'add-googleworkspace' org_id=organization.pk %}"
                                id="button-add-googleworkspace-configuration"
                                aria-label="{% trans "Edit Google Workspace configuration" %}"

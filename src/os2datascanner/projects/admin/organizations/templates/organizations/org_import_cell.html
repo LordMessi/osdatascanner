@@ -6,6 +6,7 @@
     <div class="org-import">
       <span class="org-import__source">Entra ID</span>
       {% if organization.msimportjobs %}{% include "components/background_job.html" with job=organization.msimportjobs.first %}{% endif %}
+      {% if perms.import_services.change_msgraphconfiguration %}
       <button type="button"
               class="button button--outline-button button--icon-button"
               aria-label="{% trans "Sync now" %}"
@@ -16,7 +17,10 @@
               hx-trigger="click"
               hx-target=".organizations-overview"
               hx-swap="innerHTML"><i class="material-symbols" aria-hidden="true">sync</i></button>
+      {% endif %}
     </div>
+  {% elif not perms.import_services.change_msgraphconfiguration %}
+    <span class="org-import__none">—</span>
   {% elif tenant_id %}
     <a href="{% url "add-msgraph" org_id=organization.pk tenant_id=tenant_id %}">{% trans "Set up import" %}</a>
   {% else %}
@@ -27,6 +31,7 @@
     <div class="org-import">
       <span class="org-import__source">LDAP</span>
       {% if organization.realm.importjobs %}{% include "components/background_job.html" with job=organization.realm.importjobs.first %}{% endif %}
+      {% if perms.import_services.change_ldapconfig %}
       <button type="button"
               class="button button--outline-button button--icon-button"
               aria-label="{% trans "Sync now" %}"
@@ -37,7 +42,10 @@
               hx-trigger="click"
               hx-target=".organizations-overview"
               hx-swap="innerHTML"><i class="material-symbols" aria-hidden="true">sync</i></button>
+      {% endif %}
     </div>
+  {% elif not perms.import_services.change_ldapconfig %}
+    <span class="org-import__none">—</span>
   {% else %}
     <a href="{% url 'add-ldap' org_id=organization.pk %}">{% trans "Set up import" %}</a>
   {% endif %}
@@ -46,6 +54,7 @@
     <div class="org-import">
       <span class="org-import__source">Google Workspace</span>
       {% if organization.googleworkspaceimportjobs %}{% include "components/background_job.html" with job=organization.googleworkspaceimportjobs.first %}{% endif %}
+      {% if perms.import_services.change_googleworkspaceconfig %}
       <button type="button"
               class="button button--outline-button button--icon-button"
               aria-label="{% trans "Sync now" %}"
@@ -56,7 +65,10 @@
               hx-trigger="click"
               hx-target=".organizations-overview"
               hx-swap="innerHTML"><i class="material-symbols" aria-hidden="true">sync</i></button>
+      {% endif %}
     </div>
+  {% elif not perms.import_services.change_googleworkspaceconfig %}
+    <span class="org-import__none">—</span>
   {% else %}
     <a href="{% url 'add-googleworkspace' org_id=organization.pk %}">{% trans "Set up import" %}</a>
   {% endif %}
@@ -65,6 +77,7 @@
     <div class="org-import">
       <span class="org-import__source">OS2mo</span>
       {% if organization.os2moimportjobs %}{% include "components/background_job.html" with job=organization.os2moimportjobs.first %}{% endif %}
+      {% if perms.import_services.change_os2moconfiguration %}
       <button type="button"
               class="button button--outline-button button--icon-button"
               aria-label="{% trans "Sync now" %}"
@@ -75,7 +88,10 @@
               hx-trigger="click"
               hx-target=".organizations-overview"
               hx-swap="innerHTML"><i class="material-symbols" aria-hidden="true">sync</i></button>
+      {% endif %}
     </div>
+  {% elif not perms.import_services.change_os2moconfiguration %}
+    <span class="org-import__none">—</span>
   {% else %}
     <a href="{% url 'add-os2mo' org_id=organization.pk %}">{% trans "Set up import" %}</a>
   {% endif %}

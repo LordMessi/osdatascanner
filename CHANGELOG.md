@@ -4,6 +4,10 @@
 
 ### New in this release
 
+- **The Microsoft, OS2mo and Google Workspace import pages need a permission too**, one for
+  each. `migrate` gives them to those who may set up administrator sign-in.
+- **The saved LDAP password is only used for the server and account it was saved for**: after
+  changing the server address or service account, the password must be typed again.
 - **The Active Directory (LDAP) pages now need a permission** (*Set up the Active Directory
   (LDAP) import*): adding, editing, testing and running the import. Before, anyone signed in
   who saw the organisation could. `migrate` gives it to those who may set up administrator

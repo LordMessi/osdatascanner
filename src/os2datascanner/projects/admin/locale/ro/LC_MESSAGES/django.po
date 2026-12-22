@@ -9301,3 +9301,18 @@ msgstr "Configurarea importului din Active Directory (LDAP)"
 
 msgid "Set up, test and run the import from Active Directory (LDAP). This decides which directory users and their passwords are trusted from."
 msgstr "Configurarea, testarea și rularea importului din Active Directory (LDAP). Aceasta decide în ce director se are încredere pentru utilizatori și parolele lor."
+
+msgid "Set up the OS2mo import"
+msgstr "Configurarea importului OS2mo"
+
+msgid "Set up the Google Workspace import"
+msgstr "Configurarea importului Google Workspace"
+
+msgid "Set up and run the import of the organisation from OS2mo."
+msgstr "Configurarea și rularea importului organizației din OS2mo."
+
+msgid "Set up and run the import of the organisation from Google Workspace."
+msgstr "Configurarea și rularea importului organizației din Google Workspace."
+
+msgid "Type the password again: the server address or the service account has changed, and the saved password is only used where it was saved for."
+msgstr "Introduceți din nou parola: adresa serverului sau contul de serviciu s-a schimbat, iar parola salvată se folosește numai acolo pentru care a fost salvată."

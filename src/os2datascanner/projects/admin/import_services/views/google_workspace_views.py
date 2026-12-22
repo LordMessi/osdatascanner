@@ -7,7 +7,7 @@ from typing import override
 
 import structlog
 from django import forms
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic.detail import SingleObjectMixin
 from django.views.generic.edit import CreateView, UpdateView
@@ -22,6 +22,9 @@ from ...organizations.views.mixins import UserOrgFromURLMixin
 from ..models.google_workspace_configuration import GoogleWorkspaceConfig
 
 logger = structlog.get_logger("import_services")
+
+# Who may set up and run this import (T69)
+CHANGE_GOOGLE = "import_services.change_googleworkspaceconfig"
 
 
 class GoogleWorkspaceEditForm(forms.ModelForm):
@@ -44,7 +47,9 @@ class GoogleWorkspaceEditForm(forms.ModelForm):
         ]
 
 
-class GoogleWorkspaceAddView(LoginRequiredMixin, UserOrgFromURLMixin, CreateView):
+class GoogleWorkspaceAddView(
+        LoginRequiredMixin, PermissionRequiredMixin, UserOrgFromURLMixin, CreateView):
+    permission_required = CHANGE_GOOGLE
 
     model = GoogleWorkspaceConfig
     form_class = GoogleWorkspaceEditForm
@@ -76,7 +81,9 @@ class GoogleWorkspaceAddView(LoginRequiredMixin, UserOrgFromURLMixin, CreateView
         return super().form_valid(form)
 
 
-class GoogleWorkspaceUpdateView(OrgRestrictedMixin, UpdateView):
+class GoogleWorkspaceUpdateView(PermissionRequiredMixin, OrgRestrictedMixin, UpdateView):
+    permission_required = CHANGE_GOOGLE
+
     model = GoogleWorkspaceConfig
     form_class = GoogleWorkspaceEditForm
     template_name = "import_services/googleworkspace_edit.html"
@@ -95,7 +102,10 @@ class GoogleWorkspaceUpdateView(OrgRestrictedMixin, UpdateView):
         return context
 
 
-class GoogleWorkspaceImportView(OrgRestrictedMixin, SingleObjectMixin, View):
+class GoogleWorkspaceImportView(
+        PermissionRequiredMixin, OrgRestrictedMixin, SingleObjectMixin, View):
+    permission_required = CHANGE_GOOGLE
+
     model = GoogleWorkspaceConfig
 
     def post(self, request, *args, **kwargs):

@@ -9,6 +9,7 @@ from django.http import HttpResponseRedirect, HttpRequest
 from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy
 from django.utils.timezone import now
+from django.utils.translation import gettext_lazy as _
 from django.views import View
 from django.views.generic import TemplateView
 from django.views.generic.edit import CreateView, UpdateView
@@ -27,6 +28,10 @@ from os2datascanner.projects.admin.import_services.models.ldap_configuration imp
 from os2datascanner.projects.grants.admin import AutoEncryptedField, choose_field_value
 from os2datascanner.projects.admin.import_services.views.keycloak_api_views import (
     verify_authentication, verify_connection)
+
+
+# Where the service account's password is sent
+CREDENTIAL_TARGET = ("connection_protocol", "connection_url", "bind_dn")
 
 
 class LDAPEditForm(forms.ModelForm):
@@ -69,6 +74,17 @@ class LDAPEditForm(forms.ModelForm):
         return choose_field_value(
               self.cleaned_data["_ldap_password"],
               self.instance._ldap_password)
+
+    def clean(self):
+        cleaned = super().clean()
+        if (not self.instance._state.adding
+                and not self.data.get(self.add_prefix("_ldap_password"))
+                and any(name in cleaned and cleaned[name] != self.initial.get(name)
+                        for name in CREDENTIAL_TARGET)):
+            self.add_error("_ldap_password", _(
+                "Type the password again: the server address or the service account has "
+                "changed, and the saved password is only used where it was saved for."))
+        return cleaned
 
     @staticmethod
     def connection_fields():
@@ -328,7 +344,10 @@ class LDAPTestConnectionView(LoginRequiredMixin, PermissionRequiredMixin, Templa
                         LDAPConfig.objects.filter(
                             UserWrapper(request.user).make_org_Q()),
                         pk=ldap_conf_pk)
-                    exisiting_ldap_password = ldap_conf.ldap_password
+                    # Never to a server or account it wasn't saved for
+                    if all(request.POST.get(name) == getattr(ldap_conf, name)
+                           for name in CREDENTIAL_TARGET):
+                        exisiting_ldap_password = ldap_conf.ldap_password
 
                 ldap_password = self.request.POST.get("_ldap_password")
                 req.POST["bind_dn"] = self.request.POST.get("bind_dn")

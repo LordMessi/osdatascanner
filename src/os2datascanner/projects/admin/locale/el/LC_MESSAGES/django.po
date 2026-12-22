@@ -9304,3 +9304,18 @@ msgstr "Ρύθμιση της εισαγωγής από το Active Directory (L
 
 msgid "Set up, test and run the import from Active Directory (LDAP). This decides which directory users and their passwords are trusted from."
 msgstr "Ρύθμιση, δοκιμή και εκτέλεση της εισαγωγής από το Active Directory (LDAP). Έτσι καθορίζεται σε ποιον κατάλογο δίνεται εμπιστοσύνη για τους χρήστες και τους κωδικούς τους."
+
+msgid "Set up the OS2mo import"
+msgstr "Ρύθμιση της εισαγωγής από το OS2mo"
+
+msgid "Set up the Google Workspace import"
+msgstr "Ρύθμιση της εισαγωγής από το Google Workspace"
+
+msgid "Set up and run the import of the organisation from OS2mo."
+msgstr "Ρύθμιση και εκτέλεση της εισαγωγής του οργανισμού από το OS2mo."
+
+msgid "Set up and run the import of the organisation from Google Workspace."
+msgstr "Ρύθμιση και εκτέλεση της εισαγωγής του οργανισμού από το Google Workspace."
+
+msgid "Type the password again: the server address or the service account has changed, and the saved password is only used where it was saved for."
+msgstr "Πληκτρολογήστε ξανά τον κωδικό: η διεύθυνση του διακομιστή ή ο λογαριασμός υπηρεσίας άλλαξε, και ο αποθηκευμένος κωδικός χρησιμοποιείται μόνο εκεί για το οποίο αποθηκεύτηκε."

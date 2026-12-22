@@ -10,7 +10,8 @@ for importing organizations.
 from typing import override
 
 from django import forms
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.exceptions import PermissionDenied
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.http import HttpResponseRedirect
 from django.urls import reverse_lazy
 from django.utils.timezone import now
@@ -24,6 +25,9 @@ from os2datascanner.projects.admin.organizations.views import MSGraphGrantReques
 from os2datascanner.projects.admin.organizations.utils import get_user_org_or_404
 from os2datascanner.projects.admin.organizations.views.mixins import UserOrgFromURLMixin
 from ..models.msgraph_configuration import MSGraphConfiguration
+
+# Who may set up and run this import (T69)
+CHANGE_MSGRAPH = "import_services.change_msgraphconfiguration"
 
 
 class MSGraphEditForm(forms.ModelForm):
@@ -56,6 +60,8 @@ class MSGraphAddView(LoginRequiredMixin, View):
     def dispatch(self, request, *args, **kwargs):
         if not request.user.is_authenticated:
             return self.handle_no_permission()
+        if not request.user.has_perm(CHANGE_MSGRAPH):
+            raise PermissionDenied
         org = get_user_org_or_404(request.user, kwargs["org_id"])
         if GraphGrant.objects.filter(organization=org).exists():
             handler = _MSGraphAddView.as_view()
@@ -66,11 +72,14 @@ class MSGraphAddView(LoginRequiredMixin, View):
         return handler(request, *args, **kwargs)
 
 
-class _MSGraphAddView(LoginRequiredMixin, UserOrgFromURLMixin, CreateView):
+class _MSGraphAddView(LoginRequiredMixin, PermissionRequiredMixin, UserOrgFromURLMixin, CreateView):
     """
     View for adding a configuration for importing organizations through
     Microsoft Graph by using a Tenant ID.
     """
+
+    permission_required = CHANGE_MSGRAPH
+
     template_name = 'import_services/msgraph_edit.html'
     success_url = reverse_lazy('organization-list')
     form_class = MSGraphEditForm
@@ -100,11 +109,13 @@ class _MSGraphAddView(LoginRequiredMixin, UserOrgFromURLMixin, CreateView):
         return super().form_valid(form)
 
 
-class MSGraphUpdateView(OrgRestrictedMixin, UpdateView):
+class MSGraphUpdateView(PermissionRequiredMixin, OrgRestrictedMixin, UpdateView):
     """
     Page where the user can edit the configuration for Microsoft Graph
     for importing organizations.
     """
+
+    permission_required = CHANGE_MSGRAPH
 
     model = MSGraphConfiguration
     template_name = 'import_services/msgraph_edit.html'
@@ -134,10 +145,12 @@ class MSGraphUpdateView(OrgRestrictedMixin, UpdateView):
         return super().form_valid(form)
 
 
-class MSGraphImportView(OrgRestrictedMixin, SingleObjectMixin, View):
+class MSGraphImportView(PermissionRequiredMixin, OrgRestrictedMixin, SingleObjectMixin, View):
     """
     View for creating background import jobs with MS Graph.
     """
+
+    permission_required = CHANGE_MSGRAPH
 
     model = MSGraphConfiguration
 

@@ -9261,3 +9261,18 @@ msgstr "Konfigurera importen från Active Directory (LDAP)"
 
 msgid "Set up, test and run the import from Active Directory (LDAP). This decides which directory users and their passwords are trusted from."
 msgstr "Konfigurera, testa och köra importen från Active Directory (LDAP). Det avgör vilken katalog användare och deras lösenord hämtas från och litas på."
+
+msgid "Set up the OS2mo import"
+msgstr "Konfigurera OS2mo-importen"
+
+msgid "Set up the Google Workspace import"
+msgstr "Konfigurera Google Workspace-importen"
+
+msgid "Set up and run the import of the organisation from OS2mo."
+msgstr "Konfigurera och köra importen av organisationen från OS2mo."
+
+msgid "Set up and run the import of the organisation from Google Workspace."
+msgstr "Konfigurera och köra importen av organisationen från Google Workspace."
+
+msgid "Type the password again: the server address or the service account has changed, and the saved password is only used where it was saved for."
+msgstr "Skriv lösenordet igen: serveradressen eller tjänstkontot har ändrats, och det sparade lösenordet används bara där det sparades för."

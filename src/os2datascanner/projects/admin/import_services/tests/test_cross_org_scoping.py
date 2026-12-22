@@ -76,8 +76,11 @@ def os2mo_enabled(settings):
 @pytest.mark.django_db
 class TestImportServiceScoping:
     @pytest.fixture(autouse=True)
-    def may_set_up_ldap(self, user_admin):
-        user_admin.user_permissions.add(Permission.objects.get(codename="change_ldapconfig"))
+    def may_set_up_imports(self, user_admin):
+        user_admin.user_permissions.add(*Permission.objects.filter(
+            content_type__app_label="import_services", codename__in=[
+                "change_ldapconfig", "change_msgraphconfiguration",
+                "change_os2moconfiguration", "change_googleworkspaceconfig"]))
 
     @pytest.mark.parametrize("kind", IMPORT_JOB_MODELS)
     def test_edit_other_client_config_is_404(

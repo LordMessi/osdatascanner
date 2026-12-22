@@ -9258,3 +9258,18 @@ msgstr "Active Directory (LDAP) içe aktarmasını ayarlama"
 
 msgid "Set up, test and run the import from Active Directory (LDAP). This decides which directory users and their passwords are trusted from."
 msgstr "Active Directory (LDAP) içe aktarmasını ayarlama, sınama ve çalıştırma. Kullanıcılar ve parolaları için hangi dizine güvenileceğini belirler."
+
+msgid "Set up the OS2mo import"
+msgstr "OS2mo içe aktarmasını ayarlama"
+
+msgid "Set up the Google Workspace import"
+msgstr "Google Workspace içe aktarmasını ayarlama"
+
+msgid "Set up and run the import of the organisation from OS2mo."
+msgstr "Kuruluşun OS2mo'dan içe aktarılmasını ayarlama ve çalıştırma."
+
+msgid "Set up and run the import of the organisation from Google Workspace."
+msgstr "Kuruluşun Google Workspace'ten içe aktarılmasını ayarlama ve çalıştırma."
+
+msgid "Type the password again: the server address or the service account has changed, and the saved password is only used where it was saved for."
+msgstr "Parolayı yeniden yazın: sunucu adresi veya hizmet hesabı değişti ve kayıtlı parola yalnızca kaydedildiği yerde kullanılır."
