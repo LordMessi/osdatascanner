@@ -16,13 +16,16 @@ The text is only run through the rules and shown back; it is never stored or log
 
 import gettext
 import io
-import zipfile
+import tempfile
 from dataclasses import dataclass, field
+from pathlib import Path
 
+from os2datascanner.engine2.rules import pack_lists
 from os2datascanner.engine2.rules.rule import Rule as E2Rule
+from os2datascanner.projects.pack_files import PackError
 from os2datascanner.engine2.rules.utilities.national_ids import CHECKS
 
-from .scan_packs import _matches, _regex_timeout
+from .scan_packs import _matches, _regex_timeout, check_pack
 
 MAX_TEXT = 20_000
 MAX_CANDIDATES = 20
@@ -119,17 +122,19 @@ def try_scan_packs(text, pending=None) -> list[RuleResult]:
     find something come first."""
     from .models.rules import Rule
     text = text[:MAX_TEXT]
+    lists, pending_rules = _pending_rules(pending) if pending is not None else ({}, [])
     rules = [(r.scan_pack.name, r.scan_pack_id, r.name, r.scan_pack_rule, r.raw_rule, False)
              for r in Rule.objects.filter(scan_pack__isnull=False).select_related(
                      "scan_pack").order_by("scan_pack__name", "name")]
     if pending is not None:
         rules += [(pending.report.get("name", ""), pending.report.get("identifier", ""),
                    name, identifier, tree, True)
-                  for identifier, name, tree in _pending_rules(pending)]
+                  for identifier, name, tree in pending_rules]
     results = []
     for pack_name, pack_id, name, identifier, tree, is_pending in rules:
         try:
-            found, candidates = explain_rule(tree, text)
+            with pack_lists.provided_lists(lists):
+                found, candidates = explain_rule(tree, text)
             error = ""
         except TimeoutError:
             found, candidates, error = False, [], "timeout"
@@ -140,12 +145,18 @@ def try_scan_packs(text, pending=None) -> list[RuleResult]:
     return sorted(results, key=lambda r: (not r.found, not r.candidates, r.pack, r.rule))
 
 
-def _pending_rules(pending):
-    import json
-    with zipfile.ZipFile(io.BytesIO(bytes(pending.data))) as archive:
-        for rule in pending.report.get("rules", []):
-            obj = json.loads(archive.read(f"rules/{rule['id']}.json").decode("utf-8"))
-            yield rule["id"], rule["name"], obj["rule"]
+def _pending_rules(pending) -> tuple[dict, list]:
+    """The lists and the rules of a tested pack, checked again as they would be installed."""
+    from django.conf import settings
+
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "pack.zip"
+        path.write_bytes(bytes(pending.data))
+        try:
+            pack = check_pack(path, getattr(settings, "SCAN_PACK_PUBLIC_KEYS", []) or [])
+        except PackError:
+            return {}, []
+    return pack.lists, [(r.identifier, r.name, r.tree) for r in pack.rules]
 
 
 # --- language packs ---------------------------------------------------------------------------
@@ -199,9 +210,6 @@ def look_up_translations(text, directory, pending=None, limit=50) -> list[Transl
 
 
 def _pending_catalogs(pending) -> dict[str, bytes]:
-    import tempfile
-    from pathlib import Path
-
     from django.conf import settings
 
     from os2datascanner.projects import language_packs as lp

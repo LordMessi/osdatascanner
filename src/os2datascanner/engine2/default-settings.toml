@@ -26,6 +26,11 @@ FORCE_LEGACY_OPENSSL_PROVIDER = true
 # goes on.
 REGEX_TIMEOUT_SECONDS = 60
 
+# The folder with the word and name lists of scanning packs (T39). Workers only read it; the
+# admin module's SCAN_PACK_DIR writes to the same volume. Empty: rules that use pack lists
+# report a problem for every file.
+SCAN_PACK_DIR = ""
+
 # Should we preprocess PDF files before scanning them?
 # Uses pymupdf's ez_save with clean=True (corresponds to mutools clean -sc)
 [pdf]

@@ -98,7 +98,24 @@ default). They're marked "built in" on the pages.
    [Pack files](pack-files.md) describes the file format, the test before import, overlap
    warnings, *Try a text*, export, and how Django links rules to packs.
 
-4. Switch them on for the organisations that want them. The organisation's administrators can
+   Packs with [word or name lists](pack-files.md#word-and-name-lists) also need a folder for
+   the lists (step 4 below); packs with only patterns and check digits don't.
+
+4. For packs with lists, give the admin module and the engine workers a shared volume:
+
+   - admin module: `SCAN_PACK_DIR = "/scan-packs"`, the volume mounted **read-write** and
+     writable by the admin module's user;
+   - every engine worker (the containers that run the matcher or worker stage):
+     `SCAN_PACK_DIR = "/scan-packs"` in the engine settings, the same volume mounted
+     **read-only**.
+
+   Set up the workers **before** installing such a pack, and upgrade all workers first: a
+   worker that is older, or can't read a list, reports a problem for every file of a scan that
+   uses it. The lists are named after their SHA-256 and checked against it, so a changed file is
+   refused. A new version of a pack adds files and leaves the old ones for scans already queued;
+   removing a pack leaves them too.
+
+5. Switch them on for the organisations that want them. The organisation's administrators can
    do this themselves under *Rules → Scanning packs* (the button appears once a pack is
    installed), or the operator can use the command:
 
@@ -107,7 +124,7 @@ default). They're marked "built in" on the pages.
    The pack's rules then appear among the system rules of that organisation. Nothing needs
    restarting.
 
-5. In a scanner job, choose rules under *Rules from scanning packs*, next to the job's rule.
+6. In a scanner job, choose rules under *Rules from scanning packs*, next to the job's rule.
    Only the packs switched on for the job's organisation are offered. Tick a whole pack (it
    then also gets the rules that later versions of the pack add) or single rules from it;
    several packs can be used at once. The chosen rules are scanned together with the job's
@@ -136,8 +153,8 @@ Before anything is installed:
 
 - the manifest's signature must match one of `SCAN_PACK_PUBLIC_KEYS`, and every file must be
   listed in it with its SHA-256; the zip file is read within size limits;
-- rules may only use the types `checked-id`, `regex`, `cpr`, `and`, `or` and `not`, within a
-  size limit: never a rule that sends text elsewhere or follows links;
+- rules may only use the types `checked-id`, `regex`, `cpr`, `pack-wordlist`, `pack-name`,
+  `and`, `or` and `not`, within a size limit: never a rule that sends text elsewhere or follows links;
 - a regular expression may be at most 500 characters, may not repeat a repeated group (like
   `(a+)+`), and must finish quickly on worst-case text;
 - every rule must find each of its `match` samples and none of its `no_match` samples;
@@ -154,7 +171,7 @@ pack rules are recorded in the audit log.
 ## The pack format
 
 A source folder has a `pack.json` (`id`, `name`, `version`, `country`, `sources`) and one
-file per rule in `rules/`:
+file per rule in `rules/`, and any word or name lists in `datasets/`:
 
 ```json
 {

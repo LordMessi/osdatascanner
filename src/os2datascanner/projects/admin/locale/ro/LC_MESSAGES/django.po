@@ -8807,3 +8807,6 @@ msgstr "Regulă nu mai este oferită în lucrările de scanare"
 
 msgid "Scanning packs not switched on (%(n)s)"
 msgstr "Pachete de scanare neactivate (%(n)s)"
+
+msgid "Names that have a first name from the list %(first)s or a last name from the list %(last)s."
+msgstr "Nume care au un prenume din lista %(first)s sau un nume de familie din lista %(last)s."

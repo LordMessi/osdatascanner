@@ -25,6 +25,7 @@ from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 
+from os2datascanner.engine2.rules import pack_lists
 from os2datascanner.projects import language_packs as lp
 from os2datascanner.projects import pack_files
 from os2datascanner.projects.pack_files import PackError
@@ -107,7 +108,8 @@ def _scan_overlaps(pack) -> list[dict]:
     for item in pack.rules:
         check = item.tree.get("check") if isinstance(item.tree, dict) else None
         samples = getattr(item, "match_samples", [])
-        candidates = [("installed", r.pk, pack_name, r.name, r.raw_rule) for r, pack_name in others]
+        candidates = [("installed", r.pk, pack_name, r.name, r.raw_rule)
+                      for r, pack_name in others]
         candidates += [("same pack", other.identifier, pack.name, other.name, other.tree)
                        for other in pack.rules if other is not item]
         for where, key, pack_name, name, tree in candidates:
@@ -122,7 +124,7 @@ def _scan_overlaps(pack) -> list[dict]:
                     if rule is not None and _matches(rule, text):
                         reasons.append({"reason": "finds_sample", "sample": text[:120]})
                         break
-                except TimeoutError:
+                except (TimeoutError, pack_lists.PackListError):
                     continue
             if reasons:
                 overlaps.append({"rule": item.identifier, "rule_name": item.name,
@@ -141,14 +143,19 @@ def test_scan_pack(data: bytes) -> dict:
     except PackError as e:
         return {"ok": False, "error": str(e)}
     _attach_samples(pack, data)
+    if pack.lists and not Path(getattr(settings, "SCAN_PACK_DIR", "") or "/nonexistent").is_dir():
+        return {"ok": False, "error": "the pack has word or name lists, and SCAN_PACK_DIR is "
+                                      "not set or doesn't exist"}
     upgrade = _scan_upgrade(pack)
     report = {
         "ok": True, "identifier": pack.identifier, "name": pack.name,
         "version": pack.version, "made_for": pack.made_for, "country": pack.country,
         "sources": pack.sources, "sha256": pack.sha256,
         "rules": [_rule_summary(r) for r in pack.rules],
-        "upgrade": upgrade, "overlaps": _scan_overlaps(pack),
+        "upgrade": upgrade,
     }
+    with pack_lists.provided_lists(pack.lists):
+        report["overlaps"] = _scan_overlaps(pack)
     if upgrade.get("jobs_blocking"):
         report["ok"] = False
         report["error"] = ("the new version leaves out rules that scanner jobs use: "

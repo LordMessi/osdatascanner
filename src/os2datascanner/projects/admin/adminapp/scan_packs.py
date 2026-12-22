@@ -26,7 +26,7 @@ import hashlib
 import json
 import re
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field as dataclass_field
 from pathlib import Path
 
 import structlog
@@ -35,20 +35,26 @@ from django.db import transaction
 
 from os2datascanner.engine2 import settings as engine2_settings
 from os2datascanner.engine2.conversions.types import OutputType
+from os2datascanner.engine2.rules import pack_lists
 from os2datascanner.engine2.rules.rule import Rule as E2Rule
 from os2datascanner.projects import pack_files
 from os2datascanner.projects.pack_files import MANIFEST, SIGNATURE, PackError
 
 FORMAT = 1
 KIND = "scan"
-MAX_PACK_BYTES = 5 * 1024 * 1024
-MAX_FILE_BYTES = 512 * 1024
+MAX_PACK_BYTES = 10 * 1024 * 1024
+MAX_FILE_BYTES = 512 * 1024   # one rule
+MAX_LIST_BYTES = 4 * 1024 * 1024
 MAX_RULES = 50
+MAX_LISTS = 10
+MAX_ENTRIES = 300_000
+MAX_ENTRY = 100
 IDENTIFIER = re.compile(r"^[a-z0-9][a-z0-9-]{1,62}$")
 COUNTRY = re.compile(r"^[A-Z]{2}$")
 
 # The rule types a pack may use, and the limits on a rule tree
-ALLOWED_TYPES = {"checked-id", "regex", "cpr", "and", "or", "not"}
+ALLOWED_TYPES = {"checked-id", "regex", "cpr", "pack-wordlist", "pack-name",
+                 "and", "or", "not"}
 MAX_DEPTH = 8
 MAX_NODES = 40
 MAX_PATTERN = 500
@@ -93,6 +99,70 @@ class ScanPackFile:
     sources: list
     sha256: str
     rules: list
+    lists: dict = dataclass_field(default_factory=dict)  # the lists' bytes, by their SHA-256
+
+
+def list_references(node) -> list[dict]:
+    """The references to pack lists in a rule tree ({"dataset": ..., "sha256": ...})."""
+    if isinstance(node, list):
+        return [r for item in node for r in list_references(item)]
+    if not isinstance(node, dict):
+        return []
+    kind = node.get("type")
+    if kind == "pack-wordlist":
+        return [node]
+    if kind == "pack-name":
+        return [node.get("first_names"), node.get("last_names")]
+    return [r for value in node.values() for r in list_references(value)]
+
+
+def _resolve_lists(node, lists: dict, where):
+    """Gives each list reference of a checked tree the SHA-256 of the pack's list of that
+    name (lists: name -> SHA-256). Whatever hash the file itself had is replaced."""
+    def resolved(name):
+        if not isinstance(name, str) or name not in lists:
+            raise PackError(f"{where}: the pack has no list datasets/{name}.jsonl")
+        return {"dataset": name, "sha256": lists[name]}
+
+    kind = node["type"]
+    if kind == "pack-wordlist":
+        return node | resolved(node.get("dataset"))
+    if kind == "pack-name":
+        names = [node.get(key) for key in ("first_names", "last_names")]
+        first, last = (resolved(n.get("dataset") if isinstance(n, dict) else n) for n in names)
+        return node | {"first_names": first, "last_names": last,
+                       "expansive": node.get("expansive") is True,
+                       "whitelist": [], "blacklist": []}
+    if kind in ("and", "or"):
+        return node | {"components": [_resolve_lists(c, lists, where)
+                                      for c in node.get("components", [])]}
+    if kind == "not":
+        return node | {"rule": _resolve_lists(node["rule"], lists, where)}
+    return node
+
+
+def _check_list(name, data: bytes) -> frozenset:
+    """The entries of a list, after checking it on its own."""
+    where = f"datasets/{name}.jsonl"
+    if len(data) > MAX_LIST_BYTES:
+        raise PackError(f"{where}: the list is too large")
+    try:
+        entries = pack_lists.parse_list(data)
+    except pack_lists.PackListError as e:
+        raise PackError(f"{where}: {e}") from e
+    if not entries or len(entries) > MAX_ENTRIES:
+        raise PackError(f"{where}: a list must have 1 to {MAX_ENTRIES} entries")
+    for entry in entries:
+        if not entry or len(entry) > MAX_ENTRY or entry != entry.strip():
+            raise PackError(f"{where}: an entry is empty, too long or has spaces around it")
+    return entries
+
+
+def _check_words(name, entries):
+    """A word list is matched one word at a time, so anything else would never be found."""
+    for entry in sorted(entries):
+        if not re.fullmatch(r"\w+", entry):
+            raise PackError(f"datasets/{name}.jsonl: {entry[:40]!r} is not a single word")
 
 
 @contextmanager
@@ -133,6 +203,11 @@ def _check_tree(node, where, depth=1, counter=None):
     if not isinstance(node, dict) or node.get("type") not in ALLOWED_TYPES:
         kind = node.get("type") if isinstance(node, dict) else type(node).__name__
         raise PackError(f"{where}: rule type {kind!r} is not allowed in a scanning pack")
+    if node["type"] == "pack-wordlist" and not isinstance(node.get("dataset"), str):
+        raise PackError(f"{where}: a pack-wordlist rule needs a dataset")
+    if node["type"] == "pack-name" and not all(
+            isinstance(node.get(key), str) for key in ("first_names", "last_names")):
+        raise PackError(f"{where}: a pack-name rule needs first_names and last_names")
     if node["type"] in ("regex", "checked-id"):
         _check_pattern(node.get("expression"), where)
     words = node.get("context_words", [])
@@ -168,7 +243,7 @@ def _check_samples(rule, samples, where):
                 raise PackError(f"{where}: the rule {verb} the sample {text[:60]!r}")
 
 
-def _read_rule(name, data: bytes, built_in=False) -> PackRule:
+def _read_rule(name, data: bytes, built_in=False, lists=None) -> PackRule:
     where = name
     try:
         obj = json.loads(data.decode("utf-8"))
@@ -193,6 +268,7 @@ def _read_rule(name, data: bytes, built_in=False) -> PackRule:
     tree = obj.get("rule")
     if not built_in:
         _check_tree(tree, where)
+        tree = _resolve_lists(tree, lists or {}, where)
     try:
         rule = E2Rule.from_json_object(tree)
     except (KeyError, TypeError, ValueError) as e:
@@ -210,6 +286,12 @@ def _built_in_categories():
     return tuple(RuleCategory.name_desc_map)
 
 
+def _list_name(file_name: str) -> str | None:
+    """"first-names" for datasets/first-names.jsonl, or None for any other file."""
+    match = re.fullmatch(r"datasets/(.+)\.jsonl", file_name)
+    return match[1] if match and IDENTIFIER.match(match[1]) else None
+
+
 def _read_manifest(data: bytes) -> dict:
     try:
         manifest = json.loads(data.decode("utf-8"))
@@ -224,12 +306,18 @@ def _read_manifest(data: bytes) -> dict:
     if country and not (isinstance(country, str) and COUNTRY.match(country)):
         raise PackError("manifest: the country must be a two-letter code")
     files = manifest.get("files")
-    if not isinstance(files, dict) or not files or len(files) > MAX_RULES:
+    if not isinstance(files, dict) or not files or len(files) > MAX_RULES + MAX_LISTS:
         raise PackError(f"manifest: a pack must list 1 to {MAX_RULES} rule files")
     for name, digest in files.items():
-        if not (isinstance(name, str) and name.startswith("rules/") and name.endswith(".json")
+        if not (isinstance(name, str)
+                and ((name.startswith("rules/") and name.endswith(".json"))
+                     or _list_name(name) is not None)
                 and isinstance(digest, str) and pack_files.SHA256.fullmatch(digest)):
             raise PackError(f"manifest: file not allowed: {name!r}")
+    lists = sum(1 for name in files if _list_name(name) is not None)
+    if lists > MAX_LISTS or not 1 <= len(files) - lists <= MAX_RULES:
+        raise PackError(f"manifest: a pack must list 1 to {MAX_RULES} rule files and at most "
+                        f"{MAX_LISTS} lists")
     sources = manifest.get("sources", [])
     if not isinstance(sources, list) or len(sources) > 30:
         raise PackError("manifest: sources must be a list")
@@ -247,22 +335,71 @@ def _read_manifest(data: bytes) -> dict:
 
 def check_pack(path, configured_keys) -> ScanPackFile:
     """Checks a scanning pack file completely, or raises PackError."""
-    files = pack_files.read_zip(path, max_files=MAX_RULES + 2, max_file=MAX_FILE_BYTES,
-                                max_pack=MAX_PACK_BYTES)
+    files = pack_files.read_zip(path, max_files=MAX_RULES + MAX_LISTS + 2,
+                                max_file=MAX_LIST_BYTES, max_pack=MAX_PACK_BYTES)
     if MANIFEST not in files or SIGNATURE not in files:
         raise PackError("the pack has no manifest or no signature")
     pack_files.verify_signature(files[MANIFEST], files[SIGNATURE], configured_keys,
                                 kind="scanning pack", setting="SCAN_PACK_PUBLIC_KEYS")
     manifest = _read_manifest(files[MANIFEST])
     pack_files.check_listed_files(files, manifest["files"])
-    with _regex_timeout(CHECK_TIMEOUT_SECONDS * 2):
-        rules = [_read_rule(name, files[name]) for name in sorted(manifest["files"])]
+    rule_files = sorted(n for n in manifest["files"] if _list_name(n) is None)
+    if any(len(files[n]) > MAX_FILE_BYTES for n in rule_files):
+        raise PackError("a rule file is too large")
+    data = {_list_name(n): files[n] for n in manifest["files"] if _list_name(n) is not None}
+    hashes = {name: pack_files.sha256_bytes(value) for name, value in data.items()}
+    lists = {hashes[name]: value for name, value in data.items()}
+    # Before the rules, whose samples read the lists
+    entries = {name: _check_list(name, value) for name, value in data.items()}
+    used = {}
+    with _regex_timeout(CHECK_TIMEOUT_SECONDS * 2), pack_lists.provided_lists(lists):
+        rules = [_read_rule(name, files[name], lists=hashes) for name in rule_files]
+        for rule in rules:
+            for ref in _word_and_name_lists(rule.tree):
+                used.setdefault(ref[1], set()).add(ref[0])
+    if unused := sorted(set(data) - set(used)):
+        raise PackError("no rule uses the lists: " + ", ".join(unused))
+    for name in sorted(data):
+        if "pack-wordlist" in used[name]:
+            _check_words(name, entries[name])
     names = [r.name for r in rules]
     if len(set(names)) != len(names):
         raise PackError("two rules in the pack have the same name")
     return ScanPackFile(manifest["id"], manifest["name"], manifest["version"],
                         manifest["made_for"], manifest.get("country", ""),
-                        manifest["sources"], pack_files.file_sha256(path), rules)
+                        manifest["sources"], pack_files.file_sha256(path), rules, lists)
+
+
+def _word_and_name_lists(node):
+    """(rule type, list name) for every list a resolved rule tree refers to."""
+    if isinstance(node, list):
+        for item in node:
+            yield from _word_and_name_lists(item)
+    elif isinstance(node, dict):
+        if node.get("type") in ("pack-wordlist", "pack-name"):
+            for ref in list_references(node):
+                yield node["type"], ref["dataset"]
+        else:
+            for value in node.values():
+                yield from _word_and_name_lists(value)
+
+
+def store_lists(pack: ScanPackFile):
+    """Writes the pack's lists where the workers read them. Done before the rules are saved:
+    a list no rule refers to is harmless, a rule without its list is not."""
+    from django.conf import settings
+    if not pack.lists:
+        return
+    directory = getattr(settings, "SCAN_PACK_DIR", "")
+    if not directory or not Path(directory).is_dir():
+        raise PackError("the pack has word or name lists, and SCAN_PACK_DIR is not set or "
+                        "doesn't exist")
+    try:
+        for data in pack.lists.values():
+            pack_lists.store_list(directory, data)
+    except OSError as e:
+        raise PackError(f"the pack's lists can't be written to SCAN_PACK_DIR ({e.strerror})"
+                        ) from e
 
 
 # --- installing, removing, switching on and off ---------------------------------------------
@@ -333,6 +470,7 @@ def install(pack: ScanPackFile, actor, replace=False, built_in=False, name=None,
                           "made_for": pack.made_for, "country": pack.country,
                           "sha256": pack.sha256, "sources": pack.sources,
                           "built_in": built_in, "file": file})
+        store_lists(pack)
         wanted = {r.identifier for r in pack.rules}
         dropped = Rule.objects.filter(scan_pack=record).exclude(scan_pack_rule__in=wanted)
         if users := scanners_using(dropped):
@@ -346,6 +484,8 @@ def install(pack: ScanPackFile, actor, replace=False, built_in=False, name=None,
             _install_rule(record, item, actor, built_in)
         changes = {"version": pack.version, "made_for": pack.made_for, "sha256": pack.sha256,
                    "rules": len(pack.rules)}
+        if pack.lists:
+            changes["lists"] = sorted(pack.lists)
         if existing and existing.name != chosen:
             changes["name"] = [existing.name, chosen]
         _record("scan_pack.replaced" if existing else "scan_pack.installed", actor,
@@ -505,7 +645,7 @@ def read_built_in(folder: Path) -> tuple[ScanPackFile, str]:
         raise PackError(f"{folder.name}: two rules in the pack have the same name")
     return ScanPackFile(meta["id"], pack_files.text(meta.get("name"), "name", 100),
                         pack_files.text(meta.get("version"), "version", 40), __version__,
-                        country, [], digest.hexdigest(), rules), switch
+                        country, [], digest.hexdigest(), rules, {}), switch
 
 
 def _resolve_references(objects, where):

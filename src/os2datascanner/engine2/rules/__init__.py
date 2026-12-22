@@ -21,3 +21,4 @@ from . import external  # noqa
 from . import license_plate  # noqa
 from . import presentation  # noqa
 from . import checked_id  # noqa
+from . import pack_lists  # noqa

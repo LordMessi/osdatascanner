@@ -95,5 +95,9 @@ tests/<rule id>.jsonl  sample texts with expected matches / no matches (required
 3. Shared pack core in `projects/packs.py` (language packs move onto it, no behaviour change).
 4. Scanning packs: manifest, allow-list, samples, install/replace/remove, rules owned by a pack.
 5. Pack lists on the engine workers (loader path, hash check, docs for the volume).
+   *Done 2026-12-22:* rule types `pack-wordlist` and `pack-name` (own types, so an older worker
+   refuses them); lists in `SCAN_PACK_DIR/lists/<sha256>.jsonl`, never overwritten or deleted;
+   a missing or changed list is a per-file problem and censoring masks the whole context.
+   Address lists are not included (no address registers yet, T31).
 6. Packages page entry and pack badges on the rule list; a first pack built from T31 (e.g.
    Sweden or Finland) as the reference example.

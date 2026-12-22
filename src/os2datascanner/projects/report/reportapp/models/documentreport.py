@@ -36,6 +36,7 @@ from os2datascanner.engine2.rules.external import ExternallyExecutedRegexRule, \
 
 from os2datascanner.engine2.rules.license_plate import DanishLicensePlateRule
 from os2datascanner.engine2.rules.credit_card import CreditCardRule
+from os2datascanner.engine2.rules.pack_lists import PackNameRule, PackWordlistRule
 from .scanner_reference import ScannerReference
 from .container_report import ContainerReport
 
@@ -57,6 +58,8 @@ RENDERABLE_RULES = (
     ExternallyExecutedWordlistRule.type_label,
     DanishLicensePlateRule.type_label,
     CreditCardRule.type_label,
+    PackWordlistRule.type_label,
+    PackNameRule.type_label,
 )
 
 

@@ -4,6 +4,10 @@
 
 ### New in this release
 
+- Scanning packs can bring their own word lists and first and last name lists. Packs with
+  lists need the new setting `SCAN_PACK_DIR` in the admin module and the engine, pointing to a
+  shared volume (read-only for the engine). Upgrade all engine workers before installing such a
+  pack. Without the setting, nothing changes.
 - The report module's Help page describes the current pages, with new screenshots that
   follow the look and theme the user sees, in Danish or English.
 - The Help page has the left menu in the "Klar" look, like the other pages, and no longer

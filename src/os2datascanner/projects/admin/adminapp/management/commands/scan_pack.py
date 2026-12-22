@@ -50,7 +50,8 @@ def _organization(value):
 
 
 def build(source, private_key, output=None) -> Path:
-    """Makes a signed pack from a source folder (pack.json + rules/*.json)."""
+    """Makes a signed pack from a source folder (pack.json + rules/*.json, and the word and
+    name lists the rules use, datasets/*.jsonl)."""
     source = Path(source)
     try:
         meta = json.loads((source / "pack.json").read_text(encoding="utf-8"))
@@ -60,6 +61,8 @@ def build(source, private_key, output=None) -> Path:
              for p in sorted((source / "rules").glob("*.json"))}
     if not files:
         raise CommandError(f"no rules/*.json in {source}")
+    files |= {f"datasets/{p.name}": p.read_bytes()
+              for p in sorted((source / "datasets").glob("*.jsonl"))}
     import hashlib
     manifest = json.dumps(meta | {
         "format": scan_packs.FORMAT, "kind": scan_packs.KIND, "made_for": __version__,
@@ -93,7 +96,7 @@ class Command(BaseCommand):
             p.add_argument("pack")
             p.add_argument("--organization", required=True, help="uuid or slug")
         build_parser = sub.add_parser("build", help="make and sign a pack from a folder")
-        build_parser.add_argument("source", help="folder with pack.json and rules/*.json")
+        build_parser.add_argument("source", help="folder with pack.json, rules/*.json and any datasets/*.jsonl")
         build_parser.add_argument("--private-key", required=True)
         build_parser.add_argument("--output")
 

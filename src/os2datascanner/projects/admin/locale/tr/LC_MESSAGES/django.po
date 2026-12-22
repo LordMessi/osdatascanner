@@ -8764,3 +8764,6 @@ msgstr "Kural artık tarama işlerinde sunulmuyor"
 
 msgid "Scanning packs not switched on (%(n)s)"
 msgstr "Açılmamış tarama paketleri (%(n)s)"
+
+msgid "Names that have a first name from the list %(first)s or a last name from the list %(last)s."
+msgstr "%(first)s listesinden bir ada veya %(last)s listesinden bir soyada sahip adlar."

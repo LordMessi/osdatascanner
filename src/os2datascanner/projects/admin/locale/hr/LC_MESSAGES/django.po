@@ -8776,3 +8776,6 @@ msgstr "Pravilo više nije ponuđeno u poslovima skeniranja"
 
 msgid "Scanning packs not switched on (%(n)s)"
 msgstr "Paketi skeniranja koji nisu uključeni (%(n)s)"
+
+msgid "Names that have a first name from the list %(first)s or a last name from the list %(last)s."
+msgstr "Imena s osobnim imenom s popisa %(first)s ili prezimenom s popisa %(last)s."

@@ -8810,3 +8810,6 @@ msgstr "Ο κανόνας δεν προσφέρεται πλέον σε εργα
 
 msgid "Scanning packs not switched on (%(n)s)"
 msgstr "Πακέτα σάρωσης που δεν είναι ενεργοποιημένα (%(n)s)"
+
+msgid "Names that have a first name from the list %(first)s or a last name from the list %(last)s."
+msgstr "Ονοματεπώνυμα με όνομα από τη λίστα %(first)s ή επώνυμο από τη λίστα %(last)s."

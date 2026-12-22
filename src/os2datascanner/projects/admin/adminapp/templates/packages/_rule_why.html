@@ -16,7 +16,7 @@
         {% else %}
           {% blocktrans with check=candidate.check %}matches the pattern but fails the check for {{ check }}{% endblocktrans %}
         {% endif %}
-      {% elif candidate.via == "ordered-wordlist" %}
+      {% elif candidate.via == "ordered-wordlist" or candidate.via == "pack-wordlist" %}
         — {% trans "is in the word list" %}
       {% elif candidate.via %}
         — {% trans "found by the rule" %}

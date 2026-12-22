@@ -22,6 +22,12 @@ class AdminappConfig(AppConfig):
 
     @override
     def ready(self) -> None:
+        # The admin module runs rules too (testing a text): the same pack lists as the workers
+        from django.conf import settings
+        from os2datascanner.engine2 import settings as engine2_settings
+        if directory := getattr(settings, "SCAN_PACK_DIR", ""):
+            engine2_settings.SCAN_PACK_DIR = directory
+
         pre_migrate.connect(refuse_migrate_unless_owner, sender=self)
         post_migrate.connect(grant_row_access_after_migrate, sender=self)
         # The built-in scanning packs (T41) are installed once the audit log is ready after

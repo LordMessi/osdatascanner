@@ -8767,3 +8767,6 @@ msgstr "Regel erbjuds inte längre i skanningsjobb"
 
 msgid "Scanning packs not switched on (%(n)s)"
 msgstr "Skanningspaket som inte är påslagna (%(n)s)"
+
+msgid "Names that have a first name from the list %(first)s or a last name from the list %(last)s."
+msgstr "Namn som har ett förnamn från listan %(first)s eller ett efternamn från listan %(last)s."

@@ -17,6 +17,7 @@ from django.utils.http import urlencode
 from django.utils.translation import gettext as _
 from django.views.generic import TemplateView
 
+from os2datascanner.engine2.rules.pack_lists import PackListError, load_list
 from os2datascanner.engine2.rules.utilities.national_ids import CHECKS
 from os2datascanner.projects.admin.organizations.models import Organization
 from os2datascanner.projects.pack_files import PackError
@@ -128,6 +129,17 @@ def describe_rule(node, depth=0, out=None) -> list[dict]:
             words = []
         step.update(dataset=node.get("dataset", ""), word_count=len(words),
                     examples=words[::max(len(words) // 12, 1)][:12])
+    elif kind == "pack-wordlist":
+        # The same description as a word list that comes with OSdatascanner
+        try:
+            words = sorted(load_list(node))
+        except PackListError:
+            words = []
+        step.update(kind="ordered-wordlist", dataset=node.get("dataset", ""),
+                    word_count=len(words), examples=words[::max(len(words) // 12, 1)][:12])
+    elif kind == "pack-name":
+        step.update(first=(node.get("first_names") or {}).get("dataset", ""),
+                    last=(node.get("last_names") or {}).get("dataset", ""))
     out.append(step)
     if kind in ("and", "or"):
         for component in node.get("components") or []:

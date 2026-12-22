@@ -5,6 +5,16 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-22 — T39 step 5: word and name lists in scanning packs
+- New `engine2/rules/pack_lists.py`: rule types `pack-wordlist` and `pack-name`; lists verified
+  against their SHA-256. New setting `SCAN_PACK_DIR` (engine and admin, default empty).
+- Admin: `scan_packs.py` (manifest lists `datasets/`, checks, store on install), build command,
+  import test, Try a text, rule detail; 1 new text in all ten catalogs; report renders the two
+  new rule types. Docs (`scanning-packs.md`, `pack-files.md`), CHANGELOG.
+- Limits: pack 10 MB (was 5), 10 lists of 4 MB, 300 000 entries each.
+- Security: the engine only reads the volume; file names come from a validated hash; a missing or
+  changed list is reported per file, and censoring then masks the whole context.
+
 ## 2026-12-10 — T36: demo package for Docker Desktop
 - `C:\osds\demo-package`: docker-compose (postgres 16, rabbitmq, admin, report, report event
   collector), settings, demo database dumps of both modules (restored on first start), the fake

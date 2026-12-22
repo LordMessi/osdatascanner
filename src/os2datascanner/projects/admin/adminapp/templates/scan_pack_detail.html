@@ -101,6 +101,8 @@
                             {% elif step.kind == "ordered-wordlist" %}
                               {% blocktrans with dataset=step.dataset count=step.word_count %}A word from the word list {{ dataset }} ({{ count }} words), for example:{% endblocktrans %}
                               {% for word in step.examples %}<code>{{ word }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}
+                            {% elif step.kind == "pack-name" %}
+                              {% blocktrans with first=step.first last=step.last %}Names that have a first name from the list {{ first }} or a last name from the list {{ last }}.{% endblocktrans %}
                             {% elif step.kind == "cpr" %}
                               {% trans "Danish CPR numbers." %}
                             {% elif step.kind == "and" %}

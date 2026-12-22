@@ -27,8 +27,8 @@ Before anything is installed:
   inside a pack is never trusted.
 - Every file must be listed in the manifest with the right SHA-256, and no other file may be
   in the zip. Paths outside the pack (`..`, absolute paths) are refused.
-- The zip is read within limits: a scanning pack is at most 5 MB, with 50 rules of at most
-  512 KB each; a language pack is at most 25 MB, with catalogues of at most 5 MB.
+- The zip is read within limits: a scanning pack is at most 10 MB, with 50 rules of at most
+  512 KB each and 10 lists of at most 4 MB each; a language pack is at most 25 MB, with catalogues of at most 5 MB.
 
 A pack is data, never code: nothing in it is run.
 
@@ -124,13 +124,34 @@ sweden-1.1.0.zip
 | `name` | Shown in the rule lists. No two rules in OSdatascanner may have the same name. |
 | `description` | At most 1000 characters, no `<`, `>` or `&`. |
 | `categories` | Some of the rule categories OSdatascanner knows, for example `number_id`, `names`, `addresses`, `health`, `absence`. |
-| `rule` | The rule itself, in the engine's JSON form. Only these types are allowed: `checked-id`, `regex`, `cpr`, `and`, `or`, `not`. A rule may have at most 40 parts, 8 levels deep. |
+| `rule` | The rule itself, in the engine's JSON form. Only these types are allowed: `checked-id`, `regex`, `cpr`, `pack-wordlist`, `pack-name`, `and`, `or`, `not`. A rule may have at most 40 parts, 8 levels deep. |
 | `rule.check` | For `checked-id`: which check a candidate must pass (a check digit, a date, or only the number's form). Optional `context_words` and `context_distance` (characters, default 50): one of the words must be that close to the number. |
 | `samples` | Texts the rule must find (`match`) and must not find (`no_match`): 1 to 50 of each, at most 2000 characters each. |
 
 Every regular expression is at most 500 characters, is refused if it repeats a repeated group
 (a pattern that can run for ever), and is tried on worst-case texts within a time limit. Every
 rule must find each of its `match` samples and none of its `no_match` samples.
+
+### Word and name lists
+
+A pack can bring its own lists in `datasets/<name>.jsonl`, with `<name>` in lower-case
+letters, digits and `-` (2 to 63 characters): one JSON string on each line, lines starting with
+`#` are comments, at most 300 000 entries of at most 100 characters. Every list must be used by
+a rule. Two rule types read them:
+
+```json
+{"type": "pack-wordlist", "dataset": "health-words"}
+{"type": "pack-name", "first_names": "first-names", "last_names": "last-names"}
+```
+
+`pack-wordlist` finds single words, without regard to upper and lower case, so each entry must
+be one word. `pack-name` finds capitalised names where the first name or the last name is in
+the lists (with `"expansive": true`, also lone names). The patterns that recognise a name are
+for names written with a capital letter first, such as those in the Latin, Greek and Cyrillic
+alphabets.
+
+When the pack is read, each reference gets the list's SHA-256 (a hash written in the file is
+ignored). The lists are installed in `SCAN_PACK_DIR`; see [Scanning packs](scanning-packs.md).
 
 ## Language pack files
 

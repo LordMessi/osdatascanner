@@ -8810,3 +8810,6 @@ msgstr "Règle plus proposée dans les tâches d'analyse"
 
 msgid "Scanning packs not switched on (%(n)s)"
 msgstr "Packs d'analyse non activés (%(n)s)"
+
+msgid "Names that have a first name from the list %(first)s or a last name from the list %(last)s."
+msgstr "Les noms dont le prénom figure dans la liste %(first)s ou le nom de famille dans la liste %(last)s."

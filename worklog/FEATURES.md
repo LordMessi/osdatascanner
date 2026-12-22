@@ -11,6 +11,8 @@ Each entry links to its task ID in `TASKS.md`.
 ## Unreleased
 
 ### New
+- **Own word and name lists in scanning packs** (T39): a signed pack can bring lists, for
+  example a country's names. Needs a volume shared by admin and the engine workers.
 - **Language per organisation** (T20): the user chooses, start with a language, always one
   language, by organizational unit or group, or from the user's language in Entra ID/LDAP.
 - **More than one language** (T13): languages are chosen in settings (default Danish only);

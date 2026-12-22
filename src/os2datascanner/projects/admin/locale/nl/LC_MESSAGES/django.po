@@ -8792,3 +8792,6 @@ msgstr "Regel niet meer aangeboden in scantaken"
 
 msgid "Scanning packs not switched on (%(n)s)"
 msgstr "Scanpakketten die niet aanstaan (%(n)s)"
+
+msgid "Names that have a first name from the list %(first)s or a last name from the list %(last)s."
+msgstr "Namen met een voornaam uit de lijst %(first)s of een achternaam uit de lijst %(last)s."
