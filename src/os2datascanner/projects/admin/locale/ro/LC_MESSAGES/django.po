@@ -9295,3 +9295,9 @@ msgstr "Aspect"
 
 msgid "The look of the pages, chosen separately for each module. Continue saves it."
 msgstr "Aspectul paginilor, ales separat pentru fiecare modul. Continuare îl salvează."
+
+msgid "Set up the Active Directory (LDAP) import"
+msgstr "Configurarea importului din Active Directory (LDAP)"
+
+msgid "Set up, test and run the import from Active Directory (LDAP). This decides which directory users and their passwords are trusted from."
+msgstr "Configurarea, testarea și rularea importului din Active Directory (LDAP). Aceasta decide în ce director se are încredere pentru utilizatori și parolele lor."

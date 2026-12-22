@@ -4,7 +4,7 @@
 # obtain one at http://mozilla.org/MPL/2.0/.
 
 from django import forms
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.http import HttpResponseRedirect, HttpRequest
 from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy
@@ -112,7 +112,13 @@ class LDAPEditForm(forms.ModelForm):
         return fields
 
 
-class LDAPAddView(LoginRequiredMixin, UserOrgFromURLMixin, CreateView):
+# Every LDAP page: who may set it up decides which directory the users and their passwords are
+# trusted from (T69)
+CHANGE_LDAP = "import_services.change_ldapconfig"
+
+
+class LDAPAddView(LoginRequiredMixin, PermissionRequiredMixin, UserOrgFromURLMixin, CreateView):
+    permission_required = CHANGE_LDAP
     model = LDAPConfig
     template_name = 'import_services/ldap_edit.html'
     success_url = reverse_lazy('organization-list')
@@ -258,7 +264,8 @@ def _keycloak_update(config_instance):
     config_instance.delete_mapper("memberOf")
 
 
-class LDAPUpdateView(OrgRestrictedMixin, UpdateView):
+class LDAPUpdateView(PermissionRequiredMixin, OrgRestrictedMixin, UpdateView):
+    permission_required = CHANGE_LDAP
     model = LDAPConfig
     template_name = 'import_services/ldap_edit.html'
     success_url = reverse_lazy('organization-list')
@@ -278,9 +285,10 @@ class LDAPUpdateView(OrgRestrictedMixin, UpdateView):
         return super().form_valid(form)
 
 
-class LDAPImportView(OrgRestrictedMixin, SingleObjectMixin, View):
+class LDAPImportView(PermissionRequiredMixin, OrgRestrictedMixin, SingleObjectMixin, View):
     """View that starts an LDAP import for an organization."""
 
+    permission_required = CHANGE_LDAP
     model = LDAPConfig
 
     def post(self, request, *args, **kwargs):
@@ -290,7 +298,8 @@ class LDAPImportView(OrgRestrictedMixin, SingleObjectMixin, View):
         return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
 
 
-class LDAPTestConnectionView(LoginRequiredMixin, TemplateView):
+class LDAPTestConnectionView(LoginRequiredMixin, PermissionRequiredMixin, TemplateView):
+    permission_required = CHANGE_LDAP
     template_name = 'import_services/ldap_edit.html'
 
     def post(self, request, *args, **kwargs):

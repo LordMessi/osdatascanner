@@ -6,6 +6,7 @@
 import uuid
 
 import pytest
+from django.contrib.auth.models import Permission
 from django.test import Client
 from django.urls import reverse
 from django.utils.timezone import now
@@ -74,6 +75,10 @@ def os2mo_enabled(settings):
 
 @pytest.mark.django_db
 class TestImportServiceScoping:
+    @pytest.fixture(autouse=True)
+    def may_set_up_ldap(self, user_admin):
+        user_admin.user_permissions.add(Permission.objects.get(codename="change_ldapconfig"))
+
     @pytest.mark.parametrize("kind", IMPORT_JOB_MODELS)
     def test_edit_other_client_config_is_404(
             self, client, user_admin, test_org2, kind):

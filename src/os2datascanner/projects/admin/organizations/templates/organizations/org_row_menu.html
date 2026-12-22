@@ -31,7 +31,9 @@
           <a class="button" href="{% url 'admin-sign-in' org_id=organization.pk %}"><i class="material-symbols" aria-hidden="true">key</i><span class="row-menu__label">{% trans "Sign in with Microsoft" %}</span></a>
         {% endif %}
       {% elif client.import_source == IMPORT_SOURCE.LDAP %}
-        <a class="button" href="{% url 'edit-ldap' pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">settings</i><span class="row-menu__label">{% trans "Edit LDAP configuration" %}</span></a>
+        {% if perms.import_services.change_ldapconfig %}
+          <a class="button" href="{% url 'edit-ldap' pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">settings</i><span class="row-menu__label">{% trans "Edit LDAP configuration" %}</span></a>
+        {% endif %}
       {% elif client.import_source == IMPORT_SOURCE.OS2MO %}
         <a class="button" href="{% url "edit-os2mo" pk=organization.pk %}"><i class="material-symbols" aria-hidden="true">settings</i><span class="row-menu__label">{% trans "edit OS2mo configuration"|capfirst %}</span></a>
       {% elif client.import_source == IMPORT_SOURCE.GOOGLE_WORKSPACE %}

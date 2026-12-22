@@ -75,6 +75,7 @@ Priority order agreed so far: T4, T7, T3 → T1, T2 → T6 → T5.
 | T66 | Single sign-on settings need their own permission | Fixed (2026-12-22) | 2026-12-22 | Approved by the user. Open: LDAP configuration pages have no permission check (with AD admin sign-in that decides who is an admin) |
 | T67 | Entra ID administrators sign in through the same single sign-on as users (Keycloak), groups checked in Entra; direct sign-in kept for those who use it | Done (2026-12-22), not tried with real Entra | 2026-12-22 | Approved by the user |
 | T68 | Keycloak did not check single sign-on signatures (forged sign-ins) | Fixed (2026-12-22), not pushed | 2026-12-22 | Approved by the user. Open: tell Magenta privately; not tried with real Entra ID or ADFS |
+| T69 | LDAP pages had no permission check | Fixed locally, not pushed |  |  |
 
 ## History
 

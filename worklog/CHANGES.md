@@ -5,6 +5,11 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-22 — T69: permission check on the LDAP pages
+- Add, edit, connection test and import now need `import_services.change_ldapconfig`
+  (migration `organizations 0094`). Buttons hidden without it.
+- Same gap still in the Microsoft Graph add/edit/import, OS2mo and Google Workspace pages.
+
 ## 2026-12-22 — T65 (part 3): saved scanner job drafts
 - "Save draft and exit" on new (not copied or edited) scanner jobs; `ScannerDraft` per user,
   migration `os2datascanner 0203`. Never passwords or files; audited (`scanner_draft.saved` /

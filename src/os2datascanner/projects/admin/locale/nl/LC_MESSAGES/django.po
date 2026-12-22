@@ -9280,3 +9280,9 @@ msgstr "Weergave"
 
 msgid "The look of the pages, chosen separately for each module. Continue saves it."
 msgstr "Het uiterlijk van de pagina's, per module apart gekozen. Doorgaan slaat het op."
+
+msgid "Set up the Active Directory (LDAP) import"
+msgstr "De import uit Active Directory (LDAP) instellen"
+
+msgid "Set up, test and run the import from Active Directory (LDAP). This decides which directory users and their passwords are trusted from."
+msgstr "De import uit Active Directory (LDAP) instellen, testen en uitvoeren. Dit bepaalt welke directory wordt vertrouwd voor gebruikers en hun wachtwoorden."

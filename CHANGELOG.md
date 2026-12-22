@@ -4,6 +4,10 @@
 
 ### New in this release
 
+- **The Active Directory (LDAP) pages now need a permission** (*Set up the Active Directory
+  (LDAP) import*): adding, editing, testing and running the import. Before, anyone signed in
+  who saw the organisation could. `migrate` gives it to those who may set up administrator
+  sign-in (the `admins` and `superadmins` groups among them); give it to others who need it.
 - **Drafts of scanner jobs**: *Save draft and exit* on a new scanner job keeps what is filled in,
   to finish later under *Saved drafts*. Passwords and files are not stored. A draft is only seen
   by the person who saved it. Upgrade with `migrate`.

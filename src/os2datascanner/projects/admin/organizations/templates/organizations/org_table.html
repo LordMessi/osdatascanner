@@ -80,7 +80,8 @@
                       <div class="flex">
                         <div class="button-group">
                           <!-- NB: importservice is in one word because a reverse name was not specified on the ImportService model's relation to Organization and this is the default -->
-                          {% if not organization.importservice %}
+                          {% if not perms.import_services.change_ldapconfig %}
+                          {% elif not organization.importservice %}
                             <a href="{% url 'add-ldap' org_id=organization.pk %}"
                                id="button-add-configuration"
                                aria-label="{% trans "Edit LDAP configuration" %}"

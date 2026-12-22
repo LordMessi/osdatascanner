@@ -76,6 +76,7 @@ ROLE_PERMISSIONS = (
          _("Give and take permissions in the report module")),
         ("import_services.view_msgraphconfiguration", _("See the Microsoft import setup")),
         ("import_services.change_msgraphconfiguration", _("Change the Microsoft import setup")),
+        ("import_services.change_ldapconfig", _("Set up the Active Directory (LDAP) import")),
         ("organizations.change_adminsigninprovider", _("Set up sign-in for administrators")),
         ("import_services.change_identityprovider", _("Set up single sign-on")),
     )),
@@ -166,6 +167,9 @@ DESCRIPTIONS = {
     "import_services.change_msgraphconfiguration": _(
         "Change which Entra ID groups are imported, who are leaders and DPOs, and which "
         "groups give roles."),
+    "import_services.change_ldapconfig": _(
+        "Set up, test and run the import from Active Directory (LDAP). This decides which "
+        "directory users and their passwords are trusted from."),
     "organizations.change_adminsigninprovider": _(
         "Set up sign-in to the admin module with Entra ID or Active Directory, and link "
         "groups to roles."),

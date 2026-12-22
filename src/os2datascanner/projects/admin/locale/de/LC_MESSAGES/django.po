@@ -9297,3 +9297,9 @@ msgstr "Aussehen"
 
 msgid "The look of the pages, chosen separately for each module. Continue saves it."
 msgstr "Das Aussehen der Seiten, für jedes Modul getrennt gewählt. „Weiter“ speichert es."
+
+msgid "Set up the Active Directory (LDAP) import"
+msgstr "Den Import aus Active Directory (LDAP) einrichten"
+
+msgid "Set up, test and run the import from Active Directory (LDAP). This decides which directory users and their passwords are trusted from."
+msgstr "Den Import aus Active Directory (LDAP) einrichten, testen und ausführen. Das bestimmt, welchem Verzeichnis bei Benutzern und deren Kennwörtern vertraut wird."

@@ -9264,3 +9264,9 @@ msgstr "Izgled"
 
 msgid "The look of the pages, chosen separately for each module. Continue saves it."
 msgstr "Izgled stranica, odabran zasebno za svaki modul. Nastavi ga sprema."
+
+msgid "Set up the Active Directory (LDAP) import"
+msgstr "Postavljanje uvoza iz Active Directoryja (LDAP)"
+
+msgid "Set up, test and run the import from Active Directory (LDAP). This decides which directory users and their passwords are trusted from."
+msgstr "Postavljanje, ispitivanje i pokretanje uvoza iz Active Directoryja (LDAP). Time se određuje kojem se imeniku vjeruje za korisnike i njihove lozinke."

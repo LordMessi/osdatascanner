@@ -9252,3 +9252,9 @@ msgstr "Görünüm"
 
 msgid "The look of the pages, chosen separately for each module. Continue saves it."
 msgstr "Sayfaların görünümü, her modül için ayrı seçilir. Devam düğmesi kaydeder."
+
+msgid "Set up the Active Directory (LDAP) import"
+msgstr "Active Directory (LDAP) içe aktarmasını ayarlama"
+
+msgid "Set up, test and run the import from Active Directory (LDAP). This decides which directory users and their passwords are trusted from."
+msgstr "Active Directory (LDAP) içe aktarmasını ayarlama, sınama ve çalıştırma. Kullanıcılar ve parolaları için hangi dizine güvenileceğini belirler."

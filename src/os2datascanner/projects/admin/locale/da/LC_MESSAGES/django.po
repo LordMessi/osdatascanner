@@ -9377,3 +9377,9 @@ msgstr "Udseende"
 
 msgid "The look of the pages, chosen separately for each module. Continue saves it."
 msgstr "Sidernes udseende, valgt separat for hvert modul. Fortsæt gemmer det."
+
+msgid "Set up the Active Directory (LDAP) import"
+msgstr "Opsætte importen fra Active Directory (LDAP)"
+
+msgid "Set up, test and run the import from Active Directory (LDAP). This decides which directory users and their passwords are trusted from."
+msgstr "Opsætte, teste og køre importen fra Active Directory (LDAP). Det afgør, hvilket katalog brugere og deres adgangskoder betros fra."

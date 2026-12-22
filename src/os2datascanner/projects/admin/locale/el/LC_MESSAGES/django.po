@@ -9298,3 +9298,9 @@ msgstr "Εμφάνιση"
 
 msgid "The look of the pages, chosen separately for each module. Continue saves it."
 msgstr "Η εμφάνιση των σελίδων, επιλεγμένη χωριστά για κάθε μονάδα. Η συνέχεια την αποθηκεύει."
+
+msgid "Set up the Active Directory (LDAP) import"
+msgstr "Ρύθμιση της εισαγωγής από το Active Directory (LDAP)"
+
+msgid "Set up, test and run the import from Active Directory (LDAP). This decides which directory users and their passwords are trusted from."
+msgstr "Ρύθμιση, δοκιμή και εκτέλεση της εισαγωγής από το Active Directory (LDAP). Έτσι καθορίζεται σε ποιον κατάλογο δίνεται εμπιστοσύνη για τους χρήστες και τους κωδικούς τους."
