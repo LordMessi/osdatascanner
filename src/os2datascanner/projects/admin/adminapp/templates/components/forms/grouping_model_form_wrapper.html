@@ -98,6 +98,10 @@
                     aria-label="{{ tooltip }}"
                     title="{{ tooltip }}">{{ label }}</button>
           {% endwith %}
+          {% if can_save_draft %}
+            <button class="button button--outline-button" type="submit" name="save_draft" value="1"
+                    formnovalidate>{% trans "Save draft and exit" %}</button>
+          {% endif %}
         </div>
       </form>
       </div>

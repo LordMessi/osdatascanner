@@ -113,6 +113,7 @@
   <script src="{% static "js/forms/select2.js" %}"></script>
 
   {% if form.org_units %}
+    {{ draft_org_units|json_script:"draftOrgUnits" }}
     <script src="{% static 'js/scannerjob/dropdowntree.js' %}"></script>
     <script src="{% static 'js/scannerjob/getOrgUnits.js' %}"></script>
   {% endif %}
@@ -806,6 +807,10 @@
                     data-wizard-save>
               <span>{% trans "Save changes" %}</span>
             </button>
+            {% if can_save_draft %}
+              <button class="button button--outline-button" type="submit" name="save_draft" value="1"
+                      formnovalidate>{% trans "Save draft and exit" %}</button>
+            {% endif %}
           </div>
         </div>
       </form>

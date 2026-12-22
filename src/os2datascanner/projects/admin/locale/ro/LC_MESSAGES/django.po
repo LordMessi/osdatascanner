@@ -9274,3 +9274,24 @@ msgstr "Stabiliți ce se scanează și când."
 
 msgid "Open scanner jobs"
 msgstr "Deschideți sarcinile de scanare"
+
+msgid "Saved drafts"
+msgstr "Ciorne salvate"
+
+msgid "Delete draft"
+msgstr "Ștergeți ciorna"
+
+msgid "Save draft and exit"
+msgstr "Salvați ciorna și ieșiți"
+
+msgid "The draft is saved. Passwords and files are not part of it."
+msgstr "Ciorna este salvată. Parolele și fișierele nu fac parte din ea."
+
+msgid "New scanner job"
+msgstr "Sarcină de scanare nouă"
+
+msgid "Appearance"
+msgstr "Aspect"
+
+msgid "The look of the pages, chosen separately for each module. Continue saves it."
+msgstr "Aspectul paginilor, ales separat pentru fiecare modul. Continuare îl salvează."

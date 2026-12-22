@@ -11,6 +11,7 @@ from django.contrib.auth.models import Permission
 from django.urls import reverse
 
 from os2datascanner.projects.admin.adminapp.models.setup_progress import SetupProgress
+from os2datascanner.projects.admin.audit.models import AuditEvent
 from os2datascanner.projects.admin.core.models.client import ImportSource
 
 
@@ -35,7 +36,7 @@ class TestCustomerWizard:
 
         response = client.get(url(test_org, "customer"))
 
-        assert slugs(response) == ["customer", "source", "done"]
+        assert slugs(response) == ["customer", "look", "source", "done"]
 
     @pytest.mark.parametrize("source", [ImportSource.LDAP, ImportSource.MS_GRAPH])
     def test_every_step_of_a_directory_shows(self, client, superuser, test_org, source):
@@ -43,7 +44,7 @@ class TestCustomerWizard:
         client.force_login(superuser)
         steps = slugs(client.get(url(test_org, "customer")))
 
-        assert len(steps) == 9
+        assert len(steps) == 10
         for slug in steps:
             response = client.get(url(test_org, slug))
             assert response.status_code == 200
@@ -91,3 +92,44 @@ class TestCustomerWizard:
             test_org, "source")
         assert client.get(reverse("customer_wizard", args=[test_org2.pk])).url == url(
             test_org2, "customer")
+
+    def test_the_look_is_chosen_from_dropdowns_and_saved(self, client, superuser, test_org):
+        client.force_login(superuser)
+        page = client.get(url(test_org, "look")).content.decode()
+        assert 'name="admin_theme"' in page and 'name="report_theme"' in page
+
+        client.post(url(test_org, "look"),
+                    {"action": "next", "admin_theme": "clear", "report_theme": "classic"})
+
+        test_org.refresh_from_db()
+        assert (test_org.admin_theme, test_org.report_theme) == ("clear", "classic")
+        assert AuditEvent.objects.filter(action="organization.updated").exists()
+
+    def test_skipping_keeps_the_look(self, client, superuser, test_org):
+        client.force_login(superuser)
+
+        client.post(url(test_org, "look"), {"action": "skip", "admin_theme": "clear"})
+
+        test_org.refresh_from_db()
+        assert test_org.admin_theme == "classic"
+
+    def test_an_unknown_look_is_refused(self, client, superuser, test_org):
+        client.force_login(superuser)
+
+        response = client.post(url(test_org, "look"),
+                               {"action": "next", "admin_theme": "neon", "report_theme": "clear"})
+
+        assert response.status_code == 400
+        test_org.refresh_from_db()
+        assert test_org.report_theme == "classic"
+
+    def test_look_needs_the_permission_to_edit(self, client, user_admin, test_org):
+        user_admin.user_permissions.add(Permission.objects.get(codename="view_organization"))
+        client.force_login(user_admin)
+
+        response = client.post(url(test_org, "look"),
+                               {"action": "next", "admin_theme": "clear"})
+
+        assert response.status_code == 403
+        test_org.refresh_from_db()
+        assert test_org.admin_theme == "classic"

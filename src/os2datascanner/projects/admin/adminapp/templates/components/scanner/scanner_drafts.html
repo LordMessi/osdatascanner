@@ -1,0 +1,20 @@
+{% load i18n %}
+{% if drafts %}
+  <section class="section scanner-drafts">
+    <div class="section__header">
+      <h2>{% trans "Saved drafts" %}</h2>
+    </div>
+    <ul>
+      {% for draft in drafts %}
+        <li>
+          <form method="post" action="{% url "scanner_draft_delete" draft.pk %}">
+            {% csrf_token %}
+            <a class="link" href="{{ draft.url }}">{{ draft.name|default:draft.kind }}</a>
+            <span>{{ draft.kind }} · {{ draft.organization.name }} · {{ draft.updated|date:"SHORT_DATETIME_FORMAT" }}</span>
+            <button class="button button--outline-button button--text-button" type="submit">{% trans "Delete draft" %}</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

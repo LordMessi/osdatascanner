@@ -71,6 +71,8 @@ $bg: transparent linear-gradient(180deg, #5ca4cd 0%, #21759c 100%) 0% 0%
   }
 
   .info {
+    display: block;
+    text-align: center;
     margin-top: 0.5rem;
     font-size: 0.75em;
     height: auto;

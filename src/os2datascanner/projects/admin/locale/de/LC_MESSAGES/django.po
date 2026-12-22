@@ -9276,3 +9276,24 @@ msgstr "Legen Sie fest, was wann gescannt wird."
 
 msgid "Open scanner jobs"
 msgstr "Scanaufträge öffnen"
+
+msgid "Saved drafts"
+msgstr "Gespeicherte Entwürfe"
+
+msgid "Delete draft"
+msgstr "Entwurf löschen"
+
+msgid "Save draft and exit"
+msgstr "Entwurf speichern und schließen"
+
+msgid "The draft is saved. Passwords and files are not part of it."
+msgstr "Der Entwurf ist gespeichert. Kennwörter und Dateien sind nicht enthalten."
+
+msgid "New scanner job"
+msgstr "Neuer Scanauftrag"
+
+msgid "Appearance"
+msgstr "Aussehen"
+
+msgid "The look of the pages, chosen separately for each module. Continue saves it."
+msgstr "Das Aussehen der Seiten, für jedes Modul getrennt gewählt. „Weiter“ speichert es."

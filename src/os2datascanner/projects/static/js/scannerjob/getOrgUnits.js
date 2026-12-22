@@ -87,8 +87,24 @@ function isOrgUnitSelected(orgUnits) {
     }
 }
 
+// A saved draft (T65): choose the units it had, once
+function chooseDraftUnits(orgUnits) {
+    var element = document.getElementById("draftOrgUnits");
+    if (!element) {
+        return;
+    }
+    var chosen = JSON.parse(element.textContent) || [];
+    element.remove();
+    orgUnits.forEach(function (unit) {
+        if (chosen.indexOf(unit.uuid) !== -1) {
+            unit.selected = "true";
+        }
+    });
+}
+
 function insertData(result) {
     isOrgUnitSelected(result);
+    chooseDraftUnits(result);
     var treeArray = treeify(result);
     $("#sel_1").empty();
     $("#sel_1").select2ToTree({ treeData: { dataArr: treeArray } });

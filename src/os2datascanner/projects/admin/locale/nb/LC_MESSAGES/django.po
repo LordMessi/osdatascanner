@@ -9229,3 +9229,24 @@ msgstr "Sett opp hva som skal skannes og når."
 
 msgid "Open scanner jobs"
 msgstr "Åpne skannejobber"
+
+msgid "Saved drafts"
+msgstr "Lagrede utkast"
+
+msgid "Delete draft"
+msgstr "Slett utkastet"
+
+msgid "Save draft and exit"
+msgstr "Lagre utkast og lukk"
+
+msgid "The draft is saved. Passwords and files are not part of it."
+msgstr "Utkastet er lagret. Passord og filer er ikke med."
+
+msgid "New scanner job"
+msgstr "Ny skannejobb"
+
+msgid "Appearance"
+msgstr "Utseende"
+
+msgid "The look of the pages, chosen separately for each module. Continue saves it."
+msgstr "Utseendet på sidene, valgt separat for hver modul. Fortsett lagrer det."

@@ -334,3 +334,11 @@ Each entry links to its task ID in `TASKS.md`.
 - T62 (2026-12-17): simpler Rules page: one grouped list with on/off switches, used-by counts, in-place filters; rules in use can't be switched off; rule switches audited.
 
 - T63 (2026-12-18): up-to-date Help page in the report module, with screenshots that follow the user's look, theme and language (Danish or English).
+
+## Setup guides and drafts (T65), 2026-12-22
+
+- Superadmins: *System setup* → installation setup guide (8 steps, resumable).
+- Per organisation: *Setup guide* in its menu; only the AD or Entra ID steps.
+- New scanner jobs can be saved as drafts (no passwords or files).
+- Administrator sign-in with Entra ID can use the organisation's single sign-on (T67).
+- Single sign-on answers must be signed (T68).

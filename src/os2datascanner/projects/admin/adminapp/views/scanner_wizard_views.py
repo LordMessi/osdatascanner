@@ -15,6 +15,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 
 from ...core import scan_types
+from .scanner_drafts import drafts_for
 from .scanner_views import SCANNER_MODELS
 
 # What each kind of source is, in a few words, keyed by Scanner.get_type()
@@ -63,4 +64,5 @@ class ScannerTypeChoiceView(LoginRequiredMixin, PermissionRequiredMixin, Templat
             # Only the kinds the user's customer has switched on (T61)
             if model.enabled() and scan_types.may_create(self.request.user, model.get_type())]
         context["step_labels"] = STEP_LABELS
+        context["drafts"] = drafts_for(self.request.user)
         return context

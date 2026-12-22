@@ -228,6 +228,9 @@ class WizardView(TemplateView):
         request.session[RETURN] = self.url(slug)
         return super().get(request, *args, slug=slug, progress=progress, **kwargs)
 
+    def save_step(self, slug):
+        """Saves what the step itself asks for. Most steps only link to other pages."""
+
     def get_context_data(self, *, slug, progress, **kwargs):
         context = super().get_context_data(**kwargs)
         steps = self.steps()
@@ -257,6 +260,8 @@ class WizardView(TemplateView):
             raise Http404
         progress = self._progress()
         action = request.POST.get("action")
+        if action != "skip":
+            self.save_step(slug)
         if action == "exit":
             request.session.pop(RETURN, None)
             return redirect(self.exit_url())

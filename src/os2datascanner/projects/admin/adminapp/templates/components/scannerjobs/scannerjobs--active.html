@@ -38,6 +38,7 @@
 {% endblock %}
 
 {% block scanner_table %}
+  {% include "components/scanner/scanner_drafts.html" %}
   {% if scanner_list %}
     <div class="datatablex__card-container search-target">
       <div class="datatablex__wrapper">

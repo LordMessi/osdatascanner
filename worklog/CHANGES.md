@@ -5,6 +5,13 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-22 — T65 (part 3): saved scanner job drafts
+- "Save draft and exit" on new (not copied or edited) scanner jobs; `ScannerDraft` per user,
+  migration `os2datascanner 0203`. Never passwords or files; audited (`scanner_draft.saved` /
+  `.deleted`) without the values. Deleted when the job is saved.
+- Login page: "forgot your password?" centred.
+- Customer guide: an "Appearance" step with the two look dropdowns (needs `change_organization`).
+
 ## 2026-12-22 — T65 (part 2): customer setup wizard
 - `/setup/<organisation>/` for users with `view_organization` in their own organisations; a
   button only where the user has the page's permission. Only the chosen source's steps; the

@@ -9231,3 +9231,24 @@ msgstr "Neyin ne zaman taranacağını ayarlayın."
 
 msgid "Open scanner jobs"
 msgstr "Tarama işlerini aç"
+
+msgid "Saved drafts"
+msgstr "Kayıtlı taslaklar"
+
+msgid "Delete draft"
+msgstr "Taslağı sil"
+
+msgid "Save draft and exit"
+msgstr "Taslağı kaydet ve çık"
+
+msgid "The draft is saved. Passwords and files are not part of it."
+msgstr "Taslak kaydedildi. Parolalar ve dosyalar buna dahil değildir."
+
+msgid "New scanner job"
+msgstr "Yeni tarama işi"
+
+msgid "Appearance"
+msgstr "Görünüm"
+
+msgid "The look of the pages, chosen separately for each module. Continue saves it."
+msgstr "Sayfaların görünümü, her modül için ayrı seçilir. Devam düğmesi kaydeder."

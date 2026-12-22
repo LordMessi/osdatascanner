@@ -9356,3 +9356,24 @@ msgstr "Opsæt, hvad der skal scannes og hvornår."
 
 msgid "Open scanner jobs"
 msgstr "Åbn scannerjob"
+
+msgid "Saved drafts"
+msgstr "Gemte kladder"
+
+msgid "Delete draft"
+msgstr "Slet kladden"
+
+msgid "Save draft and exit"
+msgstr "Gem kladde og luk"
+
+msgid "The draft is saved. Passwords and files are not part of it."
+msgstr "Kladden er gemt. Adgangskoder og filer er ikke med."
+
+msgid "New scanner job"
+msgstr "Nyt scannerjob"
+
+msgid "Appearance"
+msgstr "Udseende"
+
+msgid "The look of the pages, chosen separately for each module. Continue saves it."
+msgstr "Sidernes udseende, valgt separat for hvert modul. Fortsæt gemmer det."

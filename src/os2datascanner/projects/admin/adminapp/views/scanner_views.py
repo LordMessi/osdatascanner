@@ -47,6 +47,7 @@ from ..models.scannerjobs.scanner_helpers import CoveredAccount
 from ..forms import scan_pack_choice
 from ..forms.shared import get_possible_contacts
 from ..utils import CleanAccountMessage
+from .scanner_drafts import ScannerDraftMixin, drafts_for
 from .utils.remediators import reconcile_remediators
 from ...audit.context import actor_for_request
 from ...organizations.models.aliases import AliasType
@@ -129,6 +130,7 @@ class ScannerList(RestrictedListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["add_scanner_url"] = self.model.get_create_url()
+        context["drafts"] = drafts_for(self.request.user)
         context = self.add_scanner_tabs(context)
         context["active_tab"] = self.model.get_type()
         return context
@@ -211,10 +213,13 @@ class ScanTypeAllowedMixin:
 
 
 class ScannerCreateDf(ScanTypeAllowedMixin, PermissionRequiredMixin, _AdminOnlyMixin,
-                      LoginRequiredMixin, _FormMixin, CreateView):
+                      LoginRequiredMixin, ScannerDraftMixin, _FormMixin, CreateView):
     scanner_view_type = ScannerViewType.CREATE
     template_name = "components/forms/grouping_model_form_wrapper.html"
     permission_required = "os2datascanner.add_scanner"
+
+    def post(self, request, *args, **kwargs):
+        return self.post_with_draft(super().post, request, *args, **kwargs)
 
 
 class ScannerUpdateDf(PermissionRequiredMixin, _AdminOnlyMixin, OrgRestrictedMixin, _FormMixin,
@@ -459,14 +464,17 @@ class ScannerBase(object):
         return response
 
 
-class ScannerCreate(ScanTypeAllowedMixin, PermissionRequiredMixin, ScannerBase,
-                    RestrictedCreateView):
+class ScannerCreate(ScanTypeAllowedMixin, PermissionRequiredMixin, ScannerDraftMixin,
+                    ScannerBase, RestrictedCreateView):
     """View for creating a new scannerjob."""
     scanner_view_type = ScannerViewType.CREATE
 
     permission_required = "os2datascanner.add_scanner"
 
     def post(self, request, *args, **kwargs):
+        return self.post_with_draft(self._create, request, *args, **kwargs)
+
+    def _create(self, request, *args, **kwargs):
         response = super().post(request, *args, **kwargs)
         self.create_remediator_aliases(request)
         return response

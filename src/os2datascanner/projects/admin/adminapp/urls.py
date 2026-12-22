@@ -25,6 +25,7 @@ from os2datascanner.projects.admin import settings
 from .views.api import JSONAPIView
 from .views.utils.middleware import track_notification
 from .views.views import GuideView, DialogSuccess
+from .views.scanner_drafts import ScannerDraftDeleteView
 from .views.scanner_wizard_views import ScannerTypeChoiceView
 from .views.overview_views import OverviewView
 
@@ -87,6 +88,8 @@ urlpatterns = [
     re_path(r'^$', OverviewView.as_view(), name='index'),
     path('scanners/', IndexView.as_view(), name='scanner_list'),
     path('scanners/new/', ScannerTypeChoiceView.as_view(), name='scanner_new'),
+    path('scanners/drafts/<uuid:pk>/delete/', ScannerDraftDeleteView.as_view(),
+         name='scanner_draft_delete'),
     re_path(r'^api/openapi.yaml$', TemplateView.as_view(
         template_name="openapi.yaml", content_type="application/yaml"),
         name="json-api"),

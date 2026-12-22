@@ -9243,3 +9243,24 @@ msgstr "Postavite što se skenira i kada."
 
 msgid "Open scanner jobs"
 msgstr "Otvori zadatke skeniranja"
+
+msgid "Saved drafts"
+msgstr "Spremljene skice"
+
+msgid "Delete draft"
+msgstr "Izbriši skicu"
+
+msgid "Save draft and exit"
+msgstr "Spremi skicu i izađi"
+
+msgid "The draft is saved. Passwords and files are not part of it."
+msgstr "Skica je spremljena. Lozinke i datoteke nisu dio nje."
+
+msgid "New scanner job"
+msgstr "Novi zadatak skeniranja"
+
+msgid "Appearance"
+msgstr "Izgled"
+
+msgid "The look of the pages, chosen separately for each module. Continue saves it."
+msgstr "Izgled stranica, odabran zasebno za svaki modul. Nastavi ga sprema."

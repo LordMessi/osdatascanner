@@ -8,7 +8,9 @@
 with the steps of the chosen user source only. It links to the pages that do the work, which
 keep their own permission checks; a button is only offered to someone who may use it."""
 
+from django import forms
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.core.exceptions import PermissionDenied, SuspiciousOperation
 from django.urls import reverse
 from django.utils.functional import cached_property
 from django.utils.translation import gettext as _
@@ -16,7 +18,8 @@ from django.utils.translation import gettext_lazy
 
 from ...core.models.client import ImportSource
 from ...import_services.models import (IdentityProvider, LDAPConfig, MSGraphConfiguration)
-from ...organizations.models import Account, AdminGroupMapping, AdminSignInKind
+from ...organizations.models import (Account, AdminGroupMapping, AdminSignInKind,
+                                     Organization)
 from ...organizations.models import AdminSignInProvider
 from ...organizations.utils import get_user_org_or_404
 from ..models.scannerjobs.scanner import Scanner
@@ -28,6 +31,19 @@ CONFIGURATION_PAGES = {
     ImportSource.OS2MO: ("add-os2mo", "edit-os2mo"),
     ImportSource.GOOGLE_WORKSPACE: ("add-googleworkspace", "edit-googleworkspace"),
 }
+
+
+# The wizard's buttons are a form of their own; the fields of a step belong to it
+BAR = "setup-wizard-bar"
+
+
+class LookForm(forms.ModelForm):
+    """The look of the two modules, as on the organisation's own page."""
+
+    class Meta:
+        model = Organization
+        fields = ["admin_theme", "report_theme"]
+        widgets = {name: forms.Select(attrs={"form": BAR}) for name in fields}
 
 
 class CustomerWizardView(LoginRequiredMixin, PermissionRequiredMixin, WizardView):
@@ -59,6 +75,7 @@ class CustomerWizardView(LoginRequiredMixin, PermissionRequiredMixin, WizardView
 
     def steps(self):
         steps = [("customer", gettext_lazy("Customer and language"), self._customer),
+                 ("look", gettext_lazy("Appearance"), self._look),
                  ("source", gettext_lazy("Where users come from"), self._source)]
         if self.source != ImportSource.NONE:
             directory = self.source in (ImportSource.LDAP, ImportSource.MS_GRAPH)
@@ -107,6 +124,34 @@ class CustomerWizardView(LoginRequiredMixin, PermissionRequiredMixin, WizardView
             "contact", bool(client.contact_email or client.contact_phone),
             _("Customer"), _("Contact details and the types of scan the customer may use."),
             actions=edit)]
+
+    def _may_edit_organization(self):
+        return self.request.user.has_perm("organizations.change_organization")
+
+    def _look(self):
+        what = _("The look of the pages, chosen separately for each module. Continue saves it.")
+        if not self._may_edit_organization():
+            return [self._item(
+                "look", True, _("Appearance"), what,
+                status=f"{self.organization.get_admin_theme_display()} / "
+                       f"{self.organization.get_report_theme_display()}",
+                note=_("Someone with more permissions has to do this."))]
+        shown = self._item("look", True, _("Appearance"), what, optional=True, status="")
+        shown["fields"] = LookForm(instance=self.organization)
+        shown["level"] = ""
+        return [shown]
+
+    def save_step(self, slug):
+        names = LookForm.Meta.fields
+        if slug != "look" or not any(name in self.request.POST for name in names):
+            return
+        if not self._may_edit_organization():
+            raise PermissionDenied
+        form = LookForm(self.request.POST, instance=self.organization)
+        if not form.is_valid():
+            raise SuspiciousOperation("unknown look")
+        if form.has_changed():
+            form.save()  # audited like any change of the organisation
 
     def _source(self):
         chosen = self.source != ImportSource.NONE
@@ -239,5 +284,6 @@ class CustomerWizardView(LoginRequiredMixin, PermissionRequiredMixin, WizardView
         return [self._item(
             "scanner", exists, _("First scanner job"),
             _("Set up what to scan and when."),
-            actions=[(_("Open scanner jobs"), "os2datascanner.view_scanner", "scanner_list",
+            actions=[(_("New scanner job"), "os2datascanner.add_scanner", "scanner_new", []),
+                     (_("Open scanner jobs"), "os2datascanner.view_scanner", "scanner_list",
                       [])])]

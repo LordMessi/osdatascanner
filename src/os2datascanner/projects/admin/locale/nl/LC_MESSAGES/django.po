@@ -9259,3 +9259,24 @@ msgstr "Stel in wat wanneer wordt gescand."
 
 msgid "Open scanner jobs"
 msgstr "Scantaken openen"
+
+msgid "Saved drafts"
+msgstr "Opgeslagen concepten"
+
+msgid "Delete draft"
+msgstr "Concept verwijderen"
+
+msgid "Save draft and exit"
+msgstr "Concept opslaan en sluiten"
+
+msgid "The draft is saved. Passwords and files are not part of it."
+msgstr "Het concept is opgeslagen. Wachtwoorden en bestanden horen er niet bij."
+
+msgid "New scanner job"
+msgstr "Nieuwe scantaak"
+
+msgid "Appearance"
+msgstr "Weergave"
+
+msgid "The look of the pages, chosen separately for each module. Continue saves it."
+msgstr "Het uiterlijk van de pagina's, per module apart gekozen. Doorgaan slaat het op."

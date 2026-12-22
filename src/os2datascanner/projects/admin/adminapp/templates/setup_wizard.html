@@ -42,9 +42,21 @@
             </div>
             <div class="card__body">
               {% for item in items %}
-                <h3>{% if item.title %}{{ item.title }}{% else %}<code>{{ item.name }}</code>{% endif %}</h3>
+                {% if not item.title %}
+                  <h3><code>{{ item.name }}</code></h3>
+                {% elif item.title != title %}
+                  <h3>{{ item.title }}</h3>
+                {% endif %}
                 <p>{{ item.what }}</p>
-                <p {% if item.level %}class="alert alert--{{ item.level }}"{% endif %}>{{ item.status }}</p>
+                {% if item.status %}
+                  <p {% if item.level %}class="alert alert--{{ item.level }}"{% endif %}>{{ item.status }}</p>
+                {% endif %}
+                {% for field in item.fields %}
+                  <div class="form__group">
+                    <label for="{{ field.id_for_label }}">{{ field.label|capfirst }}</label>
+                    <div class="dropdown">{{ field }}</div>
+                  </div>
+                {% endfor %}
                 {% if item.from_environment %}
                   <p class="alert alert--warning">{% trans "Set by an environment variable, which overrides the settings file." %}</p>
                 {% endif %}
@@ -68,7 +80,7 @@
             </div>
           </section>
 
-          <form method="post" class="setup-wizard__bar">
+          <form method="post" class="setup-wizard__bar" id="setup-wizard-bar">
             {% csrf_token %}
             <span>
               {% if previous %}

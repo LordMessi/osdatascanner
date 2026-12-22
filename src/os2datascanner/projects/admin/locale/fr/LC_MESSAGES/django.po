@@ -9277,3 +9277,24 @@ msgstr "Définissez quoi analyser et quand."
 
 msgid "Open scanner jobs"
 msgstr "Ouvrir les tâches d'analyse"
+
+msgid "Saved drafts"
+msgstr "Brouillons enregistrés"
+
+msgid "Delete draft"
+msgstr "Supprimer le brouillon"
+
+msgid "Save draft and exit"
+msgstr "Enregistrer le brouillon et quitter"
+
+msgid "The draft is saved. Passwords and files are not part of it."
+msgstr "Le brouillon est enregistré. Les mots de passe et les fichiers n'en font pas partie."
+
+msgid "New scanner job"
+msgstr "Nouvelle tâche d'analyse"
+
+msgid "Appearance"
+msgstr "Apparence"
+
+msgid "The look of the pages, chosen separately for each module. Continue saves it."
+msgstr "L'apparence des pages, choisie séparément pour chaque module. Continuer l'enregistre."

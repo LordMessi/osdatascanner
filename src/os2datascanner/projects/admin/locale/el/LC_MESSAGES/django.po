@@ -9277,3 +9277,24 @@ msgstr "Ορίστε τι θα σαρώνεται και πότε."
 
 msgid "Open scanner jobs"
 msgstr "Άνοιγμα εργασιών σάρωσης"
+
+msgid "Saved drafts"
+msgstr "Αποθηκευμένα πρόχειρα"
+
+msgid "Delete draft"
+msgstr "Διαγραφή προχείρου"
+
+msgid "Save draft and exit"
+msgstr "Αποθήκευση προχείρου και έξοδος"
+
+msgid "The draft is saved. Passwords and files are not part of it."
+msgstr "Το πρόχειρο αποθηκεύτηκε. Οι κωδικοί και τα αρχεία δεν περιλαμβάνονται."
+
+msgid "New scanner job"
+msgstr "Νέα εργασία σάρωσης"
+
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+msgid "The look of the pages, chosen separately for each module. Continue saves it."
+msgstr "Η εμφάνιση των σελίδων, επιλεγμένη χωριστά για κάθε μονάδα. Η συνέχεια την αποθηκεύει."
