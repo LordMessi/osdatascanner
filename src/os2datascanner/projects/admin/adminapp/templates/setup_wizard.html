@@ -1,0 +1,86 @@
+{% extends "components/common/base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "Installation setup" %}
+{% endblock title %}
+
+{% block body %}
+  {% include "components/common/header.html" %}
+  <main class="wrapper">
+    {% include "components/common/main.html" with active_tab="system_setup" %}
+
+    <div class="content">
+      <div class="content-header">
+        <h1 class="page-title">{% trans "Installation setup" %}</h1>
+      </div>
+
+      <div class="setup-wizard">
+        <nav class="setup-wizard__steps" aria-label="{% trans "Steps" %}">
+          <ol>
+            {% for step in nav %}
+              <li>
+                <a href="{% url "setup_wizard_step" step.slug %}"
+                   {% if step.current %}aria-current="step"{% endif %}>
+                  {{ step.title }}
+                  {% if step.done %}
+                    <span class="setup-wizard__state">{% trans "Done" %}</span>
+                  {% elif step.skipped %}
+                    <span class="setup-wizard__state">{% trans "Skipped" %}</span>
+                  {% endif %}
+                </a>
+              </li>
+            {% endfor %}
+          </ol>
+        </nav>
+
+        <div class="setup-wizard__step system-setup">
+          <section class="card" aria-labelledby="step-title">
+            <div class="card__header system-setup__header">
+              <p>{% blocktrans %}Step {{ number }} of {{ total }}{% endblocktrans %}</p>
+              <h2 id="step-title">{{ title }}</h2>
+            </div>
+            <div class="card__body">
+              {% for item in items %}
+                <h3>{% if item.name == "customer" %}{% trans "Customer" %}{% else %}<code>{{ item.name }}</code>{% endif %}</h3>
+                <p>{{ item.what }}</p>
+                <p {% if item.level %}class="alert alert--{{ item.level }}"{% endif %}>{{ item.status }}</p>
+                {% if item.from_environment %}
+                  <p class="alert alert--warning">{% trans "Set by an environment variable, which overrides the settings file." %}</p>
+                {% endif %}
+                {% if item.where %}<p><strong>{% trans "Set in:" %}</strong> {{ item.where }}</p>{% endif %}
+                {% if item.example %}<pre><code>{{ item.example }}</code></pre>{% endif %}
+                {% if item.note %}<p>{{ item.note }}</p>{% endif %}
+                {% if item.name == "customer" %}
+                  <p><a class="button button--outline-button button--text-button" href="{% url "client-list" %}">{% trans "Customers" %}</a></p>
+                {% endif %}
+              {% endfor %}
+              <p>
+                <a class="button button--outline-button button--text-button" href="">{% trans "Check again" %}</a>
+                <a class="button button--outline-button button--text-button" href="{% url "system_setup" %}">{% trans "How to change a setting" %}</a>
+              </p>
+            </div>
+          </section>
+
+          <form method="post" class="setup-wizard__bar">
+            {% csrf_token %}
+            <span>
+              {% if previous %}
+                <a class="button button--outline-button button--text-button" href="{% url "setup_wizard_step" previous %}">{% trans "Back" %}</a>
+              {% endif %}
+            </span>
+            <span>
+              <button class="button button--outline-button button--text-button" name="action" value="exit">{% trans "Save and exit" %}</button>
+              {% if not last %}
+                <button class="button button--outline-button button--text-button" name="action" value="skip">{% trans "Skip for now" %}</button>
+              {% endif %}
+              <button class="button button--cta-button" name="action" value="next">
+                <span>{% if last %}{% trans "Finish" %}{% else %}{% trans "Continue" %}{% endif %}</span>
+              </button>
+            </span>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+{% endblock body %}

@@ -9006,3 +9006,133 @@ msgstr "Single sign-on-ul organizației nu indică acest tenant Microsoft cu ver
 
 msgid "With the organisation's single sign-on, the application ID and client secret aren't used, and no redirect URI has to be registered."
 msgstr "Cu single sign-on-ul organizației, ID-ul aplicației și secretul clientului nu sunt folosite și nu trebuie înregistrat niciun URI de redirecționare."
+
+msgid "Back to the setup guide"
+msgstr "Înapoi la ghidul de configurare"
+
+msgid "Check again"
+msgstr "Verificați din nou"
+
+msgid "Continue"
+msgstr "Continuați"
+
+msgid "Done"
+msgstr "Finalizat"
+
+msgid "Finish"
+msgstr "Încheiați"
+
+msgid "Installation setup"
+msgstr "Configurarea instalării"
+
+msgid "Open the installation setup guide"
+msgstr "Deschideți ghidul de configurare a instalării"
+
+msgid "Save and exit"
+msgstr "Salvați și ieșiți"
+
+msgid "Skip for now"
+msgstr "Omiteți deocamdată"
+
+msgid "Skipped"
+msgstr "Omis"
+
+#, python-format
+msgid "Step %(number)s of %(total)s"
+msgstr "Pasul %(number)s din %(total)s"
+
+msgid "Steps"
+msgstr "Pași"
+
+msgid "Signs in the users of the report module."
+msgstr "Autentifică utilizatorii modulului de raportare."
+
+msgid "Answers"
+msgstr "Răspunde"
+
+msgid "Doesn't answer"
+msgstr "Nu răspunde"
+
+msgid "Check KEYCLOAK_BASE_URL, KEYCLOAK_ADMIN_CLIENT and KEYCLOAK_ADMIN_SECRET, and that Keycloak is running."
+msgstr "Verificați KEYCLOAK_BASE_URL, KEYCLOAK_ADMIN_CLIENT și KEYCLOAK_ADMIN_SECRET și dacă Keycloak rulează."
+
+msgid "The database of the admin module."
+msgstr "Baza de date a modulului de administrare."
+
+msgid "Carries scan jobs to the engine workers."
+msgstr "Transmite sarcinile de scanare către procesele motorului."
+
+msgid "The report module and the engine workers can't be checked from here."
+msgstr "Modulul de raportare și procesele motorului nu pot fi verificate de aici."
+
+msgid "The address people open the admin module at."
+msgstr "Adresa la care se deschide modulul de administrare."
+
+msgid "The host names the module answers to."
+msgstr "Numele de gazdă la care răspunde modulul."
+
+msgid "Admin module and report module"
+msgstr "Modulul de administrare și modulul de raportare"
+
+msgid "Use real host names, not \"*\"."
+msgstr "Folosiți nume de gazdă reale, nu \"*\"."
+
+msgid "Protects sessions and forms. Use a different one in each module."
+msgstr "Protejează sesiunile și formularele. Folosiți una diferită în fiecare modul."
+
+msgid "Create one with: openssl rand -hex 32. The value is never shown."
+msgstr "Creați una cu: openssl rand -hex 32. Valoarea nu este afișată niciodată."
+
+msgid "Encrypts stored passwords. Keep a copy somewhere safe: without it they can't be read again."
+msgstr "Criptează parolele stocate. Păstrați o copie într-un loc sigur: fără ea nu mai pot fi citite."
+
+msgid "Admin module and every engine worker, with the same value"
+msgstr "Modulul de administrare și toate procesele motorului, cu aceeași valoare"
+
+msgid "Switches single sign-on on."
+msgstr "Activează single sign-on."
+
+msgid "The app registration that reads users, groups and files in Microsoft 365. Only needed for customers who use Microsoft."
+msgstr "Înregistrarea aplicației care citește utilizatorii, grupurile și fișierele din Microsoft 365. Necesară doar pentru clienții care folosesc Microsoft."
+
+msgid "The secret of that app registration."
+msgstr "Secretul acelei înregistrări de aplicație."
+
+msgid "The value is never shown."
+msgstr "Valoarea nu este afișată niciodată."
+
+msgid "The mail server used for reports and reminders."
+msgstr "Serverul de e-mail folosit pentru rapoarte și mementouri."
+
+msgid "The sender of those e-mails."
+msgstr "Expeditorul acelor e-mailuri."
+
+msgid "The organisation that the scans are for."
+msgstr "Organizația pentru care se fac scanările."
+
+msgid "A customer exists"
+msgstr "Există un client"
+
+msgid "No customer yet"
+msgstr "Încă niciun client"
+
+msgid "Services are running"
+msgstr "Serviciile rulează"
+
+msgid "Addresses and HTTPS"
+msgstr "Adrese și HTTPS"
+
+msgid "Security keys"
+msgstr "Chei de securitate"
+
+msgid "Sign-in (Keycloak)"
+msgstr "Autentificare (Keycloak)"
+
+msgid "Microsoft Entra app"
+msgstr "Aplicația Microsoft Entra"
+
+msgid "Packs (optional)"
+msgstr "Pachete (opțional)"
+
+msgid "First customer"
+msgstr "Primul client"

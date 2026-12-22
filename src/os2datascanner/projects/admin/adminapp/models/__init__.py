@@ -8,4 +8,5 @@ from . import apikey  # noqa
 from . import rules  # noqa
 from . import scan_packs  # noqa
 from . import scannerjobs  # noqa
+from . import setup_progress  # noqa
 from . import MSGraphSharePointSite  # noqa

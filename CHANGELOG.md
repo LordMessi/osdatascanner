@@ -4,6 +4,11 @@
 
 ### New in this release
 
+- **Installation setup guide** for superusers, opened from *System setup*: eight steps from
+  running services to the first customer, showing what is set and how to set the rest. It can
+  be left and resumed. Run `migrate`.
+- The admin login page shows a logo on *Sign in with Microsoft* and *Sign in with Active
+  Directory*.
 - Administrators can sign in with Entra ID through the organisation's single sign-on, without
   an app registration of their own: tick the box on the *Sign in with Microsoft* page. The
   Microsoft Graph grant then also needs `User.Read.All`. Existing setups are unchanged.

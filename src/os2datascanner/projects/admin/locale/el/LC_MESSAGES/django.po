@@ -9009,3 +9009,133 @@ msgstr "Η ενιαία σύνδεση του οργανισμού δεν δεί
 
 msgid "With the organisation's single sign-on, the application ID and client secret aren't used, and no redirect URI has to be registered."
 msgstr "Με την ενιαία σύνδεση του οργανισμού, το αναγνωριστικό εφαρμογής και το μυστικό πελάτη δεν χρησιμοποιούνται και δεν χρειάζεται να καταχωριστεί URI ανακατεύθυνσης."
+
+msgid "Back to the setup guide"
+msgstr "Επιστροφή στον οδηγό ρύθμισης"
+
+msgid "Check again"
+msgstr "Νέος έλεγχος"
+
+msgid "Continue"
+msgstr "Συνέχεια"
+
+msgid "Done"
+msgstr "Ολοκληρώθηκε"
+
+msgid "Finish"
+msgstr "Τέλος"
+
+msgid "Installation setup"
+msgstr "Ρύθμιση της εγκατάστασης"
+
+msgid "Open the installation setup guide"
+msgstr "Άνοιγμα του οδηγού ρύθμισης της εγκατάστασης"
+
+msgid "Save and exit"
+msgstr "Αποθήκευση και έξοδος"
+
+msgid "Skip for now"
+msgstr "Παράλειψη προς το παρόν"
+
+msgid "Skipped"
+msgstr "Παραλείφθηκε"
+
+#, python-format
+msgid "Step %(number)s of %(total)s"
+msgstr "Βήμα %(number)s από %(total)s"
+
+msgid "Steps"
+msgstr "Βήματα"
+
+msgid "Signs in the users of the report module."
+msgstr "Συνδέει τους χρήστες της λειτουργικής μονάδας αναφορών."
+
+msgid "Answers"
+msgstr "Απαντά"
+
+msgid "Doesn't answer"
+msgstr "Δεν απαντά"
+
+msgid "Check KEYCLOAK_BASE_URL, KEYCLOAK_ADMIN_CLIENT and KEYCLOAK_ADMIN_SECRET, and that Keycloak is running."
+msgstr "Ελέγξτε τα KEYCLOAK_BASE_URL, KEYCLOAK_ADMIN_CLIENT και KEYCLOAK_ADMIN_SECRET και ότι το Keycloak εκτελείται."
+
+msgid "The database of the admin module."
+msgstr "Η βάση δεδομένων της λειτουργικής μονάδας διαχείρισης."
+
+msgid "Carries scan jobs to the engine workers."
+msgstr "Μεταφέρει τις εργασίες σάρωσης στις διεργασίες της μηχανής."
+
+msgid "The report module and the engine workers can't be checked from here."
+msgstr "Η μονάδα αναφορών και οι διεργασίες της μηχανής δεν μπορούν να ελεγχθούν από εδώ."
+
+msgid "The address people open the admin module at."
+msgstr "Η διεύθυνση στην οποία ανοίγει η μονάδα διαχείρισης."
+
+msgid "The host names the module answers to."
+msgstr "Τα ονόματα κεντρικού υπολογιστή στα οποία απαντά η μονάδα."
+
+msgid "Admin module and report module"
+msgstr "Μονάδα διαχείρισης και μονάδα αναφορών"
+
+msgid "Use real host names, not \"*\"."
+msgstr "Χρησιμοποιήστε πραγματικά ονόματα κεντρικού υπολογιστή, όχι \"*\"."
+
+msgid "Protects sessions and forms. Use a different one in each module."
+msgstr "Προστατεύει τις συνεδρίες και τις φόρμες. Χρησιμοποιήστε διαφορετικό σε κάθε μονάδα."
+
+msgid "Create one with: openssl rand -hex 32. The value is never shown."
+msgstr "Δημιουργήστε ένα με: openssl rand -hex 32. Η τιμή δεν εμφανίζεται ποτέ."
+
+msgid "Encrypts stored passwords. Keep a copy somewhere safe: without it they can't be read again."
+msgstr "Κρυπτογραφεί τους αποθηκευμένους κωδικούς. Φυλάξτε αντίγραφο σε ασφαλές μέρος: χωρίς αυτό δεν μπορούν να διαβαστούν ξανά."
+
+msgid "Admin module and every engine worker, with the same value"
+msgstr "Μονάδα διαχείρισης και όλες οι διεργασίες της μηχανής, με την ίδια τιμή"
+
+msgid "Switches single sign-on on."
+msgstr "Ενεργοποιεί την ενιαία σύνδεση."
+
+msgid "The app registration that reads users, groups and files in Microsoft 365. Only needed for customers who use Microsoft."
+msgstr "Η καταχώριση εφαρμογής που διαβάζει χρήστες, ομάδες και αρχεία στο Microsoft 365. Χρειάζεται μόνο για πελάτες που χρησιμοποιούν Microsoft."
+
+msgid "The secret of that app registration."
+msgstr "Το μυστικό αυτής της καταχώρισης εφαρμογής."
+
+msgid "The value is never shown."
+msgstr "Η τιμή δεν εμφανίζεται ποτέ."
+
+msgid "The mail server used for reports and reminders."
+msgstr "Ο διακομιστής αλληλογραφίας για αναφορές και υπενθυμίσεις."
+
+msgid "The sender of those e-mails."
+msgstr "Ο αποστολέας αυτών των μηνυμάτων."
+
+msgid "The organisation that the scans are for."
+msgstr "Ο οργανισμός για τον οποίο γίνονται οι σαρώσεις."
+
+msgid "A customer exists"
+msgstr "Υπάρχει πελάτης"
+
+msgid "No customer yet"
+msgstr "Δεν υπάρχει ακόμη πελάτης"
+
+msgid "Services are running"
+msgstr "Οι υπηρεσίες εκτελούνται"
+
+msgid "Addresses and HTTPS"
+msgstr "Διευθύνσεις και HTTPS"
+
+msgid "Security keys"
+msgstr "Κλειδιά ασφαλείας"
+
+msgid "Sign-in (Keycloak)"
+msgstr "Σύνδεση (Keycloak)"
+
+msgid "Microsoft Entra app"
+msgstr "Εφαρμογή Microsoft Entra"
+
+msgid "Packs (optional)"
+msgstr "Πακέτα (προαιρετικά)"
+
+msgid "First customer"
+msgstr "Πρώτος πελάτης"

@@ -8966,3 +8966,133 @@ msgstr "Organisationens enkla inloggning pekar inte på den här Microsoft-klien
 
 msgid "With the organisation's single sign-on, the application ID and client secret aren't used, and no redirect URI has to be registered."
 msgstr "Med organisationens enkla inloggning används inte program-ID och klienthemlighet, och ingen omdirigerings-URI behöver registreras."
+
+msgid "Back to the setup guide"
+msgstr "Tillbaka till konfigurationsguiden"
+
+msgid "Check again"
+msgstr "Kontrollera igen"
+
+msgid "Continue"
+msgstr "Fortsätt"
+
+msgid "Done"
+msgstr "Klart"
+
+msgid "Finish"
+msgstr "Slutför"
+
+msgid "Installation setup"
+msgstr "Konfigurera installationen"
+
+msgid "Open the installation setup guide"
+msgstr "Öppna guiden för att konfigurera installationen"
+
+msgid "Save and exit"
+msgstr "Spara och avsluta"
+
+msgid "Skip for now"
+msgstr "Hoppa över tills vidare"
+
+msgid "Skipped"
+msgstr "Överhoppat"
+
+#, python-format
+msgid "Step %(number)s of %(total)s"
+msgstr "Steg %(number)s av %(total)s"
+
+msgid "Steps"
+msgstr "Steg"
+
+msgid "Signs in the users of the report module."
+msgstr "Loggar in rapportmodulens användare."
+
+msgid "Answers"
+msgstr "Svarar"
+
+msgid "Doesn't answer"
+msgstr "Svarar inte"
+
+msgid "Check KEYCLOAK_BASE_URL, KEYCLOAK_ADMIN_CLIENT and KEYCLOAK_ADMIN_SECRET, and that Keycloak is running."
+msgstr "Kontrollera KEYCLOAK_BASE_URL, KEYCLOAK_ADMIN_CLIENT och KEYCLOAK_ADMIN_SECRET och att Keycloak är igång."
+
+msgid "The database of the admin module."
+msgstr "Administrationsmodulens databas."
+
+msgid "Carries scan jobs to the engine workers."
+msgstr "Skickar skanningsjobb till motorns arbetare."
+
+msgid "The report module and the engine workers can't be checked from here."
+msgstr "Rapportmodulen och motorns arbetare kan inte kontrolleras härifrån."
+
+msgid "The address people open the admin module at."
+msgstr "Adressen där man öppnar administrationsmodulen."
+
+msgid "The host names the module answers to."
+msgstr "De värdnamn som modulen svarar på."
+
+msgid "Admin module and report module"
+msgstr "Administrationsmodulen och rapportmodulen"
+
+msgid "Use real host names, not \"*\"."
+msgstr "Använd riktiga värdnamn, inte \"*\"."
+
+msgid "Protects sessions and forms. Use a different one in each module."
+msgstr "Skyddar sessioner och formulär. Använd en olika i varje modul."
+
+msgid "Create one with: openssl rand -hex 32. The value is never shown."
+msgstr "Skapa en med: openssl rand -hex 32. Värdet visas aldrig."
+
+msgid "Encrypts stored passwords. Keep a copy somewhere safe: without it they can't be read again."
+msgstr "Krypterar sparade lösenord. Spara en kopia på en säker plats: utan den kan de inte läsas igen."
+
+msgid "Admin module and every engine worker, with the same value"
+msgstr "Administrationsmodulen och alla motorns arbetare, med samma värde"
+
+msgid "Switches single sign-on on."
+msgstr "Slår på enkel inloggning."
+
+msgid "The app registration that reads users, groups and files in Microsoft 365. Only needed for customers who use Microsoft."
+msgstr "Appregistreringen som läser användare, grupper och filer i Microsoft 365. Behövs bara för kunder som använder Microsoft."
+
+msgid "The secret of that app registration."
+msgstr "Hemligheten för den appregistreringen."
+
+msgid "The value is never shown."
+msgstr "Värdet visas aldrig."
+
+msgid "The mail server used for reports and reminders."
+msgstr "E-postservern som används för rapporter och påminnelser."
+
+msgid "The sender of those e-mails."
+msgstr "Avsändaren för dessa e-postmeddelanden."
+
+msgid "The organisation that the scans are for."
+msgstr "Organisationen som skanningarna görs för."
+
+msgid "A customer exists"
+msgstr "Det finns en kund"
+
+msgid "No customer yet"
+msgstr "Ingen kund än"
+
+msgid "Services are running"
+msgstr "Tjänsterna körs"
+
+msgid "Addresses and HTTPS"
+msgstr "Adresser och HTTPS"
+
+msgid "Security keys"
+msgstr "Säkerhetsnycklar"
+
+msgid "Sign-in (Keycloak)"
+msgstr "Inloggning (Keycloak)"
+
+msgid "Microsoft Entra app"
+msgstr "Microsoft Entra-app"
+
+msgid "Packs (optional)"
+msgstr "Paket (valfritt)"
+
+msgid "First customer"
+msgstr "Första kunden"

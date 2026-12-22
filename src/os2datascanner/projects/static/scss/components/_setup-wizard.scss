@@ -1,0 +1,53 @@
+// The setup wizards: the list of steps beside the current one
+.setup-wizard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
+
+  &__steps {
+    flex: 0 1 17rem;
+
+    ol {
+      padding-left: 1.5rem;
+    }
+
+    li {
+      padding: 0.4rem 0;
+    }
+
+    [aria-current="step"] {
+      font-weight: 600;
+    }
+  }
+
+  &__state {
+    display: inline-block; // so that the link's underline isn't drawn under it
+    width: 100%;
+    font-size: 0.85em;
+    color: var(--color-text-main);
+  }
+
+  &__step {
+    flex: 1 1 30rem;
+  }
+
+  &__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+}
+
+// Floats over the page it leads away from
+.setup-return {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;
+  margin: 0;
+  background: var(--color-widget-bg);
+  border-radius: var(--border-radius-widget);
+  box-shadow: var(--box-shadow-login);
+}

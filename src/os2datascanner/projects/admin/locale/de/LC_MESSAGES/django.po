@@ -9008,3 +9008,133 @@ msgstr "Das Single Sign-On der Organisation verweist nicht mit geprüften Signat
 
 msgid "With the organisation's single sign-on, the application ID and client secret aren't used, and no redirect URI has to be registered."
 msgstr "Mit dem Single Sign-On der Organisation werden Anwendungs-ID und Clientgeheimnis nicht verwendet, und es muss keine Umleitungs-URI registriert werden."
+
+msgid "Back to the setup guide"
+msgstr "Zurück zur Einrichtungsanleitung"
+
+msgid "Check again"
+msgstr "Erneut prüfen"
+
+msgid "Continue"
+msgstr "Weiter"
+
+msgid "Done"
+msgstr "Erledigt"
+
+msgid "Finish"
+msgstr "Fertigstellen"
+
+msgid "Installation setup"
+msgstr "Einrichtung der Installation"
+
+msgid "Open the installation setup guide"
+msgstr "Anleitung zur Einrichtung der Installation öffnen"
+
+msgid "Save and exit"
+msgstr "Speichern und beenden"
+
+msgid "Skip for now"
+msgstr "Vorerst überspringen"
+
+msgid "Skipped"
+msgstr "Übersprungen"
+
+#, python-format
+msgid "Step %(number)s of %(total)s"
+msgstr "Schritt %(number)s von %(total)s"
+
+msgid "Steps"
+msgstr "Schritte"
+
+msgid "Signs in the users of the report module."
+msgstr "Meldet die Benutzer des Berichtsmoduls an."
+
+msgid "Answers"
+msgstr "Antwortet"
+
+msgid "Doesn't answer"
+msgstr "Antwortet nicht"
+
+msgid "Check KEYCLOAK_BASE_URL, KEYCLOAK_ADMIN_CLIENT and KEYCLOAK_ADMIN_SECRET, and that Keycloak is running."
+msgstr "Prüfen Sie KEYCLOAK_BASE_URL, KEYCLOAK_ADMIN_CLIENT und KEYCLOAK_ADMIN_SECRET und ob Keycloak läuft."
+
+msgid "The database of the admin module."
+msgstr "Die Datenbank des Administrationsmoduls."
+
+msgid "Carries scan jobs to the engine workers."
+msgstr "Überträgt Scanaufträge an die Engine-Worker."
+
+msgid "The report module and the engine workers can't be checked from here."
+msgstr "Das Berichtsmodul und die Engine-Worker können von hier aus nicht geprüft werden."
+
+msgid "The address people open the admin module at."
+msgstr "Die Adresse, unter der das Administrationsmodul geöffnet wird."
+
+msgid "The host names the module answers to."
+msgstr "Die Hostnamen, auf die das Modul antwortet."
+
+msgid "Admin module and report module"
+msgstr "Administrationsmodul und Berichtsmodul"
+
+msgid "Use real host names, not \"*\"."
+msgstr "Verwenden Sie echte Hostnamen, nicht \"*\"."
+
+msgid "Protects sessions and forms. Use a different one in each module."
+msgstr "Schützt Sitzungen und Formulare. Verwenden Sie in jedem Modul einen anderen."
+
+msgid "Create one with: openssl rand -hex 32. The value is never shown."
+msgstr "Erzeugen mit: openssl rand -hex 32. Der Wert wird nie angezeigt."
+
+msgid "Encrypts stored passwords. Keep a copy somewhere safe: without it they can't be read again."
+msgstr "Verschlüsselt gespeicherte Kennwörter. Bewahren Sie eine Kopie sicher auf: Ohne sie können sie nicht mehr gelesen werden."
+
+msgid "Admin module and every engine worker, with the same value"
+msgstr "Administrationsmodul und alle Engine-Worker, mit demselben Wert"
+
+msgid "Switches single sign-on on."
+msgstr "Aktiviert Single Sign-On."
+
+msgid "The app registration that reads users, groups and files in Microsoft 365. Only needed for customers who use Microsoft."
+msgstr "Die App-Registrierung, die Benutzer, Gruppen und Dateien in Microsoft 365 liest. Nur für Kunden nötig, die Microsoft verwenden."
+
+msgid "The secret of that app registration."
+msgstr "Das Geheimnis dieser App-Registrierung."
+
+msgid "The value is never shown."
+msgstr "Der Wert wird nie angezeigt."
+
+msgid "The mail server used for reports and reminders."
+msgstr "Der Mailserver für Berichte und Erinnerungen."
+
+msgid "The sender of those e-mails."
+msgstr "Der Absender dieser E-Mails."
+
+msgid "The organisation that the scans are for."
+msgstr "Die Organisation, für die gescannt wird."
+
+msgid "A customer exists"
+msgstr "Ein Kunde ist vorhanden"
+
+msgid "No customer yet"
+msgstr "Noch kein Kunde"
+
+msgid "Services are running"
+msgstr "Die Dienste laufen"
+
+msgid "Addresses and HTTPS"
+msgstr "Adressen und HTTPS"
+
+msgid "Security keys"
+msgstr "Sicherheitsschlüssel"
+
+msgid "Sign-in (Keycloak)"
+msgstr "Anmeldung (Keycloak)"
+
+msgid "Microsoft Entra app"
+msgstr "Microsoft-Entra-App"
+
+msgid "Packs (optional)"
+msgstr "Pakete (optional)"
+
+msgid "First customer"
+msgstr "Erster Kunde"

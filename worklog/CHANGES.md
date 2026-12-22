@@ -5,6 +5,14 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-22 — T65 (part 1): installation setup wizard; login logos
+- `/system-setup/wizard/` (superusers): eight steps, resume and skip (model `SetupProgress`,
+  migration os2datascanner 0202), "Back to the setup guide" on the pages it links to. Changes
+  no settings. Not audited: it only stores the place in the guide.
+- Microsoft's four squares and an own directory drawing (no official AD logo) on the admin
+  login buttons, which already appear only when that sign-in is switched on.
+- **Still to do:** customer setup wizard, saved scanner job drafts.
+
 ## 2026-12-22 — T67: Entra administrator sign-in through the same single sign-on
 - Option on *Sign in with Microsoft* (off by default; migration organizations 0093). New
   backend `keycloak_entra_sign_in.py`; Graph still decides the groups.

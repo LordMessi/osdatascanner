@@ -8963,3 +8963,133 @@ msgstr "Kuruluşun çoklu oturum açması, imzaları denetleyerek bu Microsoft k
 
 msgid "With the organisation's single sign-on, the application ID and client secret aren't used, and no redirect URI has to be registered."
 msgstr "Kuruluşun çoklu oturum açması kullanıldığında uygulama kimliği ve istemci gizli anahtarı kullanılmaz ve yeniden yönlendirme URI'si kaydedilmesi gerekmez."
+
+msgid "Back to the setup guide"
+msgstr "Kurulum kılavuzuna dön"
+
+msgid "Check again"
+msgstr "Yeniden denetle"
+
+msgid "Continue"
+msgstr "Devam et"
+
+msgid "Done"
+msgstr "Tamamlandı"
+
+msgid "Finish"
+msgstr "Bitir"
+
+msgid "Installation setup"
+msgstr "Kurulumun yapılandırılması"
+
+msgid "Open the installation setup guide"
+msgstr "Kurulum yapılandırma kılavuzunu aç"
+
+msgid "Save and exit"
+msgstr "Kaydet ve çık"
+
+msgid "Skip for now"
+msgstr "Şimdilik atla"
+
+msgid "Skipped"
+msgstr "Atlandı"
+
+#, python-format
+msgid "Step %(number)s of %(total)s"
+msgstr "Adım %(number)s / %(total)s"
+
+msgid "Steps"
+msgstr "Adımlar"
+
+msgid "Signs in the users of the report module."
+msgstr "Rapor modülü kullanıcılarının oturumunu açar."
+
+msgid "Answers"
+msgstr "Yanıt veriyor"
+
+msgid "Doesn't answer"
+msgstr "Yanıt vermiyor"
+
+msgid "Check KEYCLOAK_BASE_URL, KEYCLOAK_ADMIN_CLIENT and KEYCLOAK_ADMIN_SECRET, and that Keycloak is running."
+msgstr "KEYCLOAK_BASE_URL, KEYCLOAK_ADMIN_CLIENT ve KEYCLOAK_ADMIN_SECRET değerlerini ve Keycloak'un çalıştığını denetleyin."
+
+msgid "The database of the admin module."
+msgstr "Yönetim modülünün veritabanı."
+
+msgid "Carries scan jobs to the engine workers."
+msgstr "Tarama işlerini motor çalışanlarına iletir."
+
+msgid "The report module and the engine workers can't be checked from here."
+msgstr "Rapor modülü ve motor çalışanları buradan denetlenemez."
+
+msgid "The address people open the admin module at."
+msgstr "Yönetim modülünün açıldığı adres."
+
+msgid "The host names the module answers to."
+msgstr "Modülün yanıt verdiği ana bilgisayar adları."
+
+msgid "Admin module and report module"
+msgstr "Yönetim modülü ve rapor modülü"
+
+msgid "Use real host names, not \"*\"."
+msgstr "\"*\" yerine gerçek ana bilgisayar adları kullanın."
+
+msgid "Protects sessions and forms. Use a different one in each module."
+msgstr "Oturumları ve formları korur. Her modülde farklı bir tane kullanın."
+
+msgid "Create one with: openssl rand -hex 32. The value is never shown."
+msgstr "Şununla oluşturun: openssl rand -hex 32. Değer hiçbir zaman gösterilmez."
+
+msgid "Encrypts stored passwords. Keep a copy somewhere safe: without it they can't be read again."
+msgstr "Saklanan parolaları şifreler. Bir kopyasını güvenli bir yerde tutun: o olmadan bir daha okunamaz."
+
+msgid "Admin module and every engine worker, with the same value"
+msgstr "Yönetim modülü ve tüm motor çalışanları, aynı değerle"
+
+msgid "Switches single sign-on on."
+msgstr "Çoklu oturum açmayı etkinleştirir."
+
+msgid "The app registration that reads users, groups and files in Microsoft 365. Only needed for customers who use Microsoft."
+msgstr "Microsoft 365'teki kullanıcıları, grupları ve dosyaları okuyan uygulama kaydı. Yalnızca Microsoft kullanan müşteriler için gerekir."
+
+msgid "The secret of that app registration."
+msgstr "Bu uygulama kaydının gizli anahtarı."
+
+msgid "The value is never shown."
+msgstr "Değer hiçbir zaman gösterilmez."
+
+msgid "The mail server used for reports and reminders."
+msgstr "Raporlar ve hatırlatmalar için kullanılan posta sunucusu."
+
+msgid "The sender of those e-mails."
+msgstr "Bu e-postaların göndereni."
+
+msgid "The organisation that the scans are for."
+msgstr "Taramaların yapıldığı kuruluş."
+
+msgid "A customer exists"
+msgstr "Bir müşteri var"
+
+msgid "No customer yet"
+msgstr "Henüz müşteri yok"
+
+msgid "Services are running"
+msgstr "Hizmetler çalışıyor"
+
+msgid "Addresses and HTTPS"
+msgstr "Adresler ve HTTPS"
+
+msgid "Security keys"
+msgstr "Güvenlik anahtarları"
+
+msgid "Sign-in (Keycloak)"
+msgstr "Oturum açma (Keycloak)"
+
+msgid "Microsoft Entra app"
+msgstr "Microsoft Entra uygulaması"
+
+msgid "Packs (optional)"
+msgstr "Paketler (isteğe bağlı)"
+
+msgid "First customer"
+msgstr "İlk müşteri"

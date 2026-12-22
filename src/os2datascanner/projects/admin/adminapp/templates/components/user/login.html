@@ -60,6 +60,7 @@
             {# Sign in with Microsoft Entra ID, permissions from security groups (T14) #}
             <a class="button button--login-button"
                href="{% url "admin-sign-in-entra" provider.pk %}{% if next %}?next={{ next|urlencode }}{% endif %}">
+              {% include "components/common/logo-microsoft.html" %}
               {% trans "Sign in with Microsoft" %}{% if entra_providers|length > 1 %} ({{ provider.organization.name }}){% endif %}
             </a>
           {% endfor %}
@@ -67,6 +68,7 @@
             {# Sign in with Active Directory through Keycloak (T14) #}
             <a class="button button--login-button"
                href="{% url "admin-sign-in-ad-start" provider.pk %}{% if next %}?next={{ next|urlencode }}{% endif %}">
+              {% include "components/common/logo-directory.html" %}
               {% trans "Sign in with Active Directory" %}{% if ad_providers|length > 1 %} ({{ provider.organization.name }}){% endif %}
             </a>
           {% endfor %}

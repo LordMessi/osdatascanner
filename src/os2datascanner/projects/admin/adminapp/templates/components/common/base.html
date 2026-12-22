@@ -54,6 +54,12 @@
 
       {% block additional_styles %}{% endblock %}
 
+      {% if request.session.setup_return and not in_setup_wizard %}
+        <p class="setup-return">
+          <a class="button button--outline-button button--text-button" href="{{ request.session.setup_return }}">{% trans "Back to the setup guide" %}</a>
+        </p>
+      {% endif %}
+
       {% block body %}{% endblock %}
 
       <div>

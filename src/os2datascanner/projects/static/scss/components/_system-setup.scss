@@ -17,6 +17,12 @@
     line-height: 1.5;
   }
 
+  // The success colour is too strong to read text on: a tint with an edge in that colour
+  .alert--success {
+    background-color: var(--color-alert-success-bg, rgba(var(--rgb-ink), 0.06));
+    border-left: 0.35rem solid var(--color-ok);
+  }
+
   ol {
     padding-left: 1.25rem;
   }

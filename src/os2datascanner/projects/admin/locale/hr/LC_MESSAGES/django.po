@@ -8975,3 +8975,133 @@ msgstr "Jedinstvena prijava organizacije ne upućuje na ovog Microsoftovog klije
 
 msgid "With the organisation's single sign-on, the application ID and client secret aren't used, and no redirect URI has to be registered."
 msgstr "Uz jedinstvenu prijavu organizacije ne koriste se ID aplikacije i tajna klijenta te nije potrebno registrirati URI za preusmjeravanje."
+
+msgid "Back to the setup guide"
+msgstr "Natrag na vodič za postavljanje"
+
+msgid "Check again"
+msgstr "Provjeri ponovno"
+
+msgid "Continue"
+msgstr "Nastavi"
+
+msgid "Done"
+msgstr "Gotovo"
+
+msgid "Finish"
+msgstr "Završi"
+
+msgid "Installation setup"
+msgstr "Postavljanje instalacije"
+
+msgid "Open the installation setup guide"
+msgstr "Otvori vodič za postavljanje instalacije"
+
+msgid "Save and exit"
+msgstr "Spremi i izađi"
+
+msgid "Skip for now"
+msgstr "Zasad preskoči"
+
+msgid "Skipped"
+msgstr "Preskočeno"
+
+#, python-format
+msgid "Step %(number)s of %(total)s"
+msgstr "Korak %(number)s od %(total)s"
+
+msgid "Steps"
+msgstr "Koraci"
+
+msgid "Signs in the users of the report module."
+msgstr "Prijavljuje korisnike modula za izvješća."
+
+msgid "Answers"
+msgstr "Odgovara"
+
+msgid "Doesn't answer"
+msgstr "Ne odgovara"
+
+msgid "Check KEYCLOAK_BASE_URL, KEYCLOAK_ADMIN_CLIENT and KEYCLOAK_ADMIN_SECRET, and that Keycloak is running."
+msgstr "Provjerite KEYCLOAK_BASE_URL, KEYCLOAK_ADMIN_CLIENT i KEYCLOAK_ADMIN_SECRET te radi li Keycloak."
+
+msgid "The database of the admin module."
+msgstr "Baza podataka administracijskog modula."
+
+msgid "Carries scan jobs to the engine workers."
+msgstr "Prenosi zadatke skeniranja radnim procesima motora."
+
+msgid "The report module and the engine workers can't be checked from here."
+msgstr "Modul za izvješća i radni procesi motora ne mogu se provjeriti odavde."
+
+msgid "The address people open the admin module at."
+msgstr "Adresa na kojoj se otvara administracijski modul."
+
+msgid "The host names the module answers to."
+msgstr "Nazivi poslužitelja na koje modul odgovara."
+
+msgid "Admin module and report module"
+msgstr "Administracijski modul i modul za izvješća"
+
+msgid "Use real host names, not \"*\"."
+msgstr "Upotrijebite stvarne nazive poslužitelja, a ne \"*\"."
+
+msgid "Protects sessions and forms. Use a different one in each module."
+msgstr "Štiti sesije i obrasce. Upotrijebite drukčiji u svakom modulu."
+
+msgid "Create one with: openssl rand -hex 32. The value is never shown."
+msgstr "Izradite ga naredbom: openssl rand -hex 32. Vrijednost se nikad ne prikazuje."
+
+msgid "Encrypts stored passwords. Keep a copy somewhere safe: without it they can't be read again."
+msgstr "Šifrira spremljene lozinke. Čuvajte kopiju na sigurnom: bez nje se više ne mogu pročitati."
+
+msgid "Admin module and every engine worker, with the same value"
+msgstr "Administracijski modul i svi radni procesi motora, s istom vrijednošću"
+
+msgid "Switches single sign-on on."
+msgstr "Uključuje jedinstvenu prijavu."
+
+msgid "The app registration that reads users, groups and files in Microsoft 365. Only needed for customers who use Microsoft."
+msgstr "Registracija aplikacije koja čita korisnike, grupe i datoteke u sustavu Microsoft 365. Potrebna je samo za klijente koji koriste Microsoft."
+
+msgid "The secret of that app registration."
+msgstr "Tajna te registracije aplikacije."
+
+msgid "The value is never shown."
+msgstr "Vrijednost se nikad ne prikazuje."
+
+msgid "The mail server used for reports and reminders."
+msgstr "Poslužitelj e-pošte za izvješća i podsjetnike."
+
+msgid "The sender of those e-mails."
+msgstr "Pošiljatelj tih poruka."
+
+msgid "The organisation that the scans are for."
+msgstr "Organizacija za koju se skenira."
+
+msgid "A customer exists"
+msgstr "Klijent postoji"
+
+msgid "No customer yet"
+msgstr "Još nema klijenta"
+
+msgid "Services are running"
+msgstr "Usluge rade"
+
+msgid "Addresses and HTTPS"
+msgstr "Adrese i HTTPS"
+
+msgid "Security keys"
+msgstr "Sigurnosni ključevi"
+
+msgid "Sign-in (Keycloak)"
+msgstr "Prijava (Keycloak)"
+
+msgid "Microsoft Entra app"
+msgstr "Aplikacija Microsoft Entra"
+
+msgid "Packs (optional)"
+msgstr "Paketi (neobavezno)"
+
+msgid "First customer"
+msgstr "Prvi klijent"
