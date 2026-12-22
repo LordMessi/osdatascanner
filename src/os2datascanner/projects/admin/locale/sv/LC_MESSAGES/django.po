@@ -9279,3 +9279,9 @@ msgstr "Skriv lösenordet igen: serveradressen eller tjänstkontot har ändrats,
 
 msgid "The customer was saved. Add its first organisation to open the setup guide."
 msgstr "Kunden har sparats. Lägg till dess första organisation för att öppna konfigurationsguiden."
+
+msgid "New customer"
+msgstr "Ny kund"
+
+msgid "New organisation"
+msgstr "Ny organisation"

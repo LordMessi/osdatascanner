@@ -20,7 +20,8 @@ def url(org, slug):
 
 
 def slugs(response):
-    return [step["url"].rstrip("/").rsplit("/", 1)[1] for step in response.context["nav"]]
+    # The first two are the customer and the organisation, made before the guide
+    return [step["url"].rstrip("/").rsplit("/", 1)[1] for step in response.context["nav"][2:]]
 
 
 def use(org, source):

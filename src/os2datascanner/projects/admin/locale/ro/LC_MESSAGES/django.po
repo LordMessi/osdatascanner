@@ -9319,3 +9319,9 @@ msgstr "Introduceți din nou parola: adresa serverului sau contul de serviciu s-
 
 msgid "The customer was saved. Add its first organisation to open the setup guide."
 msgstr "Clientul a fost salvat. Adăugați prima sa organizație pentru a deschide ghidul de configurare."
+
+msgid "New customer"
+msgstr "Client nou"
+
+msgid "New organisation"
+msgstr "Organizație nouă"

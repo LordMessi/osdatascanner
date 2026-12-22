@@ -21,6 +21,7 @@
       </div>
 
       {# One form: the administrator buttons post with it, under their own names (T61) #}
+      {% if guide %}<div class="setup-wizard">{% include "components/guide_steps.html" with nav=guide %}<div class="setup-wizard__step">{% endif %}
       <form method="post" class="form" role="form">
         {% csrf_token %}
         {% include "components/form_fields/errors.html" %}
@@ -146,6 +147,7 @@
           </div>
         </div>
       </form>
+      {% if guide %}</div></div>{% endif %}
     </div>
   </main>
   <script src="{% static 'js/forms/roleTabs.js' %}"></script>

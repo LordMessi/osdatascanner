@@ -9322,3 +9322,9 @@ msgstr "Πληκτρολογήστε ξανά τον κωδικό: η διεύθ
 
 msgid "The customer was saved. Add its first organisation to open the setup guide."
 msgstr "Ο πελάτης αποθηκεύτηκε. Προσθέστε τον πρώτο του οργανισμό για να ανοίξει ο οδηγός ρύθμισης."
+
+msgid "New customer"
+msgstr "Νέος πελάτης"
+
+msgid "New organisation"
+msgstr "Νέος οργανισμός"

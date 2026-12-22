@@ -9304,3 +9304,9 @@ msgstr "Typ het wachtwoord opnieuw: het serveradres of het serviceaccount is gew
 
 msgid "The customer was saved. Add its first organisation to open the setup guide."
 msgstr "De klant is opgeslagen. Voeg de eerste organisatie toe om de installatiegids te openen."
+
+msgid "New customer"
+msgstr "Nieuwe klant"
+
+msgid "New organisation"
+msgstr "Nieuwe organisatie"

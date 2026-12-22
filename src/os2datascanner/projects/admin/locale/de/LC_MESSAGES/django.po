@@ -9321,3 +9321,9 @@ msgstr "Geben Sie das Kennwort erneut ein: Die Serveradresse oder das Dienstkont
 
 msgid "The customer was saved. Add its first organisation to open the setup guide."
 msgstr "Der Kunde wurde gespeichert. Fügen Sie seine erste Organisation hinzu, um den Einrichtungsassistenten zu öffnen."
+
+msgid "New customer"
+msgstr "Neuer Kunde"
+
+msgid "New organisation"
+msgstr "Neue Organisation"

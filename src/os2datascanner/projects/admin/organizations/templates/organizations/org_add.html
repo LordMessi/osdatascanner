@@ -13,6 +13,7 @@
     <h1>{% trans 'add organization'|capfirst %}</h1>
   </div>
 
+  {% if guide %}<div class="setup-wizard">{% include "components/guide_steps.html" with nav=guide %}<div class="setup-wizard__step">{% endif %}
   <form class="form" role="form" method="post" enctype='multipart/form-data'>
     {% csrf_token %}
     <section class="data-form">
@@ -56,4 +57,5 @@
       </div>
     </div>
   </form>
+  {% if guide %}</div></div>{% endif %}
 {% endblock %}

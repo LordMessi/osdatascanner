@@ -5,6 +5,9 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-22 — Guide steps on the add forms (T65)
+- "Add customer" and "Add organisation" show the guide's steps; the guide counts on from there.
+
 ## 2026-12-22 — First customer on an empty installation (T61)
 - The Customers page answered 403 to everyone while there were no customers.
 

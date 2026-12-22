@@ -9463,3 +9463,9 @@ msgstr ""
 msgid "The customer was saved. Add its first organisation to open the setup guide."
 msgstr ""
 "Se ha guardado el cliente. Añada su primera organización para abrir la guía de configuración."
+
+msgid "New customer"
+msgstr "Nuevo cliente"
+
+msgid "New organisation"
+msgstr "Nueva organización"

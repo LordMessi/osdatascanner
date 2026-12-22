@@ -9401,3 +9401,9 @@ msgstr "Skriv adgangskoden igen: serveradressen eller servicekontoen er ændret,
 
 msgid "The customer was saved. Add its first organisation to open the setup guide."
 msgstr "Kunden er gemt. Tilføj dens første organisation for at åbne opsætningsguiden."
+
+msgid "New customer"
+msgstr "Ny kunde"
+
+msgid "New organisation"
+msgstr "Ny organisation"

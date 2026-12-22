@@ -4,6 +4,8 @@
 
 ### New in this release
 
+- **The setup guide's steps are shown from the start**, beside the forms that add a customer and
+  an organisation.
 - **The first customer can be added**: with no customers yet, the Customers page refused even
   superusers.
 - **Creating an organisation opens its setup guide.** After creating a customer you are taken to

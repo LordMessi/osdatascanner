@@ -211,6 +211,10 @@ class WizardView(TemplateView):
     def finish_url(self) -> str:
         return self.exit_url()
 
+    def earlier_steps(self) -> list[dict]:
+        """Entries listed before the steps: what was done to get here."""
+        return []
+
     def _progress(self):
         return SetupProgress.objects.get_or_create(key=self.key())[0]
 
@@ -247,10 +251,12 @@ class WizardView(TemplateView):
             nav.append({"title": step["title"], "url": self.url(step["slug"]),
                         "current": current, "done": done,
                         "skipped": step["slug"] in progress.skipped})
+        earlier = self.earlier_steps()
         context.update(
             active_tab=self.active_tab, in_setup_wizard=True, heading=self.heading,
-            nav=nav, items=shown, title=steps[index]["title"], number=index + 1,
-            total=len(steps), previous=self.url(slugs[index - 1]) if index else None,
+            nav=earlier + nav, items=shown, title=steps[index]["title"],
+            number=len(earlier) + index + 1, total=len(earlier) + len(steps),
+            previous=self.url(slugs[index - 1]) if index else None,
             last=index == len(steps) - 1)
         return context
 

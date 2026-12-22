@@ -172,6 +172,10 @@ class ClientFormView(CustomerMixin, FormView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(customer=self.client_obj, **kwargs)
+        if self.client_obj is None:
+            # Imported here: adminapp's views import this module
+            from ..adminapp.views.customer_wizard_views import guide_before_the_organization
+            context["guide"] = guide_before_the_organization(self.request.user)
         form = context["form"]
         if "scan_types" in form.fields:
             chosen = set(form["scan_types"].value() or [])

@@ -6,6 +6,7 @@
 from types import SimpleNamespace
 from typing import Any, Dict, override
 from django import forms
+from django.shortcuts import get_object_or_404
 from django.contrib.auth.models import User
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.core.files.uploadedfile import UploadedFile
@@ -112,6 +113,13 @@ class AddOrganizationView(PermissionRequiredMixin, RestrictedCreateView):
             return self.form_invalid(form)
         else:
             return super().form_valid(form)
+
+    def get_context_data(self, **kwargs):
+        # Imported here: adminapp's views import this module
+        from ...adminapp.views.customer_wizard_views import guide_before_the_organization
+        client = get_object_or_404(Client, pk=self.kwargs["client_id"])
+        return super().get_context_data(
+            guide=guide_before_the_organization(self.request.user, client), **kwargs)
 
     def get_success_url(self):
         """A new organisation goes straight to its setup guide (T65)."""

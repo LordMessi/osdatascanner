@@ -9276,3 +9276,9 @@ msgstr "Parolayı yeniden yazın: sunucu adresi veya hizmet hesabı değişti ve
 
 msgid "The customer was saved. Add its first organisation to open the setup guide."
 msgstr "Müşteri kaydedildi. Kurulum kılavuzunu açmak için ilk kuruluşunu ekleyin."
+
+msgid "New customer"
+msgstr "Yeni müşteri"
+
+msgid "New organisation"
+msgstr "Yeni kuruluş"

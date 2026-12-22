@@ -9288,3 +9288,9 @@ msgstr "Ponovno upišite lozinku: adresa poslužitelja ili servisni račun su pr
 
 msgid "The customer was saved. Add its first organisation to open the setup guide."
 msgstr "Kupac je spremljen. Dodajte njegovu prvu organizaciju kako biste otvorili vodič za postavljanje."
+
+msgid "New customer"
+msgstr "Novi kupac"
+
+msgid "New organisation"
+msgstr "Nova organizacija"

@@ -1,0 +1,18 @@
+{% load i18n %}
+<nav class="setup-wizard__steps" aria-label="{% trans "Steps" %}">
+  <ol>
+    {% for step in nav %}
+      <li>
+        <a {% if step.url %}href="{{ step.url }}"{% endif %}
+           {% if step.current %}aria-current="step"{% endif %}>
+          {{ step.title }}
+          {% if step.done %}
+            <span class="setup-wizard__state">{% trans "Done" %}</span>
+          {% elif step.skipped %}
+            <span class="setup-wizard__state">{% trans "Skipped" %}</span>
+          {% endif %}
+        </a>
+      </li>
+    {% endfor %}
+  </ol>
+</nav>

@@ -16,6 +16,7 @@ from django.utils.functional import cached_property
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
+from ...core.client_views import may_see_customers
 from ...core.models.client import ImportSource
 from ...import_services.models import (IdentityProvider, LDAPConfig, MSGraphConfiguration)
 from ...organizations.models import (Account, AdminGroupMapping, AdminSignInKind,
@@ -46,6 +47,45 @@ class LookForm(forms.ModelForm):
         widgets = {name: forms.Select(attrs={"form": BAR}) for name in fields}
 
 
+NEW_CUSTOMER = gettext_lazy("New customer")
+NEW_ORGANIZATION = gettext_lazy("New organisation")
+
+
+def step_titles(source):
+    """(slug, title, method) of the guide's steps for a customer with this import source."""
+    steps = [("customer", gettext_lazy("Customer and language"), "_customer"),
+             ("look", gettext_lazy("Appearance"), "_look"),
+             ("source", gettext_lazy("Where users come from"), "_source")]
+    if source != ImportSource.NONE:
+        directory = source in (ImportSource.LDAP, ImportSource.MS_GRAPH)
+        steps.append(("connection", gettext_lazy("Connection"), "_connection"))
+        if directory:
+            steps.append(("who", gettext_lazy("Who to import"), "_who"))
+        steps.append(("import", gettext_lazy("First import"), "_import"))
+        if directory:
+            steps.append(("groups", gettext_lazy("Groups and roles"), "_groups"))
+        steps += [("permissions", gettext_lazy("Permissions"), "_permissions"),
+                  ("sign-in", gettext_lazy("Sign-in"), "_sign_in")]
+    steps.append(("done", gettext_lazy("First scanner job"), "_scanner"))
+    return steps
+
+
+def _earlier(title, url=None, *, current=False, done=False):
+    return {"title": title, "url": url, "current": current, "done": done, "skipped": False}
+
+
+def guide_before_the_organization(user, client=None):
+    """The guide's steps beside the forms that add a customer (@client is None) or its first
+    organisation; nothing for those who can't open the guide. Which steps follow depends on
+    where users come from: until a customer says, all of them are shown."""
+    if not user.has_perm("organizations.view_organization"):
+        return None
+    source = client.import_source if client else ImportSource.LDAP
+    return ([_earlier(NEW_CUSTOMER, current=client is None, done=client is not None),
+             _earlier(NEW_ORGANIZATION, current=client is not None)]
+            + [_earlier(title) for _slug, title, _method in step_titles(source)])
+
+
 class CustomerWizardView(LoginRequiredMixin, PermissionRequiredMixin, WizardView):
     permission_required = "organizations.view_organization"
     active_tab = "organizations"
@@ -74,21 +114,20 @@ class CustomerWizardView(LoginRequiredMixin, PermissionRequiredMixin, WizardView
         return self.organization.client.import_source
 
     def steps(self):
-        steps = [("customer", gettext_lazy("Customer and language"), self._customer),
-                 ("look", gettext_lazy("Appearance"), self._look),
-                 ("source", gettext_lazy("Where users come from"), self._source)]
-        if self.source != ImportSource.NONE:
-            directory = self.source in (ImportSource.LDAP, ImportSource.MS_GRAPH)
-            steps.append(("connection", gettext_lazy("Connection"), self._connection))
-            if directory:
-                steps.append(("who", gettext_lazy("Who to import"), self._who))
-            steps.append(("import", gettext_lazy("First import"), self._import))
-            if directory:
-                steps.append(("groups", gettext_lazy("Groups and roles"), self._groups))
-            steps += [("permissions", gettext_lazy("Permissions"), self._permissions),
-                      ("sign-in", gettext_lazy("Sign-in"), self._sign_in)]
-        steps.append(("done", gettext_lazy("First scanner job"), self._scanner))
-        return [{"slug": slug, "title": title, "items": items} for slug, title, items in steps]
+        return [{"slug": slug, "title": title, "items": getattr(self, method)}
+                for slug, title, method in step_titles(self.source)]
+
+    def earlier_steps(self):
+        """Creating the customer and the organisation, which the guide starts with."""
+        user = self.request.user
+        client = self.organization.client
+        return [
+            _earlier(NEW_CUSTOMER, reverse("client-edit", args=[client.pk])
+                     if may_see_customers(user) else None, done=True),
+            _earlier(NEW_ORGANIZATION,
+                     reverse("edit-organization", args=[self.organization.slug])
+                     if user.has_perm("organizations.change_organization") else None,
+                     done=True)]
 
     def _actions(self, *wanted):
         """(label, address) of the pages the user may use. Each of @wanted is (label, the
