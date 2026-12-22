@@ -8968,3 +8968,6 @@ msgstr "Anmeldung synchronisieren"
 
 msgid "Sign-in synchronised"
 msgstr "Anmeldung synchronisiert"
+
+msgid "Keycloak didn't answer, so nothing was synchronised. The server log says why."
+msgstr "Keycloak hat nicht geantwortet, daher wurde nichts synchronisiert. Das Serverprotokoll nennt den Grund."

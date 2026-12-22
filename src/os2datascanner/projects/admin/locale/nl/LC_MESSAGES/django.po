@@ -8951,3 +8951,6 @@ msgstr "Aanmelden synchroniseren"
 
 msgid "Sign-in synchronised"
 msgstr "Aanmelden gesynchroniseerd"
+
+msgid "Keycloak didn't answer, so nothing was synchronised. The server log says why."
+msgstr "Keycloak antwoordde niet, dus er is niets gesynchroniseerd. Het serverlogboek vermeldt waarom."

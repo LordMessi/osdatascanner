@@ -5,6 +5,13 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-22 — T64: single sign-on tested against Keycloak 26.6.0
+- Throwaway Keycloak on the test VM: report client created, narrowed by the button, hand-edited
+  redirect URIs left, a foreign redirect URI refused, and a made-up user signed in to report.
+- **Fixed:** the button kept retrying a Keycloak that was down (8 min refused, 38 min silent).
+  It now tries once first (10 s) and says so. Keycloak that stops midway still retries.
+- Not fixed (upstream behaviour): saving single sign-on settings and `keycloakctl` retry as long.
+
 ## 2026-12-22 — T64: System setup page
 - **New:** `/system-setup/` (superusers only): status and guide for `REPORT_URL`,
   `OIDC_RP_CLIENT_SECRET`, `SECURE_PROXY_SSL_HEADER`, `SCAN_PACK_PUBLIC_KEYS`, `SCAN_PACK_DIR`.

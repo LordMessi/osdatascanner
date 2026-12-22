@@ -8935,3 +8935,6 @@ msgstr "Sinkroniziraj prijavu"
 
 msgid "Sign-in synchronised"
 msgstr "Prijava sinkronizirana"
+
+msgid "Keycloak didn't answer, so nothing was synchronised. The server log says why."
+msgstr "Keycloak nije odgovorio, pa ništa nije sinkronizirano. Zapisnik poslužitelja navodi razlog."

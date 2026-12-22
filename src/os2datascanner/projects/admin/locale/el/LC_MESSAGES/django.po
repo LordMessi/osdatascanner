@@ -8969,3 +8969,6 @@ msgstr "Συγχρονισμός σύνδεσης"
 
 msgid "Sign-in synchronised"
 msgstr "Η σύνδεση συγχρονίστηκε"
+
+msgid "Keycloak didn't answer, so nothing was synchronised. The server log says why."
+msgstr "Το Keycloak δεν απάντησε, οπότε δεν συγχρονίστηκε τίποτα. Το αρχείο καταγραφής του διακομιστή εξηγεί γιατί."

@@ -36,6 +36,16 @@ def request_access_token():
     )
 
 
+def check_keycloak_answers(timeout=10):
+    """Raises unless Keycloak gives the admin client a token now. It tries once: the other
+    calls retry for many minutes, which someone waiting on a page can't."""
+    mint_cc_token(
+        f"{settings.KEYCLOAK_BASE_URL}/auth/realms/master/protocol/openid-connect/token",
+        settings.KEYCLOAK_ADMIN_CLIENT, settings.KEYCLOAK_ADMIN_SECRET,
+        wrapper=lambda operation, *args, **kwargs: operation(*args, **kwargs),
+        post_timeout=timeout)
+
+
 def request_create_component(realm, payload):
     return realm.make_caller().post(
             "/components",

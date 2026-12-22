@@ -8966,3 +8966,6 @@ msgstr "Sincronizează autentificarea"
 
 msgid "Sign-in synchronised"
 msgstr "Autentificare sincronizată"
+
+msgid "Keycloak didn't answer, so nothing was synchronised. The server log says why."
+msgstr "Keycloak nu a răspuns, deci nu s-a sincronizat nimic. Jurnalul serverului arată motivul."

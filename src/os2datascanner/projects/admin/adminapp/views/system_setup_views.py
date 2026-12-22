@@ -16,9 +16,11 @@ from django.db import transaction
 from django.shortcuts import redirect
 from django.utils.translation import gettext as _
 from django.views.generic import TemplateView
+from requests import RequestException
 
 from ...audit.context import acting_as, actor_for_request
 from ...audit.recorder import Target, record
+from ...import_services.keycloak_services import check_keycloak_answers
 from ...import_services.models.realm import KeycloakClient, Realm
 from .package_views import SuperuserMixin
 
@@ -130,6 +132,15 @@ class SystemSetupView(SuperuserMixin, TemplateView):
         if not KeycloakClient.can_synchronise():
             messages.error(request, _(
                 "Nothing to synchronise: set REPORT_URL or OIDC_RP_CLIENT_SECRET first."),
+                extra_tags="manual_close")
+            return redirect("system_setup")
+
+        try:
+            check_keycloak_answers()
+        except (RequestException, KeyError, ValueError):
+            logger.exception("Keycloak did not answer, nothing was synchronised")
+            messages.error(request, _(
+                "Keycloak didn't answer, so nothing was synchronised. The server log says why."),
                 extra_tags="manual_close")
             return redirect("system_setup")
 

@@ -9048,3 +9048,6 @@ msgstr "Synkroniser login"
 
 msgid "Sign-in synchronised"
 msgstr "Login synkroniseret"
+
+msgid "Keycloak didn't answer, so nothing was synchronised. The server log says why."
+msgstr "Keycloak svarede ikke, så intet blev synkroniseret. Serverens log fortæller hvorfor."

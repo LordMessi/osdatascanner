@@ -6,8 +6,10 @@
 """The System setup page."""
 
 import pytest
+import requests
 from django.urls import reverse
 
+from os2datascanner.projects.admin.adminapp.views import system_setup_views
 from os2datascanner.projects.admin.audit.models import AuditEvent
 from os2datascanner.projects.admin.import_services.models.realm import KeycloakClient
 
@@ -65,6 +67,7 @@ class TestSystemSetup:
             yield type("R", (), {"realm_id": "none"}), False, None
 
         monkeypatch.setattr(KeycloakClient, "sync_report_clients", fake)
+        monkeypatch.setattr(system_setup_views, "check_keycloak_answers", lambda: None)
         client.force_login(superuser)
         response = client.post(URL, follow=True)
 
@@ -82,4 +85,23 @@ class TestSystemSetup:
                             lambda realms: pytest.fail("synchronised"))
         client.force_login(superuser)
         assert client.post(URL).status_code == 302
+        assert not AuditEvent.objects.filter(action="sso.synchronised").exists()
+
+    def test_a_silent_keycloak_is_given_up_at_once(
+            self, client, superuser, settings, monkeypatch):
+        settings.REPORT_URL = "https://report.example.org"
+        calls = []
+
+        def silent(*args, **kwargs):
+            calls.append(kwargs["timeout"])
+            raise requests.ConnectTimeout
+
+        monkeypatch.setattr(requests, "post", silent)
+        monkeypatch.setattr(KeycloakClient, "sync_report_clients",
+                            lambda realms: pytest.fail("synchronised"))
+        client.force_login(superuser)
+        response = client.post(URL, follow=True)
+
+        assert calls == [10]  # tried once
+        assert "Keycloak" in str(list(response.context["messages"])[0])
         assert not AuditEvent.objects.filter(action="sso.synchronised").exists()
