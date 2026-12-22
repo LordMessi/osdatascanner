@@ -5,6 +5,16 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-22 — T68: single sign-on answers must be signed
+- **Security fix (also in upstream):** the SAML identity provider was created with
+  `validateSignature: "false"`. Confirmed on a throwaway Keycloak 26.6.0: an unsigned,
+  made-up answer signed in as an existing user.
+- Now checked, keys from the https metadata address (required in the form). Repair of
+  existing realms: `keycloakctl secure-identity-providers` or "Synchronise sign-in".
+- Verified on real Keycloak: the three signing styles accepted; unsigned, renamed and
+  extra-assertion answers refused; the app repairs an open setup. Ten languages.
+- **Commit not pushed to the fork until the user decides** (it discloses the hole).
+
 ## 2026-12-22 — T66: single sign-on needs a permission
 - **Security fix (was in upstream):** any signed-in admin user who saw an organisation could
   change its identity provider, and so sign in to the report module as someone else.

@@ -8,10 +8,11 @@
 import pytest
 import requests
 from django.urls import reverse
+from django.utils.timezone import now
 
 from os2datascanner.projects.admin.adminapp.views import system_setup_views
 from os2datascanner.projects.admin.audit.models import AuditEvent
-from os2datascanner.projects.admin.import_services.models.realm import KeycloakClient
+from os2datascanner.projects.admin.import_services.models.realm import KeycloakClient, Realm
 
 URL = reverse("system_setup")
 SECRET = "do-not-show-this-value"
@@ -74,18 +75,28 @@ class TestSystemSetup:
         event = AuditEvent.objects.get(action="sso.synchronised")
         assert superuser.username in event.actor_name
         assert event.changes == {
-            "synchronised": ["good"], "failed": ["bad"], "skipped": ["none"]}
+            "synchronised": ["good"], "failed": ["bad"], "skipped": ["none"],
+            "signatures_not_checked": []}
         page = response.content.decode()
         assert "bad" in page and "private detail" not in page
 
-    def test_nothing_to_synchronise(self, client, superuser, settings, monkeypatch):
+    def test_only_signatures_when_there_is_nothing_to_synchronise(
+            self, client, superuser, settings, monkeypatch, test_org):
         settings.REPORT_URL = "*"
         settings.OIDC_RP_CLIENT_SECRET = ""
+        Realm.objects.create(realm_id="open", organization=test_org, last_modified=now())
+        monkeypatch.setattr(Realm, "secure_identity_providers",
+                            lambda realm: ([], ["SAML-SSO"]))
+        monkeypatch.setattr(system_setup_views, "check_keycloak_answers", lambda: None)
         monkeypatch.setattr(KeycloakClient, "sync_report_clients",
                             lambda realms: pytest.fail("synchronised"))
         client.force_login(superuser)
-        assert client.post(URL).status_code == 302
-        assert not AuditEvent.objects.filter(action="sso.synchronised").exists()
+
+        response = client.post(URL, follow=True)
+
+        assert "open" in str(list(response.context["messages"])[0])  # the realm, in any language
+        event = AuditEvent.objects.get(action="sso.synchronised")
+        assert event.changes["signatures_not_checked"] == ["open"]
 
     def test_a_silent_keycloak_is_given_up_at_once(
             self, client, superuser, settings, monkeypatch):

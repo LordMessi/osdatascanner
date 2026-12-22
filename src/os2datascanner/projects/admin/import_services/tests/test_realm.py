@@ -17,6 +17,7 @@ from django.forms import modelform_factory
 from django.urls import reverse
 from django.utils.timezone import now
 
+from os2datascanner.projects.admin.audit.models import AuditEvent
 from os2datascanner.projects.admin.core.models.client import ImportSource
 
 from os2datascanner.projects.admin.import_services.models import (
@@ -247,6 +248,7 @@ class TestSSOViewsReportClient:
     @pytest.fixture
     def idp(self):
         return IdentityProvider(
+            metadata_url="https://candlekeep.sword-coast.test/metadata",
             entity_id="https://candlekeep.sword-coast.test/saml",
             idp_entity_id="https://candlekeep.sword-coast.test/idp",
             single_sign_on_service_url="https://candlekeep.sword-coast.test/sso")
@@ -333,6 +335,102 @@ class TestSSOViewsReportClient:
             "edit-sso", kwargs={"org_id": idp.realm.organization.pk})
         assert [m.level_tag for m in get_messages(response.wsgi_request)] == ["error"]
         assert not idp.realm.clients.exists()
+
+
+class FakeProviders:
+    """The identity provider endpoints of a realm. metadata maps an address to the answer of
+    import-config."""
+
+    def __init__(self, *providers, metadata=None):
+        self.providers = {p["alias"]: p for p in providers}
+        self.metadata = metadata or {}
+
+    def get(self, tail):
+        assert tail == "/identity-provider/instances"
+        return FakeKeycloak.response(200, list(self.providers.values()))
+
+    def post(self, tail, json):
+        assert tail == "/identity-provider/import-config"
+        if json["fromUrl"] not in self.metadata:
+            return FakeKeycloak.response(400)
+        return FakeKeycloak.response(200, self.metadata[json["fromUrl"]])
+
+    def put(self, tail, json):
+        self.providers[tail.rsplit("/", 1)[1]] = json
+        return FakeKeycloak.response(204)
+
+
+def saml(alias="SAML-SSO", **config):
+    return {"alias": alias, "providerId": "saml",
+            "config": {"validateSignature": "false", "entityId": "kept"} | config}
+
+
+@pytest.mark.django_db
+class TestSignatureCheck:
+    URL = "https://candlekeep.sword-coast.test/metadata"
+
+    def secure(self, monkeypatch, realm, fake):
+        monkeypatch.setattr(Realm, "make_caller", lambda self: fake)
+        return realm.secure_identity_providers()
+
+    def test_new_providers_are_checked(self, waterdeep_realm):
+        flow = AuthenticationFlow(realm=waterdeep_realm, flow_name="NON-FEDERATED")
+        config = IdentityProvider(metadata_url=self.URL).request_body(flow)["config"]
+
+        assert config["validateSignature"] == "true"
+        assert config["useMetadataDescriptorUrl"] == "true"
+        assert config["metadataDescriptorUrl"] == self.URL
+
+    def test_repairs_a_provider_and_logs_it(self, monkeypatch, waterdeep_realm):
+        IdentityProvider.objects.create(realm=waterdeep_realm, metadata_url=self.URL)
+        fake = FakeProviders(saml(), metadata={self.URL: {"signingCertificate": "MIIB"}})
+
+        assert self.secure(monkeypatch, waterdeep_realm, fake) == (["SAML-SSO"], [])
+
+        config = fake.providers["SAML-SSO"]["config"]
+        assert config["validateSignature"] == "true"
+        assert config["metadataDescriptorUrl"] == self.URL
+        assert config["entityId"] == "kept"
+        event = AuditEvent.objects.get(action="sso.updated",
+                                       changes__has_key="signature_check_in_keycloak")
+        assert event.organization == waterdeep_realm.organization.pk
+        assert self.secure(monkeypatch, waterdeep_realm, fake) == ([], [])
+
+    @pytest.mark.parametrize("metadata", [{}, {URL: {}}])
+    def test_leaves_a_provider_without_a_readable_key(
+            self, monkeypatch, waterdeep_realm, metadata):
+        IdentityProvider.objects.create(realm=waterdeep_realm, metadata_url=self.URL)
+        fake = FakeProviders(saml(), metadata=metadata)
+
+        assert self.secure(monkeypatch, waterdeep_realm, fake) == ([], ["SAML-SSO"])
+        assert fake.providers["SAML-SSO"]["config"]["validateSignature"] == "false"
+
+    def test_leaves_a_hand_made_setup_that_is_already_checked(
+            self, monkeypatch, waterdeep_realm):
+        fake = FakeProviders(saml(validateSignature="true", signingCertificate="MIIB"))
+
+        assert self.secure(monkeypatch, waterdeep_realm, fake) == ([], [])
+
+    def test_switched_on_without_a_key_is_not_enough(self, monkeypatch, waterdeep_realm):
+        fake = FakeProviders(saml(validateSignature="true"))
+
+        assert self.secure(monkeypatch, waterdeep_realm, fake) == ([], ["SAML-SSO"])
+
+    def test_command_fails_when_sign_ins_can_still_be_forged(
+            self, monkeypatch, waterdeep_realm):
+        monkeypatch.setattr(Realm, "make_caller", lambda self: FakeProviders(saml()))
+        errors = io.StringIO()
+
+        with pytest.raises(CommandError):
+            call_command("keycloakctl", "secure-identity-providers", stderr=errors)
+        assert "FORGED" in errors.getvalue()
+
+    @pytest.mark.parametrize("address", ["", "http://candlekeep.sword-coast.test/metadata"])
+    def test_the_form_needs_a_secure_metadata_address(self, address):
+        form = IdPForm(data={"metadata_url": address})
+
+        assert not form.is_valid()
+        assert "metadata_url" in form.errors
 
 
 @pytest.mark.django_db

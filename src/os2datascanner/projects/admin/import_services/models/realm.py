@@ -11,12 +11,30 @@ from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 from django.db import models, transaction
 from django.utils.translation import gettext_lazy as _
+from requests import RequestException
 
 from os2datascanner.utils.token_caller import TokenCaller
 from .exported_mixin import Exported
 from ..keycloak_services import request_access_token
 
 logger = structlog.get_logger("import_services")
+
+
+def signature_settings(metadata_url: str) -> dict:
+    """The settings of a SAML identity provider that make Keycloak check signatures, with the
+    keys read from the metadata address, so that renewed certificates keep working."""
+    return {"validateSignature": "true",
+            "useMetadataDescriptorUrl": "true",
+            "metadataDescriptorUrl": metadata_url or ""}
+
+
+def checks_signatures(config: dict) -> bool:
+    """Whether Keycloak's settings of a SAML identity provider say that answers must be
+    signed with a key it knows."""
+    has_key = bool(config.get("signingCertificate")) or (
+        config.get("useMetadataDescriptorUrl") == "true"
+        and bool(config.get("metadataDescriptorUrl")))
+    return config.get("validateSignature") == "true" and has_key
 
 
 class Realm(Exported, models.Model):
@@ -110,6 +128,54 @@ class Realm(Exported, models.Model):
         else:
             # Todo: probably look to check it's there to make it idempotent.
             logger.warning("Didn't create any new flow execution")
+
+    def secure_identity_providers(self) -> tuple[list[str], list[str]]:
+        """Makes Keycloak check the signature of the answers of each SAML identity provider
+        of the realm: without that, anyone can answer for it and sign in as anyone.
+
+        Returns the aliases of those repaired now, and of those still not checked because
+        no signing key can be read from a metadata address."""
+        caller = self.make_caller()
+        repaired, left_open = [], []
+        for provider in caller.get("/identity-provider/instances").json():
+            config = provider.get("config") or {}
+            if provider.get("providerId") != "saml" or checks_signatures(config):
+                continue
+            alias = provider["alias"]
+            row = self.providers.filter(alias=alias).first()
+            url = (row and row.metadata_url) or config.get("metadataDescriptorUrl")
+            # Only switched on when the key can be read, or no one could sign in
+            if not url or not self._has_signing_key(caller, url):
+                left_open.append(alias)
+                continue
+            provider["config"] = config | signature_settings(url)
+            caller.put(f"/identity-provider/instances/{alias}", json=provider)
+            self._record_secured(row)
+            repaired.append(alias)
+        return repaired, left_open
+
+    @staticmethod
+    def _has_signing_key(caller, url: str) -> bool:
+        try:
+            metadata = caller.post("/identity-provider/import-config",
+                                   json={"providerId": "saml", "fromUrl": url}).json()
+        except (RequestException, ValueError):
+            logger.warning("Could not read identity provider metadata", exc_info=True)
+            return False
+        return bool(metadata.get("signingCertificate"))
+
+    def _record_secured(self, row):
+        from ...audit import organization_events
+        from ...audit.context import current
+        from ...audit.recorder import Target, record
+        from ...audit.signals import UNATTRIBUTED
+
+        with transaction.atomic():
+            record("sso.updated", actor=current(default=UNATTRIBUTED).actor,
+                   organization=self.organization,
+                   target=(organization_events.target_for(row) if row
+                           else Target("sso", "", self.realm_id)),
+                   changes={"signature_check_in_keycloak": [False, True]})
 
     def set_default_idp(self, idp):
         # We don't want the Keycloak login screen when using SSO, it doesn't make sense for our
@@ -415,7 +481,7 @@ class IdentityProvider(models.Model):
                 "wantAssertionsSigned": self.assertions_signed,
                 "wantAssertionsEncrypted": "false",
                 "forceAuthn": "false",
-                "validateSignature": "false",
+                **signature_settings(self.metadata_url),
                 "signSpMetadata": "false",
                 "loginHint": "false",
                 "allowedClockSkew": self.allowed_clock_skew,

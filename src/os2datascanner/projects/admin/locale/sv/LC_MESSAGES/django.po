@@ -8938,3 +8938,13 @@ msgstr "Konfigurera enkel inloggning"
 
 msgid "Set up and change single sign-on for the organisation. This decides which server is trusted to say who people are when they sign in."
 msgstr "Konfigurera och ändra enkel inloggning för organisationen. Det avgör vilken server som litas på för att säga vem som loggar in."
+
+msgid "Single sign-on needs the identity provider's metadata address, so that its signatures can be checked. Use an https:// address."
+msgstr "Enkel inloggning kräver identitetsleverantörens metadataadress, så att dess signaturer kan kontrolleras. Använd en https://-adress."
+
+#, python-format
+msgid "Signature checking could not be switched on for: %(realms)s. Their sign-ins can be forged until it is. The server log says why."
+msgstr "Signaturkontrollen kunde inte slås på för: %(realms)s. Tills den är på kan deras inloggningar förfalskas. Serverloggen visar varför."
+
+msgid "It also makes sure that sign-in answers from identity providers are checked for a valid signature."
+msgstr "Den ser också till att inloggningssvar från identitetsleverantörer kontrolleras för en giltig signatur."

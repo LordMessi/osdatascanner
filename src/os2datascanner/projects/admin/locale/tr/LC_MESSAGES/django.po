@@ -8935,3 +8935,13 @@ msgstr "Çoklu oturum açmayı ayarlama"
 
 msgid "Set up and change single sign-on for the organisation. This decides which server is trusted to say who people are when they sign in."
 msgstr "Kuruluşun çoklu oturum açmasını ayarlama ve değiştirme. Bu, oturum açanın kim olduğunu söylemesine güvenilen sunucuyu belirler."
+
+msgid "Single sign-on needs the identity provider's metadata address, so that its signatures can be checked. Use an https:// address."
+msgstr "Çoklu oturum açma, imzaların denetlenebilmesi için kimlik sağlayıcının üst veri adresini gerektirir. Bir https:// adresi kullanın."
+
+#, python-format
+msgid "Signature checking could not be switched on for: %(realms)s. Their sign-ins can be forged until it is. The server log says why."
+msgstr "Şunlar için imza denetimi açılamadı: %(realms)s. Açılana kadar oturum açmaları taklit edilebilir. Nedeni sunucu günlüğünde yazar."
+
+msgid "It also makes sure that sign-in answers from identity providers are checked for a valid signature."
+msgstr "Ayrıca kimlik sağlayıcılardan gelen oturum açma yanıtlarında geçerli bir imza olup olmadığının denetlenmesini sağlar."

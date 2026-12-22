@@ -238,6 +238,23 @@ If you're using Azure as your IdP, it's common that these claims will be under t
 However, this is not a requirement and _can_ be changed in Azure, but be sure to include
 the full string if that is the case.
 
+## Signatures
+
+Keycloak checks that the answers of the identity provider are signed, with keys it reads from
+the provider's **metadata address**. So single sign-on needs an `https://` metadata address,
+which Keycloak must be able to reach. Renewed certificates are then picked up by themselves.
+
+Earlier versions switched the check off, which let anyone who could reach Keycloak sign in as
+any user. **After upgrading, run this once** (or press *Synchronise sign-in* on the System setup
+page):
+
+```
+django-admin keycloakctl secure-identity-providers
+```
+
+It exits with an error and names the realms it could not repair. Sign-ins to those can still be
+forged: save single sign-on for them with a metadata address.
+
 ## Changing the Realm name
 
 In order to change the name/id of a realm you need to do 2 things:

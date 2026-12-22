@@ -8963,3 +8963,13 @@ msgstr "Single sign-on instellen"
 
 msgid "Set up and change single sign-on for the organisation. This decides which server is trusted to say who people are when they sign in."
 msgstr "Single sign-on voor de organisatie instellen en wijzigen. Dit bepaalt welke server wordt vertrouwd om te zeggen wie er aanmeldt."
+
+msgid "Single sign-on needs the identity provider's metadata address, so that its signatures can be checked. Use an https:// address."
+msgstr "Single sign-on heeft het metadata-adres van de identiteitsprovider nodig, zodat de handtekeningen kunnen worden gecontroleerd. Gebruik een https://-adres."
+
+#, python-format
+msgid "Signature checking could not be switched on for: %(realms)s. Their sign-ins can be forged until it is. The server log says why."
+msgstr "De controle van handtekeningen kon niet worden ingeschakeld voor: %(realms)s. Tot dan kunnen hun aanmeldingen worden vervalst. Het serverlogboek vermeldt waarom."
+
+msgid "It also makes sure that sign-in answers from identity providers are checked for a valid signature."
+msgstr "Het zorgt er ook voor dat aanmeldantwoorden van identiteitsproviders op een geldige handtekening worden gecontroleerd."

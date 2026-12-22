@@ -30,6 +30,7 @@ class Command(BaseCommand):
                 "delete-user",
                 "recreate-federation",
                 "sync-report-clients",
+                "secure-identity-providers",
             ],
             help="Action to perform",
         )
@@ -172,6 +173,34 @@ class Command(BaseCommand):
                             self._success(f"{realm.realm_id}: report client synchronised")
                 if failed:
                     raise CommandError("Some report clients could not be synchronised.")
+                return
+
+            case "secure-identity-providers":
+                realms = Realm.objects.all()
+                if realm_id:
+                    realms = realms.filter(realm_id=realm_id)
+                    if not realms.exists():
+                        raise CommandError(f"No Realm with realm_id {realm_id}.")
+                failed = False
+                with acting_as(Actor.system("keycloakctl secure-identity-providers")):
+                    for realm in realms:
+                        try:
+                            repaired, left_open = realm.secure_identity_providers()
+                        except Exception as error:
+                            failed = True
+                            self.stderr.write(f"{realm.realm_id}: {error}")
+                            continue
+                        if repaired:
+                            self._success(f"{realm.realm_id}: signatures are now checked")
+                        if left_open:
+                            failed = True
+                            self.stderr.write(
+                                f"{realm.realm_id}: SIGN-INS CAN BE FORGED. No signing key"
+                                " can be read; save single sign-on with a metadata address.")
+                        elif not repaired:
+                            self._success(f"{realm.realm_id}: nothing to repair")
+                if failed:
+                    raise CommandError("Some identity providers are not checked.")
                 return
 
             case _:

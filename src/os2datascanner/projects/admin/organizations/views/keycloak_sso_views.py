@@ -4,13 +4,14 @@
 # obtain one at http://mozilla.org/MPL/2.0/.
 
 from typing import override
+from urllib.parse import urlsplit
 
 import structlog
 from django.conf import settings
 from django.contrib import messages
 from django.core.exceptions import ImproperlyConfigured
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.core.exceptions import PermissionDenied
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 
@@ -135,6 +136,15 @@ class IdPForm(ModelForm):
         # Visible because customer will need it for their ADFS configuration
         # Not editable, because it's a Keycloak thing.
         self.fields["entity_id"].disabled = True
+
+    def clean_metadata_url(self):
+        url = (self.cleaned_data.get("metadata_url") or "").strip()
+        parts = urlsplit(url)
+        if parts.scheme != "https" or not parts.netloc:
+            raise ValidationError(_(
+                "Single sign-on needs the identity provider's metadata address, so that its "
+                "signatures can be checked. Use an https:// address."))
+        return url
 
 
 class IdPMapperForm(ModelForm):
@@ -365,10 +375,10 @@ class SSOUpdateView(LoginRequiredMixin, FetchMetadataUrlMixin, UpdateView):
             form.add_error(None, NO_ANSWER)
             return self.form_invalid(form)
 
-        # Means that the Identity Provider form has changed - not including mappers-
-        if form.has_changed():
-            if auth_flow := form.instance.realm.authentication_flows.first():
-                form.instance.update_identity_provider(auth_flow)
+        # Always, not only when the form changed: saving also repairs a provider whose
+        # settings in Keycloak are out of date
+        if auth_flow := form.instance.realm.authentication_flows.first():
+            form.instance.update_identity_provider(auth_flow)
 
         # This bit is bound hard to correct order of attributes in the form
         saml_attrs = self.request.POST.getlist('saml_attr')

@@ -8981,3 +8981,13 @@ msgstr "Ρύθμιση ενιαίας σύνδεσης"
 
 msgid "Set up and change single sign-on for the organisation. This decides which server is trusted to say who people are when they sign in."
 msgstr "Ρύθμιση και αλλαγή της ενιαίας σύνδεσης του οργανισμού. Έτσι καθορίζεται ποιος διακομιστής θεωρείται αξιόπιστος για το ποιος συνδέεται."
+
+msgid "Single sign-on needs the identity provider's metadata address, so that its signatures can be checked. Use an https:// address."
+msgstr "Η ενιαία σύνδεση χρειάζεται τη διεύθυνση μεταδεδομένων του παρόχου ταυτότητας, ώστε να ελέγχονται οι υπογραφές του. Χρησιμοποιήστε διεύθυνση https://."
+
+#, python-format
+msgid "Signature checking could not be switched on for: %(realms)s. Their sign-ins can be forged until it is. The server log says why."
+msgstr "Ο έλεγχος υπογραφών δεν μπόρεσε να ενεργοποιηθεί για: %(realms)s. Μέχρι τότε οι συνδέσεις τους μπορούν να πλαστογραφηθούν. Το αρχείο καταγραφής του διακομιστή εξηγεί γιατί."
+
+msgid "It also makes sure that sign-in answers from identity providers are checked for a valid signature."
+msgstr "Βεβαιώνεται επίσης ότι οι απαντήσεις σύνδεσης από παρόχους ταυτότητας ελέγχονται για έγκυρη υπογραφή."

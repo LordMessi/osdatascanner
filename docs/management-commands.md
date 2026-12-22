@@ -193,6 +193,10 @@ has the client in admin, or only in `--realm-id`, and creates it in Keycloak if 
 Other realms are skipped; single sign-on setup creates the client. Fails if
 neither `OIDC_RP_CLIENT_SECRET` nor a full `REPORT_URL` is set. Reports each realm that fails and exits with an error if any
 did.
+* `secure-identity-providers`: Makes Keycloak check the signatures of each SAML identity
+provider, in every realm or only in `--realm-id`, reading the keys from its metadata address
+(see [Single Sign-On](single-sign-on.md#signatures)). Exits with an error if any identity
+provider is still not checked.
 
 All actions but `list-realms`, can be provided a Keyclok realm id (which looks like a name),
 by `--realm-id`. If no realm id is provided, it is assumed that only one OSdatascanner `Realm` is

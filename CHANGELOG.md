@@ -4,6 +4,11 @@
 
 ### New in this release
 
+- **Security fix, act on upgrade:** Keycloak did not check the signature of single sign-on
+  answers, so anyone who could reach it could sign in to the report module as any user. New and
+  saved setups now check it. Run `django-admin keycloakctl secure-identity-providers` (or
+  *Synchronise sign-in* on System setup) to repair existing ones, and act on any realm it names.
+  Single sign-on now needs an `https://` metadata address that Keycloak can reach.
 - Single sign-on for an organisation can now only be set up and changed with the new
   permission "Set up single sign-on". Before, anyone signed in to the admin module who saw
   the organisation could. On upgrade (`migrate`), roles and users that may set up sign-in

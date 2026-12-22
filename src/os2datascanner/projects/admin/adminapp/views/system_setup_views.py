@@ -129,12 +129,6 @@ class SystemSetupView(SuperuserMixin, TemplateView):
         return context
 
     def post(self, request, *args, **kwargs):
-        if not KeycloakClient.can_synchronise():
-            messages.error(request, _(
-                "Nothing to synchronise: set REPORT_URL or OIDC_RP_CLIENT_SECRET first."),
-                extra_tags="manual_close")
-            return redirect("system_setup")
-
         try:
             check_keycloak_answers()
         except (RequestException, KeyError, ValueError):
@@ -146,9 +140,20 @@ class SystemSetupView(SuperuserMixin, TemplateView):
 
         done, skipped, failed = [], [], []
         actor = actor_for_request(request)
+        unsigned = []
         with acting_as(actor):
-            for realm, has_client, error in KeycloakClient.sync_report_clients(
-                    Realm.objects.all()):
+            for realm in Realm.objects.all():
+                try:
+                    if realm.secure_identity_providers()[1]:
+                        unsigned.append(realm.realm_id)
+                except Exception:
+                    logger.exception("Could not check the signature settings",
+                                     realm=realm.realm_id)
+                    unsigned.append(realm.realm_id)
+            # Without an address or a secret there is nothing to set on the report clients
+            synchronise = (KeycloakClient.sync_report_clients(Realm.objects.all())
+                           if KeycloakClient.can_synchronise() else ())
+            for realm, has_client, error in synchronise:
                 if not has_client:
                     skipped.append(realm.realm_id)
                 elif error:
@@ -159,13 +164,19 @@ class SystemSetupView(SuperuserMixin, TemplateView):
                     done.append(realm.realm_id)
         with transaction.atomic():
             record("sso.synchronised", actor=actor, target=Target("sso", "", "Keycloak"),
-                   changes={"synchronised": done, "skipped": skipped, "failed": failed})
+                   changes={"synchronised": done, "skipped": skipped, "failed": failed,
+                            "signatures_not_checked": unsigned})
 
+        if unsigned:
+            messages.error(request, _(
+                "Signature checking could not be switched on for: %(realms)s. Their sign-ins "
+                "can be forged until it is. The server log says why.")
+                % {"realms": ", ".join(unsigned)}, extra_tags="manual_close")
         if failed:
             messages.error(request, _(
                 "Sign-in could not be synchronised for: %(realms)s. The server log says why."
             ) % {"realms": ", ".join(failed)}, extra_tags="manual_close")
-        else:
+        elif not unsigned:
             messages.success(request, _("Organisations synchronised: %(count)s")
                              % {"count": len(done)})
         return redirect("system_setup")

@@ -74,6 +74,7 @@ Priority order agreed so far: T4, T7, T3 → T1, T2 → T6 → T5.
 | T65 | Setup wizards: one for superadmins (whole installation), one per customer (connection, limits, groups, roles, permissions; AD or Entra ID), leading into a scanner job wizard; all resumable | Added (2026-12-22) | 2026-12-22 | User request; mockup to approve before building |
 | T66 | Single sign-on settings need their own permission | Fixed (2026-12-22) | 2026-12-22 | Approved by the user. Open: LDAP configuration pages have no permission check (with AD admin sign-in that decides who is an admin) |
 | T67 | Entra ID administrators sign in through the same single sign-on as users (Keycloak), groups checked in Entra; direct sign-in kept for those who use it | In progress | 2026-12-22 | Approved by the user |
+| T68 | Keycloak did not check single sign-on signatures (forged sign-ins) | Fixed (2026-12-22), not pushed | 2026-12-22 | Approved by the user. Open: tell Magenta privately; not tried with real Entra ID or ADFS |
 
 ## History
 
