@@ -1,0 +1,2992 @@
+# Portuguese translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Portuguese\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: organizations/models/account.py
+msgid "Completed"
+msgstr "Concluído"
+
+#: organizations/models/account.py
+msgid "Accepted"
+msgstr "Aceite"
+
+#: organizations/models/account.py
+msgid "Not accepted"
+msgstr "Não aceite"
+
+#: organizations/models/account.py
+msgid "User"
+msgstr "Utilizador"
+
+#: organizations/models/account.py
+msgid "Last handle"
+msgstr "Último tratamento"
+
+#: organizations/models/account.py
+msgid "image"
+msgstr "imagem"
+
+#: organizations/models/account.py
+msgid "Contact person"
+msgstr "Pessoa de contacto"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Created {created_category_count} categories!"
+msgstr "Foram criadas {created_category_count} categorias!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Successfully categorized {categorized_count} emails!"
+msgstr "Foram categorizados {categorized_count} e-mails com êxito!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Updated {updated_category_count} categories!"
+msgstr "Foram atualizadas {updated_category_count} categorias!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Deleted {deleted_category_count} categories!"
+msgstr "Foram eliminadas {deleted_category_count} categorias!"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize emails"
+msgstr "Categorizar e-mails"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Red"
+msgstr "Vermelho"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Orange"
+msgstr "Laranja"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Brown"
+msgstr "Castanho"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Yellow"
+msgstr "Amarelo"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Green"
+msgstr "Verde"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Teal"
+msgstr "Verde-azulado"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Olive"
+msgstr "Azeitona"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Blue"
+msgstr "Azul"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Purple"
+msgstr "Roxo"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Cranberry"
+msgstr "Arando"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Steel"
+msgstr "Aço"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Steel"
+msgstr "Aço escuro"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Gray"
+msgstr "Cinzento"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Gray"
+msgstr "Cinzento escuro"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Black"
+msgstr "Preto"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Red"
+msgstr "Vermelho escuro"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Orange"
+msgstr "Laranja escuro"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Brown"
+msgstr "Castanho escuro"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Yellow"
+msgstr "Amarelo escuro"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Green"
+msgstr "Verde escuro"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Teal"
+msgstr "Verde-azulado escuro"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Olive"
+msgstr "Azeitona escuro"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Blue"
+msgstr "Azul escuro"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Purple"
+msgstr "Roxo escuro"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Cranberry"
+msgstr "Arando escuro"
+
+#: organizations/models/account_outlook_setting.py
+msgid "account Outlook setting"
+msgstr "definição do Outlook da conta"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category UUID"
+msgstr "UUID da categoria"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category name"
+msgstr "nome da categoria"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category colour"
+msgstr "cor da categoria"
+
+#: organizations/models/account_outlook_setting.py
+msgid "match"
+msgstr "correspondência"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "false positive"
+msgstr "falso positivo"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/results/report_table/table.html
+msgid "name"
+msgstr "nome"
+
+#: organizations/models/aliases.py
+msgid "user"
+msgstr "utilizador"
+
+#: organizations/models/aliases.py
+msgid "account"
+msgstr "conta"
+
+#: organizations/models/organization.py
+msgid "Keycloak realm id"
+msgstr "ID do realm Keycloak"
+
+#: organizations/models/organization.py
+msgid "single sign-on enabled"
+msgstr "início de sessão único ativado"
+
+#: reportapp/admin.py
+#, python-brace-format
+msgid "{count} JSON messages imported."
+msgstr "{count} mensagens JSON importadas."
+
+#: reportapp/admin.py reportapp/templates/results/report_table/sbsys/table.html
+msgid "case number"
+msgstr "número do processo"
+
+#: reportapp/admin.py reportapp/templates/results/report_table/sbsys/table.html
+msgid "case title"
+msgstr "título do processo"
+
+#: reportapp/admin.py
+msgid "documents"
+msgstr "documentos"
+
+#: reportapp/admin.py
+msgid "Personal info"
+msgstr "Informações pessoais"
+
+#: reportapp/admin.py
+msgid "Important dates"
+msgstr "Datas importantes"
+
+#: reportapp/models/documentreport.py
+msgid "Alias relation"
+msgstr "Relação de alias"
+
+#: reportapp/models/documentreport.py
+msgid "scan time"
+msgstr "hora da análise"
+
+#: reportapp/models/documentreport.py
+msgid "created timestamp"
+msgstr "data e hora de criação"
+
+#: reportapp/models/documentreport.py
+msgid "time last opened"
+msgstr "última abertura"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/results/report_table/table.html
+msgid "path"
+msgstr "caminho"
+
+#: reportapp/models/documentreport.py
+msgid "sort key"
+msgstr "chave de ordenação"
+
+#: reportapp/models/documentreport.py
+msgid "source type"
+msgstr "tipo de origem"
+
+#: reportapp/models/documentreport.py
+msgid "probability"
+msgstr "probabilidade"
+
+#: reportapp/models/documentreport.py
+msgid "No access (reported by owner)"
+msgstr "Sem acesso (comunicado pelo proprietário)"
+
+#: reportapp/models/documentreport.py
+msgid "No access (detected automatically)"
+msgstr "Sem acesso (detetado automaticamente)"
+
+#: reportapp/models/documentreport.py
+msgid "Returned to owner"
+msgstr "Devolvido ao proprietário"
+
+#: reportapp/models/documentreport.py
+msgid "owner status"
+msgstr "estado do proprietário"
+
+#: reportapp/models/documentreport.py
+msgid "owner status time"
+msgstr "hora do estado do proprietário"
+
+#: reportapp/models/documentreport.py
+msgid "Other"
+msgstr "Outro"
+
+#: reportapp/models/documentreport.py
+msgid "Edited"
+msgstr "Editado"
+
+#: reportapp/models/documentreport.py
+msgid "Journalized and deleted"
+msgstr "Arquivado e eliminado"
+
+#: reportapp/models/documentreport.py
+msgid "Deleted"
+msgstr "Eliminado"
+
+#: reportapp/models/documentreport.py
+msgid "False positive"
+msgstr "Falso positivo"
+
+#: reportapp/models/documentreport.py
+msgid "No longer relevant"
+msgstr "Já não relevante"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/manual.html
+msgid "Handled"
+msgstr "Tratado"
+
+#: reportapp/models/documentreport.py
+msgid "number of matches"
+msgstr "número de correspondências"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "resolution status"
+msgstr "estado de resolução"
+
+#: reportapp/models/documentreport.py
+msgid "resolution time"
+msgstr "hora de resolução"
+
+#: reportapp/models/documentreport.py
+msgid "justification"
+msgstr "justificação"
+
+#: reportapp/models/documentreport.py
+msgid "document reports"
+msgstr "relatórios de documentos"
+
+#: reportapp/models/leader_statistic_snapshot.py
+msgid "organization"
+msgstr "organização"
+
+#: reportapp/models/leader_statistic_snapshot.py
+msgid "created at"
+msgstr "criado em"
+
+#: reportapp/templates/400.html
+msgid "Bad Request"
+msgstr "Pedido inválido"
+
+#: reportapp/templates/400.html
+msgid "Something went wrong!"
+msgstr "Algo correu mal!"
+
+#: reportapp/templates/400.html
+msgid ""
+"Something went wrong while trying to access this page. Please click the "
+"button to refresh the page correctly."
+msgstr ""
+"Algo correu mal ao tentar aceder a esta página. Clique no botão para atualizar a página corretamente."
+
+#: reportapp/templates/400.html
+msgid "Refresh"
+msgstr "Atualizar"
+
+#: reportapp/templates/403.html reportapp/templates/404.html
+msgid "Page not found"
+msgstr "Página não encontrada"
+
+#: reportapp/templates/403.html
+msgid "You need permission to perform this action"
+msgstr "Precisa de permissão para efetuar esta ação"
+
+#: reportapp/templates/403.html
+msgid ""
+"You lack the required permission to perform this action. Please contact us "
+"if you think this is an error."
+msgstr ""
+"Não tem a permissão necessária para efetuar esta ação. Contacte-nos se considerar que se trata de um erro."
+
+#: reportapp/templates/404.html
+msgid "The page could not be found"
+msgstr "Não foi possível encontrar a página"
+
+#: reportapp/templates/404.html
+msgid "Unfortunately, we could not find the page"
+msgstr "Infelizmente, não conseguimos encontrar a página"
+
+#: reportapp/templates/404.html
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "Go to the front page"
+msgstr "Ir para a página inicial"
+
+#: reportapp/templates/500.html
+#: reportapp/templates/django_saml2_auth/error.html
+msgid "Server error"
+msgstr "Erro do servidor"
+
+#: reportapp/templates/500.html
+msgid "It looks like something went wrong"
+msgstr "Parece que algo correu mal"
+
+#: reportapp/templates/500.html
+msgid ""
+"Unfortunately, we can't process your request at the moment. If the problem "
+"persists, you're more than welcome to contact us."
+msgstr ""
+"Infelizmente, não conseguimos processar o seu pedido neste momento. Se o problema persistir, não hesite em contactar-nos."
+
+#: reportapp/templates/500.html
+msgid "In the meantime, you may attempt to refresh the page or"
+msgstr "Entretanto, pode tentar atualizar a página ou"
+
+#: reportapp/templates/500.html
+msgid "go to the front page"
+msgstr "ir para a página inicial"
+
+#: reportapp/templates/admin/documentreport_import.html
+msgid "One or more JSON objects (or lists of JSON objects)"
+msgstr "Um ou mais objetos JSON (ou listas de objetos JSON)"
+
+#: reportapp/templates/admin/documentreport_import.html
+#: reportapp/templates/user.html
+msgid "Organization"
+msgstr "Organização"
+
+#: reportapp/templates/admin/documentreport_import.html
+msgid "Import"
+msgstr "Importar"
+
+#: reportapp/templates/components/common/base.html
+msgid ""
+"<strong>We're sorry but <em>OSDatascanner</em> doesn't work properly without "
+"JavaScript enabled. Please enable it to continue.</strong>"
+msgstr ""
+"<strong>Lamentamos, mas o <em>OSDatascanner</em> não funciona corretamente sem o JavaScript ativado. Ative-o para continuar.</strong>"
+
+#: reportapp/templates/components/common/base.html
+msgid "OSdatascanner version"
+msgstr "Versão do OSdatascanner"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Are you experiencing issues with OSdatascanner, and have no luck resolving "
+"it by consulting the manual or FAQ? You can contact Magenta ApS by clicking "
+"this button."
+msgstr ""
+"Está a ter problemas com o OSdatascanner e não os conseguiu resolver consultando o manual ou as perguntas frequentes? Pode contactar a Magenta ApS clicando neste botão."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact Magenta"
+msgstr "Contactar a Magenta"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Do you have a question about some of your matches or which actions you "
+"should take to handle them? You can contact one of your DPOs by clicking "
+"this button."
+msgstr ""
+"Tem alguma pergunta sobre as suas correspondências ou sobre as ações a tomar para as tratar? Pode contactar um dos seus EPD clicando neste botão."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact DPO"
+msgstr "Contactar o EPD"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Question about OSdatascanner"
+msgstr "Pergunta sobre o OSdatascanner"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact"
+msgstr "Contactar"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Issue with OSdatascanner"
+msgstr "Problema com o OSdatascanner"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Are you experiencing issues with OSdatascanner, and have no luck resolving "
+"it by consulting the manual or FAQ? You can contact your IT department by "
+"clicking this button."
+msgstr ""
+"Está a ter problemas com o OSdatascanner e não os conseguiu resolver consultando o manual ou as perguntas frequentes? Pode contactar o seu departamento de informática clicando neste botão."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Consult the manual to find instructions for using OSdatascanner."
+msgstr ""
+"Consulte o manual para encontrar instruções sobre como utilizar o OSdatascanner."
+
+#: reportapp/templates/components/common/support_button.html
+#: reportapp/templates/manual.html
+msgid "Manual"
+msgstr "Manual"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Consult the FAQ to read answers to the most frequently asked questions asked "
+"by other users."
+msgstr ""
+"Consulte as perguntas frequentes para ler as respostas às perguntas mais comuns de outros utilizadores."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "FAQ"
+msgstr "Perguntas frequentes"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why doesn't 'handle' delete my file or email?"
+msgstr "Porque é que 'tratar' não elimina o meu ficheiro ou e-mail?"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why can't I open file scan matches?"
+msgstr ""
+"Porque é que não consigo abrir as correspondências da análise de ficheiros?"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why are my emails not categorized in Outlook?"
+msgstr "Porque é que os meus e-mails não são categorizados no Outlook?"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "release results to users"
+msgstr "disponibilizar resultados aos utilizadores"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid ""
+"Choose the scanner jobs from the list below to include in the release. The "
+"targeted results will be made available immediately for the users when you "
+"click on &quot;release&quot;. This action cannot be reversed."
+msgstr ""
+"Escolha na lista abaixo as tarefas de análise a incluir na disponibilização. Os resultados em causa ficam imediatamente disponíveis para os utilizadores quando clicar em &quot;disponibilizar&quot;. Esta ação não pode ser revertida."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "search"
+msgstr "procurar"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "search for scannerjob"
+msgstr "procurar tarefa de análise"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "Clear all selected scannerjobs."
+msgstr "Limpar todas as tarefas de análise selecionadas."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "clear selected"
+msgstr "limpar seleção"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "scannerjobs to release"
+msgstr "tarefas de análise a disponibilizar"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "Release results from the selected scannerjobs."
+msgstr "Disponibilizar os resultados das tarefas de análise selecionadas."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid ""
+"Are you sure you want to release the selected results to the users? This "
+"action cannot be reversed."
+msgstr ""
+"Tem a certeza de que pretende disponibilizar os resultados selecionados aos utilizadores? Esta ação não pode ser revertida."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "release"
+msgstr "disponibilizar"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Personal"
+msgstr "Pessoais"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Personal - SBSYS"
+msgstr "Pessoais - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+#: reportapp/views/user_views.py
+msgid "Remediator"
+msgstr "Responsável pela correção"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Remediator - SBSYS"
+msgstr "Responsável pela correção - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Undistributed"
+msgstr "Não distribuídos"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Undistributed - SBSYS"
+msgstr "Não distribuídos - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Scannerjob"
+msgstr "Tarefa de análise"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+#: reportapp/views/statistics/leader.py
+msgid "Organizational units"
+msgstr "Unidades orgânicas"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+msgid "Employees"
+msgstr "Colaboradores"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+msgid "Statistics"
+msgstr "Estatísticas"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/results/base.html
+msgid "Results"
+msgstr "Resultados"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "Leader overview"
+msgstr "Vista de chefias"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "DPO Overview"
+msgstr "Vista do EPD"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/manual.html
+msgid "My Overview"
+msgstr "A minha vista geral"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "User profile"
+msgstr "Perfil do utilizador"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "Logout"
+msgstr "Terminar sessão"
+
+#: reportapp/templates/components/pagination/load_results.html
+msgid "per page"
+msgstr "por página"
+
+#: reportapp/templates/components/pagination/pagination.html
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "of"
+msgstr "de"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Previous"
+msgstr "Anterior"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Next"
+msgstr "Seguinte"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Go to page"
+msgstr "Ir para a página"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Go"
+msgstr "Ir"
+
+#: reportapp/templates/components/password/password_change.html
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid "Change password"
+msgstr "Alterar palavra-passe"
+
+#: reportapp/templates/components/password/password_change_done.html
+msgid "Your password was changed."
+msgstr "A sua palavra-passe foi alterada."
+
+#: reportapp/templates/components/password/password_change_done.html
+#: reportapp/templates/components/password/password_reset_complete.html
+#: reportapp/templates/components/user/login.html
+#: reportapp/templates/components/user/logout.html
+msgid "Log in"
+msgstr "Iniciar sessão"
+
+#: reportapp/templates/components/password/password_reset_complete.html
+msgid "Your password has been set. You may go ahead and log in now."
+msgstr "A sua palavra-passe foi definida. Já pode iniciar sessão."
+
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid ""
+"Please enter your new password twice so we can verify you typed it in "
+"correctly."
+msgstr ""
+"Introduza a nova palavra-passe duas vezes para podermos verificar se a escreveu corretamente."
+
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used. Please request a new password reset."
+msgstr ""
+"A ligação de reposição da palavra-passe é inválida, possivelmente porque já foi utilizada. Peça uma nova reposição da palavra-passe."
+
+#: reportapp/templates/components/password/password_reset_done.html
+msgid ""
+"We've emailed you instructions for setting your password, if an account "
+"exists with the email you entered. You should receive them shortly."
+msgstr ""
+"Enviámos-lhe por e-mail as instruções para definir a palavra-passe, se existir uma conta com o e-mail introduzido. Deverá recebê-las em breve."
+
+#: reportapp/templates/components/password/password_reset_done.html
+msgid ""
+"If you don't receive an email, please make sure you've entered the address "
+"you registered with, and check your spam folder."
+msgstr ""
+"Se não receber um e-mail, verifique se introduziu o endereço com que se registou e consulte a pasta de spam."
+
+#: reportapp/templates/components/password/password_reset_form.html
+msgid ""
+"Forgotten your password? Enter your email address below, and we'll email "
+"instructions for setting a new one."
+msgstr ""
+"Esqueceu-se da palavra-passe? Introduza o seu endereço de e-mail abaixo e enviaremos instruções para definir uma nova."
+
+#: reportapp/templates/components/password/password_reset_form.html
+msgid "Reset my password"
+msgstr "Repor a minha palavra-passe"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "The user's false positive rate is unusually high:"
+msgstr "A taxa de falsos positivos do utilizador é invulgarmente elevada:"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Send notification to"
+msgstr "Enviar notificação a"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Send notification"
+msgstr "Enviar notificação"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Show/hide overview"
+msgstr "Mostrar/ocultar vista geral"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/bar_new.html
+#: reportapp/templates/components/statistics/results_statistics/charts/line_unhandled.html
+#: reportapp/templates/user_statistics_template.html
+msgid "Development overview"
+msgstr "Vista geral da evolução"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/bar_new.html
+msgid "New results by month"
+msgstr "Novos resultados por mês"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "result handling"
+msgstr "tratamento dos resultados"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "the percentage of handled results for the selected filtering"
+msgstr "a percentagem de resultados tratados para a filtragem selecionada"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "handled results"
+msgstr "resultados tratados"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/line_unhandled.html
+msgid "Accumulated unhandled results by month"
+msgstr "Resultados não tratados acumulados por mês"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "distribution of results"
+msgstr "distribuição dos resultados"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "the distribution of results based on data sources"
+msgstr "a distribuição dos resultados por origem de dados"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "data source"
+msgstr "origem de dados"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "the distribution of results based on resolution status"
+msgstr "a distribuição dos resultados por estado de resolução"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "organizational unit"
+msgstr "unidade orgânica"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "all"
+msgstr "todos"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "scanner job"
+msgstr "tarefa de análise"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "all scanner jobs"
+msgstr "todas as tarefas de análise"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Reset selected filters in the overview"
+msgstr "Repor os filtros selecionados na vista geral"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Remove selected filters and refresh the overview"
+msgstr "Remover os filtros selecionados e atualizar a vista geral"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "reset"
+msgstr "repor"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Export CSV of the shown data"
+msgstr "Exportar CSV dos dados apresentados"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Export the shown data as a CSV file"
+msgstr "Exportar os dados apresentados como ficheiro CSV"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "Export CSV"
+msgstr "Exportar CSV"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Unhandled results from"
+msgstr "Resultados não tratados de"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Current total number of unhandled matches from"
+msgstr "Número total atual de correspondências não tratadas de"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Total number of unhandled matches from"
+msgstr "Número total de correspondências não tratadas de"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid " the last 30 days"
+msgstr " os últimos 30 dias"
+
+#: reportapp/templates/components/user/login.html
+msgid "report module"
+msgstr "módulo de relatórios"
+
+#: reportapp/templates/components/user/login.html reportapp/templates/user.html
+#: reportapp/views/statistics/leader.py
+msgid "Username"
+msgstr "Nome de utilizador"
+
+#: reportapp/templates/components/user/login.html reportapp/templates/user.html
+msgid "Password"
+msgstr "Palavra-passe"
+
+#: reportapp/templates/components/user/login.html
+msgid "Did you forget your password?"
+msgstr "Esqueceu-se da palavra-passe?"
+
+#: reportapp/templates/components/user/login.html
+msgid "Click here"
+msgstr "Clique aqui"
+
+#: reportapp/templates/components/user/login.html
+msgid "Remember me"
+msgstr "Memorizar-me"
+
+#: reportapp/templates/components/user/login.html
+msgid "Login"
+msgstr "Iniciar sessão"
+
+#: reportapp/templates/components/user/login.html
+msgid "or"
+msgstr "ou"
+
+#: reportapp/templates/components/user/login.html
+msgid "Log in through your organization's identity provider"
+msgstr "Inicie sessão através do fornecedor de identidade da sua organização"
+
+#: reportapp/templates/components/user/login.html
+msgid "Use Single Sign-On (SSO)"
+msgstr "Utilizar o início de sessão único (SSO)"
+
+#: reportapp/templates/components/user/logout.html
+msgid "Thank you for using OSdatascanner."
+msgstr "Obrigado por utilizar o OSdatascanner."
+
+#: reportapp/templates/components/user/logout.html
+msgid "again"
+msgstr "novamente"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Outlook Settings"
+msgstr "Definições do Outlook"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Match category colour"
+msgstr "Cor da categoria de correspondência"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "False positive category colour"
+msgstr "Cor da categoria de falso positivo"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize all existing"
+msgstr "Categorizar todos os existentes"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid ""
+"Categorizes your emails based on your existing results. Be aware that "
+"scannerjob runs will also do this for you, if you've enabled categorizing."
+msgstr ""
+"Categoriza os seus e-mails com base nos resultados existentes. Tenha em atenção que as execuções das tarefas de análise também o farão por si, se tiver ativado a categorização."
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid ""
+"This action will categorize your emails based on your existing results. Be "
+"aware that scannerjob runs will also do this for you, if you've enabled "
+"categorizing."
+msgstr ""
+"Esta ação vai categorizar os seus e-mails com base nos resultados existentes. Tenha em atenção que as execuções das tarefas de análise também o farão por si, se tiver ativado a categorização."
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize"
+msgstr "Categorizar"
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid "Permission denied"
+msgstr "Permissão negada"
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid "Sorry, you are not allowed to access this app."
+msgstr "Lamentamos, mas não tem permissão para aceder a esta aplicação."
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid ""
+"If you believe you should have access to this app, please contact your "
+"system administrator."
+msgstr ""
+"Se considera que deveria ter acesso a esta aplicação, contacte o administrador de sistemas."
+
+#: reportapp/templates/django_saml2_auth/error.html
+msgid "SSO login failed"
+msgstr "Falha no início de sessão SSO"
+
+#: reportapp/templates/django_saml2_auth/error.html
+msgid ""
+"An unexpected error occurred while handling the login information received "
+"from the remote server."
+msgstr ""
+"Ocorreu um erro inesperado ao processar as informações de início de sessão recebidas do servidor remoto."
+
+#: reportapp/templates/django_saml2_auth/error.html
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Contact your system administrator for more information."
+msgstr "Contacte o administrador de sistemas para obter mais informações."
+
+#: reportapp/templates/django_saml2_auth/signout.html
+msgid "Signed out"
+msgstr "Sessão terminada"
+
+#: reportapp/templates/django_saml2_auth/signout.html
+msgid "You have signed out successfully."
+msgstr "Terminou sessão com êxito."
+
+#: reportapp/templates/dpo_statistics_template.html
+msgid "DPO statistics"
+msgstr "Estatísticas do EPD"
+
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "No organizational units associated with account"
+msgstr "Não existem unidades orgânicas associadas à conta"
+
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "There are no organizational units associated with"
+msgstr "Não existem unidades orgânicas associadas a"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "OIDC login failed!"
+msgstr "Falha no início de sessão OIDC!"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Your organisation's identity provider returned the following error:"
+msgstr ""
+"O fornecedor de identidade da sua organização devolveu o seguinte erro:"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Copy"
+msgstr "Copiar"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Something went wrong when logging you in."
+msgstr "Algo correu mal ao iniciar a sua sessão."
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Click here to restart the login process."
+msgstr "Clique aqui para reiniciar o processo de início de sessão."
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Technical information"
+msgstr "Informações técnicas"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Request parameters"
+msgstr "Parâmetros do pedido"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Session information"
+msgstr "Informações da sessão"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Session identifier:"
+msgstr "Identificador da sessão:"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "OIDC claims"
+msgstr "Afirmações OIDC"
+
+# used by Styrelsen for It og Læring
+#: reportapp/templates/error_pages/remediator-error-page.html
+msgid "You are not assigned as remediator!"
+msgstr "Não está atribuído como responsável pela correção!"
+
+#: reportapp/templates/error_pages/remediator-error-page.html
+msgid ""
+"\n"
+"              You have access to this page due to being superadmin.\n"
+"              If you wish to gain remediator privileges you must configure "
+"this in the admin module.\n"
+"        "
+msgstr ""
+"\n"
+"              Tem acesso a esta página por ser superadministrador.\n"
+"              Se pretende obter privilégios de responsável pela correção, tem de os configurar no módulo de administração.\n"
+"        "
+
+#: reportapp/templates/leader_results_statistics_template.html
+msgid "Leader statistics"
+msgstr "Estatísticas de chefias"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Leader overview for:"
+msgstr "Vista de chefias de:"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "employees"
+msgstr "colaboradores"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid "Data from %(age)s ago"
+msgstr "Dados de há %(age)s"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "All"
+msgstr "Todos"
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/results/report_table/filters.html
+#: reportapp/views/statistics/utils.py
+msgid "Source Type"
+msgstr "Tipo de origem"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Reset the leader overview"
+msgstr "Repor a vista de chefias"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Click here to reset the leader overview"
+msgstr "Clique aqui para repor a vista de chefias"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Reset"
+msgstr "Repor"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Export leader data as a csv-file"
+msgstr "Exportar os dados de chefias como ficheiro CSV"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Click here to export leader data as a csv-file"
+msgstr "Clique aqui para exportar os dados de chefias como ficheiro CSV"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Show only employees with results"
+msgstr "Mostrar apenas colaboradores com resultados"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Search for employee"
+msgstr "Procurar colaborador"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Employee"
+msgstr "Colaborador"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid "Over %(retention_days)s days"
+msgstr "Mais de %(retention_days)s dias"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid ""
+"The number of results stemming from a source, which is older than "
+"%(retention_days)s days. Your organization has defined, that results may be "
+"stored for a maximum of %(retention_days)s days. Results older than this "
+"should be handled as soon as possible."
+msgstr ""
+"O número de resultados provenientes de uma origem com mais de %(retention_days)s dias. A sua organização definiu que os resultados podem ser guardados durante um máximo de %(retention_days)s dias. Os resultados mais antigos devem ser tratados o mais rapidamente possível."
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Withheld"
+msgstr "Retidos"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid ""
+"Withheld results are results that aren't yet visible to the user, but can be "
+"delegated by a superuser. These results won't count in the development "
+"overview."
+msgstr ""
+"Os resultados retidos são resultados que ainda não estão visíveis para o utilizador, mas que podem ser delegados por um superutilizador. Estes resultados não contam para a vista geral da evolução."
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/manual.html reportapp/views/statistics/leader.py
+msgid "Status"
+msgstr "Estado"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid ""
+"The status of each user is determined by how many matches that user has, and "
+"how often they have handled their matches recently. A user with a "
+"“Completed” status has no matches. A user with a “Accepted” status has "
+"handled at least 75%% of their recent matches."
+msgstr ""
+"O estado de cada utilizador é determinado pelo número de correspondências que tem e pela frequência com que as tratou recentemente. Um utilizador com o estado “Concluído” não tem correspondências. Um utilizador com o estado “Aceite” tratou pelo menos 75%% das suas correspondências recentes."
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Actions"
+msgstr "Ações"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "No employees found."
+msgstr "Não foram encontrados colaboradores."
+
+#: reportapp/templates/manual.html
+msgid "User Interface Walkthrough"
+msgstr "Guia da interface do utilizador"
+
+#: reportapp/templates/manual.html
+msgid "How to Sign in"
+msgstr "Como iniciar sessão"
+
+#: reportapp/templates/manual.html
+msgid "Handling Matches"
+msgstr "Tratamento de correspondências"
+
+#: reportapp/templates/manual.html
+msgid "Leader Overview"
+msgstr "Vista de chefias"
+
+#: reportapp/templates/manual.html
+msgid "Categorization in Outlook"
+msgstr "Categorização no Outlook"
+
+#: reportapp/templates/manual.html
+msgid "Deletion of OneDrive files"
+msgstr "Eliminação de ficheiros do OneDrive"
+
+#: reportapp/templates/manual.html
+msgid "Frequently Asked Questions"
+msgstr "Perguntas frequentes"
+
+#: reportapp/templates/manual.html
+msgid "Figure 20: Functional overview 1 - Report module"
+msgstr "Figura 20: Vista funcional 1 - Módulo de relatórios"
+
+#: reportapp/templates/manual.html
+msgid "Figure 21: Functional overview 2 - Report module"
+msgstr "Figura 21: Vista funcional 2 - Módulo de relatórios"
+
+#: reportapp/templates/manual.html
+msgid "Open your browser (for instance Chrome, Edge, or Firefox) and go to:"
+msgstr "Abra o browser (por exemplo, Chrome, Edge ou Firefox) e aceda a:"
+
+#: reportapp/templates/manual.html
+msgid "organizationname"
+msgstr "nomedaorganizacao"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Note that, instead of \"organizationname\" the part of the link to the "
+"organization's website that comes before \".dk\" should be input."
+msgstr ""
+"Tenha em atenção que, em vez de \"nomedaorganizacao\", deve ser introduzida a parte da ligação para o site da organização que vem antes de \".dk\"."
+
+#: reportapp/templates/manual.html
+msgid ""
+"From here, sign in using the username and password usually used for these "
+"systems."
+msgstr ""
+"A partir daqui, inicie sessão com o nome de utilizador e a palavra-passe que utiliza habitualmente nestes sistemas."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If a different username and password has been provided, sign in using those "
+"instead."
+msgstr ""
+"Se lhe tiverem sido fornecidos um nome de utilizador e uma palavra-passe diferentes, inicie sessão com esses."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If questions arise refer to your nearest manager, co-worker, or superuser."
+msgstr ""
+"Em caso de dúvidas, dirija-se à sua chefia direta, a um colega ou a um superutilizador."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If different login information is provided for every program used in the "
+"organization, this screen will be displayed. If, like most other "
+"orgnizations, you're provided with one username and password for all "
+"programs, a different page will be displayed."
+msgstr ""
+"Se forem fornecidas credenciais diferentes para cada programa utilizado na organização, será apresentado este ecrã. Se, como na maioria das organizações, tiver um único nome de utilizador e palavra-passe para todos os programas, será apresentada uma página diferente."
+
+#: reportapp/templates/manual.html
+msgid "Figure 22: Sign in - Report module"
+msgstr "Figura 22: Início de sessão - Módulo de relatórios"
+
+#: reportapp/templates/manual.html
+msgid ""
+"When signing in, all matches assigned to you will be displayed. From the "
+"report module, all relevant files can be opened and checked for matches. "
+"Note that, for this function to work on files from a network drive, some "
+"configurations have to be set."
+msgstr ""
+"Ao iniciar sessão, são apresentadas todas as correspondências que lhe foram atribuídas. A partir do módulo de relatórios, é possível abrir todos os ficheiros relevantes e verificar as correspondências. Tenha em atenção que, para esta função funcionar com ficheiros de uma unidade de rede, é necessário definir algumas configurações."
+
+#: reportapp/templates/manual.html
+msgid "Figure 23: Office365 mailscan - Report module"
+msgstr "Figura 23: Análise de correio do Office365 - Módulo de relatórios"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Matches generated from scanners like Web- or Office365-scans on cloud "
+"services, can be opened from the report module."
+msgstr ""
+"As correspondências geradas por analisadores como as análises web ou do Office365 em serviços cloud podem ser abertas a partir do módulo de relatórios."
+
+#: reportapp/templates/manual.html
+msgid "Figure 27: Filescan - Report module"
+msgstr "Figura 27: Análise de ficheiros - Módulo de relatórios"
+
+#: reportapp/templates/manual.html
+msgid ""
+"For matches generated from File- or Exchange-scans on an on-premise services "
+"to be opened, some configurations have to be set. If this isn't an option, "
+"the path to the file or folder where the match is found, can be copied from "
+"the report module."
+msgstr ""
+"Para abrir correspondências geradas por análises de ficheiros ou do Exchange em serviços locais, é necessário definir algumas configurações. Se isso não for possível, o caminho para o ficheiro ou pasta onde a correspondência foi encontrada pode ser copiado a partir do módulo de relatórios."
+
+#: reportapp/templates/manual.html
+msgid "Matches found be the scanners have to be manually removed."
+msgstr ""
+"As correspondências encontradas pelos analisadores têm de ser removidas manualmente."
+
+#: reportapp/templates/manual.html
+msgid ""
+"This can be done by, opening the file, mail, or website and delete or edit "
+"the part marked as a match by the scanner."
+msgstr ""
+"Para isso, abra o ficheiro, e-mail ou site e elimine ou edite a parte marcada como correspondência pelo analisador."
+
+#: reportapp/templates/manual.html
+msgid ""
+"When this has been done, mark the match as handled in the report module."
+msgstr ""
+"Depois de o fazer, marque a correspondência como tratada no módulo de relatórios."
+
+#: reportapp/templates/manual.html
+msgid "Mass handling matches"
+msgstr "Tratamento de várias correspondências"
+
+#: reportapp/templates/manual.html
+msgid "If you want to handle more than one match at a time, you have to: "
+msgstr "Para tratar mais do que uma correspondência de cada vez, tem de: "
+
+#: reportapp/templates/manual.html
+msgid ""
+"Check the checkbox on each individual match you have handled, or check the "
+"top checkbox to select all matches on that page."
+msgstr ""
+"Selecionar a caixa de cada correspondência que tratou, ou selecionar a caixa no topo para selecionar todas as correspondências da página."
+
+#: reportapp/templates/manual.html
+msgid "Click mark as handled at the top of the list."
+msgstr "Clicar em marcar como tratado no topo da lista."
+
+#: reportapp/templates/manual.html
+msgid "Figure 26: Homepage - Report module"
+msgstr "Figura 26: Página inicial - Módulo de relatórios"
+
+#: reportapp/templates/manual.html
+msgid ""
+"If a file or mail has been deleted but not marked as handled in the report "
+"module, it will be done automatically next time the same scannerjob is run."
+msgstr ""
+"Se um ficheiro ou e-mail tiver sido eliminado, mas não marcado como tratado no módulo de relatórios, isso será feito automaticamente na próxima execução da mesma tarefa de análise."
+
+#: reportapp/templates/manual.html
+msgid ""
+"On the handled tab all already handled matches are displayed. It's possible "
+"to revert a match marked as handled, in case of a mistake."
+msgstr ""
+"No separador de tratados são apresentadas todas as correspondências já tratadas. Em caso de engano, é possível reverter uma correspondência marcada como tratada."
+
+#: reportapp/templates/manual.html
+msgid "Figure 24: Handled - Report module"
+msgstr "Figura 24: Tratados - Módulo de relatórios"
+
+#: reportapp/templates/manual.html
+msgid "On my overview, the amount of unhandled matches per week is displayed."
+msgstr ""
+"Na minha vista geral é apresentado o número de correspondências não tratadas por semana."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The large number under each week indicates unhandled matches in total. The "
+"red number indicates the amount of matches found in that week, and the green "
+"indicates how many have been handled."
+msgstr ""
+"O número grande por baixo de cada semana indica o total de correspondências não tratadas. O número vermelho indica as correspondências encontradas nessa semana e o verde quantas foram tratadas."
+
+#: reportapp/templates/manual.html
+msgid "The graph showcases the development of matches during the past year."
+msgstr "O gráfico mostra a evolução das correspondências no último ano."
+
+#: reportapp/templates/manual.html
+msgid "Figure 25: My overview - Report module"
+msgstr "Figura 25: A minha vista geral - Módulo de relatórios"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Note that, matches will be assigned to you over the course of a scan so keep "
+"an eye out for new matches to be handled."
+msgstr ""
+"Tenha em atenção que as correspondências lhe são atribuídas ao longo de uma análise, por isso esteja atento a novas correspondências a tratar."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The leader overview serves as a way for managers in OSdatascanner to gain an "
+"overview of the organizational units they manage. Here you can see a list of "
+"the users from each organizational unit and how many unhandled results are "
+"related to each user, as well as the calculated \"status\" of the user. Each "
+"table row, corresponding to a user, can be expanded to show that user's \"my "
+"overview\" page."
+msgstr ""
+"A vista de chefias permite às chefias no OSdatascanner obter uma visão geral das unidades orgânicas que gerem. Aqui pode ver uma lista dos utilizadores de cada unidade orgânica e quantos resultados não tratados estão associados a cada um, bem como o \"estado\" calculado do utilizador. Cada linha da tabela, correspondente a um utilizador, pode ser expandida para mostrar a página \"a minha vista geral\" desse utilizador."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The \"status\" of a user is calculated from the way they have been handling "
+"results in the past 3 weeks. The intention is to indicate if a user is "
+"taking a fair amount of action or no action at all."
+msgstr ""
+"O \"estado\" de um utilizador é calculado com base na forma como tratou os resultados nas últimas 3 semanas. O objetivo é indicar se o utilizador está a agir de forma adequada ou se não está a agir de todo."
+
+#: reportapp/templates/manual.html
+msgid ""
+"A user can have one of three different statuses: \"Finished\", \"Accepted\", "
+"or \"Not accepted\"."
+msgstr ""
+"Um utilizador pode ter um de três estados: \"Concluído\", \"Aceite\" ou \"Não aceite\"."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The \"Finished\" status indicates that the user has no unhandled results."
+msgstr ""
+"O estado \"Concluído\" indica que o utilizador não tem resultados não tratados."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"The \"Accepted\" status indicates that the user has handled at least 75%% of "
+"the results they have received in OSdatascanner during the last 3 weeks. The "
+"total amount of unhandled results is not considered, as long as the user "
+"have any unhandled results."
+msgstr ""
+"O estado \"Aceite\" indica que o utilizador tratou pelo menos 75%% dos resultados que recebeu no OSdatascanner nas últimas 3 semanas. O número total de resultados não tratados não é considerado, desde que o utilizador tenha resultados não tratados."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"The \"Not accepted\" status indicates that the user has handled less than "
+"75%% of the results they received during the last 3 weeks."
+msgstr ""
+"O estado \"Não aceite\" indica que o utilizador tratou menos de 75%% dos resultados que recebeu nas últimas 3 semanas."
+
+#: reportapp/templates/manual.html
+msgid "Sending Notifications"
+msgstr "Envio de notificações"
+
+#: reportapp/templates/manual.html
+msgid ""
+"It is possible to easily send notifications to users in your organizational "
+"units through the UI. Simply press the \"Send notification\"-button on the "
+"user's table row, and your preferred email client will open with the "
+"recipient's address pre-populated."
+msgstr ""
+"É possível enviar facilmente notificações aos utilizadores das suas unidades orgânicas através da interface. Basta premir o botão \"Enviar notificação\" na linha da tabela do utilizador, e o seu cliente de e-mail preferido será aberto com o endereço do destinatário já preenchido."
+
+#: reportapp/templates/manual.html
+msgid ""
+"It is generally recommended to send personalized notifications in this way, "
+"as users already receive automated notifications about their results in "
+"OSdatascanner."
+msgstr ""
+"Em geral, recomenda-se enviar notificações personalizadas desta forma, uma vez que os utilizadores já recebem notificações automáticas sobre os seus resultados no OSdatascanner."
+
+#: reportapp/templates/manual.html
+msgid "Retention policy"
+msgstr "Política de retenção"
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"Your organization has a retention policy of %(retention_days)s days. This "
+"means that users are allowed to keep potential results for up to "
+"%(retention_days)s days, before they must be handled in an appropriate way."
+msgstr ""
+"A sua organização tem uma política de retenção de %(retention_days)s dias. Isto significa que os utilizadores podem manter potenciais resultados até %(retention_days)s dias, antes de terem de os tratar de forma adequada."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For this reason, you can see the number of unhandled \"old\" results related "
+"to each user in the leader overview. The number of old results indicate how "
+"many unhandled results related to each user are no longer covered by the "
+"retention policy."
+msgstr ""
+"Por este motivo, na vista de chefias pode ver o número de resultados \"antigos\" não tratados associados a cada utilizador. O número de resultados antigos indica quantos resultados não tratados associados a cada utilizador já não estão abrangidos pela política de retenção."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"With OSdatascanner, it is possible to mark mails containing matches with a "
+"match-category in Outlook. To enable this feature, access your <a "
+"href=\"%(my-account)s\">profile page</a> and check the box called Categorize "
+"emails. Now when a scan is run, mails containing matchs will automatically "
+"be marked with a match category"
+msgstr ""
+"Com o OSdatascanner, é possível marcar no Outlook os e-mails que contêm correspondências com uma categoria de correspondência. Para ativar esta funcionalidade, aceda à sua <a href=\"%(my-account)s\">página de perfil</a> e selecione a caixa Categorizar e-mails. A partir daí, quando for executada uma análise, os e-mails com correspondências serão marcados automaticamente com uma categoria de correspondência"
+
+#: reportapp/templates/manual.html
+msgid ""
+"When the feature has been enabled, mark mails with already found matches by "
+"clicking the button called Categorize."
+msgstr ""
+"Depois de ativar a funcionalidade, marque os e-mails com correspondências já encontradas clicando no botão Categorizar."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Enabling this feature also adds a False positive category to Outlook. Mails "
+"marked with this category will no longer be seen as a match by OSdatascanner."
+msgstr ""
+"Ativar esta funcionalidade acrescenta também uma categoria Falso positivo ao Outlook. Os e-mails marcados com esta categoria deixarão de ser considerados correspondências pelo OSdatascanner."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Pressing the \"delete\" button on a OneDrive result will move the given file "
+"to your recycling bin and mark the result as \"Deleted\" in OSdatascanner. "
+"Mass deletion is possible by first filtering by source type."
+msgstr ""
+"Premir o botão \"eliminar\" num resultado do OneDrive move o ficheiro para a reciclagem e marca o resultado como \"Eliminado\" no OSdatascanner. A eliminação de vários ficheiros é possível filtrando primeiro por tipo de origem."
+
+#: reportapp/templates/manual.html
+msgid "Disclaimer:"
+msgstr "Exclusão de responsabilidade:"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Be aware that OSdatascanner does not back up your files or hold any "
+"responsibility in regard to potential loss of data. OSdatascanner cannot "
+"reverse your deletion."
+msgstr ""
+"Tenha em atenção que o OSdatascanner não faz cópias de segurança dos seus ficheiros nem assume qualquer responsabilidade por eventuais perdas de dados. O OSdatascanner não pode reverter a eliminação."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Here you can find answers to questions frequently asked by other users of "
+"OSdatascanner."
+msgstr ""
+"Aqui encontra respostas às perguntas mais frequentes de outros utilizadores do OSdatascanner."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For security reasons, OSdatascanner cannot interact with your files or "
+"emails in any way. For this reason, you must manually delete or handle the "
+"matched file. Pressing the 'handle'-button in OSdatascanner only removes the "
+"match from the overview."
+msgstr ""
+"Por motivos de segurança, o OSdatascanner não pode interagir de forma alguma com os seus ficheiros ou e-mails. Por isso, tem de eliminar ou tratar manualmente o ficheiro com a correspondência. Premir o botão 'tratar' no OSdatascanner apenas remove a correspondência da vista geral."
+
+#: reportapp/templates/manual.html
+msgid ""
+"You can manually access the file or email by pressing the 'copy'- or 'open'-"
+"buttons below the name of the match."
+msgstr ""
+"Pode aceder manualmente ao ficheiro ou e-mail premindo os botões 'copiar' ou 'abrir' por baixo do nome da correspondência."
+
+#: reportapp/templates/manual.html
+msgid ""
+"OSdatascanner is not located on your computer, but on an external server. "
+"You are accessing that server through your browser."
+msgstr ""
+"O OSdatascanner não está no seu computador, mas num servidor externo. Acede a esse servidor através do browser."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For security reasons, modern browsers are not allowed to open a file on your "
+"computer. This also prevents OSdatascanner from doing the same."
+msgstr ""
+"Por motivos de segurança, os browsers modernos não podem abrir um ficheiro no seu computador. Isto também impede o OSdatascanner de o fazer."
+
+#: reportapp/templates/manual.html
+msgid ""
+"To find the file, which a match has been found in, click the 'Copy Folder' "
+"button on the match, then open your pathfinder on your computer, and paste "
+"in the content of your clipboard."
+msgstr ""
+"Para encontrar o ficheiro onde foi encontrada uma correspondência, clique no botão 'Copiar pasta' da correspondência, abra o Explorador de Ficheiros no seu computador e cole o conteúdo da área de transferência."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"To categorize emails in your Outlook client, you must toggle the setting "
+"\"Categorize emails\" on your <a href=\"%(my-account)s\">profile page</a>. "
+"See more information in <a href=\"#categorize\">the manual</a>."
+msgstr ""
+"Para categorizar e-mails no seu cliente Outlook, tem de ativar a definição \"Categorizar e-mails\" na sua <a href=\"%(my-account)s\">página de perfil</a>. Veja mais informações no <a href=\"#categorize\">manual</a>."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"If the setting is already on, future matches will categorize the "
+"corresponding email in your Outlook client. To categorize the previously "
+"matched emails, you must use the \"Categorize\" function on your <a "
+"href=\"%(my-account)s\">profile page</a>."
+msgstr ""
+"Se a definição já estiver ativa, as correspondências futuras categorizarão o e-mail correspondente no seu cliente Outlook. Para categorizar os e-mails com correspondências anteriores, tem de utilizar a função \"Categorizar\" na sua <a href=\"%(my-account)s\">página de perfil</a>."
+
+#: reportapp/templates/results/base.html
+#: reportapp/templates/results/report_table/sbsys/table.html
+#: reportapp/templates/results/report_table/table.html
+msgid "results"
+msgstr "resultados"
+
+#: reportapp/templates/results/report_table/actions_handled.html
+#: reportapp/templates/results/report_table/actions_unhandled.html
+#: reportapp/templates/results/report_table/toolbar.html
+msgid ""
+"OSdatascanner will not delete results from the system that was scanned. "
+"Marking a result as handled will only remove the result from OSdatascanner."
+msgstr ""
+"O OSdatascanner não elimina resultados do sistema analisado. Marcar um resultado como tratado apenas o remove do OSdatascanner."
+
+#: reportapp/templates/results/report_table/actions_handled.html
+msgid "edit"
+msgstr "editar"
+
+#: reportapp/templates/results/report_table/actions_handled.html
+msgid ""
+"Revert the selected handling status for this result. This will remove the "
+"result from the handled tab and return it to the result overview."
+msgstr ""
+"Reverter o estado de tratamento selecionado para este resultado. O resultado será removido do separador de tratados e regressará à vista geral de resultados."
+
+#: reportapp/templates/results/report_table/actions_handled.html
+msgid "revert"
+msgstr "reverter"
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "handle"
+msgstr "tratar"
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+#: reportapp/templates/results/report_table/handle_dropdown.html
+msgid ""
+"You are about to handle this result. This action does not change the file, "
+"that the result is about. Please do not handle a result before action has "
+"been manually taken to the file."
+msgstr ""
+"Está prestes a tratar este resultado. Esta ação não altera o ficheiro a que o resultado se refere. Não trate um resultado antes de ter tomado manualmente as medidas necessárias no ficheiro."
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "Handle"
+msgstr "Tratar"
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "More actions"
+msgstr "Mais ações"
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "Handle this result by marking it as a false positive."
+msgstr "Tratar este resultado marcando-o como falso positivo."
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid ""
+"Pass this result on to a remediator, if you can no longer open or edit the "
+"file."
+msgstr ""
+"Passar este resultado a um responsável pela correção, se já não conseguir abrir ou editar o ficheiro."
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid ""
+"You are about to pass this result on to a remediator, because you do not "
+"have access to the file. It will no longer be shown to you. Are you sure?"
+msgstr ""
+"Está prestes a passar este resultado a um responsável pela correção, porque não tem acesso ao ficheiro. Deixará de lhe ser apresentado. Tem a certeza?"
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "No access"
+msgstr "Sem acesso"
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "Return this result to its owner."
+msgstr "Devolver este resultado ao respetivo proprietário."
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "You are about to return this result to its owner. Are you sure?"
+msgstr ""
+"Está prestes a devolver este resultado ao respetivo proprietário. Tem a certeza?"
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "Return to owner"
+msgstr "Devolver ao proprietário"
+
+#: reportapp/templates/results/report_table/filters.html
+msgid "Clear"
+msgstr "Limpar"
+
+#: reportapp/templates/results/report_table/filters.html
+msgid "All source types"
+msgstr "Todos os tipos de origem"
+
+#: reportapp/templates/results/report_table/filters.html
+#: reportapp/views/statistics/utils.py
+msgid "Resolution Status"
+msgstr "Estado de resolução"
+
+#: reportapp/templates/results/report_table/filters.html
+msgid "All resolution statuses"
+msgstr "Todos os estados de resolução"
+
+#: reportapp/templates/results/report_table/filters.html
+msgid "Scan"
+msgstr "Análise"
+
+#: reportapp/templates/results/report_table/filters.html
+msgid "All scannerjobs"
+msgstr "Todas as tarefas de análise"
+
+#: reportapp/templates/results/report_table/filters.html
+#, python-format
+msgid " Include results, that are less than %(retention_days)s days old "
+msgstr " Incluir resultados com menos de %(retention_days)s dias "
+
+#: reportapp/templates/results/report_table/filters.html
+msgid "Include results from shared mailboxes"
+msgstr "Incluir resultados de caixas de correio partilhadas"
+
+#: reportapp/templates/results/report_table/handle_dropdown.html
+msgid "Change status to"
+msgstr "Alterar estado para"
+
+#: reportapp/templates/results/report_table/handle_dropdown.html
+msgid "Set status to"
+msgstr "Definir estado como"
+
+#: reportapp/templates/results/report_table/handle_dropdown.html
+msgid "revert handling"
+msgstr "reverter tratamento"
+
+#: reportapp/templates/results/report_table/mass_delete.html
+#, python-format
+msgid "Deletes the selected %(source_type)s from %(source)s"
+msgstr "Elimina os %(source_type)s selecionados de %(source)s"
+
+#: reportapp/templates/results/report_table/mass_delete.html
+#, python-format
+msgid ""
+"You are about to delete the selected %(source_type)s from %(source)s. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Está prestes a eliminar os %(source_type)s selecionados de %(source)s. O OSdatascanner não pode reverter esta ação. Tem a certeza?"
+
+#: reportapp/templates/results/report_table/mass_delete.html
+msgid "delete selected"
+msgstr "eliminar selecionados"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Select result"
+msgstr "Selecionar resultado"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Open"
+msgstr "Abrir"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Open folder"
+msgstr "Abrir pasta"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes email from your mailbox"
+msgstr "Elimina o e-mail da sua caixa de correio"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete selected email from your mailbox. OSdatascanner "
+"cannot reverse this action. Are you sure?"
+msgstr ""
+"Está prestes a eliminar o e-mail selecionado da sua caixa de correio. O OSdatascanner não pode reverter esta ação. Tem a certeza?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Delete"
+msgstr "Eliminar"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes file from your online drive"
+msgstr "Elimina o ficheiro da sua unidade online"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete selected file from your online drive. OSdatascanner "
+"cannot reverse this action. Are you sure?"
+msgstr ""
+"Está prestes a eliminar o ficheiro selecionado da sua unidade online. O OSdatascanner não pode reverter esta ação. Tem a certeza?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes file from the shared drive"
+msgstr "Elimina o ficheiro da unidade partilhada"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete the selected file from your shared drive. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Está prestes a eliminar o ficheiro selecionado da unidade partilhada. O OSdatascanner não pode reverter esta ação. Tem a certeza?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes mail from Exchange server"
+msgstr "Elimina o e-mail do servidor Exchange"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete the selected mail from your Exchange server. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Está prestes a eliminar o e-mail selecionado do seu servidor Exchange. O OSdatascanner não pode reverter esta ação. Tem a certeza?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes calendar event from Exchange server"
+msgstr "Elimina o evento de calendário do servidor Exchange"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete the selected calendar event from your Exchange "
+"server. OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Está prestes a eliminar o evento de calendário selecionado do seu servidor Exchange. O OSdatascanner não pode reverter esta ação. Tem a certeza?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes calendar event from Outlook"
+msgstr "Elimina o evento de calendário do Outlook"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete the selected calendar event from Outlook. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Está prestes a eliminar o evento de calendário selecionado do Outlook. O OSdatascanner não pode reverter esta ação. Tem a certeza?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes mail from Gmail"
+msgstr "Elimina o e-mail do Gmail"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete the selected mail. OSdatascanner cannot reverse this "
+"action. Are you sure?"
+msgstr ""
+"Está prestes a eliminar o e-mail selecionado. O OSdatascanner não pode reverter esta ação. Tem a certeza?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes file from Google drive"
+msgstr "Elimina o ficheiro do Google Drive"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete the selected file. OSdatascanner cannot reverse this "
+"action. Are you sure?"
+msgstr ""
+"Está prestes a eliminar o ficheiro selecionado. O OSdatascanner não pode reverter esta ação. Tem a certeza?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Opened for"
+msgstr "Aberto para"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "show more"
+msgstr "mostrar mais"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "show less"
+msgstr "mostrar menos"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Copy folder path"
+msgstr "Copiar caminho da pasta"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Copy path"
+msgstr "Copiar caminho"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Copy link"
+msgstr "Copiar ligação"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Show/hide matches"
+msgstr "Mostrar/ocultar correspondências"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Anonymized match"
+msgstr "Correspondência anonimizada"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Context"
+msgstr "Contexto"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Probability"
+msgstr "Probabilidade"
+
+#: reportapp/templates/results/report_table/row_matches_list.html
+msgid "Show more matches"
+msgstr "Mostrar mais correspondências"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "select case"
+msgstr "selecionar processo"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "untitled case"
+msgstr "processo sem título"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+#, python-format
+msgid ""
+"\n"
+"              %(counter)s finding on this case\n"
+"            "
+msgid_plural ""
+"\n"
+"              %(counter)s findings on this case\n"
+"          "
+msgstr[0] ""
+"\n"
+"              %(counter)s resultado neste processo\n"
+"            "
+msgstr[1] ""
+"\n"
+"              %(counter)s resultados neste processo\n"
+"            "
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "Click here to open this case in SBSYS"
+msgstr "Clique aqui para abrir este processo no SBSYS"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "open case"
+msgstr "abrir processo"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "Click to copy the case number to the clipboard"
+msgstr "Clique para copiar o número do processo para a área de transferência"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "Click to copy to clipboard."
+msgstr "Clique para copiar para a área de transferência."
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "unknown"
+msgstr "desconhecido"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "Reverts this case to unhandled."
+msgstr "Repõe este processo como não tratado."
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "undo handling"
+msgstr "anular tratamento"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "Marks this case as handled."
+msgstr "Marca este processo como tratado."
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "handle case"
+msgstr "tratar processo"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "Show/hide the individual results on this case"
+msgstr "Mostrar/ocultar os resultados individuais deste processo"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "findings"
+msgstr "resultados"
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+#: reportapp/templates/results/report_table/table.html
+msgid "Select all results."
+msgstr "Selecionar todos os resultados."
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+msgid "deviations"
+msgstr "desvios"
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+msgid "Sort the results by case number."
+msgstr "Ordenar os resultados por número do processo."
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+msgid "Time when the source object was created."
+msgstr "Hora de criação do objeto de origem."
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+msgid "creation date"
+msgstr "data de criação"
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+msgid "Sort the results by when the source object was created."
+msgstr "Ordenar os resultados pela data de criação do objeto de origem."
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+#: reportapp/templates/results/report_table/table.html
+msgid "Time when the source object was last modified."
+msgstr "Hora da última modificação do objeto de origem."
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+#: reportapp/templates/results/report_table/table.html
+msgid "last modified"
+msgstr "última modificação"
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+#: reportapp/templates/results/report_table/table.html
+msgid "Sort the results by when the source object was last modified."
+msgstr "Ordenar os resultados pela última modificação do objeto de origem."
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+#: reportapp/templates/results/report_table/table.html
+msgid "actions"
+msgstr "ações"
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+#: reportapp/templates/results/report_table/table.html
+msgid "No results were found"
+msgstr "Não foram encontrados resultados"
+
+#: reportapp/templates/results/report_table/table.html
+msgid "Show match probability"
+msgstr "Mostrar a probabilidade da correspondência"
+
+#: reportapp/templates/results/report_table/table.html
+msgid "Show/hide all matches"
+msgstr "Mostrar/ocultar todas as correspondências"
+
+#: reportapp/templates/results/report_table/table.html
+msgid "matches"
+msgstr "correspondências"
+
+#: reportapp/templates/results/report_table/table.html
+msgid "Sort the results by number of matches."
+msgstr "Ordenar os resultados por número de correspondências."
+
+#: reportapp/templates/results/report_table/table.html
+msgid "source"
+msgstr "origem"
+
+#: reportapp/templates/results/report_table/table.html
+msgid "Sort the results by path name."
+msgstr "Ordenar os resultados por nome do caminho."
+
+#: reportapp/templates/results/report_table/table.html
+msgid "status"
+msgstr "estado"
+
+#: reportapp/templates/results/report_table/table.html
+msgid "Sort the results by resolution status."
+msgstr "Ordenar os resultados por estado de resolução."
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "edit handle status for selected results"
+msgstr "editar o estado de tratamento dos resultados selecionados"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "edit selected"
+msgstr "editar selecionados"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "handle selected results"
+msgstr "tratar os resultados selecionados"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "handle selected"
+msgstr "tratar selecionados"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid ""
+"You are about to handle the marked results. This action does not change the "
+"files, that the results are about. Please do not handle a result before "
+"action has been manually taken to the file."
+msgstr ""
+"Está prestes a tratar os resultados marcados. Esta ação não altera os ficheiros a que os resultados se referem. Não trate um resultado antes de ter tomado manualmente as medidas necessárias no ficheiro."
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "revert handling of selected"
+msgstr "reverter o tratamento dos selecionados"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "emails"
+msgstr "e-mails"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "the mailbox"
+msgstr "a caixa de correio"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "files"
+msgstr "ficheiros"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "the online drive"
+msgstr "a unidade online"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "the shared drive"
+msgstr "a unidade partilhada"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "the Exchange server"
+msgstr "o servidor Exchange"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "calendar events"
+msgstr "eventos de calendário"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "Outlook"
+msgstr "Outlook"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "gmail"
+msgstr "Gmail"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "the Google drive"
+msgstr "o Google Drive"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "selected"
+msgstr "selecionados"
+
+#: reportapp/templates/results/undistributed.html
+msgid "distribute results"
+msgstr "distribuir resultados"
+
+#: reportapp/templates/results/undistributed.html
+msgid "Close the window without releasing results."
+msgstr "Fechar a janela sem disponibilizar resultados."
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Scannerjobs"
+msgstr "Tarefas de análise"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+#: reportapp/templates/user.html
+msgid "Name"
+msgstr "Nome"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Source"
+msgstr "Origem"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "All results"
+msgstr "Todos os resultados"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Handled results"
+msgstr "Resultados tratados"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+#: reportapp/templates/user_statistics_template.html
+msgid "Unhandled results"
+msgstr "Resultados não tratados"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Do you really want to delete all reports from this scanner?"
+msgstr "Pretende mesmo eliminar todos os relatórios deste analisador?"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "The action cannot be reversed"
+msgstr "A ação não pode ser revertida"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Delete reports from scanner job"
+msgstr "Eliminar os relatórios da tarefa de análise"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "No scanner jobs found."
+msgstr "Não foram encontradas tarefas de análise."
+
+#: reportapp/templates/user.html
+msgid "Account"
+msgstr "Conta"
+
+#: reportapp/templates/user.html
+msgid "Account information"
+msgstr "Informações da conta"
+
+#: reportapp/templates/user.html
+msgid "E-mail"
+msgstr "E-mail"
+
+#: reportapp/templates/user.html
+msgid "Manager"
+msgstr "Chefia"
+
+#: reportapp/templates/user.html
+msgid "Manager for employees"
+msgstr "Chefia de colaboradores"
+
+#: reportapp/templates/user.html
+msgid "Manager for units"
+msgstr "Chefia de unidades"
+
+#: reportapp/templates/user.html
+msgid "DPO for"
+msgstr "EPD de"
+
+#: reportapp/templates/user.html
+msgid "Contact Person"
+msgstr "Pessoa de contacto"
+
+#: reportapp/templates/user.html
+msgid ""
+"By checking this box, users will be presented with your email address for "
+"DPO-related questions."
+msgstr ""
+"Ao selecionar esta caixa, será apresentado aos utilizadores o seu endereço de e-mail para questões relacionadas com o EPD."
+
+#: reportapp/templates/user.html
+msgid "User Rights"
+msgstr "Direitos do utilizador"
+
+#: reportapp/templates/user.html
+msgid "Active"
+msgstr "Ativo"
+
+#: reportapp/templates/user.html
+msgid "Yes"
+msgstr "Sim"
+
+#: reportapp/templates/user.html
+msgid "Staff"
+msgstr "Equipa"
+
+#: reportapp/templates/user.html
+msgid "Superuser"
+msgstr "Superutilizador"
+
+#: reportapp/templates/user.html
+msgid "Aliases"
+msgstr "Aliases"
+
+#: reportapp/templates/user.html
+msgid "Permissions"
+msgstr "Permissões"
+
+#: reportapp/templates/user.html
+msgid "Login Information"
+msgstr "Informações de início de sessão"
+
+#: reportapp/templates/user.html
+msgid "Change"
+msgstr "Alterar"
+
+#: reportapp/templates/user.html
+msgid "User since"
+msgstr "Utilizador desde"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Statistics for"
+msgstr "Estatísticas de"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Number of matches per week"
+msgstr "Número de correspondências por semana"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Week"
+msgstr "Semana"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Unhandled matches at the end of week"
+msgstr "Correspondências não tratadas no final da semana"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "New matches during week"
+msgstr "Novas correspondências durante a semana"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Matches handled during week"
+msgstr "Correspondências tratadas durante a semana"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Number of unhandled results per scanner job"
+msgstr "Número de resultados não tratados por tarefa de análise"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Delete results from"
+msgstr "Eliminar resultados de"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "You are about to delete all results from the scannerjob"
+msgstr "Está prestes a eliminar todos os resultados da tarefa de análise"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "associated with the user"
+msgstr "associados ao utilizador"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Are you sure? This action cannot be reversed."
+msgstr "Tem a certeza? Esta ação não pode ser revertida."
+
+#: reportapp/templates/user_statistics_template.html
+msgid "There are no unhandled results to show"
+msgstr "Não há resultados não tratados para mostrar"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Accumulated matches over the past 52 weeks"
+msgstr "Correspondências acumuladas nas últimas 52 semanas"
+
+#: reportapp/templates/user_statistics_template.html
+msgid ""
+"Chart of the change in the amount of the user's unhandled matches over the "
+"past year on a weekly basis."
+msgstr ""
+"Gráfico da variação semanal do número de correspondências não tratadas do utilizador no último ano."
+
+#: reportapp/templates/user_statistics_template.html
+msgid "False positive percentage:"
+msgstr "Percentagem de falsos positivos:"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "No rule"
+msgstr "Sem regra"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "File"
+msgstr "Ficheiro"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 File"
+msgstr "Ficheiro do Microsoft 365"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "MS Teams file"
+msgstr "Ficheiro do MS Teams"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Exchange Mail"
+msgstr "Correio Exchange"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Exchange Calendar"
+msgstr "Calendário Exchange"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Gmail"
+msgstr "Gmail"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 Mail"
+msgstr "Correio Microsoft 365"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Web"
+msgstr "Web"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 Calendar"
+msgstr "Calendário Microsoft 365"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "MS SharePoint List"
+msgstr "Lista do MS SharePoint"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "SBSYS"
+msgstr "SBSYS"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Unrecognized scan type"
+msgstr "Tipo de análise não reconhecido"
+
+#: reportapp/utils.py
+msgid "%0D%0A%0D%0A--- Do not alter text below this line! ---%0D%0A"
+msgstr "%0D%0A%0D%0A--- Não altere o texto abaixo desta linha! ---%0D%0A"
+
+#: reportapp/utils.py
+msgid ""
+"It appears that the one-time authentication token issued by your "
+"organisation's identity provider has already been used. Please start the log-"
+"in process again."
+msgstr ""
+"Parece que o token de autenticação único emitido pelo fornecedor de identidade da sua organização já foi utilizado. Reinicie o processo de início de sessão."
+
+#: reportapp/utils.py
+msgid ""
+"Your organisation's identity provider did not send a username for your "
+"account to OSdatascanner."
+msgstr ""
+"O fornecedor de identidade da sua organização não enviou ao OSdatascanner um nome de utilizador para a sua conta."
+
+#: reportapp/utils.py
+msgid ""
+"Several accounts match the username sent by your organisation's identity "
+"provider."
+msgstr ""
+"Várias contas correspondem ao nome de utilizador enviado pelo fornecedor de identidade da sua organização."
+
+#: reportapp/utils.py
+msgid ""
+"No account could be found that matched the username sent by your "
+"organisation's identity provider."
+msgstr ""
+"Não foi encontrada nenhuma conta correspondente ao nome de utilizador enviado pelo fornecedor de identidade da sua organização."
+
+#: reportapp/views/delete_views.py
+#, python-brace-format
+msgid "Failed to delete {pn}: {e}"
+msgstr "Não foi possível eliminar {pn}: {e}"
+
+#: reportapp/views/report_views.py
+msgid "The page does not exist"
+msgstr "A página não existe"
+
+#: reportapp/views/report_views.py
+msgid "No action required:"
+msgstr "Nenhuma ação necessária:"
+
+#: reportapp/views/report_views.py
+msgid ""
+"A temporary error occurred during the latest check of this result. "
+"OSdatascanner will automatically check this result again as part of the next "
+"scan."
+msgstr ""
+"Ocorreu um erro temporário durante a última verificação deste resultado. O OSdatascanner voltará a verificar automaticamente este resultado na próxima análise."
+
+#: reportapp/views/report_views.py
+msgid "You do not have permission to release results."
+msgstr "Não tem permissão para disponibilizar resultados."
+
+#: reportapp/views/report_views.py
+#, python-format
+msgid "%(count)d result has been released."
+msgid_plural "%(count)d results have been released."
+msgstr[0] "Foi disponibilizado %(count)d resultado."
+msgstr[1] "Foram disponibilizados %(count)d resultados."
+
+#: reportapp/views/report_views.py
+msgid ""
+"0 results have been released. They may already have been released or deleted."
+msgstr ""
+"Foram disponibilizados 0 resultados. Podem já ter sido disponibilizados ou eliminados."
+
+#: reportapp/views/report_views.py
+msgid ""
+"The result could not be passed on, as its scanner job has no remediator."
+msgstr ""
+"Não foi possível passar o resultado, porque a respetiva tarefa de análise não tem responsável pela correção."
+
+#: reportapp/views/report_views.py
+msgid "The result has been passed on to a remediator."
+msgstr "O resultado foi passado a um responsável pela correção."
+
+#: reportapp/views/report_views.py
+msgid "The result could not be returned, as its owner was not found."
+msgstr ""
+"Não foi possível devolver o resultado, porque o respetivo proprietário não foi encontrado."
+
+#: reportapp/views/report_views.py
+msgid "The result has been returned to its owner."
+msgstr "O resultado foi devolvido ao respetivo proprietário."
+
+#: reportapp/views/sbsys_report_views.py
+msgid ""
+"The SBSYS tab is enabled for your organization, but you do not have the "
+"required permission to view it."
+msgstr ""
+"O separador SBSYS está ativado para a sua organização, mas não tem a permissão necessária para o ver."
+
+#: reportapp/views/sbsys_report_views.py
+msgid "The SBSYS tab is not enabled for your organization."
+msgstr "O separador SBSYS não está ativado para a sua organização."
+
+#: reportapp/views/sbsys_report_views.py
+msgid ""
+"Unexpected error: The system is unable to verify your SBSYS tab access at "
+"this time."
+msgstr ""
+"Erro inesperado: de momento, o sistema não consegue verificar o seu acesso ao separador SBSYS."
+
+#: reportapp/views/statistics/leader.py
+msgid "First name"
+msgstr "Nome próprio"
+
+#: reportapp/views/statistics/leader.py
+msgid "Last name"
+msgstr "Apelido"
+
+#: reportapp/views/statistics/leader.py
+msgid "Matches"
+msgstr "Correspondências"
+
+#: reportapp/views/statistics/leader.py
+msgid "Withheld matches"
+msgstr "Correspondências retidas"
+
+#: reportapp/views/statistics/leader.py
+#, python-format
+msgid "Results older than %(days)s days"
+msgstr "Resultados com mais de %(days)s dias"
+
+#: reportapp/views/statistics/user.py
+#, python-format
+msgid ""
+"You have deleted all results from %(scannerjob)s associated with %(account)s."
+msgstr ""
+"Eliminou todos os resultados de %(scannerjob)s associados a %(account)s."
+
+#: reportapp/views/statistics/utils.py
+msgid "Jan"
+msgstr "jan"
+
+#: reportapp/views/statistics/utils.py
+msgid "Feb"
+msgstr "fev"
+
+#: reportapp/views/statistics/utils.py
+msgid "Mar"
+msgstr "mar"
+
+#: reportapp/views/statistics/utils.py
+msgid "Apr"
+msgstr "abr"
+
+#: reportapp/views/statistics/utils.py
+msgid "May"
+msgstr "maio"
+
+#: reportapp/views/statistics/utils.py
+msgid "Jun"
+msgstr "jun"
+
+#: reportapp/views/statistics/utils.py
+msgid "Jul"
+msgstr "jul"
+
+#: reportapp/views/statistics/utils.py
+msgid "Aug"
+msgstr "ago"
+
+#: reportapp/views/statistics/utils.py
+msgid "Sep"
+msgstr "set"
+
+#: reportapp/views/statistics/utils.py
+msgid "Oct"
+msgstr "out"
+
+#: reportapp/views/statistics/utils.py
+msgid "Nov"
+msgstr "nov"
+
+#: reportapp/views/statistics/utils.py
+msgid "Dec"
+msgstr "dez"
+
+#: reportapp/views/statistics/utils.py
+msgid "handled"
+msgstr "tratado"
+
+#: reportapp/views/statistics/utils.py
+msgid "unhandled"
+msgstr "não tratado"
+
+#: reportapp/views/statistics/utils.py
+msgid "other source"
+msgstr "outra origem"
+
+#: reportapp/views/statistics/utils.py
+msgid "web scan"
+msgstr "análise web"
+
+#: reportapp/views/statistics/utils.py
+msgid "file scan"
+msgstr "análise de ficheiros"
+
+#: reportapp/views/statistics/utils.py
+msgid "mail scan"
+msgstr "análise de correio"
+
+#: reportapp/views/statistics/utils.py
+msgid "Teams scan"
+msgstr "análise do Teams"
+
+#: reportapp/views/statistics/utils.py
+msgid "SBSYS scan"
+msgstr "análise SBSYS"
+
+#: reportapp/views/statistics/utils.py
+msgid "calendar scan"
+msgstr "análise de calendário"
+
+#: reportapp/views/statistics/utils.py
+msgid "The user does not have an account."
+msgstr "O utilizador não tem uma conta."
+
+#: reportapp/views/statistics/utils.py
+#, python-brace-format
+msgid "An organizational unit with the UUID '{0}' was not found."
+msgstr "Não foi encontrada nenhuma unidade orgânica com o UUID '{0}'."
+
+#: reportapp/views/statistics/utils.py
+msgid "Handled/Unhandled"
+msgstr "Tratado/Não tratado"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Handled/Unhandled"
+msgstr "Correspondências por Tratado/Não tratado"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Source Type"
+msgstr "Correspondências por tipo de origem"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Resolution Status"
+msgstr "Correspondências por estado de resolução"
+
+#: reportapp/views/statistics/utils.py
+msgid "Month"
+msgstr "Mês"
+
+#: reportapp/views/statistics/utils.py
+msgid "Unhandled Matches by Month"
+msgstr "Correspondências não tratadas por mês"
+
+#: reportapp/views/statistics/utils.py
+msgid "New Matches by Month"
+msgstr "Novas correspondências por mês"
+
+#: reportapp/views/user_views.py
+msgid "match category colour"
+msgstr "cor da categoria de correspondência"
+
+#: reportapp/views/user_views.py
+msgid "false positive category colour"
+msgstr "cor da categoria de falso positivo"
+
+#: reportapp/views/user_views.py
+msgid ""
+"Your organization has configured this setting for you, disallowing change."
+msgstr ""
+"A sua organização configurou esta definição por si e não permite alterá-la."
+
+#: reportapp/views/user_views.py
+msgid "Failed to update your Outlook category settings."
+msgstr "Não foi possível atualizar as definições de categorias do Outlook."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "%(count)d result could not be deleted: %(reason)s"
+msgid_plural "%(count)d results could not be deleted: %(reason)s"
+msgstr[0] "Não foi possível eliminar %(count)d resultado: %(reason)s"
+msgstr[1] "Não foi possível eliminar %(count)d resultados: %(reason)s"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "%(count)d result could not be deleted"
+msgid_plural "%(count)d results could not be deleted"
+msgstr[0] "Não foi possível eliminar %(count)d resultado"
+msgstr[1] "Não foi possível eliminar %(count)d resultados"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid ""
+"Status was changed to \"unhandled\" and the result has been moved to the "
+"\"Results\" tab."
+msgid_plural ""
+"%(count)d results had their status changed to \"unhandled\" and have been "
+"moved to the \"Results\" tab."
+msgstr[0] ""
+"O estado foi alterado para \"não tratado\" e o resultado foi movido para o separador \"Resultados\"."
+msgstr[1] ""
+"O estado de %(count)d resultados foi alterado para \"não tratado\" e foram movidos para o separador \"Resultados\"."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "Status was changed to \"unhandled\""
+msgid_plural "%(count)d results had their status changed to \"unhandled\""
+msgstr[0] "O estado foi alterado para \"não tratado\""
+msgstr[1] "O estado de %(count)d resultados foi alterado para \"não tratado\""
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "Status was changed to \"%(label)s\""
+msgid_plural "%(count)d results had their status changed to \"%(label)s\""
+msgstr[0] "O estado foi alterado para \"%(label)s\""
+msgstr[1] "O estado de %(count)d resultados foi alterado para \"%(label)s\""
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid ""
+"The result was marked as \"%(label)s\" and has been moved to the \"Handled\" "
+"tab."
+msgid_plural ""
+"%(count)d results were marked as \"%(label)s\" and have been moved to the "
+"\"Handled\" tab."
+msgstr[0] ""
+"O resultado foi marcado como \"%(label)s\" e foi movido para o separador \"Tratados\"."
+msgstr[1] ""
+"%(count)d resultados foram marcados como \"%(label)s\" e movidos para o separador \"Tratados\"."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "The result was marked as \"%(label)s\""
+msgid_plural "%(count)d results were marked as \"%(label)s\""
+msgstr[0] "O resultado foi marcado como \"%(label)s\""
+msgstr[1] "%(count)d resultados foram marcados como \"%(label)s\""
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Too many credentials available"
+msgstr "Demasiadas credenciais disponíveis"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "No credentials available"
+msgstr "Nenhuma credencial disponível"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/msgraph_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Function not enabled"
+msgstr "Função não ativada"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Your organization is missing a valid MSGraph grant."
+msgstr "Falta à sua organização uma autorização MSGraph válida."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid ""
+"Unexpected error: More than one MSGraph grant was found for your "
+"organization."
+msgstr ""
+"Erro inesperado: foi encontrada mais do que uma autorização MSGraph para a sua organização."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Your organization does not allow this operation."
+msgstr "A sua organização não permite esta operação."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete email! Code: {status_code}"
+msgstr "Não foi possível eliminar o e-mail! Código: {status_code}"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Couldn't find a calendar event to delete!"
+msgstr "Não foi possível encontrar um evento de calendário para eliminar!"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete calendar event! Code: {status_code}"
+msgstr ""
+"Não foi possível eliminar o evento de calendário! Código: {status_code}"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "You currently have no Outlook reports. Can't create categories!"
+msgstr ""
+"De momento não tem relatórios do Outlook. Não é possível criar categorias!"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete file! Code: {status_code}"
+msgstr "Não foi possível eliminar o ficheiro! Código: {status_code}"
+
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Target file is not on a Windows network drive"
+msgstr "O ficheiro de destino não está numa unidade de rede Windows"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Theme"
+msgstr "Tema"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Automatic"
+msgstr "Automático"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Light"
+msgstr "Claro"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Dark"
+msgstr "Escuro"
+
+#: T34
+msgctxt "menu group"
+msgid "Results"
+msgstr "Resultados"
+
+#: T34
+msgctxt "menu group"
+msgid "Overview"
+msgstr "Visão geral"
+
+#: T34
+msgctxt "menu group"
+msgid "Help"
+msgstr "Ajuda"
+
+#: T34
+msgid "Guide"
+msgstr "Guia"
+
+#: T34
+msgid "New in the last 7 days"
+msgstr "Novos nos últimos 7 dias"
+
+#: T34
+msgid "Oldest result"
+msgstr "Resultado mais antigo"
+
+#: T34
+#, python-format
+msgid "found %(date)s"
+msgstr "encontrado em %(date)s"
+
+#: T34
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s dia"
+msgstr[1] "%(days)s dias"
+
+msgid "Start page"
+msgstr "Página inicial"
+
+msgid "Your user isn't connected to an organization, so there are no results to show."
+msgstr ""
+"O seu utilizador não está ligado a uma organização, pelo que não há resultados para mostrar."
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr ""
+"Itens que requerem atenção: %(count)s. Cada cartão aponta para a página com os detalhes."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr ""
+"De momento, nada requer atenção. Cada cartão aponta para a página com os detalhes."
+
+msgid "New in the last 7 days: %(count)d"
+msgstr "Novos nos últimos 7 dias: %(count)d"
+
+msgid "Oldest: %(days)d days old"
+msgstr "O mais antigo: %(days)d dias"
+
+msgid "Most from: %(sources)s"
+msgstr "A maioria de: %(sources)s"
+
+msgid "My results to handle"
+msgstr "Os meus resultados a tratar"
+
+msgid "Handled by me in the last 30 days"
+msgstr "Tratados por mim nos últimos 30 dias"
+
+msgid "Results I remediate"
+msgstr "Resultados que corrijo"
+
+msgid "Withheld results to hand out"
+msgstr "Resultados retidos a distribuir"
+
+msgid "Employees: %(count)d"
+msgstr "Colaboradores: %(count)d"
+
+msgid "Employees with results: %(count)d"
+msgstr "Colaboradores com resultados: %(count)d"
+
+msgid "Unhandled results of my employees"
+msgstr "Resultados não tratados dos meus colaboradores"
+
+msgid "Unhandled results in the organization"
+msgstr "Resultados não tratados na organização"
+
+msgid "Search"
+msgstr "Procurar"
+
+msgid "File name, path, mailbox or scanner job"
+msgstr "Nome do ficheiro, caminho, caixa de correio ou tarefa de análise"
+
+msgid "Clear all filters"
+msgstr "Limpar todos os filtros"
+
+msgid "Found"
+msgstr "Encontrado"
+
+msgid "Any time"
+msgstr "Em qualquer altura"
+
+msgid "In the last 7 days"
+msgstr "Nos últimos 7 dias"
+
+msgid "In the last 30 days"
+msgstr "Nos últimos 30 dias"
+
+msgid "More than 30 days ago"
+msgstr "Há mais de 30 dias"
+
+msgid "More than 90 days ago"
+msgstr "Há mais de 90 dias"
+
+msgid "Searches names, paths, mailboxes and scanner jobs, not what the files contain."
+msgstr ""
+"Pesquisa nomes, caminhos, caixas de correio e tarefas de análise, não o conteúdo dos ficheiros."
+
+msgid "Sort by"
+msgstr "Ordenar por"
+
+msgid "As sorted in the table"
+msgstr "Como ordenado na tabela"
+
+msgid "Newest found first"
+msgstr "Encontrados mais recentemente primeiro"
+
+msgid "Oldest found first"
+msgstr "Encontrados há mais tempo primeiro"
+
+msgid "Most matches first"
+msgstr "Mais correspondências primeiro"
+
+msgid "Path, A to Z"
+msgstr "Caminho, de A a Z"
+
+msgid "Type of data"
+msgstr "Tipo de dados"
+
+msgid "All types of data"
+msgstr "Todos os tipos de dados"
+
+msgid "Active filters"
+msgstr "Filtros ativos"
+
+msgid "Remove filter: %(label)s %(value)s"
+msgstr "Remover filtro: %(label)s %(value)s"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All users"
+msgstr "Todos os utilizadores"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the %(count)s result shown"
+msgid_plural "Release the %(count)s results shown"
+msgstr[0] "Disponibilizar o %(count)s resultado apresentado"
+msgstr[1] "Disponibilizar os %(count)s resultados apresentados"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed."
+msgstr ""
+"Disponibilizar os resultados apresentados aos utilizadores a quem pertencem? Os resultados partilhados com outros utilizadores também lhes são disponibilizados. Esta ação não pode ser revertida."
+
+msgid "Collapse menu"
+msgstr "Fechar menu"
+
+msgid "Expand menu"
+msgstr "Expandir menu"
+
+msgid "After you sign in, the start page shows what needs your attention: your results to handle, what you have handled lately and, depending on your roles, results waiting to be distributed and the results of the people you lead or of the whole organization. Each card links to the page with the details."
+msgstr ""
+"Depois de iniciar sessão, a página inicial mostra o que requer a sua atenção: os seus resultados a tratar, o que tratou recentemente e, consoante as suas funções, os resultados a aguardar distribuição e os resultados das pessoas que chefia ou de toda a organização. Cada cartão aponta para a página com os detalhes."
+
+msgid "The start page"
+msgstr "A página inicial"
+
+msgid "Finding your results"
+msgstr "Encontrar os seus resultados"
+
+msgid "\"Results\" lists the files, emails and web pages where the scanners found something that may be personal data. The newest results come first."
+msgstr ""
+"\"Resultados\" lista os ficheiros, e-mails e páginas web onde os analisadores encontraram algo que pode ser um dado pessoal. Os resultados mais recentes aparecem primeiro."
+
+msgid "Search finds results by file name, path, mailbox or scanner job. It doesn't search the contents of the files."
+msgstr ""
+"A pesquisa encontra resultados por nome do ficheiro, caminho, caixa de correio ou tarefa de análise. Não pesquisa o conteúdo dos ficheiros."
+
+msgid "The filters narrow the list down by source type, scanner job, type of data and when the result was found. Each choice shows how many results it gives."
+msgstr ""
+"Os filtros restringem a lista por tipo de origem, tarefa de análise, tipo de dados e data em que o resultado foi encontrado. Cada opção mostra quantos resultados devolve."
+
+msgid "“Sort by” puts the newest or oldest first, the results with most matches first, or sorts by path."
+msgstr ""
+"“Ordenar por” coloca primeiro os mais recentes ou os mais antigos, primeiro os resultados com mais correspondências, ou ordena por caminho."
+
+msgid "The filters you choose are shown as tags above the list. Remove one with its ×, or all of them with “Clear all filters”. The address of the page keeps your filters, so you can bookmark a view."
+msgstr ""
+"Os filtros escolhidos são apresentados como etiquetas acima da lista. Remova um com o respetivo ×, ou todos com “Limpar todos os filtros”. O endereço da página mantém os filtros, pelo que pode guardar uma vista nos favoritos."
+
+msgid "The results list with search and filters"
+msgstr "A lista de resultados com pesquisa e filtros"
+
+msgid "Each row shows the name, the type of data found, where it was found and how likely it is to be personal data, as a percentage. Use the buttons on the row to open the file or its folder, or to copy its link or path. Open the row with the arrow on the right to see the matches in their context."
+msgstr ""
+"Cada linha mostra o nome, o tipo de dados encontrado, onde foi encontrado e a probabilidade de ser um dado pessoal, em percentagem. Utilize os botões da linha para abrir o ficheiro ou a respetiva pasta, ou para copiar a ligação ou o caminho. Abra a linha com a seta à direita para ver as correspondências no seu contexto."
+
+msgid "A result opened to show its matches"
+msgstr "Um resultado aberto para mostrar as suas correspondências"
+
+msgid "Point at \"Handle\" on the row and choose what you did with the result: deleted it, journalized and deleted it, edited it, or something else. Your choice is saved with the result."
+msgstr ""
+"Aponte para \"Tratar\" na linha e escolha o que fez com o resultado: eliminou-o, arquivou-o e eliminou-o, editou-o ou outra coisa. A sua escolha é guardada com o resultado."
+
+msgid "OSdatascanner never deletes anything in the system that was scanned. Marking a result as handled only removes it from your list."
+msgstr ""
+"O OSdatascanner nunca elimina nada no sistema analisado. Marcar um resultado como tratado apenas o remove da sua lista."
+
+msgid "Handling a result"
+msgstr "Tratar um resultado"
+
+msgid "Click “Handle selected” at the top of the list."
+msgstr "Clique em “Tratar selecionados” no topo da lista."
+
+msgid "Withheld results"
+msgstr "Resultados retidos"
+
+msgid "Some scanner jobs withhold their results until someone has looked at them. You can see them because you are allowed to see withheld results. Use the \"User\" filter to see one person's withheld results, and \"Distribute results\" to release them, for one user or for a whole scanner job. Released results go to the people they belong to."
+msgstr ""
+"Algumas tarefas de análise retêm os seus resultados até alguém os ter examinado. Pode vê-los porque tem permissão para ver resultados retidos. Utilize o filtro \"Utilizador\" para ver os resultados retidos de uma pessoa, e \"Distribuir resultados\" para os disponibilizar, para um utilizador ou para uma tarefa de análise completa. Os resultados disponibilizados vão para as pessoas a quem pertencem."
+
+msgid "Withheld results with the User filter"
+msgstr "Resultados retidos com o filtro Utilizador"
+
+msgid "My overview"
+msgstr "A minha vista geral"
+
+msgid "The leader overview"
+msgstr "A vista de chefias"
+
+msgid "The DPO overview shows the results of the whole organization: how many there are, how old they are, where they were found and how they develop over time. It doesn't show what the results contain. The numbers can be downloaded as a CSV file."
+msgstr ""
+"A vista do EPD mostra os resultados de toda a organização: quantos são, que idade têm, onde foram encontrados e como evoluem ao longo do tempo. Não mostra o conteúdo dos resultados. Os números podem ser transferidos como ficheiro CSV."
+
+msgid "The DPO overview"
+msgstr "A vista do EPD"
+
+msgid "Theme and menu"
+msgstr "Tema e menu"
+
+msgid "The button with the half-filled circle at the top switches between a light and a dark theme, or follows your computer's setting. The screenshots in this guide follow the theme you choose. In the menu, \"Collapse menu\" shows only the icons; point at an icon to see its name. Your choices are remembered."
+msgstr ""
+"O botão com o círculo meio preenchido no topo alterna entre um tema claro e um escuro, ou segue a definição do computador. As capturas de ecrã deste guia seguem o tema escolhido. No menu, \"Fechar menu\" mostra apenas os ícones; aponte para um ícone para ver o seu nome. As suas escolhas são memorizadas."

@@ -1,0 +1,609 @@
+# Portuguese translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Portuguese\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: dist/js/charts/analysis/analysisBarCharts.js
+#: dist/js/charts/analysis/analysisChartWrapper.js
+#: js/charts/analysis/analysisBarCharts.js
+#: js/charts/analysis/analysisChartWrapper.js
+msgid "Number of files"
+msgstr "Número de ficheiros"
+
+#: dist/js/charts/analysis/analysisBarCharts.js
+#: dist/js/charts/analysis/analysisPieCharts.js
+#: js/charts/analysis/analysisBarCharts.js
+#: js/charts/analysis/analysisPieCharts.js
+msgid "file"
+msgstr "ficheiro"
+
+#: dist/js/charts/analysis/analysisBarCharts.js
+#: dist/js/charts/analysis/analysisPieCharts.js
+#: js/charts/analysis/analysisBarCharts.js
+#: js/charts/analysis/analysisPieCharts.js
+msgid "files"
+msgstr "ficheiros"
+
+#: dist/js/charts/analysis/analysisChartWrapper.js
+#: js/charts/analysis/analysisChartWrapper.js
+msgid "Storage space"
+msgstr "Espaço de armazenamento"
+
+#: dist/js/charts/chartPlugins.js js/charts/chartPlugins.js
+msgid "No data available"
+msgstr "Sem dados disponíveis"
+
+#: dist/js/charts/doughnutCharts.js dist/js/charts/pieCharts.js
+#: js/charts/doughnutCharts.js js/charts/pieCharts.js
+msgid "No data"
+msgstr "Sem dados"
+
+#: dist/js/forms/clearUploadedFile.js js/forms/clearUploadedFile.js
+msgid "No file chosen"
+msgstr "Nenhum ficheiro escolhido"
+
+#: dist/js/forms/select2.js js/forms/select2.js
+msgid "Search..."
+msgstr "Procurar..."
+
+#: dist/js/forms/select2.js js/forms/select2.js
+msgid "Type here to start searching in the available options for this setting."
+msgstr ""
+"Escreva aqui para começar a procurar nas opções disponíveis para esta definição."
+
+#: dist/js/forms/select2.js js/forms/select2.js
+msgid "Click here to remove this selection."
+msgstr "Clique aqui para remover esta seleção."
+
+#: dist/js/ldap/ldapSync.js js/ldap/ldapSync.js
+msgid "Pending..."
+msgstr "Pendente..."
+
+#: dist/js/ldap/ldapSync.js js/ldap/ldapSync.js
+msgid "Synchronization succeeded"
+msgstr "Sincronização bem-sucedida"
+
+#: dist/js/ldap/ldapSync.js js/ldap/ldapSync.js
+msgid "Synchronization failed"
+msgstr "Falha na sincronização"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "including"
+msgstr "incluído"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "excluding"
+msgstr "excluído"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Frequency"
+msgstr "Frequência"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "On the"
+msgstr "No dia"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Each"
+msgstr "Cada"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Every"
+msgstr "A cada"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Until"
+msgstr "Até"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Occurs %(number)s time"
+msgstr "Ocorre %(number)s vez"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Occurs %(number)s times"
+msgstr "Ocorre %(number)s vezes"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Date"
+msgstr "Data"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Time"
+msgstr "Hora"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Repeat until"
+msgstr "Repetir até"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Exclude these occurences"
+msgstr "Excluir estas ocorrências"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Exclude this date"
+msgstr "Excluir esta data"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Add interval"
+msgstr "Adicionar intervalo"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Add date"
+msgstr "Adicionar data"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Remove"
+msgstr "Remover"
+
+#: dist/js/recurrence_widget/recurrence-widget.js
+#: js/recurrence_widget/recurrence-widget.js
+msgid "Calendar"
+msgstr "Calendário"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "th"
+msgstr "º"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "st"
+msgstr "º"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "nd"
+msgstr "º"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "rd"
+msgstr "º"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "midnight"
+msgstr "meia-noite"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "noon"
+msgstr "meio-dia"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "on the %(items)s"
+msgstr "no dia %(items)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "every %(number)s %(freq)s"
+msgstr "a cada %(number)s %(freq)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "each %(items)s"
+msgstr "cada %(items)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "occuring %(number)s time"
+msgstr "repetido %(number)s vez"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "occuring %(number)s times"
+msgstr "repetido %(number)s vezes"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "until %(date)s"
+msgstr "até %(date)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "year"
+msgstr "ano"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "month"
+msgstr "mês"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "week"
+msgstr "semana"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "day"
+msgstr "dia"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "hour"
+msgstr "hora"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "minute"
+msgstr "minuto"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "second"
+msgstr "segundo"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "years"
+msgstr "anos"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "months"
+msgstr "meses"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "weeks"
+msgstr "semanas"
+
+#: dist/js/recurrence_widget/recurrence.js
+#: dist/js/scannerjob/statusTimelines.js js/recurrence_widget/recurrence.js
+#: js/scannerjob/statusTimelines.js
+msgid "days"
+msgstr "dias"
+
+#: dist/js/recurrence_widget/recurrence.js
+#: dist/js/scannerjob/statusTimelines.js js/recurrence_widget/recurrence.js
+#: js/scannerjob/statusTimelines.js
+msgid "hours"
+msgstr "horas"
+
+#: dist/js/recurrence_widget/recurrence.js
+#: dist/js/scannerjob/statusTimelines.js js/recurrence_widget/recurrence.js
+#: js/scannerjob/statusTimelines.js
+msgid "minutes"
+msgstr "minutos"
+
+#: dist/js/recurrence_widget/recurrence.js
+#: dist/js/scannerjob/statusTimelines.js js/recurrence_widget/recurrence.js
+#: js/scannerjob/statusTimelines.js
+msgid "seconds"
+msgstr "segundos"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "annually"
+msgstr "anualmente"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "monthly"
+msgstr "mensalmente"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "weekly"
+msgstr "semanalmente"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "daily"
+msgstr "diariamente"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "hourly"
+msgstr "de hora a hora"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "minutely"
+msgstr "de minuto a minuto"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "secondly"
+msgstr "de segundo a segundo"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Monday"
+msgstr "segunda-feira"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Tuesday"
+msgstr "terça-feira"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Wednesday"
+msgstr "quarta-feira"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Thursday"
+msgstr "quinta-feira"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Friday"
+msgstr "sexta-feira"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Saturday"
+msgstr "sábado"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Sunday"
+msgstr "domingo"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Mon"
+msgstr "seg"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Tue"
+msgstr "ter"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Wed"
+msgstr "qua"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Thu"
+msgstr "qui"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Fri"
+msgstr "sex"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Sat"
+msgstr "sáb"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Sun"
+msgstr "dom"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgctxt "Monday abbr."
+msgid "M"
+msgstr "S"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgctxt "Tuesday abbr."
+msgid "T"
+msgstr "T"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgctxt "Wednesday abbr."
+msgid "W"
+msgstr "Q"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgctxt "Thursday abbr."
+msgid "T"
+msgstr "Q"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgctxt "Friday abbr."
+msgid "F"
+msgstr "S"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgctxt "Saturday abbr."
+msgid "S"
+msgstr "S"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgctxt "Sunday abbr."
+msgid "S"
+msgstr "D"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "first %(weekday)s"
+msgstr "primeiro(a) %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "second %(weekday)s"
+msgstr "segundo(a) %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "third %(weekday)s"
+msgstr "terceiro(a) %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "last %(weekday)s"
+msgstr "último(a) %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "second last %(weekday)s"
+msgstr "penúltimo(a) %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "third last %(weekday)s"
+msgstr "antepenúltimo(a) %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "1st %(weekday)s"
+msgstr "1.º(ª) %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "2nd %(weekday)s"
+msgstr "2.º(ª) %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "3rd %(weekday)s"
+msgstr "3.º(ª) %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "2nd last %(weekday)s"
+msgstr "penúltimo(a) %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "3rd last %(weekday)s"
+msgstr "antepenúltimo(a) %(weekday)s"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "January"
+msgstr "janeiro"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "February"
+msgstr "fevereiro"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "March"
+msgstr "março"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "April"
+msgstr "abril"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "May"
+msgstr "maio"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "June"
+msgstr "junho"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "July"
+msgstr "julho"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "August"
+msgstr "agosto"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "September"
+msgstr "setembro"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "October"
+msgstr "outubro"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "November"
+msgstr "novembro"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "December"
+msgstr "dezembro"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Jan"
+msgstr "jan"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Feb"
+msgstr "fev"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Mar"
+msgstr "mar"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Apr"
+msgstr "abr"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Jun"
+msgstr "jun"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Jul"
+msgstr "jul"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Aug"
+msgstr "ago"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Sep"
+msgstr "set"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Oct"
+msgstr "out"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Nov"
+msgstr "nov"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Dec"
+msgstr "dez"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Jan."
+msgstr "jan."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Feb."
+msgstr "fev."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Aug."
+msgstr "ago."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Sept."
+msgstr "set."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Oct."
+msgstr "out."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Nov."
+msgstr "nov."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "Dec."
+msgstr "dez."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "a.m."
+msgstr "a.m."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "p.m."
+msgstr "p.m."
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "AM"
+msgstr "AM"
+
+#: dist/js/recurrence_widget/recurrence.js js/recurrence_widget/recurrence.js
+msgid "PM"
+msgstr "PM"
+
+#: dist/js/scannerjob/dropdowntree.js js/scannerjob/dropdowntree.js
+msgid "Select one or more organizational units"
+msgstr "Selecione uma ou mais unidades orgânicas"
+
+#: dist/js/scannerjob/dropdowntree.js js/scannerjob/dropdowntree.js
+msgid "Clear all selected units"
+msgstr "Limpar todas as unidades selecionadas"
+
+#: dist/js/scannerjob/dropdowntree.js js/scannerjob/dropdowntree.js
+msgid "Clear selected"
+msgstr "Limpar seleção"
+
+#: dist/js/scannerjob/statusTimelines.js js/scannerjob/statusTimelines.js
+msgid "%(unit)s since start of scan"
+msgstr "%(unit)s desde o início da análise"
+
+#: dist/js/scannerjob/statusTimelines.js js/scannerjob/statusTimelines.js
+msgid "% scanned"
+msgstr "% analisado"
+
+#: dist/js/tables/tableBehavior.js js/tables/tableBehavior.js
+msgid "Copied to clipboard"
+msgstr "Copiado para a área de transferência"
+
+#: dist/js/tables/tableBehavior.js js/tables/tableBehavior.js
+msgid "Failed to copy to clipboard"
+msgstr "Não foi possível copiar para a área de transferência"

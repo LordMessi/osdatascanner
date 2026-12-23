@@ -1,0 +1,246 @@
+# Portuguese translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Portuguese\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " contains {value}"
+msgstr " contém {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " contains {value} (case-insensitively)"
+msgstr " contém {value} (sem distinguir maiúsculas de minúsculas)"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is equal to {value}"
+msgstr " é igual a {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid " is false"
+msgstr " é falso"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is found (case-insensitively) in {value}"
+msgstr " encontra-se (sem distinguir maiúsculas de minúsculas) em {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is found in {value}"
+msgstr " encontra-se em {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is greater than or equal to {value}"
+msgstr " é maior ou igual a {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is greater than {value}"
+msgstr " é maior do que {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is less than or equal to {value}"
+msgstr " é menor ou igual a {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is less than {value}"
+msgstr " é menor do que {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is not equal to {value}"
+msgstr " é diferente de {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is not {value}"
+msgstr " não é {value}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid " is true"
+msgstr " é verdadeiro"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid " is {value}"
+msgstr " é {value}"
+
+#: engine2/locale/../model/msgraph/files.py
+#, python-brace-format
+msgid "\"{folder_name}\" (owned by {owner})"
+msgstr "\"{folder_name}\" (pertencente a {owner})"
+
+#: engine2/locale/../model/msgraph/mail.py
+#, python-brace-format
+msgid "\"{folder}\" of {mail_account}"
+msgstr "\"{folder}\" de {mail_account}"
+
+#: engine2/locale/../model/msgraph/lists.py
+#, python-brace-format
+msgid "Description in list \"{list_name}\""
+msgstr "Descrição na lista \"{list_name}\""
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid ""
+"Exploration error: authenticated successfully against {server}, but source "
+"not found"
+msgstr ""
+"Erro de exploração: autenticação bem-sucedida em {server}, mas a origem não foi encontrada"
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid "Exploration error: could not communicate with the server at {server}"
+msgstr ""
+"Erro de exploração: não foi possível comunicar com o servidor em {server}"
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid "Exploration error: no valid authentication for server {server}"
+msgstr ""
+"Erro de exploração: nenhuma autenticação válida para o servidor {server}"
+
+#: engine2/locale/../model/msgraph/lists.py
+#, python-brace-format
+msgid "List \"{list_name}\" (on site {site_name})"
+msgstr "Lista \"{list_name}\" (no site {site_name})"
+
+#: engine2/locale/../pipeline/explorer.py
+#, python-brace-format
+msgid "Unknown exploration error of type {type}"
+msgstr "Erro de exploração desconhecido do tipo {type}"
+
+#: engine2/locale/../model/webdav.py
+#, python-brace-format
+msgid "WebDAV folder '{folder}'"
+msgstr "Pasta WebDAV '{folder}'"
+
+#: engine2/locale/../model/derived/mail.py
+#, python-brace-format
+msgid "attachment \"{filename}\" in {mail}"
+msgstr "anexo \"{filename}\" em {mail}"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "case \"{title}\""
+msgstr "processo \"{title}\""
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "document \"{name}\" (attached to {handle})"
+msgstr "documento \"{name}\" (anexado a {handle})"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "draft document \"{name}\" (attached to {handle})"
+msgstr "rascunho de documento \"{name}\" (anexado a {handle})"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+#, python-brace-format
+msgid "field \"{field}\" of {case}"
+msgstr "campo \"{field}\" de {case}"
+
+#: engine2/locale/../model/derived/libreoffice.py
+#, python-brace-format
+msgid "image in {file}"
+msgstr "imagem em {file}"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "image on {page} of {file}"
+msgstr "imagem em {page} de {file}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid "is returned by the database query"
+msgstr "é devolvido pela consulta à base de dados"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "page {page_nr}"
+msgstr "página {page_nr}"
+
+#: engine2/locale/../model/derived/spreadsheet.py
+#, python-brace-format
+msgid "sheet {title} of {file}"
+msgstr "folha {title} de {file}"
+
+#: engine2/locale/../model/derived/libreoffice.py
+#, python-brace-format
+msgid "text of {file}"
+msgstr "texto de {file}"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "text on {page} of {file}"
+msgstr "texto em {page} de {file}"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+#, python-brace-format
+msgid "the database field '{db_field}'"
+msgstr "o campo da base de dados '{db_field}'"
+
+#: engine2/locale/../model/_staging/sbsysdb_rule.py
+msgid "the number of days since the last update"
+msgstr "o número de dias desde a última atualização"
+
+#: engine2/locale/../model/derived/libreoffice.py
+#, python-brace-format
+msgid "unknown object in {file}"
+msgstr "objeto desconhecido em {file}"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "unknown object on {page} of {file}"
+msgstr "objeto desconhecido em {page} de {file}"
+
+#: engine2/locale/../model/_staging/sbsysdb.py
+msgid "untitled case"
+msgstr "processo sem título"
+
+#: engine2/locale/../model/msgraph/files.py
+#, python-brace-format
+msgid "{folder} (in {parent})"
+msgstr "{folder} (em {parent})"
+
+#: engine2/locale/../model/msgraph/mail.py
+#, python-brace-format
+msgid "{mail_account}"
+msgstr "{mail_account}"
+
+#: engine2/locale/../model/core/handle.py
+#, python-brace-format
+msgid "{name} (in {place})"
+msgstr "{name} (em {place})"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "{name} (on {place})"
+msgstr "{name} (em {place})"
+
+#: engine2/locale/../model/derived/pdf.py
+#, python-brace-format
+msgid "{page_desc} of {file}"
+msgstr "{page_desc} de {file}"
+
+#: engine2/locale/../model/msgraph/files.py
+#, python-brace-format
+msgid "{user_account}'s files"
+msgstr "ficheiros de {user_account}"

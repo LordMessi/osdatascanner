@@ -18,6 +18,7 @@ the admin module, the report module, the shared apps and the engine:
 | `it` | Italian (formal *Lei*) |
 | `nl` | Dutch |
 | `pl` | Polish (informal *ty*, Microsoft style) |
+| `pt` | Portuguese (Portugal, formal) |
 | `tr` | Turkish |
 
 Belgium needs no language of its own: use `nl`, `fr` or `de`. The Danish-only e-mail templates

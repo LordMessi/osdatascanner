@@ -160,3 +160,9 @@ Status: done, nothing committed or pushed.
   remediator, processo di scansione = scanner job, panoramica dirigenti = leader overview,
   registro di controllo = audit log): 3,438 of 3,438 texts, all 8 catalogs, nplurals=2. Version
   recorded in `locale_versions.json`; listed in `docs/frontend/translations.md`.
+- 2026-12-23: pt Portuguese (Portugal, formal imperative, no "você"; RGPD, EPD / encarregado da
+  proteção de dados = DPO, autorização = grant, inquilino = tenant, responsável pela correção =
+  remediator, tarefa de análise = scanner job, vista de chefias = leader overview, registo de
+  auditoria = audit log): 3,438 of 3,438 texts, all 8 catalogs, nplurals=2. Version recorded in
+  `locale_versions.json`; listed in `docs/frontend/translations.md`. Italian is no longer written
+  from here (`NEW` = pt); with pt shipped, all five new languages are in the repo.
