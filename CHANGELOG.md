@@ -4,6 +4,9 @@
 
 ### New in this release
 
+- **The table of contents on the Guide and Help pages follows the reading:** the section on
+  screen is marked and the list scrolls with it. The list is also more compact, and it no
+  longer falls partly off the screen beside wide tables.
 - **The Guide page now needs a sign-in and one of two role permissions:** *See the whole
   guide*, or *See the customer guide*, which leaves out the installation setup guide, the
   technical installation appendix and the settings names. Superusers see everything.

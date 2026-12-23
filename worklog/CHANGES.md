@@ -5,6 +5,13 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-23 — T74: table of contents on the Guide and Help pages
+
+Marks the section being read and keeps it in view (`js/manual/manualHighlighting.js`), tighter
+rows and less top space (`components/_manual.scss`), and the handbook column may now shrink
+(in "Klar" it pushed the list off screen). Checked in the built-in browser: admin guide in
+classic dark and clear light/dark, report Help in classic light.
+
 ## 2026-12-23 — T73: who may read the guide
 
 `/help/guide/` opened without a sign-in (upstream behaviour) when `MANUAL_PAGE` was on. Now it
