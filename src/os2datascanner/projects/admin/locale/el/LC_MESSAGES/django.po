@@ -9371,3 +9371,1271 @@ msgstr "Αυτός ο οδηγός ανοίγει όταν δημιουργεί�
 
 msgid "Choose \"Save draft and exit\" to continue later. Saved drafts are listed where you start a new scanner job."
 msgstr "Επιλέξτε «Αποθήκευση προχείρου και έξοδος» για να συνεχίσετε αργότερα. Τα αποθηκευμένα πρόχειρα εμφανίζονται εκεί όπου ξεκινάτε μια νέα εργασία σάρωσης."
+
+msgctxt "handbook"
+msgid "1. Introduction"
+msgstr "1. Εισαγωγή"
+
+msgctxt "handbook"
+msgid "2. About OSdatascanner"
+msgstr "2. Σχετικά με το OSdatascanner"
+
+msgctxt "handbook"
+msgid "The modules of OSdatascanner"
+msgstr "Οι ενότητες του OSdatascanner"
+
+msgctxt "handbook"
+msgid "User types in OSdatascanner"
+msgstr "Τύποι χρηστών στο OSdatascanner"
+
+msgctxt "handbook"
+msgid "Configurable features in OSdatascanner"
+msgstr "Ρυθμιζόμενες λειτουργίες στο OSdatascanner"
+
+msgctxt "handbook"
+msgid "3. Importing the organisational structure"
+msgstr "3. Εισαγωγή της οργανωτικής δομής"
+
+msgctxt "handbook"
+msgid "Importing with Microsoft Graph"
+msgstr "Εισαγωγή μέσω Microsoft Graph"
+
+msgctxt "handbook"
+msgid "Importing with LDAP"
+msgstr "Εισαγωγή μέσω LDAP"
+
+msgctxt "handbook"
+msgid "Using the imported structure"
+msgstr "Χρήση της εισαγόμενης δομής"
+
+msgctxt "handbook"
+msgid "Synchronising the structure between the modules"
+msgstr "Συγχρονισμός της δομής μεταξύ των ενοτήτων"
+
+msgctxt "handbook"
+msgid "4. The administration module"
+msgstr "4. Η ενότητα διαχείρισης"
+
+msgctxt "handbook"
+msgid "Scanner jobs"
+msgstr "Εργασίες σάρωσης"
+
+msgctxt "handbook"
+msgid "Rules"
+msgstr "Κανόνες"
+
+msgctxt "handbook"
+msgid "5. The report module"
+msgstr "5. Η ενότητα αναφορών"
+
+msgctxt "handbook"
+msgid "6. Appendix"
+msgstr "6. Παράρτημα"
+
+msgctxt "handbook"
+msgid "The implementation handbook is a living document that Magenta keeps updating, based on feedback from users and customers and on new experience."
+msgstr "Το εγχειρίδιο υλοποίησης είναι ένα ζωντανό έγγραφο, το οποίο η Magenta ενημερώνει συνεχώς με βάση τα σχόλια χρηστών και πελατών και τη νέα εμπειρία."
+
+msgctxt "handbook"
+msgid "The purpose of the implementation handbook is to guide users of OSdatascanner through getting the system started. The customer has the overall responsibility for the organisational implementation of OSdatascanner, while Magenta takes on the technical responsibility."
+msgstr "Σκοπός του εγχειριδίου είναι να καθοδηγήσει τους χρήστες του OSdatascanner στην έναρξη χρήσης του συστήματος. Ο πελάτης έχει τη συνολική ευθύνη για την οργανωτική εφαρμογή του OSdatascanner, ενώ η Magenta αναλαμβάνει την τεχνική ευθύνη."
+
+msgctxt "handbook"
+msgid "The implementation handbook has six parts:"
+msgstr "Το εγχειρίδιο υλοποίησης αποτελείται από έξι μέρη:"
+
+msgctxt "handbook"
+msgid "The first part is a short introduction to the user and administrator handbook."
+msgstr "Το πρώτο μέρος είναι μια σύντομη εισαγωγή στο εγχειρίδιο χρήστη και διαχειριστή."
+
+msgctxt "handbook"
+msgid "The second part covers OSdatascanner and what it does. It presents the solution in its wider context and introduces the basic logic of the system with explanations and screenshots."
+msgstr "Το δεύτερο μέρος αφορά το OSdatascanner και τις λειτουργίες του. Παρουσιάζει τη λύση σε ευρύτερο πλαίσιο και εισάγει τη βασική λογική του συστήματος με εξηγήσεις και στιγμιότυπα οθόνης."
+
+msgctxt "handbook"
+msgid "The third part covers importing an organisational structure. It goes through importing with Microsoft Graph and LDAP, and how the system uses the organisational structure."
+msgstr "Το τρίτο μέρος αφορά την εισαγωγή οργανωτικής δομής: μέσω Microsoft Graph και LDAP, και πώς τη χρησιμοποιεί το σύστημα."
+
+msgctxt "handbook"
+msgid "The fourth part goes through the administration module and its parts: scanner jobs and how to create them, and rules and how to use them."
+msgstr "Το τέταρτο μέρος παρουσιάζει την ενότητα διαχείρισης και τα στοιχεία της: τις εργασίες σάρωσης και τη δημιουργία τους, τους κανόνες και τη χρήση τους."
+
+msgctxt "handbook"
+msgid "The fifth part is about the report module. It goes through the user interface, how a user signs in, ways of handling matches, and the overviews the module contains, among other things."
+msgstr "Το πέμπτο μέρος αφορά την ενότητα αναφορών: μεταξύ άλλων, το περιβάλλον χρήσης, τη σύνδεση, τον χειρισμό των ευρημάτων και τις επισκοπήσεις."
+
+msgctxt "handbook"
+msgid "The sixth part contains appendices and a guide to the technical implementation of OSdatascanner."
+msgstr "Το έκτο μέρος περιέχει παραρτήματα και οδηγό για την τεχνική υλοποίηση του OSdatascanner."
+
+msgctxt "handbook"
+msgid "OSdatascanner is a scanning tool made to help with GDPR compliance across IT systems."
+msgstr "Το OSdatascanner είναι εργαλείο σάρωσης που βοηθά στη συμμόρφωση με τον GDPR σε όλα τα πληροφοριακά συστήματα."
+
+msgctxt "handbook"
+msgid "OSdatascanner can scan different data sources, which are listed <a href=\"#sources\">here</a>."
+msgstr "Το OSdatascanner μπορεί να σαρώσει διάφορες πηγές δεδομένων, που αναφέρονται <a href=\"#sources\">εδώ</a>."
+
+msgctxt "handbook"
+msgid "The configuration of the network decides what OSdatascanner can scan, and what is needed before the system can start a scan. To scan network drives, for example, OSdatascanner must be installed on a server behind the user's firewall. Scanning a website, on the other hand, needs no local installation."
+msgstr "Η διαμόρφωση του δικτύου καθορίζει τι μπορεί να σαρώσει το OSdatascanner και τι απαιτείται πριν ξεκινήσει μια σάρωση. Για δικτυακούς δίσκους, για παράδειγμα, πρέπει να εγκατασταθεί σε διακομιστή πίσω από το τείχος προστασίας του χρήστη. Η σάρωση ιστοτόπου, αντίθετα, δεν απαιτεί τοπική εγκατάσταση."
+
+msgctxt "handbook"
+msgid "OSdatascanner has two modules that users work in: an administration module and a report module."
+msgstr "Το OSdatascanner έχει δύο ενότητες στις οποίες εργάζονται οι χρήστες: την ενότητα διαχείρισης και την ενότητα αναφορών."
+
+msgctxt "handbook"
+msgid "In the <b>administration module</b>, a user with administrator rights configures the system, including creating and editing scans. Only administrators have access to this module."
+msgstr "Στην <b>ενότητα διαχείρισης</b>, ένας χρήστης με δικαιώματα διαχειριστή ρυθμίζει το σύστημα, μεταξύ άλλων δημιουργεί και επεξεργάζεται σαρώσεις. Πρόσβαση έχουν μόνο οι διαχειριστές."
+
+msgctxt "handbook"
+msgid "The <b>report module</b> gives users an overview of the matches that a scan has found and assigned to them. Everyone in the organisation has access to the module, but it only shows the results that belong to the individual user."
+msgstr "Η <b>ενότητα αναφορών</b> δίνει στους χρήστες εικόνα των ευρημάτων που εντόπισε μια σάρωση και τους ανατέθηκαν. Πρόσβαση έχουν όλοι στον οργανισμό, αλλά ο καθένας βλέπει μόνο τα δικά του αποτελέσματα."
+
+msgctxt "handbook"
+msgid "Superuser"
+msgstr "Υπερχρήστης"
+
+msgctxt "handbook"
+msgid "Has access to the administration and report modules and can approve scanner jobs."
+msgstr "Έχει πρόσβαση στις ενότητες διαχείρισης και αναφορών και μπορεί να εγκρίνει εργασίες σάρωσης."
+
+msgctxt "handbook"
+msgid "Administrator"
+msgstr "Διαχειριστής"
+
+msgctxt "handbook"
+msgid "Has access to the administration module, but cannot approve scanner jobs."
+msgstr "Έχει πρόσβαση στην ενότητα διαχείρισης, αλλά δεν μπορεί να εγκρίνει εργασίες σάρωσης."
+
+msgctxt "handbook"
+msgid "Manager"
+msgstr "Προϊστάμενος"
+
+msgctxt "handbook"
+msgid "Has access to management information, including data about the departments <br> and employees that they manage."
+msgstr "Έχει πρόσβαση σε διοικητικές πληροφορίες, μεταξύ άλλων για τα τμήματα <br> και τους υπαλλήλους που διευθύνει."
+
+msgctxt "handbook"
+msgid "DPO"
+msgstr "DPO"
+
+msgctxt "handbook"
+msgid "Has access to statistics, including how many results have been handled <br> or not handled in the department that they are responsible for."
+msgstr "Έχει πρόσβαση σε στατιστικά, όπως πόσα αποτελέσματα έχουν διευθετηθεί <br> ή όχι στο τμήμα για το οποίο είναι υπεύθυνος."
+
+msgctxt "handbook"
+msgid "Employee"
+msgstr "Υπάλληλος"
+
+msgctxt "handbook"
+msgid "Can see and handle the matches assigned to them in the report module."
+msgstr "Μπορεί να δει και να διευθετήσει στην ενότητα αναφορών τα ευρήματα που του ανατίθενται."
+
+msgctxt "handbook"
+msgid "\"End users\" means this type of user."
+msgstr "Με τον όρο «τελικοί χρήστες» εννοείται αυτός ο τύπος χρήστη."
+
+msgctxt "handbook"
+msgid "New features are added to OSdatascanner all the time, and they can be switched on or off as the customer needs. This section goes through the features that can be configured."
+msgstr "Το OSdatascanner αποκτά συνεχώς νέες λειτουργίες, που ενεργοποιούνται ή απενεργοποιούνται ανάλογα με τις ανάγκες του πελάτη. Η ενότητα αυτή τις παρουσιάζει."
+
+msgctxt "handbook"
+msgid "Deleting e-mails"
+msgstr "Διαγραφή μηνυμάτων"
+
+msgctxt "handbook"
+msgid "This feature makes it possible to delete e-mails from the report module. When a match is found in an e-mail, it is assigned to the user of that e-mail address. This ensures that only users with explicit access to the address can handle the matches found in its inbox. <br> If the user decides that a match is correct and the e-mail should be deleted, they can use the delete button on the result. The e-mail is deleted, and the result is automatically marked as handled in the report module."
+msgstr "Η λειτουργία επιτρέπει τη διαγραφή μηνυμάτων από την ενότητα αναφορών. Ένα εύρημα σε μήνυμα ανατίθεται στον χρήστη της συγκεκριμένης διεύθυνσης. Έτσι, μόνο όσοι έχουν ρητή πρόσβαση στη διεύθυνση μπορούν να χειριστούν τα ευρήματα των εισερχομένων της. <br> Αν ο χρήστης κρίνει ότι το εύρημα είναι σωστό και το μήνυμα πρέπει να διαγραφεί, χρησιμοποιεί το κουμπί διαγραφής του αποτελέσματος. Το μήνυμα διαγράφεται και το αποτέλεσμα σημειώνεται αυτόματα ως διευθετημένο."
+
+msgctxt "handbook"
+msgid "Report module - Front page"
+msgstr "Ενότητα αναφορών - Αρχική σελίδα"
+
+msgctxt "handbook"
+msgid "Once the feature has been set up, superusers and administrators can switch it on or off for the organisation in the administration module."
+msgstr "Αφού ρυθμιστεί η λειτουργία, υπερχρήστες και διαχειριστές μπορούν να την ενεργοποιούν ή να την απενεργοποιούν για τον οργανισμό στην ενότητα διαχείρισης."
+
+msgctxt "handbook"
+msgid "Advantages of allowing e-mails to be deleted from the report module:"
+msgstr "Πλεονεκτήματα της διαγραφής μηνυμάτων από την ενότητα αναφορών:"
+
+msgctxt "handbook"
+msgid "<b>Efficiency:</b> As the user can delete e-mails from the report module, there is no need to open a mailbox to delete them."
+msgstr "<b>Αποδοτικότητα:</b> αφού ο χρήστης διαγράφει μηνύματα από την ενότητα αναφορών, δεν χρειάζεται να ανοίξει γραμματοκιβώτιο."
+
+msgctxt "handbook"
+msgid "<b>Simpler workflow:</b> Handling matches in e-mails is easier to follow when the whole process stays in the report module."
+msgstr "<b>Απλούστερη διαδικασία:</b> ο χειρισμός ευρημάτων σε μηνύματα είναι πιο ξεκάθαρος όταν γίνεται όλος στην ενότητα αναφορών."
+
+msgctxt "handbook"
+msgid "<b>Automatic handling:</b> When the feature is used, OSdatascanner automatically treats the match as deleted."
+msgstr "<b>Αυτόματος χειρισμός:</b> με τη χρήση της λειτουργίας, το OSdatascanner θεωρεί αυτόματα το εύρημα διαγραμμένο."
+
+msgctxt "handbook"
+msgid "Be aware of:"
+msgstr "Προσοχή:"
+
+msgctxt "handbook"
+msgid "<b>Write access:</b> To use the feature, OSdatascanner needs write access to the organisation's Microsoft applications."
+msgstr "<b>Δικαίωμα εγγραφής:</b> η λειτουργία απαιτεί πρόσβαση εγγραφής του OSdatascanner στις εφαρμογές Microsoft του οργανισμού."
+
+msgctxt "handbook"
+msgid "<b>Judgement:</b> Although the feature is available and easy to use, you should still decide whether a match is correct and how to handle it."
+msgstr "<b>Κρίση:</b> αν και η λειτουργία είναι απλή, πρέπει πάντα να κρίνεται αν το εύρημα είναι σωστό και πώς θα χειριστεί."
+
+msgctxt "handbook"
+msgid "<b>Deletion:</b> As a rule, deleted e-mails cannot be restored. The user should therefore be sure of what is being deleted before using the feature."
+msgstr "<b>Διαγραφή:</b> κατά κανόνα τα διαγραμμένα μηνύματα δεν ανακτώνται. Βεβαιωθείτε τι διαγράφετε."
+
+msgctxt "handbook"
+msgid "Deleting files"
+msgstr "Διαγραφή αρχείων"
+
+msgctxt "handbook"
+msgid "This feature makes it possible to delete files from OneDrive, SharePoint and local file servers directly from the report module."
+msgstr "Η λειτουργία επιτρέπει τη διαγραφή αρχείων από OneDrive, SharePoint και τοπικούς διακομιστές αρχείων απευθείας από την ενότητα αναφορών."
+
+msgctxt "handbook"
+msgid "When a match is found in a file, it is assigned to the user who created the file. This ensures that only the creator of the file is given the matches that a scan finds in it."
+msgstr "Ένα εύρημα σε αρχείο ανατίθεται στον χρήστη που δημιούργησε το αρχείο. Έτσι μόνο ο δημιουργός λαμβάνει τα ευρήματα που εντοπίζονται σε αυτό."
+
+msgctxt "handbook"
+msgid "If the user decides that a match is correct and the file should be deleted, they can use the delete button on the result. The file is deleted, and the result is automatically marked as handled in the report module."
+msgstr "Αν ο χρήστης κρίνει ότι το εύρημα είναι σωστό και το αρχείο πρέπει να διαγραφεί, χρησιμοποιεί το κουμπί διαγραφής του αποτελέσματος. Το αρχείο διαγράφεται και το αποτέλεσμα σημειώνεται ως διευθετημένο."
+
+msgctxt "handbook"
+msgid "Advantages of allowing files to be deleted:"
+msgstr "Πλεονεκτήματα της διαγραφής αρχείων:"
+
+msgctxt "handbook"
+msgid "<b>Efficiency:</b> As the user can delete OneDrive files from the report module, there is no need to open the file in OneDrive to delete it."
+msgstr "<b>Αποδοτικότητα:</b> αφού ο χρήστης διαγράφει αρχεία OneDrive από την ενότητα αναφορών, δεν χρειάζεται να ανοίξει το αρχείο στο OneDrive."
+
+msgctxt "handbook"
+msgid "<b>Simpler workflow:</b> Handling matches is easier to follow when the whole process stays in the report module."
+msgstr "<b>Απλούστερη διαδικασία:</b> ο χειρισμός των ευρημάτων είναι πιο ξεκάθαρος όταν γίνεται όλος στην ενότητα αναφορών."
+
+msgctxt "handbook"
+msgid "<b>Write access:</b> To use the feature, OSdatascanner needs write access to the organisation's Microsoft applications or file server."
+msgstr "<b>Δικαίωμα εγγραφής:</b> η λειτουργία απαιτεί πρόσβαση εγγραφής του OSdatascanner στις εφαρμογές Microsoft ή στον διακομιστή αρχείων του οργανισμού."
+
+msgctxt "handbook"
+msgid "<b>Deletion:</b> A file deleted through the report module is moved to the recycle bin, so it can still be restored if it was deleted by mistake. It can no longer be restored once it has been deleted from the recycle bin."
+msgstr "<b>Διαγραφή:</b> ένα αρχείο που διαγράφεται από την ενότητα αναφορών πηγαίνει στον κάδο και μπορεί να ανακτηθεί αν έγινε λάθος. Αυτό δεν είναι δυνατό μετά τη διαγραφή του από τον κάδο."
+
+msgctxt "handbook"
+msgid "Be aware that files do not stay in the recycle bin forever. For the exact time limit, ask a project manager or the person responsible for IT."
+msgstr "Τα αρχεία δεν μένουν για πάντα στον κάδο. Ρωτήστε έναν υπεύθυνο έργου ή τον υπεύθυνο πληροφορικής για την ακριβή προθεσμία."
+
+msgctxt "handbook"
+msgid "E-mail categorisation"
+msgstr "Κατηγοριοποίηση μηνυμάτων"
+
+msgctxt "handbook"
+msgid "The built-in e-mail categorisation of OSdatascanner makes it easy to sort e-mails that contain matches. These e-mails are given the category \"OSdatascanner Match\" in the user's inbox. E-mails containing matches are categorised while a scanner job runs."
+msgstr "Η ενσωματωμένη κατηγοριοποίηση του OSdatascanner διευκολύνει την ταξινόμηση μηνυμάτων με ευρήματα. Αυτά λαμβάνουν την κατηγορία «OSdatascanner Match» στα εισερχόμενα. Γίνεται όσο εκτελείται μια εργασία σάρωσης."
+
+msgctxt "handbook"
+msgid "Users can also give an e-mail the category \"OSdatascanner False Positive\". OSdatascanner then no longer regards the content of the e-mail as a match, and it is not included in the report module."
+msgstr "Οι χρήστες μπορούν επίσης να δώσουν σε ένα μήνυμα την κατηγορία «OSdatascanner False Positive». Τότε το OSdatascanner δεν θεωρεί πια το περιεχόμενο εύρημα και δεν το περιλαμβάνει στην ενότητα αναφορών."
+
+msgctxt "handbook"
+msgid "The organisation must decide whether the feature is switched on for all employees or whether each employee chooses. The feature can also be switched off completely, so that no employee has access to it. A superuser or administrator sets this on the organisation in the administration module."
+msgstr "Ο οργανισμός πρέπει να αποφασίσει αν η λειτουργία είναι ενεργή για όλους ή επιλέγει ο καθένας. Μπορεί και να απενεργοποιηθεί πλήρως. Ένας υπερχρήστης ή διαχειριστής το ρυθμίζει στον οργανισμό, στην ενότητα διαχείρισης."
+
+msgctxt "handbook"
+msgid "Administration module - Organisation - Microsoft tenant settings - Outlook category settings"
+msgstr "Ενότητα διαχείρισης - Οργανισμός - Ρυθμίσεις μισθωτή Microsoft - Ρυθμίσεις κατηγοριών Outlook"
+
+msgctxt "handbook"
+msgid "Allow users to categorise e-mails"
+msgstr "Να επιτρέπεται στους χρήστες η κατηγοριοποίηση μηνυμάτων"
+
+msgctxt "handbook"
+msgid "With the setting \"Allow users to categorise e-mails\" switched on, users can choose for themselves whether to use the feature. They click their user icon in the report module, go to \"Show account\", where the settings for e-mail categorisation are shown, and select \"Categorise e-mails\" under the Outlook settings."
+msgstr "Όταν η ρύθμιση «Να επιτρέπεται στους χρήστες η κατηγοριοποίηση μηνυμάτων» είναι ενεργή, ο καθένας επιλέγει αν θα τη χρησιμοποιεί. Πατά το εικονίδιό του στην ενότητα αναφορών, πηγαίνει στην «Προβολή λογαριασμού», όπου εμφανίζονται οι ρυθμίσεις, και επιλέγει «Κατηγοριοποίηση μηνυμάτων» στις ρυθμίσεις Outlook."
+
+msgctxt "handbook"
+msgid "Report module - Show account"
+msgstr "Ενότητα αναφορών - Προβολή λογαριασμού"
+
+msgctxt "handbook"
+msgid "Switch on automatic categorisation for the whole organisation"
+msgstr "Ενεργοποίηση αυτόματης κατηγοριοποίησης για όλο τον οργανισμό"
+
+msgctxt "handbook"
+msgid "With the setting for automatic categorisation for the whole organisation switched on, the feature applies to all employees. Users see its settings by clicking their user icon in the report module and going to \"Show account\"."
+msgstr "Όταν η αυτόματη κατηγοριοποίηση για όλο τον οργανισμό είναι ενεργή, ισχύει για όλους τους υπαλλήλους. Οι χρήστες βλέπουν τις ρυθμίσεις πατώντας το εικονίδιό τους στην ενότητα αναφορών και πηγαίνοντας στην «Προβολή λογαριασμού»."
+
+msgctxt "handbook"
+msgid "Advantages of e-mail categorisation:"
+msgstr "Πλεονεκτήματα της κατηγοριοποίησης μηνυμάτων:"
+
+msgctxt "handbook"
+msgid "<b>Structure:</b> The feature gives the user's inbox a clear structure by marking the e-mails in which OSdatascanner has found a match."
+msgstr "<b>Δομή:</b> η λειτουργία οργανώνει τα εισερχόμενα, επισημαίνοντας τα μηνύματα στα οποία το OSdatascanner βρήκε εύρημα."
+
+msgctxt "handbook"
+msgid "<b>False positives:</b> The user can mark e-mails with the \"False positive\" category. This tells OSdatascanner that any match in that e-mail is a false positive and should not be treated as a match."
+msgstr "<b>Ψευδώς θετικά:</b> ο χρήστης μπορεί να σημειώσει μηνύματα με την κατηγορία «False Positive». Έτσι το OSdatascanner ξέρει ότι κάθε εύρημα στο μήνυμα είναι ψευδώς θετικό."
+
+msgctxt "handbook"
+msgid "<b>Efficiency:</b> The categories make e-mails with matches easy to find, so users can handle them directly in Outlook. This saves the clicks needed to switch between applications."
+msgstr "<b>Αποδοτικότητα:</b> με τις κατηγορίες τα μηνύματα βρίσκονται εύκολα και χειρίζονται απευθείας στο Outlook, χωρίς αλλαγή εφαρμογής."
+
+msgctxt "handbook"
+msgid "<b>Customisable:</b> Users can change the colours of the categories to suit themselves."
+msgstr "<b>Προσαρμοσιμότητα:</b> οι χρήστες μπορούν να αλλάξουν τα χρώματα των κατηγοριών."
+
+msgctxt "handbook"
+msgid "<b>Individual:</b> As not every user wants changes to how their e-mail is organised, each user can switch the feature on or off."
+msgstr "<b>Ατομική επιλογή:</b> δεν θέλουν όλοι αλλαγές στην οργάνωση της αλληλογραφίας τους, γι' αυτό ο καθένας την ενεργοποιεί ή την απενεργοποιεί."
+
+msgctxt "handbook"
+msgid "<b>Feedback:</b> At the next scan, OSdatascanner automatically marks results as handled if they have been deleted in Outlook."
+msgstr "<b>Ανατροφοδότηση:</b> στην επόμενη σάρωση, το OSdatascanner σημειώνει ως διευθετημένα τα αποτελέσματα που διαγράφηκαν στο Outlook."
+
+msgctxt "handbook"
+msgid "<b>Write access:</b> To use e-mail categorisation, OSdatascanner needs write access to the organisation's Microsoft applications."
+msgstr "<b>Δικαίωμα εγγραφής:</b> η κατηγοριοποίηση απαιτεί πρόσβαση εγγραφής του OSdatascanner στις εφαρμογές Microsoft του οργανισμού."
+
+msgctxt "handbook"
+msgid "<b>Handling:</b> Not everything can be done from the user's inbox. If an e-mail is neither to be deleted nor treated as a false positive, it must still be handled in the report module, for example by archiving."
+msgstr "<b>Χειρισμός:</b> δεν γίνονται όλα από τα εισερχόμενα. Αν ένα μήνυμα δεν πρόκειται να διαγραφεί ούτε είναι ψευδώς θετικό, πρέπει να διευθετηθεί στην ενότητα αναφορών, π.χ. με αρχειοθέτηση."
+
+msgctxt "handbook"
+msgid "<b>Feedback:</b> If an e-mail containing a match is deleted from the inbox, the match stays visible in the report module until the next scan has finished. When categories are used, Magenta therefore recommends that the user cleans up in Outlook only."
+msgstr "<b>Ανατροφοδότηση:</b> αν ένα μήνυμα με εύρημα διαγραφεί από τα εισερχόμενα, το εύρημα παραμένει ορατό ως το τέλος της επόμενης σάρωσης. Με τις κατηγορίες, η Magenta συνιστά καθάρισμα μόνο στο Outlook."
+
+msgctxt "handbook"
+msgid "Extended handling options"
+msgstr "Εκτεταμένες επιλογές χειρισμού"
+
+msgctxt "handbook"
+msgid "Extended handling options give the user a list of choices for stating how a match has been handled."
+msgstr "Οι εκτεταμένες επιλογές δίνουν μια λίστα για να δηλωθεί πώς χειρίστηκε ένα εύρημα."
+
+msgctxt "handbook"
+msgid "Advantages of extended handling options:"
+msgstr "Πλεονεκτήματα των εκτεταμένων επιλογών:"
+
+msgctxt "handbook"
+msgid "<b>Precision:</b> The user can state exactly how a match has been handled. Choosing the action taken for each match makes the process clear and traceable."
+msgstr "<b>Ακρίβεια:</b> ο χρήστης δηλώνει ακριβώς πώς χειρίστηκε κάθε εύρημα, κάτι που κάνει τη διαδικασία σαφή και ιχνηλάσιμη."
+
+msgctxt "handbook"
+msgid "<b>An extra click:</b> The feature adds one click to handling a match."
+msgstr "<b>Ένα επιπλέον κλικ:</b> η λειτουργία προσθέτει ένα κλικ στον χειρισμό."
+
+msgctxt "handbook"
+msgid "Error messages"
+msgstr "Μηνύματα σφάλματος"
+
+msgctxt "handbook"
+msgid "The administration module has a tab for error messages, which shows any errors that occur during a scan. It is the place to watch for errors that may affect how a scan runs."
+msgstr "Η ενότητα διαχείρισης έχει καρτέλα με τα σφάλματα που προκύπτουν κατά τη σάρωση. Εκεί παρακολουθούνται όσα μπορεί να την επηρεάσουν."
+
+msgctxt "handbook"
+msgid "Advantages of error messages:"
+msgstr "Πλεονεκτήματα των μηνυμάτων σφάλματος:"
+
+msgctxt "handbook"
+msgid "<b>Overview:</b> The user gets a list of the errors that can occur during a scan, so administrators can keep track of problems and irregularities."
+msgstr "<b>Επισκόπηση:</b> ο χρήστης έχει λίστα των πιθανών σφαλμάτων, ώστε οι διαχειριστές να παρακολουθούν προβλήματα και ανωμαλίες."
+
+msgctxt "handbook"
+msgid "<b>Troubleshooting:</b> If a scanner job does not find the expected matches because of an error, the cause may be found on the error page, for example by looking at how many errors occurred during the scan."
+msgstr "<b>Αντιμετώπιση προβλημάτων:</b> αν μια εργασία δεν βρίσκει τα αναμενόμενα λόγω σφάλματος, η αιτία ίσως βρίσκεται στη σελίδα σφαλμάτων, π.χ. από το πλήθος τους."
+
+msgctxt "handbook"
+msgid "<b>Critical and non-critical errors:</b> Not every error message is critical, and the scanner job can still complete correctly. When many objects are scanned, some will naturally be unavailable, for instance because they are open. An error message is still produced. It is therefore important to tell apart errors that do not prevent a correct scan from critical ones, such as missing access to objects."
+msgstr "<b>Κρίσιμα και μη κρίσιμα σφάλματα:</b> δεν είναι όλα κρίσιμα και η εργασία μπορεί να ολοκληρωθεί σωστά. Σε πολλά αντικείμενα, κάποια δεν είναι διαθέσιμα, π.χ. επειδή είναι ανοιχτά. Και πάλι δημιουργείται μήνυμα. Πρέπει να διακρίνονται όσα δεν εμποδίζουν τη σωστή σάρωση από τα κρίσιμα, όπως η έλλειψη πρόσβασης."
+
+msgctxt "handbook"
+msgid "Archive"
+msgstr "Αρχείο"
+
+msgctxt "handbook"
+msgid "The archive page gives users access to the matches they have handled earlier. The status of each result can be edited there, for example if a match was handled by mistake. Undoing or editing a result only changes where the match appears in the report module, not the file or its content. The archive page is available by default, but an organisation can switch it off."
+msgstr "Η σελίδα αρχείου δίνει πρόσβαση στα ήδη διευθετημένα ευρήματα. Εκεί αλλάζει η κατάσταση κάθε αποτελέσματος, π.χ. μετά από λάθος. Η αναίρεση ή επεξεργασία αλλάζει μόνο πού εμφανίζεται στην ενότητα αναφορών, όχι το αρχείο ή το περιεχόμενό του. Είναι διαθέσιμο από προεπιλογή, αλλά ο οργανισμός μπορεί να το απενεργοποιήσει."
+
+msgctxt "handbook"
+msgid "Advantages of the archive:"
+msgstr "Πλεονεκτήματα του αρχείου:"
+
+msgctxt "handbook"
+msgid "<b>Overview:</b> The archive page shows clearly which matches have been handled, giving an overview of earlier work."
+msgstr "<b>Επισκόπηση:</b> δείχνει καθαρά ποια ευρήματα διευθετήθηκαν."
+
+msgctxt "handbook"
+msgid "<b>Filtering:</b> Users can filter the archive page to search and sort handled matches by criteria such as scanner job, type of source and handling status."
+msgstr "<b>Φιλτράρισμα:</b> οι χρήστες φιλτράρουν για αναζήτηση και ταξινόμηση ανά εργασία σάρωσης, τύπο πηγής και κατάσταση."
+
+msgctxt "handbook"
+msgid "<b>Undo:</b> If a match was handled by mistake, the user can undo it on the archive page. This moves the match back from the archive to the report module."
+msgstr "<b>Αναίρεση:</b> αν ένα εύρημα διευθετήθηκε κατά λάθος, αναιρείται από το αρχείο και επιστρέφει στην ενότητα αναφορών."
+
+msgctxt "handbook"
+msgid "Be aware that this only affects the report module and does not change how the match has actually been dealt with."
+msgstr "Αυτό αφορά μόνο την ενότητα αναφορών και δεν αλλάζει το πώς χειρίστηκε πραγματικά το εύρημα."
+
+msgctxt "handbook"
+msgid "<b>Edit:</b> Combined with the extended handling options, the archive page lets users change the handling status of a match, for example from \"edited\" to \"deleted\"."
+msgstr "<b>Επεξεργασία:</b> μαζί με τις εκτεταμένες επιλογές, αλλάζει η κατάσταση ενός ευρήματος, π.χ. από «επεξεργασμένο» σε «διαγραμμένο»."
+
+msgctxt "handbook"
+msgid "Support button"
+msgstr "Κουμπί υποστήριξης"
+
+msgctxt "handbook"
+msgid "The support button gives end users an easy way to ask questions about the report module. An organisation chooses whether to show it and how support is contacted: through a website or by e-mail. The user manual is on the Help page of the report module."
+msgstr "Το κουμπί υποστήριξης δίνει στους τελικούς χρήστες έναν απλό τρόπο να ρωτήσουν για την ενότητα αναφορών. Ο οργανισμός επιλέγει αν θα εμφανίζεται και πώς θα γίνεται η επικοινωνία: μέσω ιστοτόπου ή με email. Το εγχειρίδιο χρήστη βρίσκεται στη σελίδα βοήθειας της ενότητας αναφορών."
+
+msgctxt "handbook"
+msgid "Advantages of the support button:"
+msgstr "Πλεονεκτήματα του κουμπιού υποστήριξης:"
+
+msgctxt "handbook"
+msgid "<b>Response time:</b> Users quickly find out where to get answers, which saves waiting and helps them get on with their work."
+msgstr "<b>Χρόνος απόκρισης:</b> οι χρήστες μαθαίνουν γρήγορα πού θα βρουν απαντήσεις, χωρίς αναμονή."
+
+msgctxt "handbook"
+msgid "Notifying end users"
+msgstr "Ειδοποίηση τελικών χρηστών"
+
+msgctxt "handbook"
+msgid "End users can be notified when they have matches in the report module that need handling. The interval is set in the administration module: click the name of the organisation under \"Organisations\" and go to the e-mail notification interval. E-mails are then sent at that interval to the end users who have matches."
+msgstr "Οι τελικοί χρήστες μπορούν να ειδοποιούνται όταν έχουν ευρήματα προς χειρισμό. Το διάστημα ρυθμίζεται στην ενότητα διαχείρισης: πατήστε το όνομα του οργανισμού στους «Οργανισμούς» και πηγαίνετε στο διάστημα ειδοποιήσεων email. Τα μηνύματα στέλνονται τότε σε όσους έχουν ευρήματα."
+
+msgctxt "handbook"
+msgid "By default, e-mails are sent every Friday. Note that no e-mails are sent to end users for matches that are withheld with \"Only notify superadmin\"."
+msgstr "Από προεπιλογή τα email στέλνονται κάθε Παρασκευή. Δεν στέλνονται στους τελικούς χρήστες για ευρήματα που παρακρατούνται με «Ειδοποίηση μόνο του υπερδιαχειριστή»."
+
+msgctxt "handbook"
+msgid "CSV export"
+msgstr "Εξαγωγή CSV"
+
+msgctxt "handbook"
+msgid "OSdatascanner offers two CSV exports: one from the DPO overview and one from the manager overview. An organisation can switch on both, or only the one it needs."
+msgstr "Το OSdatascanner έχει δύο εξαγωγές CSV: από την επισκόπηση DPO και από την επισκόπηση προϊσταμένου. Ο οργανισμός ενεργοποιεί και τις δύο ή μόνο όποια χρειάζεται."
+
+msgctxt "handbook"
+msgid "When CSV export is switched on, a button labelled \"Export CSV\" appears on the page."
+msgstr "Όταν η εξαγωγή CSV είναι ενεργή, εμφανίζεται στη σελίδα το κουμπί «Εξαγωγή CSV»."
+
+msgctxt "handbook"
+msgid "A user can export data for the departments that they are the manager or DPO of. The DPO overview can also export data for the whole organisation."
+msgstr "Ένας χρήστης μπορεί να εξάγει δεδομένα για τα τμήματα που διευθύνει ή όπου είναι DPO. Από την επισκόπηση DPO εξάγονται και δεδομένα όλου του οργανισμού."
+
+msgctxt "handbook"
+msgid "What an export contains depends on where it is made."
+msgstr "Το περιεχόμενο εξαρτάται από το σημείο εξαγωγής."
+
+msgctxt "handbook"
+msgid "<b>DPO overview:</b> <br> An export from the DPO overview can show overall data for the whole organisation, for scanner jobs or for departments. It contains, among other things, the handling status of results, the number of results by status (handled or not handled), the number of new results per month and similar data. An example is shown below."
+msgstr "<b>Επισκόπηση DPO:</b> <br> Μια εξαγωγή από εδώ μπορεί να δείχνει συνολικά δεδομένα για τον οργανισμό, τις εργασίες σάρωσης ή τα τμήματα. Περιέχει, μεταξύ άλλων, την κατάσταση χειρισμού, το πλήθος ανά κατάσταση, τα νέα αποτελέσματα ανά μήνα και παρόμοια. Παρακάτω υπάρχει παράδειγμα."
+
+msgctxt "handbook"
+msgid "CSV export - DPO overview"
+msgstr "Εξαγωγή CSV - Επισκόπηση DPO"
+
+msgctxt "handbook"
+msgid "<b>Manager overview:</b> <br> On the manager overview, users can export user statistics for the departments that they manage. The export contains data about the users in the chosen department, including how many matches each user has been given, which department the export covers and the status of each user's clean-up work."
+msgstr "<b>Επισκόπηση προϊσταμένου:</b> <br> Εδώ οι χρήστες εξάγουν στατιστικά για τα τμήματα που διευθύνουν: πλήθος ευρημάτων ανά χρήστη, το τμήμα και την πορεία του καθαρισμού."
+
+msgctxt "handbook"
+msgid "CSV export - Manager overview"
+msgstr "Εξαγωγή CSV - Επισκόπηση προϊσταμένου"
+
+msgctxt "handbook"
+msgid "Organisational structures can be imported with Microsoft Graph, LDAP, OS2mo or Google Workspace. The source is chosen on the customer, and the import is set up on the \"Organisations\" page of the administration module, where the imported structure is also shown. The customer setup guide leads through the steps."
+msgstr "Οι οργανωτικές δομές εισάγονται μέσω Microsoft Graph, LDAP, OS2mo ή Google Workspace. Η πηγή επιλέγεται στον πελάτη και η εισαγωγή ρυθμίζεται στη σελίδα «Οργανισμοί» της ενότητας διαχείρισης, όπου εμφανίζεται και η δομή. Ο οδηγός ρύθμισης πελάτη σας καθοδηγεί στα βήματα."
+
+msgctxt "handbook"
+msgid "OSdatascanner reads from Microsoft 365 through an app registration in Microsoft Entra, which is set once for the installation (MSGRAPH_APP_ID and MSGRAPH_CLIENT_SECRET). The System setup page shows whether it is set and how to set it. Read more <a href=\"https://os2datascanner.readthedocs.io/azure/azure-setup-guide/\">here.</a>"
+msgstr "Το OSdatascanner διαβάζει από το Microsoft 365 μέσω μιας καταχώρισης εφαρμογής στο Microsoft Entra, που ορίζεται μία φορά για την εγκατάσταση (MSGRAPH_APP_ID και MSGRAPH_CLIENT_SECRET). Η σελίδα «Ρύθμιση συστήματος» δείχνει αν έχει οριστεί και πώς ορίζεται. Περισσότερα <a href=\"https://os2datascanner.readthedocs.io/azure/azure-setup-guide/\">εδώ.</a>"
+
+msgctxt "handbook"
+msgid "Then click \"Set up import\" in the organisation's row. An administrator of the customer's Microsoft tenant approves read access once. Save the configuration and start the synchronisation, and the organisational structure is read into OSdatascanner. You can preview the import first. Note that structures imported with Microsoft Graph are \"flat\": the units know nothing about the units above or below them, only which users belong to them."
+msgstr "Έπειτα πατήστε «Ρύθμιση εισαγωγής» στη γραμμή του οργανισμού. Ένας διαχειριστής του μισθωτή Microsoft του πελάτη εγκρίνει μία φορά την πρόσβαση ανάγνωσης. Αποθηκεύστε τη διαμόρφωση και ξεκινήστε τον συγχρονισμό. Μπορείτε πρώτα να κάνετε προεπισκόπηση. Οι δομές που εισάγονται μέσω Microsoft Graph είναι «επίπεδες»: οι μονάδες δεν γνωρίζουν ανώτερες ή κατώτερες μονάδες, μόνο τους χρήστες τους."
+
+msgctxt "handbook"
+msgid "To import a structure with LDAP, the organisation must be kept on an LDAP server (we test with both Microsoft Active Directory and OpenLDAP). Both unencrypted and encrypted LDAP connections are supported. An LDAP import takes more setting up than Microsoft Graph, but every field has a help text."
+msgstr "Για εισαγωγή μέσω LDAP, ο οργανισμός πρέπει να τηρείται σε διακομιστή LDAP (δοκιμάζουμε με Microsoft Active Directory και OpenLDAP). Υποστηρίζονται κρυπτογραφημένες και μη συνδέσεις LDAP. Απαιτεί περισσότερη ρύθμιση από το Microsoft Graph, αλλά κάθε πεδίο έχει κείμενο βοήθειας."
+
+msgctxt "handbook"
+msgid "It is a good idea to have this information ready:"
+msgstr "Καλό είναι να έχετε έτοιμες τις εξής πληροφορίες:"
+
+msgctxt "handbook"
+msgid "The URL of the LDAP server"
+msgstr "Το URL του διακομιστή LDAP"
+
+msgctxt "handbook"
+msgid "The user name and password of an LDAP service account"
+msgstr "Όνομα χρήστη και κωδικό ενός λογαριασμού υπηρεσίας LDAP"
+
+msgctxt "handbook"
+msgid "The LDAP DN of the part of the LDAP hierarchy to import users from"
+msgstr "Το LDAP DN του τμήματος της ιεραρχίας από όπου θα εισαχθούν χρήστες"
+
+msgctxt "handbook"
+msgid "Object Security Identifier (SID) - the name of the LDAP attribute that contains the SID"
+msgstr "Object Security Identifier (SID) - το όνομα του χαρακτηριστικού LDAP με το SID"
+
+msgctxt "handbook"
+msgid "The owner of a local file is decided from the SID of the user who created it. OSdatascanner uses this value to identify the owner, so that the right user is given the matches in the files they have created."
+msgstr "Ο κάτοχος ενός τοπικού αρχείου καθορίζεται από το SID του χρήστη που το δημιούργησε. Το OSdatascanner χρησιμοποιεί την τιμή για να τον αναγνωρίσει και να του αναθέσει τα ευρήματα των αρχείων του."
+
+msgctxt "handbook"
+msgid "Be aware that if a user copies files from one folder to another, they then appear as the owner of all of them, because a file moved to another folder is created anew. The user who moved the files is therefore given the matches found in them."
+msgstr "Αν ένας χρήστης αντιγράψει αρχεία από έναν φάκελο σε άλλον, εμφανίζεται ως κάτοχος όλων, επειδή το μετακινημένο αρχείο δημιουργείται ξανά. Έτσι λαμβάνει εκείνος τα ευρήματα."
+
+msgctxt "handbook"
+msgid "Once an organisational structure has been imported, a scanner job can be set up to scan only objects belonging to the users of one or more organisational units. A unit can, for example, hold all employees of a department, so that only the users of that department are scanned."
+msgstr "Μετά την εισαγωγή μιας δομής, μια εργασία σάρωσης μπορεί να περιοριστεί στα αντικείμενα χρηστών μίας ή περισσότερων μονάδων, π.χ. όλων των υπαλλήλων ενός τμήματος."
+
+msgctxt "handbook"
+msgid "Once an organisational structure has been imported, the report module is automatically synchronised with the administration module, so that the structure exists in the report module too."
+msgstr "Μετά την εισαγωγή, η ενότητα αναφορών συγχρονίζεται αυτόματα με την ενότητα διαχείρισης, ώστε η δομή να υπάρχει και εκεί."
+
+msgctxt "handbook"
+msgid "The administration module is for the organisation's administrators and superusers, who are responsible for OSdatascanner. These are its main sections:"
+msgstr "Η ενότητα διαχείρισης απευθύνεται στους διαχειριστές και υπερχρήστες του οργανισμού, που είναι υπεύθυνοι για το OSdatascanner. Τα κύρια τμήματα είναι:"
+
+msgctxt "handbook"
+msgid "<b>Scanner status:</b> An overview of running and finished scanner jobs."
+msgstr "<b>Κατάσταση σαρώσεων:</b> οι τρέχουσες και ολοκληρωμένες εργασίες."
+
+msgctxt "handbook"
+msgid "<b>Scanner jobs:</b> Manage the organisation's scanner jobs, including adding, deleting and editing them."
+msgstr "<b>Εργασίες σάρωσης:</b> διαχείριση των εργασιών: προσθήκη, διαγραφή και επεξεργασία."
+
+msgctxt "handbook"
+msgid "<b>Rules:</b> Configure the organisation's rules, which define what a scan identifies as a match."
+msgstr "<b>Κανόνες:</b> ρύθμιση των κανόνων, που καθορίζουν τι θεωρείται εύρημα."
+
+msgctxt "handbook"
+msgid "<b>Organisations:</b> Manage the settings and configuration of each organisation."
+msgstr "<b>Οργανισμοί:</b> διαχείριση ρυθμίσεων και διαμόρφωσης κάθε οργανισμού."
+
+msgctxt "handbook"
+msgid "<b>Other pages:</b> Depending on your permissions, the menu also has Grants, Customers, Roles, Audit log, Packs and System setup."
+msgstr "<b>Άλλες σελίδες:</b> ανάλογα με τα δικαιώματά σας, το μενού έχει επίσης Εξουσιοδοτήσεις, Πελάτες, Ρόλους, Αρχείο ελέγχου, Πακέτα και Ρύθμιση συστήματος."
+
+msgctxt "handbook"
+msgid "Scanner jobs are the core of OSdatascanner: this is where administrators decide what the system scans, and when. To create a scanner job, first go to the \"Scannerjob\" page."
+msgstr "Οι εργασίες σάρωσης είναι ο πυρήνας του OSdatascanner: εδώ οι διαχειριστές αποφασίζουν τι σαρώνεται και πότε. Για να δημιουργήσετε μία, πηγαίνετε πρώτα στη σελίδα «Εργασίες σάρωσης»."
+
+msgctxt "handbook"
+msgid "Creating a scanner job"
+msgstr "Δημιουργία εργασίας σάρωσης"
+
+msgctxt "handbook"
+msgid "Click \"Add scannerjob\" and choose the type of source. A guide then leads through the steps of the form, and you can save a draft and continue later."
+msgstr "Πατήστε «Προσθήκη εργασίας σάρωσης» και επιλέξτε τύπο πηγής. Ένας οδηγός σας καθοδηγεί στα βήματα και μπορείτε να αποθηκεύσετε πρόχειρο και να συνεχίσετε αργότερα."
+
+msgctxt "handbook"
+msgid "General:"
+msgstr "Γενικά:"
+
+msgctxt "handbook"
+msgid "Administration module - Create scanner job"
+msgstr "Ενότητα διαχείρισης - Δημιουργία εργασίας σάρωσης"
+
+msgctxt "handbook"
+msgid "All administrators can create scanner jobs, but only a superuser can approve one. The work of creating scanner jobs can therefore be shared, while the responsibility for what may actually run rests with a gatekeeper in the organisation."
+msgstr "Όλοι οι διαχειριστές δημιουργούν εργασίες, αλλά μόνο υπερχρήστης τις εγκρίνει. Έτσι η δουλειά μοιράζεται και η ευθύνη για το τι εκτελείται ανήκει σε έναν ελεγκτή του οργανισμού."
+
+msgctxt "handbook"
+msgid "When a superuser creates a scanner job, it can be approved by setting its validation status to \"Valid\", and the scan can then run. When an administrator creates a scan, a superuser must afterwards edit the scanner job and set the status to \"Valid\". After that the scan can run."
+msgstr "Όταν υπερχρήστης δημιουργεί εργασία, την εγκρίνει ορίζοντας την κατάσταση επικύρωσης σε «Έγκυρη», και τότε εκτελείται. Όταν τη δημιουργεί διαχειριστής, υπερχρήστης πρέπει κατόπιν να την επεξεργαστεί και να την ορίσει «Έγκυρη»."
+
+msgctxt "handbook"
+msgid "Scanner settings"
+msgstr "Ρυθμίσεις σαρωτή"
+
+msgctxt "handbook"
+msgid "<b>Scan images:</b> uses OCR (Optical Character Recognition) to find matches in images that the scanner comes across."
+msgstr "<b>Σάρωση εικόνων:</b> χρησιμοποιεί OCR (οπτική αναγνώριση χαρακτήρων) για ευρήματα σε εικόνες."
+
+msgctxt "handbook"
+msgid "<b>Check date of last modification:</b> skips files that have not changed since the last scan. This makes the scan faster and does not show matches that have already been handled again."
+msgstr "<b>Έλεγχος ημερομηνίας τελευταίας τροποποίησης:</b> παραλείπει αρχεία που δεν άλλαξαν από την προηγούμενη σάρωση. Είναι ταχύτερο και τα διευθετημένα δεν ξαναεμφανίζονται."
+
+msgctxt "handbook"
+msgid "<b>Only notify superadmin:</b> withholds matches from their owners. They go to users with permission to view the \"Withheld\" tab in the report module, who can then hand them out to the owners."
+msgstr "<b>Ειδοποίηση μόνο του υπερδιαχειριστή:</b> παρακρατεί τα ευρήματα από τους κατόχους. Πηγαίνουν σε χρήστες με δικαίωμα στην καρτέλα παρακρατημένων αποτελεσμάτων, που μπορούν να τα διανείμουν."
+
+msgctxt "handbook"
+msgid "This is meant for test scans and first scans, so that the kinds of matches can be checked, and the rules changed if necessary, before a real scan is started."
+msgstr "Προορίζεται για δοκιμαστικές και πρώτες σαρώσεις, ώστε να δείτε τι ευρήματα εμφανίζονται και να προσαρμόσετε τους κανόνες πριν από κανονική σάρωση."
+
+msgctxt "handbook"
+msgid "<b>Keep false positives:</b> keeps matches handled as false positives, so that they do not come back when a scan is run again."
+msgstr "<b>Διατήρηση ψευδώς θετικών:</b> κρατά τα ευρήματα που διευθετήθηκαν ως ψευδώς θετικά, ώστε να μην επανέλθουν."
+
+msgctxt "handbook"
+msgid "Remediators"
+msgstr "Υπεύθυνοι καθαρισμού"
+
+msgctxt "handbook"
+msgid "Sometimes a match is not assigned to a particular user, for example when the owner of a file no longer exists as a user in the organisation. This is solved by appointing a remediator on the scanner job. OSdatascanner then assigns these matches to the chosen remediators."
+msgstr "Κάποτε ένα εύρημα δεν ανατίθεται σε κανέναν, π.χ. όταν ο κάτοχος του αρχείου δεν υπάρχει πια στον οργανισμό. Τότε ορίζεται υπεύθυνος καθαρισμού στην εργασία, στον οποίο το OSdatascanner τα αναθέτει."
+
+msgctxt "handbook"
+msgid "A user can also be a universal remediator, which makes them a remediator on all scanner jobs that are created."
+msgstr "Ένας χρήστης μπορεί να είναι και καθολικός υπεύθυνος καθαρισμού, για όλες τις εργασίες."
+
+msgctxt "handbook"
+msgid "To make a user a universal remediator, you need access to the organisation in the administration module. Open the list of accounts, choose the user, and switch universal remediator on or off."
+msgstr "Για να οριστεί καθολικός υπεύθυνος χρειάζεται πρόσβαση στον οργανισμό στην ενότητα διαχείρισης. Ανοίξτε τη λίστα λογαριασμών, επιλέξτε τον χρήστη και ενεργοποιήστε ή απενεργοποιήστε την επιλογή."
+
+msgctxt "handbook"
+msgid "Add rule"
+msgstr "Προσθήκη κανόνα"
+
+msgctxt "handbook"
+msgid "A scanner job needs a rule to decide what counts as a match. Rules are explained in the section <a href=\"#rules\">Rules</a>."
+msgstr "Μια εργασία σάρωσης χρειάζεται κανόνα που καθορίζει τι είναι εύρημα. Οι κανόνες εξηγούνται στην ενότητα <a href=\"#rules\">Κανόνες</a>."
+
+msgctxt "handbook"
+msgid "Schedule the scan"
+msgstr "Προγραμματισμός της σάρωσης"
+
+msgctxt "handbook"
+msgid "After filling in the form, you can schedule how often the scan runs: daily, weekly, monthly or yearly, or on a particular date. The scan then starts by itself on that date or at that interval."
+msgstr "Αφού συμπληρώσετε τη φόρμα, ορίζετε τη συχνότητα: καθημερινά, εβδομαδιαία, μηνιαία, ετήσια ή σε συγκεκριμένη ημερομηνία. Η σάρωση ξεκινά μόνη της."
+
+msgctxt "handbook"
+msgid "Note that the form differs depending on the type of scanner."
+msgstr "Η φόρμα διαφέρει ανάλογα με τον τύπο σαρωτή."
+
+msgctxt "handbook"
+msgid "Scanner job - Web scanning"
+msgstr "Εργασία σάρωσης - Σάρωση ιστού"
+
+msgctxt "handbook"
+msgid "The web scanner can scan all relevant kinds of data on a website, including:"
+msgstr "Ο σαρωτής ιστού σαρώνει όλους τους σχετικούς τύπους δεδομένων ενός ιστοτόπου, όπως:"
+
+msgctxt "handbook"
+msgid "HTML content on websites and intranets"
+msgstr "Περιεχόμενο HTML σε ιστοτόπους και ενδοδίκτυα"
+
+msgctxt "handbook"
+msgid "Office documents, spreadsheets and presentations"
+msgstr "Έγγραφα, υπολογιστικά φύλλα και παρουσιάσεις Office"
+
+msgctxt "handbook"
+msgid "Scanned documents and photocopies"
+msgstr "Σαρωμένα έγγραφα και φωτοτυπίες"
+
+msgctxt "handbook"
+msgid "Images and PDF files (OCR scanning)"
+msgstr "Εικόνες και αρχεία PDF (OCR)"
+
+msgctxt "handbook"
+msgid "The web scanner can also follow a sitemap and scan data that no other page links to. It can also find dead links and tell the relevant people that a link needs updating."
+msgstr "Ο σαρωτής μπορεί να ακολουθήσει χάρτη ιστοτόπου και να σαρώσει δεδομένα χωρίς συνδέσμους. Βρίσκει και νεκρούς συνδέσμους και ειδοποιεί τους αρμοδίους."
+
+msgctxt "handbook"
+msgid "The result of the scan is a report that builds up as the scan runs. The results go to the relevant remediator and appear in the report module. To create a web scan, click \"Add scannerjob\" and choose a website."
+msgstr "Το αποτέλεσμα είναι αναφορά που σχηματίζεται κατά τη σάρωση. Τα αποτελέσματα πηγαίνουν στον υπεύθυνο καθαρισμού και εμφανίζονται στην ενότητα αναφορών. Πατήστε «Προσθήκη εργασίας σάρωσης» και επιλέξτε ιστότοπο."
+
+msgctxt "handbook"
+msgid "Particular to this form:"
+msgstr "Ειδικά για αυτή τη φόρμα:"
+
+msgctxt "handbook"
+msgid "You must give the URL of the website to scan."
+msgstr "Πρέπει να δώσετε το URL του ιστοτόπου."
+
+msgctxt "handbook"
+msgid "The scanner can be set to fetch the sitemap from the server automatically. This only works if there is a sitemap. You can also upload a sitemap index file in <a href=\"https://www.sitemaps.org/protocol.html\">Sitemap 0.9 format</a> directly to the scanner."
+msgstr "Ο σαρωτής μπορεί να ανακτήσει αυτόματα τον χάρτη ιστοτόπου από τον διακομιστή, αν υπάρχει. Μπορείτε και να ανεβάσετε αρχείο ευρετηρίου σε <a href=\"https://www.sitemaps.org/protocol.html\">μορφή Sitemap 0.9</a>."
+
+msgctxt "handbook"
+msgid "The scanner can check the website for dead links: choose \"Check dead links\" in the scanner settings."
+msgstr "Ο σαρωτής μπορεί να ελέγξει για νεκρούς συνδέσμους: επιλέξτε «Έλεγχος νεκρών συνδέσμων» στις ρυθμίσεις του."
+
+msgctxt "handbook"
+msgid "Scanner job - File scanning"
+msgstr "Εργασία σάρωσης - Σάρωση αρχείων"
+
+msgctxt "handbook"
+msgid "The owner of a file is the user who created it. Note that if another user moves all the files from one folder to another, the system regards that user as the owner, and they are then given the matches found in the files instead of the original owner."
+msgstr "Κάτοχος ενός αρχείου είναι όποιος το δημιούργησε. Αν άλλος χρήστης μετακινήσει όλα τα αρχεία, το σύστημα τον θεωρεί κάτοχο και του αναθέτει τα ευρήματα."
+
+msgctxt "handbook"
+msgid "To scan one or more local file drives, OSdatascanner must be placed on an internal server at the customer."
+msgstr "Για τοπικούς δίσκους, το OSdatascanner πρέπει να εγκατασταθεί σε εσωτερικό διακομιστή του πελάτη."
+
+msgctxt "handbook"
+msgid "The file scanner scans files in memory where possible, so sensitive personal data is never stored in OSdatascanner. Files fetched to the server are scanned continuously, and scanned files are overwritten as the scan goes on. This makes it possible to scan large amounts of data without running out of capacity on the server."
+msgstr "Ο σαρωτής αρχείων εργάζεται όσο γίνεται στη μνήμη, ώστε ευαίσθητα δεδομένα να μην αποθηκεύονται ποτέ στο OSdatascanner. Τα αρχεία σαρώνονται συνεχώς και αντικαθίστανται, επιτρέποντας μεγάλους όγκους."
+
+msgctxt "handbook"
+msgid "Using the metadata of the files, the scanner can check whether they have been scanned before and so avoid scanning them twice."
+msgstr "Με τα μεταδεδομένα ο σαρωτής βλέπει αν ένα αρχείο έχει ήδη σαρωθεί."
+
+msgctxt "handbook"
+msgid "To create a file scan, click \"Add scannerjob\" and choose a network drive."
+msgstr "Πατήστε «Προσθήκη εργασίας σάρωσης» και επιλέξτε δικτυακό δίσκο."
+
+msgctxt "handbook"
+msgid "Give the UNC path"
+msgstr "Δώστε τη διαδρομή UNC"
+
+msgctxt "handbook"
+msgid "Give the drive to scan"
+msgstr "Δώστε τον δίσκο προς σάρωση"
+
+msgctxt "handbook"
+msgid "Enter the user domain, user name and password."
+msgstr "Εισαγάγετε τομέα, όνομα χρήστη και κωδικό."
+
+msgctxt "handbook"
+msgid "Office 365 file scan - OneDrive/SharePoint (MSGraph)"
+msgstr "Σάρωση αρχείων Office 365 - OneDrive/SharePoint (MSGraph)"
+
+msgctxt "handbook"
+msgid "To scan OneDrive or SharePoint, click \"Add scannerjob\" and choose the Microsoft 365 files source."
+msgstr "Για OneDrive ή SharePoint, πατήστε «Προσθήκη εργασίας σάρωσης» και επιλέξτε την πηγή αρχείων Microsoft 365."
+
+msgctxt "handbook"
+msgid "The first time, an administrator of the Microsoft tenant is asked to approve access. The approval is saved as a grant and reused, so it is only needed once."
+msgstr "Την πρώτη φορά, ένας διαχειριστής του μισθωτή Microsoft πρέπει να εγκρίνει την πρόσβαση. Η έγκριση αποθηκεύεται ως εξουσιοδότηση και επαναχρησιμοποιείται."
+
+msgctxt "handbook"
+msgid "You must state whether to scan SharePoint folders, OneDrive drives or both."
+msgstr "Δηλώστε αν θα σαρωθούν φάκελοι SharePoint, δίσκοι OneDrive ή και τα δύο."
+
+msgctxt "handbook"
+msgid "Under \"Add users\", you choose whether to scan all users of the organisation or only users of particular organisational units."
+msgstr "Στην «Προσθήκη χρηστών» επιλέγετε όλους τους χρήστες ή μόνο ορισμένων μονάδων."
+
+msgctxt "handbook"
+msgid "Office 365 Teams file scan - Microsoft Teams (MSGraph)"
+msgstr "Σάρωση αρχείων Teams - Microsoft Teams (MSGraph)"
+
+msgctxt "handbook"
+msgid "To scan files shared in Microsoft Teams, click \"Add scannerjob\" and choose the Microsoft Teams source."
+msgstr "Για αρχεία κοινόχρηστα στο Microsoft Teams, πατήστε «Προσθήκη εργασίας σάρωσης» και επιλέξτε την πηγή Microsoft Teams."
+
+msgctxt "handbook"
+msgid "As for the other Microsoft 365 sources, access must have been approved by an administrator of the Microsoft tenant."
+msgstr "Όπως στις άλλες πηγές Microsoft 365, διαχειριστής του μισθωτή πρέπει να έχει εγκρίνει την πρόσβαση."
+
+msgctxt "handbook"
+msgid "Note that a Teams scan does not scan messages between colleagues, only the files shared through Microsoft Teams."
+msgstr "Η σάρωση Teams δεν σαρώνει μηνύματα μεταξύ συναδέλφων, μόνο τα κοινόχρηστα αρχεία."
+
+msgctxt "handbook"
+msgid "Scanner job - E-mail scanning"
+msgstr "Εργασία σάρωσης - Σάρωση email"
+
+msgctxt "handbook"
+msgid "In an e-mail scan, e-mails and mail folders are fetched into the memory of the scanning server and scanned there. Like files, e-mails are not stored on the server."
+msgstr "Στη σάρωση email, μηνύματα και φάκελοι φορτώνονται στη μνήμη του διακομιστή. Όπως τα αρχεία, δεν αποθηκεύονται σε αυτόν."
+
+msgctxt "handbook"
+msgid "When an e-mail scan has finished, a report is sent to the data controllers through the report module. It shows where the unsafe e-mails with sensitive personal data are."
+msgstr "Μετά τη σάρωση, αποστέλλεται αναφορά στους υπευθύνους δεδομένων μέσω της ενότητας αναφορών, που δείχνει πού βρίσκονται τα μη ασφαλή μηνύματα."
+
+msgctxt "handbook"
+msgid "Exchange (on-premises)"
+msgstr "Exchange (τοπικό)"
+
+msgctxt "handbook"
+msgid "To create an Exchange scanner job, click \"Add scannerjob\" and choose an Exchange server."
+msgstr "Πατήστε «Προσθήκη εργασίας σάρωσης» και επιλέξτε διακομιστή Exchange."
+
+msgctxt "handbook"
+msgid "Give the domain, which is what comes after @ in an e-mail address."
+msgstr "Δώστε τον τομέα, δηλαδή ό,τι ακολουθεί το @."
+
+msgctxt "handbook"
+msgid "Give the service endpoint."
+msgstr "Δώστε το τελικό σημείο της υπηρεσίας."
+
+msgctxt "handbook"
+msgid "Enter the user name and password."
+msgstr "Εισαγάγετε όνομα χρήστη και κωδικό."
+
+msgctxt "handbook"
+msgid "List the e-mail addresses to scan by hand, or choose them from an extract from AD."
+msgstr "Γράψτε τις διευθύνσεις με το χέρι ή επιλέξτε από απόσπασμα του AD."
+
+msgctxt "handbook"
+msgid "Office 365 e-mail scan (MSGraph)"
+msgstr "Σάρωση email Office 365 (MSGraph)"
+
+msgctxt "handbook"
+msgid "To scan e-mail in Microsoft 365, click \"Add scannerjob\" and choose the Microsoft 365 e-mail source."
+msgstr "Πατήστε «Προσθήκη εργασίας σάρωσης» και επιλέξτε την πηγή email του Microsoft 365."
+
+msgctxt "handbook"
+msgid "Access must have been approved by an administrator of the Microsoft tenant; the approval is saved as a grant and reused."
+msgstr "Διαχειριστής του μισθωτή Microsoft πρέπει να έχει εγκρίνει την πρόσβαση· η έγκριση αποθηκεύεται ως εξουσιοδότηση."
+
+msgctxt "handbook"
+msgid "Under \"Add users\", you choose whether to scan all users of the organisation or only users of particular imported organisational units (see <a href=\"#msgraph\">Importing with Microsoft Graph</a>)."
+msgstr "Στην «Προσθήκη χρηστών» επιλέγετε όλους ή μόνο χρήστες ορισμένων εισαγόμενων μονάδων (βλ. <a href=\"#msgraph\">Εισαγωγή μέσω Microsoft Graph</a>)."
+
+msgctxt "handbook"
+msgid "State whether to scan the deleted items folder."
+msgstr "Δηλώστε αν θα σαρωθεί ο φάκελος διαγραμμένων."
+
+msgctxt "handbook"
+msgid "State whether to scan the sync issues folder."
+msgstr "Δηλώστε αν θα σαρωθεί ο φάκελος προβλημάτων συγχρονισμού."
+
+msgctxt "handbook"
+msgid "Scanner job - Calendar scanning"
+msgstr "Εργασία σάρωσης - Σάρωση ημερολογίων"
+
+msgctxt "handbook"
+msgid "The calendar scanner scans the events in the calendars of the chosen users. When the scan has finished, the owner of the calendar gets a report in the report module, showing which sensitive personal data was found and where in the calendar it is."
+msgstr "Ο σαρωτής ημερολογίων σαρώνει τα συμβάντα των επιλεγμένων χρηστών. Έπειτα ο κάτοχος λαμβάνει αναφορά με τα ευαίσθητα δεδομένα που βρέθηκαν και τη θέση τους."
+
+msgctxt "handbook"
+msgid "To scan calendars in Microsoft 365, click \"Add scannerjob\" and choose the Microsoft 365 calendar source."
+msgstr "Πατήστε «Προσθήκη εργασίας σάρωσης» και επιλέξτε την πηγή ημερολογίων του Microsoft 365."
+
+msgctxt "handbook"
+msgid "Rules are configured under \"Rules\" in the menu."
+msgstr "Οι κανόνες ρυθμίζονται στους «Κανόνες» του μενού."
+
+msgctxt "handbook"
+msgid "System rules"
+msgstr "Κανόνες συστήματος"
+
+msgctxt "handbook"
+msgid "OSdatascanner comes with some built-in system rules. They are more complex algorithms and therefore cannot be edited. One example is the CPR rule, which scans for Danish personal identification numbers and works out how likely it is that a match is a real one (and not, for example, a production unit number)."
+msgstr "Το OSdatascanner έχει ενσωματωμένους κανόνες συστήματος. Είναι σύνθετοι αλγόριθμοι και δεν επεξεργάζονται. Ο κανόνας CPR, π.χ., αναζητά δανικούς αριθμούς ταυτότητας και υπολογίζει πόσο πιθανό είναι ένα εύρημα να είναι πραγματικό (και όχι π.χ. αριθμός μονάδας παραγωγής)."
+
+msgctxt "handbook"
+msgid "User rules"
+msgstr "Κανόνες χρήστη"
+
+msgctxt "handbook"
+msgid "Administrators can add their own rules, so that the system scans for particular phrases. User rules can be built as regular expressions. A user who knows regular expressions can create rules freely. Others can create rules with the rule builder, based on rules that are already defined. For a guide to regular expressions in Danish, Computerworld has written an introduction, which you can start by reading <a href=\"https://www.computerworld.dk/uploads/eksperten-guider/1156-Regulaere-udtryk%%2C-1.-del.pdf\">here</a>."
+msgstr "Οι διαχειριστές μπορούν να προσθέσουν δικούς τους κανόνες για συγκεκριμένες φράσεις, ως κανονικές εκφράσεις. Όποιος τις γνωρίζει φτιάχνει ελεύθερα κανόνες· οι άλλοι χρησιμοποιούν τον δημιουργό κανόνων με ήδη ορισμένους κανόνες. Η Computerworld έχει γράψει στα δανικά εισαγωγή στις κανονικές εκφράσεις, που διαβάζεται <a href=\"https://www.computerworld.dk/uploads/eksperten-guider/1156-Regulaere-udtryk%%2C-1.-del.pdf\">εδώ</a>."
+
+msgctxt "handbook"
+msgid "Creating a rule"
+msgstr "Δημιουργία κανόνα"
+
+msgctxt "handbook"
+msgid "To create a new user rule, click the \"Add rule\" button on the right of the page."
+msgstr "Πατήστε «Προσθήκη κανόνα» στα δεξιά της σελίδας."
+
+msgctxt "handbook"
+msgid "This opens the menu for creating a rule. Give the rule a name, choose the correct organisation and add all the expressions that must occur for the scanner to report a match."
+msgstr "Ανοίγει το μενού δημιουργίας. Δώστε όνομα, επιλέξτε οργανισμό και προσθέστε όλες τις εκφράσεις που πρέπει να εμφανιστούν για εύρημα."
+
+msgctxt "handbook"
+msgid "Administration module - Add rule"
+msgstr "Ενότητα διαχείρισης - Προσθήκη κανόνα"
+
+msgctxt "handbook"
+msgid "Options in the rule builder"
+msgstr "Επιλογές του δημιουργού κανόνων"
+
+msgctxt "handbook"
+msgid "A rule consists of one or more regular expressions. You do not need to write a whole regular expression from scratch, as a rule can be built from blocks of regular expressions."
+msgstr "Ένας κανόνας αποτελείται από μία ή περισσότερες κανονικές εκφράσεις. Δεν χρειάζεται να γραφτεί από την αρχή, αφού συντίθεται από δομικά στοιχεία."
+
+msgctxt "handbook"
+msgid "<b>All of:</b> needs at least two expressions, such as CPR number and address, and only reports a match when both occur in the scanned object."
+msgstr "<b>Όλα από:</b> απαιτεί τουλάχιστον δύο εκφράσεις, π.χ. αριθμό CPR και διεύθυνση, και δίνει εύρημα μόνο αν υπάρχουν και οι δύο."
+
+msgctxt "handbook"
+msgid "<b>One of:</b> also needs at least two expressions, but unlike \"All of\" it reports a match when just one of them occurs in the scanned object."
+msgstr "<b>Ένα από:</b> απαιτεί επίσης δύο, αλλά αρκεί να υπάρχει η μία."
+
+msgctxt "handbook"
+msgid "<b>Not:</b> excludes the chosen expression, so that it is not reported as a match."
+msgstr "<b>Όχι:</b> εξαιρεί την επιλεγμένη έκφραση."
+
+msgctxt "handbook"
+msgid "<b>CPR number:</b> a system rule that matches valid Danish personal identification numbers."
+msgstr "<b>Αριθμός CPR:</b> κανόνας συστήματος για έγκυρους δανικούς αριθμούς ταυτότητας."
+
+msgctxt "handbook"
+msgid "<b>Regular expression:</b> lets the user build a rule from scratch with regular expressions."
+msgstr "<b>Κανονική έκφραση:</b> δημιουργία κανόνα από την αρχή."
+
+msgctxt "handbook"
+msgid "<b>Personal names:</b> matches Danish first names and surnames."
+msgstr "<b>Ονόματα προσώπων:</b> αναγνωρίζει δανικά ονόματα και επώνυμα."
+
+msgctxt "handbook"
+msgid "<b>Address:</b> matches Danish addresses."
+msgstr "<b>Διεύθυνση:</b> αναγνωρίζει δανικές διευθύνσεις."
+
+msgctxt "handbook"
+msgid "<b>E-mail header:</b> looks through the header fields of an e-mail. You must state which field to search; entering \"subject\", for example, scans the subject field."
+msgstr "<b>Κεφαλίδα email:</b> ψάχνει στα πεδία κεφαλίδας. Δηλώστε το πεδίο· με «subject», π.χ., σαρώνεται το θέμα."
+
+msgctxt "handbook"
+msgid "Several rules in one scan"
+msgstr "Πολλοί κανόνες σε μία σάρωση"
+
+msgctxt "handbook"
+msgid "A scanner job has one rule of its own. To match on several things, build a rule that combines them. For example, a rule that looks for both CPR numbers and addresses reports a match depending on its condition: with \"One of\", a match is found when either a CPR number or an address is found; with \"All of\", only when both are found. Rules from scanning packs that are switched on for the organisation can be added to a scanner job as well."
+msgstr "Μια εργασία έχει έναν δικό της κανόνα. Για πολλά πράγματα, φτιάξτε κανόνα που τα συνδυάζει: με «Ένα από» αρκεί αριθμός CPR ή διεύθυνση· με «Όλα από» χρειάζονται και τα δύο. Σε μια εργασία προστίθενται και κανόνες από τα πακέτα σάρωσης που είναι ενεργά για τον οργανισμό."
+
+msgctxt "handbook"
+msgid "The administration module is aimed at administrators and superusers, while the report module is meant for employees. This is where each user handles the matches found by a scan. Matches are assigned to the user who is responsible for the data source in which they were found."
+msgstr "Η ενότητα διαχείρισης απευθύνεται σε διαχειριστές και υπερχρήστες, η ενότητα αναφορών στους υπαλλήλους. Εκεί ο καθένας χειρίζεται τα ευρήματα, που ανατίθενται στον υπεύθυνο της πηγής."
+
+msgctxt "handbook"
+msgid "How matches are handled, and how the report module works for its users, is described in the user manual on the Help page of the report module."
+msgstr "Ο χειρισμός των ευρημάτων και η χρήση της ενότητας αναφορών περιγράφονται στο εγχειρίδιο χρήστη, στη σελίδα βοήθειας."
+
+msgctxt "handbook"
+msgid "Technical implementation and setup of OSdatascanner"
+msgstr "Τεχνική υλοποίηση και ρύθμιση του OSdatascanner"
+
+msgctxt "handbook"
+msgid "The following must be in place before Magenta can begin installing OSdatascanner."
+msgstr "Τα παρακάτω πρέπει να είναι έτοιμα πριν η Magenta εγκαταστήσει το OSdatascanner."
+
+msgctxt "handbook"
+msgid "Server specifications"
+msgstr "Απαιτήσεις διακομιστών"
+
+msgctxt "handbook"
+msgid "OSdatascanner needs two Ubuntu 24.04 LTS servers (no GUI needed) with SSH access and a user with administrator rights."
+msgstr "Το OSdatascanner χρειάζεται δύο διακομιστές Ubuntu 24.04 LTS (χωρίς γραφικό περιβάλλον) με πρόσβαση SSH και χρήστη με δικαιώματα διαχειριστή."
+
+msgctxt "handbook"
+msgid "One server runs the scanner engine and the message queues that OSdatascanner uses for internal communication. Here disk space matters less than the number of CPUs and the amount of RAM. A suitable setup could be"
+msgstr "Ο ένας εκτελεί τη μηχανή σάρωσης και τις ουρές μηνυμάτων. Εδώ ο δίσκος έχει μικρότερη σημασία από επεξεργαστές και μνήμη. Κατάλληλη διαμόρφωση:"
+
+msgctxt "handbook"
+msgid "8+ CPU cores"
+msgstr "8+ πυρήνες"
+
+msgctxt "handbook"
+msgid "32-64 GB RAM"
+msgstr "32-64 GB RAM"
+
+msgctxt "handbook"
+msgid "256 GB disk space"
+msgstr "256 GB χώρου στον δίσκο"
+
+msgctxt "handbook"
+msgid "The more cores the scanner engine server has, the more files can be scanned at the same time."
+msgstr "Όσο περισσότεροι πυρήνες, τόσο περισσότερα αρχεία σαρώνονται ταυτόχρονα."
+
+msgctxt "handbook"
+msgid "The other server runs the web and database servers, so it needs more disk space for organisational information, results and so on. A suitable setup could be"
+msgstr "Ο άλλος εκτελεί τους διακομιστές ιστού και βάσης δεδομένων και χρειάζεται περισσότερο χώρο. Κατάλληλη διαμόρφωση:"
+
+msgctxt "handbook"
+msgid "4 CPU cores"
+msgstr "4 πυρήνες"
+
+msgctxt "handbook"
+msgid "8-16 GB RAM"
+msgstr "8-16 GB RAM"
+
+msgctxt "handbook"
+msgid "500+ GB disk space"
+msgstr "500+ GB χώρου στον δίσκο"
+
+msgctxt "handbook"
+msgid "<b>Note:</b> OSdatascanner assumes that the disk space is on the \"/\" path. If the disks are divided differently, tell Magenta, so that the database and so on can be set up to use the path you want, for example \"/data\"."
+msgstr "<b>Σημείωση:</b> Το OSdatascanner θεωρεί ότι ο χώρος βρίσκεται στη διαδρομή «/». Αν είναι αλλιώς, ενημερώστε τη Magenta ώστε να χρησιμοποιηθεί η επιθυμητή διαδρομή, π.χ. «/data»."
+
+msgctxt "handbook"
+msgid "OSdatascanner can be spread over more servers, depending on how large the data sources are and how quickly they need to be scanned."
+msgstr "Το OSdatascanner μπορεί να κατανεμηθεί σε περισσότερους διακομιστές ανάλογα με το μέγεθος των πηγών και την επιθυμητή ταχύτητα."
+
+msgctxt "handbook"
+msgid "SSL certificates"
+msgstr "Πιστοποιητικά SSL"
+
+msgctxt "handbook"
+msgid "Magenta sets up the administration and report modules of OSdatascanner on domains named like this: <i>organisation</i>.os2datascanner.dk."
+msgstr "Η Magenta εγκαθιστά τις ενότητες σε τομείς της μορφής <i>οργανισμός</i>.os2datascanner.dk."
+
+msgctxt "handbook"
+msgid "The domains are still only available internally at the customer, but this lets Magenta set up SSL certificates and DNS."
+msgstr "Οι τομείς παραμένουν προσβάσιμοι μόνο εσωτερικά, αλλά επιτρέπουν στη Magenta να ρυθμίσει πιστοποιητικά SSL και DNS."
+
+msgctxt "handbook"
+msgid "Service accounts for OSdatascanner"
+msgstr "Λογαριασμοί υπηρεσίας για το OSdatascanner"
+
+msgctxt "handbook"
+msgid "Depending on the data source scanned, the corresponding users must be set up with the right privileges."
+msgstr "Ανάλογα με την πηγή, πρέπει να δημιουργηθούν οι αντίστοιχοι χρήστες με τα κατάλληλα δικαιώματα."
+
+msgctxt "handbook"
+msgid "<b>File scan:</b> one user with access to the network drives, so that file scans can run."
+msgstr "<b>Σάρωση αρχείων:</b> ένας χρήστης με πρόσβαση στους δικτυακούς δίσκους."
+
+msgctxt "handbook"
+msgid "<b>Exchange services:</b> one Exchange service account with the Application Impersonation management role"
+msgstr "<b>Υπηρεσίες Exchange:</b> ένας λογαριασμός υπηρεσίας Exchange με τον ρόλο Application Impersonation"
+
+msgctxt "handbook"
+msgid "If OSdatascanner is to be able to delete, these accounts also need write access."
+msgstr "Για διαγραφή, οι λογαριασμοί χρειάζονται και δικαίωμα εγγραφής."
+
+msgctxt "handbook"
+msgid "SSO"
+msgstr "SSO"
+
+msgctxt "handbook"
+msgid "To set up single sign-on, the following is needed from the customer:"
+msgstr "Για την ενιαία σύνδεση χρειάζονται από τον πελάτη:"
+
+msgctxt "handbook"
+msgid "A federation metadata URL or file"
+msgstr "URL ή αρχείο μεταδεδομένων ομοσπονδίας"
+
+msgctxt "handbook"
+msgid "The NameID format, if relevant"
+msgstr "Η μορφή NameID, αν χρειάζεται"
+
+msgctxt "handbook"
+msgid "For a full guide to setting up single sign-on between OSdatascanner and the customer's identity provider, see the technical documentation of OSdatascanner <a href=\"https://os2datascanner.readthedocs.io/single-sign-on/#\">here</a>."
+msgstr "Πλήρης οδηγός ενιαίας σύνδεσης μεταξύ OSdatascanner και του παρόχου ταυτότητας του πελάτη υπάρχει <a href=\"https://os2datascanner.readthedocs.io/single-sign-on/#\">εδώ</a>, στην τεχνική τεκμηρίωση."
+
+msgctxt "handbook"
+msgid "Opening matches in the browser for file scans"
+msgstr "Άνοιγμα ευρημάτων αρχείων στο πρόγραμμα περιήγησης"
+
+msgctxt "handbook"
+msgid "For security reasons, most modern browsers do not allow files to be opened through the file:// protocol."
+msgstr "Για λόγους ασφάλειας, τα περισσότερα σύγχρονα προγράμματα περιήγησης δεν επιτρέπουν άνοιγμα αρχείων με το πρωτόκολλο file://."
+
+msgctxt "handbook"
+msgid "To use \"Open file/folder\" for files, you therefore need to:"
+msgstr "Για το «Άνοιγμα αρχείου/φακέλου» πρέπει:"
+
+msgctxt "handbook"
+msgid "Use Microsoft Edge"
+msgstr "Να χρησιμοποιείται το Microsoft Edge"
+
+msgctxt "handbook"
+msgid "Set the IntranetFileLinksEnabled policy in the registry. (<a href=\"https://docs.microsoft.com/en-us/deployedge/microsoft-edge-policies#intranetfilelinksenabled\">Link to the policy</a>)"
+msgstr "Να οριστεί η πολιτική IntranetFileLinksEnabled στο μητρώο. (<a href=\"https://docs.microsoft.com/en-us/deployedge/microsoft-edge-policies#intranetfilelinksenabled\">Σύνδεσμος στην πολιτική</a>)"
+
+msgctxt "handbook"
+msgid "Add the agreed domains of OSdatascanner to \"Local Intranet\" in the browser"
+msgstr "Να προστεθούν οι συμφωνημένοι τομείς στο «Τοπικό intranet»"
+
+msgctxt "handbook"
+msgid "Opening matches in the browser for e-mail scans"
+msgstr "Άνοιγμα ευρημάτων email στο πρόγραμμα περιήγησης"
+
+msgctxt "handbook"
+msgid "The report module uses the \"Outlook://\" protocol to open e-mails. Up to Outlook 2007 this worked without further setup, but in newer versions of Outlook the protocol must be added to the Windows registry by hand. It is done the same way for Outlook 2010, 2013 and 2016, but the path to Outlook.exe differs. For Outlook 2016 it can look like this: \"C:\\Program Files (x86)\\Microsoft Office\\root\\ Office16\\outlook.exe\"."
+msgstr "Η ενότητα αναφορών ανοίγει μηνύματα με το πρωτόκολλο «Outlook://». Ως το Outlook 2007 λειτουργούσε χωρίς ρύθμιση· στις νεότερες εκδόσεις προστίθεται με το χέρι στο μητρώο. Στα Outlook 2010, 2013 και 2016 γίνεται το ίδιο, διαφέρει μόνο η διαδρομή του Outlook.exe. Για το 2016 μπορεί να είναι: «C:\\Program Files (x86)\\Microsoft Office\\root\\ Office16\\outlook.exe»."
+
+msgctxt "handbook"
+msgid "Set it up as follows:"
+msgstr "Κάντε τα εξής:"
+
+msgctxt "handbook"
+msgid "Open the Windows registry editor and select the key <b>HKEY_CLASS_ROOT</b> at the root of the tree."
+msgstr "Ανοίξτε τον Επεξεργαστή Μητρώου και επιλέξτε το κλειδί <b>HKEY_CLASS_ROOT</b> στη ρίζα."
+
+msgctxt "handbook"
+msgid "Add a new key called <b>outlook</b>"
+msgstr "Προσθέστε νέο κλειδί με όνομα <b>outlook</b>"
+
+msgctxt "handbook"
+msgid "Select the key and enter <b>URL:Outlook Folders</b> in its \"value data\" field."
+msgstr "Επιλέξτε το και γράψτε <b>URL:Outlook Folders</b> στα δεδομένα τιμής."
+
+msgctxt "handbook"
+msgid "Select the outlook key and click Edit > New > String value"
+msgstr "Επιλέξτε το κλειδί outlook και πατήστε Επεξεργασία > Δημιουργία > Τιμή συμβολοσειράς"
+
+msgctxt "handbook"
+msgid "Name it <b>URL Protocol</b> and create it."
+msgstr "Ονομάστε την <b>URL Protocol</b> και δημιουργήστε την."
+
+msgctxt "handbook"
+msgid "Select the outlook key and click Edit > New > Key"
+msgstr "Επιλέξτε το κλειδί outlook και πατήστε Επεξεργασία > Δημιουργία > Κλειδί"
+
+msgctxt "handbook"
+msgid "Add a subkey called <b>DefaultIcon</b>"
+msgstr "Προσθέστε δευτερεύον κλειδί <b>DefaultIcon</b>"
+
+msgctxt "handbook"
+msgid "Select the DefaultIcon key and enter the text: C:\\Program Files\\Microsoft Office\\Office12\\OUTLOOK.EXE - Note: this path will probably be different. Find out where Outlook.exe is on the customer's systems, and check whether the customer has installed a 32-bit or 64-bit edition of Outlook."
+msgstr "Επιλέξτε το DefaultIcon και γράψτε: C:\\Program Files\\Microsoft Office\\Office12\\OUTLOOK.EXE - Σημείωση: η διαδρομή πιθανόν διαφέρει. Ελέγξτε πού βρίσκεται το Outlook.exe και αν είναι 32 ή 64 bit."
+
+msgctxt "handbook"
+msgid "Add a subkey <b>\\shell\\open\\command.</b>"
+msgstr "Προσθέστε δευτερεύον κλειδί <b>\\shell\\open\\command.</b>"
+
+msgctxt "handbook"
+msgid "Select the key command under shell\\open, edit the (Default) string value and add the value: \"C:\\Program Files\\Microsoft Office\\Office12\\ OUTLOOK.EXE\" /select \"%%1\"."
+msgstr "Επιλέξτε το κλειδί command κάτω από το shell\\open, επεξεργαστείτε την τιμή (Προεπιλογή) και γράψτε: «C:\\Program Files\\Microsoft Office\\Office12\\ OUTLOOK.EXE\" /select \"%%1»."
+
+msgctxt "handbook"
+msgid "Firewall access"
+msgstr "Πρόσβαση στο τείχος προστασίας"
+
+msgctxt "handbook"
+msgid "Magenta needs to be able to make TCP connections from your two servers to ports 4505 and 4506 on saltmaster.os2ds.magentahosted.dk, that is, outgoing traffic from your network."
+msgstr "Η Magenta πρέπει να μπορεί να συνδέεται με TCP από τους δύο διακομιστές σας στις θύρες 4505 και 4506 του saltmaster.os2ds.magentahosted.dk, δηλαδή εξερχόμενη κίνηση."
+
+msgctxt "handbook"
+msgid "The server is set up to receive and send traffic only to one IP address or domain and the stated ports. This is not an opening in the firewall to the whole internet, but a restriction that makes OSdatascanner safe to use."
+msgstr "Ο διακομιστής ανταλλάσσει κίνηση μόνο με μία διεύθυνση IP ή τομέα και τις θύρες αυτές. Δεν είναι άνοιγμα προς όλο το διαδίκτυο, αλλά περιορισμός που κάνει τη χρήση ασφαλή."
+
+msgctxt "handbook"
+msgid "Internally, the organisation's users must be able to open TLS connections on port <b>443</b> to the administration and report modules. Make sure that the organisation's firewall and VPN settings do not block this."
+msgstr "Εσωτερικά, οι χρήστες πρέπει να μπορούν να ανοίγουν συνδέσεις TLS στη θύρα <b>443</b> προς τις δύο ενότητες. Βεβαιωθείτε ότι τείχος προστασίας και VPN δεν τις μπλοκάρουν."
+
+msgctxt "handbook"
+msgid "E-mail sending and notifications"
+msgstr "Αποστολή email και ειδοποιήσεις"
+
+msgctxt "handbook"
+msgid "E-mail is sent through the mail server set for the installation (EMAIL_HOST). The System setup page and the installation setup guide show whether it is set."
+msgstr "Τα email στέλνονται μέσω του διακομιστή αλληλογραφίας της εγκατάστασης (EMAIL_HOST). Η σελίδα «Ρύθμιση συστήματος» και ο οδηγός εγκατάστασης δείχνουν αν έχει οριστεί."
+
+msgctxt "handbook"
+msgid "For GDPR compliance, if an external mail service is used, choose one that keeps the content and metadata of the e-mails inside the EU. The e-mails never contain sensitive personal data: they only give an overview of how many matches have been found, or how much data has been scanned."
+msgstr "Αν χρησιμοποιηθεί εξωτερική υπηρεσία email, για τον GDPR επιλέξτε μία που κρατά περιεχόμενο και μεταδεδομένα εντός ΕΕ. Τα μηνύματα δεν περιέχουν ποτέ ευαίσθητα δεδομένα, μόνο το πλήθος ευρημάτων ή τον όγκο που σαρώθηκε."
+
+msgctxt "handbook"
+msgid "The server running the web applications sends the e-mails and must therefore be able to reach the mail server on its port (often 587 for encrypted e-mail)."
+msgstr "Ο διακομιστής των εφαρμογών ιστού στέλνει τα email και πρέπει να φτάνει τον διακομιστή αλληλογραφίας στη θύρα του (συχνά 587 για κρυπτογραφημένο email)."
+
+msgctxt "handbook"
+msgid "Teams scans"
+msgstr "Σαρώσεις Teams"
+
+msgctxt "handbook"
+msgid "To scan Teams, these permissions must be set on the Azure app:"
+msgstr "Για σάρωση Teams πρέπει να δοθούν στην εφαρμογή Azure τα εξής δικαιώματα:"
+
+msgctxt "handbook"
+msgid "Directory.Read.All"
+msgstr "Directory.Read.All"
+
+msgctxt "handbook"
+msgid "Team.ReadBasic.All"
+msgstr "Team.ReadBasic.All"
+
+msgctxt "handbook"
+msgid "Architecture and security"
+msgstr "Αρχιτεκτονική και ασφάλεια"
+
+msgctxt "handbook"
+msgid "OSdatascanner is made to help organisations comply with the EU General Data Protection Regulation (GDPR). It is designed to find personally identifiable data and to store only references to what it finds. The system architecture is built on the same idea."
+msgstr "Το OSdatascanner βοηθά τους οργανισμούς να συμμορφώνονται με τον Γενικό Κανονισμό Προστασίας Δεδομένων (GDPR). Βρίσκει δεδομένα ταυτοποίησης και αποθηκεύει μόνο αναφορές σε αυτά. Η αρχιτεκτονική ακολουθεί την ίδια ιδέα."
+
+msgctxt "handbook"
+msgid "OSdatascanner must not contribute to personal data becoming available to anyone other than those who are allowed to see it."
+msgstr "Το OSdatascanner δεν πρέπει να κάνει προσωπικά δεδομένα προσβάσιμα σε μη εξουσιοδοτημένους."
+
+msgctxt "handbook"
+msgid "The system architecture"
+msgstr "Η αρχιτεκτονική του συστήματος"
+
+msgctxt "handbook"
+msgid "OSdatascanner is designed on several security principles, the most important of which is isolation. It is divided into modules, each with its own area of responsibility:"
+msgstr "Το OSdatascanner βασίζεται σε αρκετές αρχές ασφάλειας, με σημαντικότερη την απομόνωση. Χωρίζεται σε ενότητες με δικές τους αρμοδιότητες:"
+
+msgctxt "handbook"
+msgid "OSdatascanner can be divided into three main modules."
+msgstr "Το OSdatascanner μπορεί να χωριστεί σε τρεις κύριες ενότητες."
+
+msgctxt "handbook"
+msgid "The administration module manages which data sources are scanned. It is a web application for system administrators and system owners, who plan and set up the rules and data sources to scan. Its users must be created by hand, unless they sign in through the organisation's single sign-on. All data about access to data sources is AES encrypted."
+msgstr "Η ενότητα διαχείρισης ορίζει ποιες πηγές σαρώνονται. Είναι εφαρμογή ιστού για διαχειριστές και κατόχους του συστήματος. Οι χρήστες δημιουργούνται με το χέρι, εκτός αν συνδέονται με την ενιαία σύνδεση του οργανισμού. Τα δεδομένα πρόσβασης στις πηγές κρυπτογραφούνται με AES."
+
+msgctxt "handbook"
+msgid "The scanner engine is a set of processes, each with its own task in processing data from the sources to be scanned. The processes communicate only through message queues and therefore use no database and do not store the data they process. They have limited access to the engine server and can, for example, only create temporary files. Data to be processed may be placed on the server temporarily, but only for as long as it is being processed."
+msgstr "Η μηχανή σάρωσης είναι σύνολο διεργασιών με δική της εργασία η καθεμία. Επικοινωνούν μόνο με ουρές μηνυμάτων, δεν χρησιμοποιούν βάση δεδομένων και δεν κρατούν τα δεδομένα. Έχουν περιορισμένη πρόσβαση στον διακομιστή και δημιουργούν π.χ. μόνο προσωρινά αρχεία. Τα δεδομένα μένουν μόνο όσο επεξεργάζονται."
+
+msgctxt "handbook"
+msgid "The report module shows the results found by the scanner engine to the relevant users. From the metadata of the scanned objects it can tell who is responsible for them and assign matches to the right person. Its users are typically created automatically through organisational import or single sign-on. All data in the report module has been filtered to remove passwords, API keys and the like, so the customer can safely give every user in the organisation access to it."
+msgstr "Η ενότητα αναφορών δείχνει τα αποτελέσματα στους αρμόδιους χρήστες. Από τα μεταδεδομένα προκύπτει ο υπεύθυνος. Οι χρήστες δημιουργούνται συνήθως αυτόματα από την εισαγωγή ή την ενιαία σύνδεση. Τα δεδομένα φιλτράρονται ώστε να αφαιρούνται κωδικοί, κλειδιά API κ.ά., και ο πελάτης μπορεί με ασφάλεια να δώσει πρόσβαση σε όλους."
+
+msgctxt "handbook"
+msgid "All three modules communicate through a message queue. They are therefore loosely coupled and can each run on their own server. All communication between the three modules is encrypted."
+msgstr "Οι τρεις ενότητες επικοινωνούν μέσω ουράς μηνυμάτων. Είναι χαλαρά συνδεδεμένες και μπορούν να εκτελούνται σε ξεχωριστούς διακομιστές. Όλη η επικοινωνία κρυπτογραφείται."
+
+msgctxt "handbook"
+msgid "Recommendation"
+msgstr "Σύσταση"
+
+msgctxt "handbook"
+msgid "It is strongly recommended to install OSdatascanner on the same network as the data sources it is meant to scan, so that data never leaves the organisation's network."
+msgstr "Συνιστάται θερμά η εγκατάσταση του OSdatascanner στο ίδιο δίκτυο με τις πηγές, ώστε τα δεδομένα να μη φεύγουν ποτέ από το δίκτυο του οργανισμού."
+
+msgctxt "handbook"
+msgid "For full technical documentation and a look at the code, visit our GitHub repository: <a href=\"https://github.com/magenta-aps/osdatascanner\">https://github.com/magenta-aps/osdatascanner</a>."
+msgstr "Η πλήρης τεχνική τεκμηρίωση και ο κώδικας βρίσκονται στο αποθετήριό μας στο GitHub: <a href=\"https://github.com/magenta-aps/osdatascanner\">https://github.com/magenta-aps/osdatascanner</a>."
+
+msgctxt "handbook"
+msgid "Supported file formats"
+msgstr "Υποστηριζόμενες μορφές αρχείων"
+
+msgctxt "handbook"
+msgid "Supported data sources"
+msgstr "Υποστηριζόμενες πηγές δεδομένων"
+
+msgctxt "handbook"
+msgid "Web sources (websites)"
+msgstr "Πηγές ιστού (ιστότοποι)"
+
+msgctxt "handbook"
+msgid "Local files"
+msgstr "Τοπικά αρχεία"
+
+msgctxt "handbook"
+msgid "Local e-mail (MS Exchange)"
+msgstr "Τοπικό email (MS Exchange)"
+
+msgctxt "handbook"
+msgid "Office 365 cloud sources (Outlook, OneDrive, Calendar, Teams)"
+msgstr "Πηγές νέφους Office 365 (Outlook, OneDrive, Ημερολόγιο, Teams)"
+
+msgctxt "handbook"
+msgid "The screenshots in this handbook show the Danish user interface."
+msgstr "Τα στιγμιότυπα οθόνης του εγχειριδίου δείχνουν το δανικό περιβάλλον χρήσης."
+
+msgctxt "handbook"
+msgid "What each role may do is set on the \"Roles\" page of the administration module."
+msgstr "Τι μπορεί να κάνει κάθε ρόλος ορίζεται στη σελίδα «Ρόλοι» της ενότητας διαχείρισης."
+
+msgctxt "handbook"
+msgid "An import that would remove too many accounts is stopped before it changes anything. The limit is set in the LDAP configuration; it is on for new configurations."
+msgstr "Μια εισαγωγή που θα αφαιρούσε πάρα πολλούς λογαριασμούς διακόπτεται πριν αλλάξει οτιδήποτε. Το όριο ορίζεται στη διαμόρφωση LDAP και είναι ενεργό στις νέες διαμορφώσεις."
+
+msgctxt "handbook"
+msgid "Calendars on an Exchange server"
+msgstr "Ημερολόγια σε διακομιστή Exchange"
+
+msgctxt "handbook"
+msgid "Google Drive, Google shared drives and Gmail"
+msgstr "Google Drive, κοινόχρηστες μονάδες Google και Gmail"
+
+msgctxt "handbook"
+msgid "Dropbox"
+msgstr "Dropbox"
+
+msgctxt "handbook"
+msgid "Chosen SharePoint sites in Microsoft 365"
+msgstr "Επιλεγμένοι ιστότοποι SharePoint στο Microsoft 365"
+
+msgctxt "handbook"
+msgid "The SBSYS case system"
+msgstr "Το σύστημα υποθέσεων SBSYS"

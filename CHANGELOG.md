@@ -4,6 +4,9 @@
 
 ### New in this release
 
+- **The whole handbook on the Guide page follows your language** (English and the eleven
+  translations; it was Danish only). Outdated parts on user imports, scanner jobs, rules and
+  e-mail are corrected. The screenshots are still Danish.
 - The in-app guide (Guide in the menu, shown when `MANUAL_PAGE` is on) starts with a section on
   the three setup guides, in your own language.
 - **Safety limit on LDAP imports**: an import that would remove more than 10 % of the accounts

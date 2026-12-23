@@ -5,6 +5,17 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-23 — T71: the handbook on the Guide page is translatable
+- `adminapp/templates/guide.html`: every passage is a `trans` string with context `handbook`,
+  English as the source; 318 entries per language in the admin `django.po` files. The Danish
+  text is upstream's, except the corrected passages. Upstream changes to the handbook now have
+  to be carried over by hand.
+- Corrected: user imports, scanner job creation and types, rules, support button, withheld
+  results, user manual, outgoing e-mail, menu pages, data sources; "Source type" added to the
+  scanner job steps.
+- Not verified and left as they were: the appendix on Magenta-run installation (servers,
+  domains, firewall). Translations are machine made; native review wanted. Screenshots Danish.
+
 ## 2026-12-23 — T65: setup guides in the in-app guide
 - New section first on the admin module's *Guide* page. The rest of that page is upstream's
   Danish handbook and is unchanged.

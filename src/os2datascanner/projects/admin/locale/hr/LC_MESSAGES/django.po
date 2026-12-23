@@ -9337,3 +9337,1271 @@ msgstr "Ovaj se vodič otvara kada stvarate posao skeniranja."
 
 msgid "Choose \"Save draft and exit\" to continue later. Saved drafts are listed where you start a new scanner job."
 msgstr "Odaberite \"Spremi skicu i izađi\" za nastavak kasnije. Spremljene skice prikazane su ondje gdje započinjete novi posao skeniranja."
+
+msgctxt "handbook"
+msgid "1. Introduction"
+msgstr "1. Uvod"
+
+msgctxt "handbook"
+msgid "2. About OSdatascanner"
+msgstr "2. O OSdatascanneru"
+
+msgctxt "handbook"
+msgid "The modules of OSdatascanner"
+msgstr "Moduli OSdatascannera"
+
+msgctxt "handbook"
+msgid "User types in OSdatascanner"
+msgstr "Vrste korisnika u OSdatascanneru"
+
+msgctxt "handbook"
+msgid "Configurable features in OSdatascanner"
+msgstr "Podesive funkcije u OSdatascanneru"
+
+msgctxt "handbook"
+msgid "3. Importing the organisational structure"
+msgstr "3. Uvoz organizacijske strukture"
+
+msgctxt "handbook"
+msgid "Importing with Microsoft Graph"
+msgstr "Uvoz putem Microsoft Grapha"
+
+msgctxt "handbook"
+msgid "Importing with LDAP"
+msgstr "Uvoz putem LDAP-a"
+
+msgctxt "handbook"
+msgid "Using the imported structure"
+msgstr "Korištenje uvezene strukture"
+
+msgctxt "handbook"
+msgid "Synchronising the structure between the modules"
+msgstr "Sinkronizacija strukture između modula"
+
+msgctxt "handbook"
+msgid "4. The administration module"
+msgstr "4. Administracijski modul"
+
+msgctxt "handbook"
+msgid "Scanner jobs"
+msgstr "Zadaci skeniranja"
+
+msgctxt "handbook"
+msgid "Rules"
+msgstr "Pravila"
+
+msgctxt "handbook"
+msgid "5. The report module"
+msgstr "5. Modul izvještaja"
+
+msgctxt "handbook"
+msgid "6. Appendix"
+msgstr "6. Dodatak"
+
+msgctxt "handbook"
+msgid "The implementation handbook is a living document that Magenta keeps updating, based on feedback from users and customers and on new experience."
+msgstr "Priručnik za implementaciju živi je dokument koji Magenta stalno ažurira na temelju povratnih informacija korisnika i kupaca te novog iskustva."
+
+msgctxt "handbook"
+msgid "The purpose of the implementation handbook is to guide users of OSdatascanner through getting the system started. The customer has the overall responsibility for the organisational implementation of OSdatascanner, while Magenta takes on the technical responsibility."
+msgstr "Svrha priručnika za implementaciju je voditi korisnike OSdatascannera kroz pokretanje sustava. Kupac ima ukupnu odgovornost za organizacijsko uvođenje OSdatascannera, a Magenta preuzima tehničku odgovornost."
+
+msgctxt "handbook"
+msgid "The implementation handbook has six parts:"
+msgstr "Priručnik za implementaciju ima šest dijelova:"
+
+msgctxt "handbook"
+msgid "The first part is a short introduction to the user and administrator handbook."
+msgstr "Prvi dio je kratak uvod u priručnik za korisnike i administratore."
+
+msgctxt "handbook"
+msgid "The second part covers OSdatascanner and what it does. It presents the solution in its wider context and introduces the basic logic of the system with explanations and screenshots."
+msgstr "Drugi dio obrađuje OSdatascanner i njegove funkcije. Predstavlja rješenje u širem kontekstu i uvodi osnovnu logiku sustava uz objašnjenja i snimke zaslona."
+
+msgctxt "handbook"
+msgid "The third part covers importing an organisational structure. It goes through importing with Microsoft Graph and LDAP, and how the system uses the organisational structure."
+msgstr "Treći dio obrađuje uvoz organizacijske strukture: putem Microsoft Grapha i LDAP-a te kako je sustav koristi."
+
+msgctxt "handbook"
+msgid "The fourth part goes through the administration module and its parts: scanner jobs and how to create them, and rules and how to use them."
+msgstr "Četvrti dio prolazi administracijski modul i njegove dijelove: zadatke skeniranja i njihovu izradu te pravila i njihovu primjenu."
+
+msgctxt "handbook"
+msgid "The fifth part is about the report module. It goes through the user interface, how a user signs in, ways of handling matches, and the overviews the module contains, among other things."
+msgstr "Peti dio obrađuje modul izvještaja: među ostalim sučelje, prijavu, obradu podudaranja i preglede modula."
+
+msgctxt "handbook"
+msgid "The sixth part contains appendices and a guide to the technical implementation of OSdatascanner."
+msgstr "Šesti dio sadrži dodatke i vodič za tehničku implementaciju OSdatascannera."
+
+msgctxt "handbook"
+msgid "OSdatascanner is a scanning tool made to help with GDPR compliance across IT systems."
+msgstr "OSdatascanner je alat za skeniranje koji pomaže u poštivanju GDPR-a u svim informatičkim sustavima."
+
+msgctxt "handbook"
+msgid "OSdatascanner can scan different data sources, which are listed <a href=\"#sources\">here</a>."
+msgstr "OSdatascanner može skenirati razne izvore podataka, navedene <a href=\"#sources\">ovdje</a>."
+
+msgctxt "handbook"
+msgid "The configuration of the network decides what OSdatascanner can scan, and what is needed before the system can start a scan. To scan network drives, for example, OSdatascanner must be installed on a server behind the user's firewall. Scanning a website, on the other hand, needs no local installation."
+msgstr "Konfiguracija mreže određuje što OSdatascanner može skenirati i što je potrebno prije početka skeniranja. Za mrežne diskove, primjerice, mora biti instaliran na poslužitelju iza korisnikova vatrozida. Skeniranje web-mjesta pak ne zahtijeva lokalnu instalaciju."
+
+msgctxt "handbook"
+msgid "OSdatascanner has two modules that users work in: an administration module and a report module."
+msgstr "OSdatascanner ima dva modula u kojima korisnici rade: administracijski modul i modul izvještaja."
+
+msgctxt "handbook"
+msgid "In the <b>administration module</b>, a user with administrator rights configures the system, including creating and editing scans. Only administrators have access to this module."
+msgstr "U <b>administracijskom modulu</b> korisnik s administratorskim pravima konfigurira sustav, uključujući izradu i uređivanje skeniranja. Pristup imaju samo administratori."
+
+msgctxt "handbook"
+msgid "The <b>report module</b> gives users an overview of the matches that a scan has found and assigned to them. Everyone in the organisation has access to the module, but it only shows the results that belong to the individual user."
+msgstr "<b>Modul izvještaja</b> daje korisnicima pregled podudaranja koja je skeniranje pronašlo i dodijelilo im. Pristup imaju svi u organizaciji, ali svatko vidi samo svoje rezultate."
+
+msgctxt "handbook"
+msgid "Superuser"
+msgstr "Superkorisnik"
+
+msgctxt "handbook"
+msgid "Has access to the administration and report modules and can approve scanner jobs."
+msgstr "Ima pristup administracijskom modulu i modulu izvještaja te može odobravati zadatke skeniranja."
+
+msgctxt "handbook"
+msgid "Administrator"
+msgstr "Administrator"
+
+msgctxt "handbook"
+msgid "Has access to the administration module, but cannot approve scanner jobs."
+msgstr "Ima pristup administracijskom modulu, ali ne može odobravati zadatke skeniranja."
+
+msgctxt "handbook"
+msgid "Manager"
+msgstr "Voditelj"
+
+msgctxt "handbook"
+msgid "Has access to management information, including data about the departments <br> and employees that they manage."
+msgstr "Ima pristup upravljačkim informacijama, uključujući podatke o odjelima <br> i zaposlenicima kojima upravlja."
+
+msgctxt "handbook"
+msgid "DPO"
+msgstr "DPO"
+
+msgctxt "handbook"
+msgid "Has access to statistics, including how many results have been handled <br> or not handled in the department that they are responsible for."
+msgstr "Ima pristup statistici, uključujući broj obrađenih <br> ili neobrađenih rezultata u odjelu za koji je odgovoran."
+
+msgctxt "handbook"
+msgid "Employee"
+msgstr "Zaposlenik"
+
+msgctxt "handbook"
+msgid "Can see and handle the matches assigned to them in the report module."
+msgstr "Može vidjeti i obraditi dodijeljena podudaranja u modulu izvještaja."
+
+msgctxt "handbook"
+msgid "\"End users\" means this type of user."
+msgstr "Pod „krajnjim korisnicima” misli se na ovu vrstu korisnika."
+
+msgctxt "handbook"
+msgid "New features are added to OSdatascanner all the time, and they can be switched on or off as the customer needs. This section goes through the features that can be configured."
+msgstr "OSdatascanner stalno dobiva nove funkcije koje se mogu uključiti ili isključiti prema potrebama kupca. Ovaj odjeljak prolazi podesive funkcije."
+
+msgctxt "handbook"
+msgid "Deleting e-mails"
+msgstr "Brisanje e-pošte"
+
+msgctxt "handbook"
+msgid "This feature makes it possible to delete e-mails from the report module. When a match is found in an e-mail, it is assigned to the user of that e-mail address. This ensures that only users with explicit access to the address can handle the matches found in its inbox. <br> If the user decides that a match is correct and the e-mail should be deleted, they can use the delete button on the result. The e-mail is deleted, and the result is automatically marked as handled in the report module."
+msgstr "Funkcija omogućuje brisanje e-pošte iz modula izvještaja. Podudaranje pronađeno u poruci dodjeljuje se korisniku te adrese. Tako samo korisnici s izričitim pristupom adresi mogu obraditi podudaranja u njezinu sandučiću. <br> Ako korisnik zaključi da je podudaranje točno i da poruku treba izbrisati, može upotrijebiti gumb za brisanje uz rezultat. Poruka se briše, a rezultat se automatski označava kao obrađen."
+
+msgctxt "handbook"
+msgid "Report module - Front page"
+msgstr "Modul izvještaja - Početna stranica"
+
+msgctxt "handbook"
+msgid "Once the feature has been set up, superusers and administrators can switch it on or off for the organisation in the administration module."
+msgstr "Kada je funkcija postavljena, superkorisnici i administratori mogu je uključiti ili isključiti za organizaciju u administracijskom modulu."
+
+msgctxt "handbook"
+msgid "Advantages of allowing e-mails to be deleted from the report module:"
+msgstr "Prednosti brisanja e-pošte iz modula izvještaja:"
+
+msgctxt "handbook"
+msgid "<b>Efficiency:</b> As the user can delete e-mails from the report module, there is no need to open a mailbox to delete them."
+msgstr "<b>Učinkovitost:</b> budući da korisnik briše poruke iz modula izvještaja, ne mora otvarati sandučić."
+
+msgctxt "handbook"
+msgid "<b>Simpler workflow:</b> Handling matches in e-mails is easier to follow when the whole process stays in the report module."
+msgstr "<b>Jednostavniji postupak:</b> obrada podudaranja u e-pošti preglednija je kad se cijela odvija u modulu izvještaja."
+
+msgctxt "handbook"
+msgid "<b>Automatic handling:</b> When the feature is used, OSdatascanner automatically treats the match as deleted."
+msgstr "<b>Automatska obrada:</b> pri korištenju funkcije OSdatascanner automatski smatra podudaranje izbrisanim."
+
+msgctxt "handbook"
+msgid "Be aware of:"
+msgstr "Napomene:"
+
+msgctxt "handbook"
+msgid "<b>Write access:</b> To use the feature, OSdatascanner needs write access to the organisation's Microsoft applications."
+msgstr "<b>Pravo pisanja:</b> funkcija zahtijeva da OSdatascanner ima pristup pisanju u Microsoftove aplikacije organizacije."
+
+msgctxt "handbook"
+msgid "<b>Judgement:</b> Although the feature is available and easy to use, you should still decide whether a match is correct and how to handle it."
+msgstr "<b>Prosudba:</b> iako je funkcija jednostavna, i dalje treba procijeniti je li podudaranje točno i kako ga obraditi."
+
+msgctxt "handbook"
+msgid "<b>Deletion:</b> As a rule, deleted e-mails cannot be restored. The user should therefore be sure of what is being deleted before using the feature."
+msgstr "<b>Brisanje:</b> izbrisana e-pošta u pravilu se ne može vratiti. Provjerite što brišete."
+
+msgctxt "handbook"
+msgid "Deleting files"
+msgstr "Brisanje datoteka"
+
+msgctxt "handbook"
+msgid "This feature makes it possible to delete files from OneDrive, SharePoint and local file servers directly from the report module."
+msgstr "Funkcija omogućuje brisanje datoteka na OneDriveu, SharePointu i lokalnim datotečnim poslužiteljima izravno iz modula izvještaja."
+
+msgctxt "handbook"
+msgid "When a match is found in a file, it is assigned to the user who created the file. This ensures that only the creator of the file is given the matches that a scan finds in it."
+msgstr "Podudaranje pronađeno u datoteci dodjeljuje se korisniku koji ju je izradio. Tako samo autor dobiva podudaranja pronađena u njoj."
+
+msgctxt "handbook"
+msgid "If the user decides that a match is correct and the file should be deleted, they can use the delete button on the result. The file is deleted, and the result is automatically marked as handled in the report module."
+msgstr "Ako korisnik zaključi da je podudaranje točno i da datoteku treba izbrisati, može upotrijebiti gumb za brisanje uz rezultat. Datoteka se briše, a rezultat se označava kao obrađen."
+
+msgctxt "handbook"
+msgid "Advantages of allowing files to be deleted:"
+msgstr "Prednosti brisanja datoteka:"
+
+msgctxt "handbook"
+msgid "<b>Efficiency:</b> As the user can delete OneDrive files from the report module, there is no need to open the file in OneDrive to delete it."
+msgstr "<b>Učinkovitost:</b> budući da korisnik briše datoteke s OneDrivea iz modula izvještaja, ne mora ih otvarati na OneDriveu."
+
+msgctxt "handbook"
+msgid "<b>Simpler workflow:</b> Handling matches is easier to follow when the whole process stays in the report module."
+msgstr "<b>Jednostavniji postupak:</b> obrada podudaranja preglednija je kad se cijela odvija u modulu izvještaja."
+
+msgctxt "handbook"
+msgid "<b>Write access:</b> To use the feature, OSdatascanner needs write access to the organisation's Microsoft applications or file server."
+msgstr "<b>Pravo pisanja:</b> funkcija zahtijeva da OSdatascanner ima pristup pisanju u Microsoftove aplikacije ili na datotečni poslužitelj organizacije."
+
+msgctxt "handbook"
+msgid "<b>Deletion:</b> A file deleted through the report module is moved to the recycle bin, so it can still be restored if it was deleted by mistake. It can no longer be restored once it has been deleted from the recycle bin."
+msgstr "<b>Brisanje:</b> datoteka izbrisana iz modula izvještaja premješta se u koš za smeće i može se vratiti u slučaju pogreške. To više nije moguće nakon brisanja iz koša."
+
+msgctxt "handbook"
+msgid "Be aware that files do not stay in the recycle bin forever. For the exact time limit, ask a project manager or the person responsible for IT."
+msgstr "Datoteke ne ostaju zauvijek u košu. Točan rok saznajte od voditelja projekta ili odgovorne osobe za IT."
+
+msgctxt "handbook"
+msgid "E-mail categorisation"
+msgstr "Kategorizacija e-pošte"
+
+msgctxt "handbook"
+msgid "The built-in e-mail categorisation of OSdatascanner makes it easy to sort e-mails that contain matches. These e-mails are given the category \"OSdatascanner Match\" in the user's inbox. E-mails containing matches are categorised while a scanner job runs."
+msgstr "Ugrađena kategorizacija OSdatascannera olakšava razvrstavanje poruka s podudaranjima. One u dolaznoj pošti dobivaju kategoriju „OSdatascanner Match”. Kategorizacija se odvija dok traje zadatak skeniranja."
+
+msgctxt "handbook"
+msgid "Users can also give an e-mail the category \"OSdatascanner False Positive\". OSdatascanner then no longer regards the content of the e-mail as a match, and it is not included in the report module."
+msgstr "Korisnici poruci mogu dati i kategoriju „OSdatascanner False Positive”. OSdatascanner tada njezin sadržaj više ne smatra podudaranjem i ne uključuje ga u modul izvještaja."
+
+msgctxt "handbook"
+msgid "The organisation must decide whether the feature is switched on for all employees or whether each employee chooses. The feature can also be switched off completely, so that no employee has access to it. A superuser or administrator sets this on the organisation in the administration module."
+msgstr "Organizacija mora odlučiti je li funkcija uključena za sve zaposlenike ili bira svatko sam. Može se i potpuno isključiti. Superkorisnik ili administrator to postavlja na organizaciji u administracijskom modulu."
+
+msgctxt "handbook"
+msgid "Administration module - Organisation - Microsoft tenant settings - Outlook category settings"
+msgstr "Administracijski modul - Organizacija - Postavke Microsoftova klijenta - Postavke kategorija programa Outlook"
+
+msgctxt "handbook"
+msgid "Allow users to categorise e-mails"
+msgstr "Dopusti korisnicima kategorizaciju e-pošte"
+
+msgctxt "handbook"
+msgid "With the setting \"Allow users to categorise e-mails\" switched on, users can choose for themselves whether to use the feature. They click their user icon in the report module, go to \"Show account\", where the settings for e-mail categorisation are shown, and select \"Categorise e-mails\" under the Outlook settings."
+msgstr "Kada je uključena postavka „Dopusti korisnicima kategorizaciju e-pošte”, svatko bira hoće li koristiti funkciju. Korisnik klikne svoju ikonu u modulu izvještaja, ode na „Prikaži račun”, gdje su postavke, i pod postavkama Outlooka odabere „Kategoriziraj e-poštu”."
+
+msgctxt "handbook"
+msgid "Report module - Show account"
+msgstr "Modul izvještaja - Prikaži račun"
+
+msgctxt "handbook"
+msgid "Switch on automatic categorisation for the whole organisation"
+msgstr "Uključivanje automatske kategorizacije za cijelu organizaciju"
+
+msgctxt "handbook"
+msgid "With the setting for automatic categorisation for the whole organisation switched on, the feature applies to all employees. Users see its settings by clicking their user icon in the report module and going to \"Show account\"."
+msgstr "Kada je uključena automatska kategorizacija za cijelu organizaciju, funkcija vrijedi za sve zaposlenike. Korisnici vide postavke klikom na svoju ikonu u modulu izvještaja i odlaskom na „Prikaži račun”."
+
+msgctxt "handbook"
+msgid "Advantages of e-mail categorisation:"
+msgstr "Prednosti kategorizacije e-pošte:"
+
+msgctxt "handbook"
+msgid "<b>Structure:</b> The feature gives the user's inbox a clear structure by marking the e-mails in which OSdatascanner has found a match."
+msgstr "<b>Struktura:</b> funkcija unosi jasan red u dolaznu poštu označavanjem poruka u kojima je OSdatascanner pronašao podudaranje."
+
+msgctxt "handbook"
+msgid "<b>False positives:</b> The user can mark e-mails with the \"False positive\" category. This tells OSdatascanner that any match in that e-mail is a false positive and should not be treated as a match."
+msgstr "<b>Lažno pozitivni:</b> korisnik može poruke označiti kategorijom „False Positive”. OSdatascanner tada zna da je svako podudaranje u toj poruci lažno pozitivno."
+
+msgctxt "handbook"
+msgid "<b>Efficiency:</b> The categories make e-mails with matches easy to find, so users can handle them directly in Outlook. This saves the clicks needed to switch between applications."
+msgstr "<b>Učinkovitost:</b> kategorije omogućuju lako pronalaženje takvih poruka i obradu izravno u Outlooku, bez mijenjanja aplikacija."
+
+msgctxt "handbook"
+msgid "<b>Customisable:</b> Users can change the colours of the categories to suit themselves."
+msgstr "<b>Prilagodljivost:</b> korisnici mogu po želji mijenjati boje kategorija."
+
+msgctxt "handbook"
+msgid "<b>Individual:</b> As not every user wants changes to how their e-mail is organised, each user can switch the feature on or off."
+msgstr "<b>Individualno:</b> ne žele svi mijenjati red u svojoj pošti, pa svatko može uključiti ili isključiti funkciju."
+
+msgctxt "handbook"
+msgid "<b>Feedback:</b> At the next scan, OSdatascanner automatically marks results as handled if they have been deleted in Outlook."
+msgstr "<b>Povratna informacija:</b> pri sljedećem skeniranju OSdatascanner automatski označava obrađenima rezultate izbrisane u Outlooku."
+
+msgctxt "handbook"
+msgid "<b>Write access:</b> To use e-mail categorisation, OSdatascanner needs write access to the organisation's Microsoft applications."
+msgstr "<b>Pravo pisanja:</b> kategorizacija zahtijeva da OSdatascanner ima pristup pisanju u Microsoftove aplikacije organizacije."
+
+msgctxt "handbook"
+msgid "<b>Handling:</b> Not everything can be done from the user's inbox. If an e-mail is neither to be deleted nor treated as a false positive, it must still be handled in the report module, for example by archiving."
+msgstr "<b>Obrada:</b> ne može se sve napraviti iz dolazne pošte. Ako poruku ne treba izbrisati niti je lažno pozitivna, mora se obraditi u modulu izvještaja, primjerice arhiviranjem."
+
+msgctxt "handbook"
+msgid "<b>Feedback:</b> If an e-mail containing a match is deleted from the inbox, the match stays visible in the report module until the next scan has finished. When categories are used, Magenta therefore recommends that the user cleans up in Outlook only."
+msgstr "<b>Povratna informacija:</b> ako se poruka s podudaranjem izbriše iz dolazne pošte, podudaranje ostaje vidljivo do kraja sljedećeg skeniranja. Uz kategorije Magenta stoga preporučuje čišćenje samo u Outlooku."
+
+msgctxt "handbook"
+msgid "Extended handling options"
+msgstr "Proširene mogućnosti obrade"
+
+msgctxt "handbook"
+msgid "Extended handling options give the user a list of choices for stating how a match has been handled."
+msgstr "Proširene mogućnosti obrade nude popis za navođenje kako je podudaranje obrađeno."
+
+msgctxt "handbook"
+msgid "Advantages of extended handling options:"
+msgstr "Prednosti proširenih mogućnosti:"
+
+msgctxt "handbook"
+msgid "<b>Precision:</b> The user can state exactly how a match has been handled. Choosing the action taken for each match makes the process clear and traceable."
+msgstr "<b>Preciznost:</b> korisnik može točno navesti kako je svako podudaranje obrađeno, što postupak čini jasnim i sljedivim."
+
+msgctxt "handbook"
+msgid "<b>An extra click:</b> The feature adds one click to handling a match."
+msgstr "<b>Jedan klik više:</b> funkcija dodaje klik obradi."
+
+msgctxt "handbook"
+msgid "Error messages"
+msgstr "Poruke o pogreškama"
+
+msgctxt "handbook"
+msgid "The administration module has a tab for error messages, which shows any errors that occur during a scan. It is the place to watch for errors that may affect how a scan runs."
+msgstr "Administracijski modul ima karticu s pogreškama nastalima tijekom skeniranja. Ondje se prate pogreške koje mogu utjecati na njegov tijek."
+
+msgctxt "handbook"
+msgid "Advantages of error messages:"
+msgstr "Prednosti poruka o pogreškama:"
+
+msgctxt "handbook"
+msgid "<b>Overview:</b> The user gets a list of the errors that can occur during a scan, so administrators can keep track of problems and irregularities."
+msgstr "<b>Pregled:</b> korisnik dobiva popis mogućih pogrešaka, pa administratori mogu pratiti probleme i nepravilnosti."
+
+msgctxt "handbook"
+msgid "<b>Troubleshooting:</b> If a scanner job does not find the expected matches because of an error, the cause may be found on the error page, for example by looking at how many errors occurred during the scan."
+msgstr "<b>Rješavanje problema:</b> ako zadatak zbog pogreške ne nalazi očekivana podudaranja, uzrok se možda vidi na stranici pogrešaka, primjerice po njihovu broju."
+
+msgctxt "handbook"
+msgid "<b>Critical and non-critical errors:</b> Not every error message is critical, and the scanner job can still complete correctly. When many objects are scanned, some will naturally be unavailable, for instance because they are open. An error message is still produced. It is therefore important to tell apart errors that do not prevent a correct scan from critical ones, such as missing access to objects."
+msgstr "<b>Kritične i nekritične pogreške:</b> nije svaka poruka kritična i zadatak se ipak može ispravno dovršiti. Pri skeniranju mnogo objekata neki nisu dostupni, primjerice jer su otvoreni. Poruka se ipak stvara. Zato treba razlikovati pogreške koje ne sprječavaju ispravno skeniranje od kritičnih, poput nedostatka pristupa objektima."
+
+msgctxt "handbook"
+msgid "Archive"
+msgstr "Arhiva"
+
+msgctxt "handbook"
+msgid "The archive page gives users access to the matches they have handled earlier. The status of each result can be edited there, for example if a match was handled by mistake. Undoing or editing a result only changes where the match appears in the report module, not the file or its content. The archive page is available by default, but an organisation can switch it off."
+msgstr "Stranica arhive daje pristup već obrađenim podudaranjima. Ondje se može promijeniti status svakog rezultata, primjerice nakon pogreške. Poništavanje ili uređivanje mijenja samo gdje se prikazuje u modulu izvještaja, ne i datoteku ili sadržaj. Arhiva je dostupna prema zadanim postavkama, ali je organizacija može isključiti."
+
+msgctxt "handbook"
+msgid "Advantages of the archive:"
+msgstr "Prednosti arhive:"
+
+msgctxt "handbook"
+msgid "<b>Overview:</b> The archive page shows clearly which matches have been handled, giving an overview of earlier work."
+msgstr "<b>Pregled:</b> jasno pokazuje koja su podudaranja obrađena."
+
+msgctxt "handbook"
+msgid "<b>Filtering:</b> Users can filter the archive page to search and sort handled matches by criteria such as scanner job, type of source and handling status."
+msgstr "<b>Filtriranje:</b> korisnici mogu filtrirati radi traženja i razvrstavanja po zadatku skeniranja, vrsti izvora i statusu."
+
+msgctxt "handbook"
+msgid "<b>Undo:</b> If a match was handled by mistake, the user can undo it on the archive page. This moves the match back from the archive to the report module."
+msgstr "<b>Poništavanje:</b> ako je podudaranje obrađeno pogreškom, to se može poništiti u arhivi i ono se vraća u modul izvještaja."
+
+msgctxt "handbook"
+msgid "Be aware that this only affects the report module and does not change how the match has actually been dealt with."
+msgstr "To utječe samo na modul izvještaja i ne mijenja kako je s podudaranjem stvarno postupljeno."
+
+msgctxt "handbook"
+msgid "<b>Edit:</b> Combined with the extended handling options, the archive page lets users change the handling status of a match, for example from \"edited\" to \"deleted\"."
+msgstr "<b>Uređivanje:</b> uz proširene mogućnosti može se promijeniti status, primjerice iz „uređeno” u „izbrisano”."
+
+msgctxt "handbook"
+msgid "Support button"
+msgstr "Gumb za podršku"
+
+msgctxt "handbook"
+msgid "The support button gives end users an easy way to ask questions about the report module. An organisation chooses whether to show it and how support is contacted: through a website or by e-mail. The user manual is on the Help page of the report module."
+msgstr "Gumb za podršku krajnjim korisnicima daje jednostavan način da pitaju o modulu izvještaja. Organizacija bira hoće li se prikazivati i kako se kontaktira podrška: putem web-mjesta ili e-pošte. Korisnički priručnik nalazi se na stranici pomoći modula izvještaja."
+
+msgctxt "handbook"
+msgid "Advantages of the support button:"
+msgstr "Prednosti gumba za podršku:"
+
+msgctxt "handbook"
+msgid "<b>Response time:</b> Users quickly find out where to get answers, which saves waiting and helps them get on with their work."
+msgstr "<b>Vrijeme odgovora:</b> korisnici brzo saznaju gdje dobiti odgovore, bez čekanja."
+
+msgctxt "handbook"
+msgid "Notifying end users"
+msgstr "Obavještavanje krajnjih korisnika"
+
+msgctxt "handbook"
+msgid "End users can be notified when they have matches in the report module that need handling. The interval is set in the administration module: click the name of the organisation under \"Organisations\" and go to the e-mail notification interval. E-mails are then sent at that interval to the end users who have matches."
+msgstr "Krajnji korisnici mogu biti obaviješteni kada imaju podudaranja za obradu. Razmak se postavlja u administracijskom modulu: kliknite naziv organizacije pod „Organizacije” i idite na razmak obavijesti e-poštom. Poruke se tada šalju onima koji imaju podudaranja."
+
+msgctxt "handbook"
+msgid "By default, e-mails are sent every Friday. Note that no e-mails are sent to end users for matches that are withheld with \"Only notify superadmin\"."
+msgstr "Prema zadanim postavkama poruke se šalju svakog petka. Krajnjim korisnicima ne šalje se e-pošta za podudaranja zadržana postavkom „Obavijesti samo superadministratora”."
+
+msgctxt "handbook"
+msgid "CSV export"
+msgstr "CSV izvoz"
+
+msgctxt "handbook"
+msgid "OSdatascanner offers two CSV exports: one from the DPO overview and one from the manager overview. An organisation can switch on both, or only the one it needs."
+msgstr "OSdatascanner ima dva CSV izvoza: iz pregleda za DPO-a i iz pregleda za voditelja. Organizacija može uključiti oba ili samo potrebni."
+
+msgctxt "handbook"
+msgid "When CSV export is switched on, a button labelled \"Export CSV\" appears on the page."
+msgstr "Kada je CSV izvoz uključen, na stranici se pojavljuje gumb „Izvezi CSV”."
+
+msgctxt "handbook"
+msgid "A user can export data for the departments that they are the manager or DPO of. The DPO overview can also export data for the whole organisation."
+msgstr "Korisnik može izvesti podatke o odjelima kojima upravlja ili za koje je DPO. Iz pregleda za DPO-a mogu se izvesti i podaci za cijelu organizaciju."
+
+msgctxt "handbook"
+msgid "What an export contains depends on where it is made."
+msgstr "Sadržaj ovisi o tome odakle se izvozi."
+
+msgctxt "handbook"
+msgid "<b>DPO overview:</b> <br> An export from the DPO overview can show overall data for the whole organisation, for scanner jobs or for departments. It contains, among other things, the handling status of results, the number of results by status (handled or not handled), the number of new results per month and similar data. An example is shown below."
+msgstr "<b>Pregled za DPO-a:</b> <br> Izvoz odavde može prikazati ukupne podatke o organizaciji, zadacima skeniranja ili odjelima. Sadrži među ostalim status obrade, broj rezultata po statusu, broj novih rezultata po mjesecu i slično. Primjer je u nastavku."
+
+msgctxt "handbook"
+msgid "CSV export - DPO overview"
+msgstr "CSV izvoz - Pregled za DPO-a"
+
+msgctxt "handbook"
+msgid "<b>Manager overview:</b> <br> On the manager overview, users can export user statistics for the departments that they manage. The export contains data about the users in the chosen department, including how many matches each user has been given, which department the export covers and the status of each user's clean-up work."
+msgstr "<b>Pregled za voditelja:</b> <br> Ovdje korisnici mogu izvesti statistiku za odjele koje vode: broj podudaranja po korisniku, odjel i stanje čišćenja."
+
+msgctxt "handbook"
+msgid "CSV export - Manager overview"
+msgstr "CSV izvoz - Pregled za voditelja"
+
+msgctxt "handbook"
+msgid "Organisational structures can be imported with Microsoft Graph, LDAP, OS2mo or Google Workspace. The source is chosen on the customer, and the import is set up on the \"Organisations\" page of the administration module, where the imported structure is also shown. The customer setup guide leads through the steps."
+msgstr "Organizacijske strukture mogu se uvesti putem Microsoft Grapha, LDAP-a, OS2mo ili Google Workspacea. Izvor se bira na kupcu, a uvoz se postavlja na stranici „Organizacije” administracijskog modula, gdje se struktura i prikazuje. Čarobnjak za postavljanje kupca vodi kroz korake."
+
+msgctxt "handbook"
+msgid "OSdatascanner reads from Microsoft 365 through an app registration in Microsoft Entra, which is set once for the installation (MSGRAPH_APP_ID and MSGRAPH_CLIENT_SECRET). The System setup page shows whether it is set and how to set it. Read more <a href=\"https://os2datascanner.readthedocs.io/azure/azure-setup-guide/\">here.</a>"
+msgstr "OSdatascanner čita iz Microsoft 365 putem registracije aplikacije u Microsoft Entri koja se jednom postavlja za cijelu instalaciju (MSGRAPH_APP_ID i MSGRAPH_CLIENT_SECRET). Stranica „Postavljanje sustava” pokazuje je li postavljena i kako se postavlja. Više <a href=\"https://os2datascanner.readthedocs.io/azure/azure-setup-guide/\">ovdje.</a>"
+
+msgctxt "handbook"
+msgid "Then click \"Set up import\" in the organisation's row. An administrator of the customer's Microsoft tenant approves read access once. Save the configuration and start the synchronisation, and the organisational structure is read into OSdatascanner. You can preview the import first. Note that structures imported with Microsoft Graph are \"flat\": the units know nothing about the units above or below them, only which users belong to them."
+msgstr "Zatim kliknite „Postavi uvoz” u retku organizacije. Administrator kupčeva Microsoftova klijenta jednom odobri pristup za čitanje. Spremite konfiguraciju i pokrenite sinkronizaciju. Uvoz možete prvo pregledati. Strukture uvezene putem Microsoft Grapha su „ravne”: jedinice ne znaju ništa o nadređenima ili podređenima, samo koji im korisnici pripadaju."
+
+msgctxt "handbook"
+msgid "To import a structure with LDAP, the organisation must be kept on an LDAP server (we test with both Microsoft Active Directory and OpenLDAP). Both unencrypted and encrypted LDAP connections are supported. An LDAP import takes more setting up than Microsoft Graph, but every field has a help text."
+msgstr "Za uvoz putem LDAP-a organizacija mora biti na LDAP poslužitelju (testiramo s Microsoft Active Directoryjem i OpenLDAP-om). Podržane su šifrirane i nešifrirane LDAP veze. Zahtijeva više postavljanja od Microsoft Grapha, ali svako polje ima tekst pomoći."
+
+msgctxt "handbook"
+msgid "It is a good idea to have this information ready:"
+msgstr "Dobro je pripremiti sljedeće podatke:"
+
+msgctxt "handbook"
+msgid "The URL of the LDAP server"
+msgstr "URL LDAP poslužitelja"
+
+msgctxt "handbook"
+msgid "The user name and password of an LDAP service account"
+msgstr "Korisničko ime i lozinka LDAP servisnog računa"
+
+msgctxt "handbook"
+msgid "The LDAP DN of the part of the LDAP hierarchy to import users from"
+msgstr "LDAP DN dijela hijerarhije iz kojeg se uvoze korisnici"
+
+msgctxt "handbook"
+msgid "Object Security Identifier (SID) - the name of the LDAP attribute that contains the SID"
+msgstr "Object Security Identifier (SID) - naziv LDAP atributa koji sadrži SID"
+
+msgctxt "handbook"
+msgid "The owner of a local file is decided from the SID of the user who created it. OSdatascanner uses this value to identify the owner, so that the right user is given the matches in the files they have created."
+msgstr "Vlasnik lokalne datoteke određuje se prema SID-u korisnika koji ju je izradio. OSdatascanner tom vrijednošću prepoznaje vlasnika i dodjeljuje mu podudaranja iz njegovih datoteka."
+
+msgctxt "handbook"
+msgid "Be aware that if a user copies files from one folder to another, they then appear as the owner of all of them, because a file moved to another folder is created anew. The user who moved the files is therefore given the matches found in them."
+msgstr "Ako korisnik kopira datoteke iz jedne mape u drugu, zatim je vlasnik svih, jer se premještena datoteka izrađuje iznova. Tako on dobiva podudaranja iz njih."
+
+msgctxt "handbook"
+msgid "Once an organisational structure has been imported, a scanner job can be set up to scan only objects belonging to the users of one or more organisational units. A unit can, for example, hold all employees of a department, so that only the users of that department are scanned."
+msgstr "Nakon uvoza strukture zadatak skeniranja može se ograničiti na objekte korisnika jedne ili više jedinica, primjerice svih zaposlenika odjela."
+
+msgctxt "handbook"
+msgid "Once an organisational structure has been imported, the report module is automatically synchronised with the administration module, so that the structure exists in the report module too."
+msgstr "Nakon uvoza strukture modul izvještaja automatski se sinkronizira s administracijskim, pa struktura postoji i ondje."
+
+msgctxt "handbook"
+msgid "The administration module is for the organisation's administrators and superusers, who are responsible for OSdatascanner. These are its main sections:"
+msgstr "Administracijski modul namijenjen je administratorima i superkorisnicima organizacije, odgovornima za OSdatascanner. Glavni su dijelovi:"
+
+msgctxt "handbook"
+msgid "<b>Scanner status:</b> An overview of running and finished scanner jobs."
+msgstr "<b>Status skeniranja:</b> zadaci u tijeku i dovršeni."
+
+msgctxt "handbook"
+msgid "<b>Scanner jobs:</b> Manage the organisation's scanner jobs, including adding, deleting and editing them."
+msgstr "<b>Zadaci skeniranja:</b> upravljanje zadacima: dodavanje, brisanje i uređivanje."
+
+msgctxt "handbook"
+msgid "<b>Rules:</b> Configure the organisation's rules, which define what a scan identifies as a match."
+msgstr "<b>Pravila:</b> postavljanje pravila koja određuju što je podudaranje."
+
+msgctxt "handbook"
+msgid "<b>Organisations:</b> Manage the settings and configuration of each organisation."
+msgstr "<b>Organizacije:</b> upravljanje postavkama i konfiguracijom svake organizacije."
+
+msgctxt "handbook"
+msgid "<b>Other pages:</b> Depending on your permissions, the menu also has Grants, Customers, Roles, Audit log, Packs and System setup."
+msgstr "<b>Ostale stranice:</b> ovisno o pravima, izbornik sadrži i Ovlaštenja, Klijente, Uloge, Revizijski zapisnik, Pakete i Postavljanje sustava."
+
+msgctxt "handbook"
+msgid "Scanner jobs are the core of OSdatascanner: this is where administrators decide what the system scans, and when. To create a scanner job, first go to the \"Scannerjob\" page."
+msgstr "Zadaci skeniranja srž su OSdatascannera: ovdje administratori određuju što se skenira i kada. Za izradu najprije otvorite stranicu „Zadaci skeniranja”."
+
+msgctxt "handbook"
+msgid "Creating a scanner job"
+msgstr "Izrada zadatka skeniranja"
+
+msgctxt "handbook"
+msgid "Click \"Add scannerjob\" and choose the type of source. A guide then leads through the steps of the form, and you can save a draft and continue later."
+msgstr "Kliknite „Dodaj zadatak skeniranja” i odaberite vrstu izvora. Čarobnjak vodi kroz korake; možete spremiti skicu i nastaviti kasnije."
+
+msgctxt "handbook"
+msgid "General:"
+msgstr "Općenito:"
+
+msgctxt "handbook"
+msgid "Administration module - Create scanner job"
+msgstr "Administracijski modul - Izrada zadatka skeniranja"
+
+msgctxt "handbook"
+msgid "All administrators can create scanner jobs, but only a superuser can approve one. The work of creating scanner jobs can therefore be shared, while the responsibility for what may actually run rests with a gatekeeper in the organisation."
+msgstr "Svi administratori mogu izrađivati zadatke, ali ih samo superkorisnik može odobriti. Tako se posao dijeli, a odgovornost za ono što se smije pokrenuti ima nadzornik u organizaciji."
+
+msgctxt "handbook"
+msgid "When a superuser creates a scanner job, it can be approved by setting its validation status to \"Valid\", and the scan can then run. When an administrator creates a scan, a superuser must afterwards edit the scanner job and set the status to \"Valid\". After that the scan can run."
+msgstr "Kada superkorisnik izradi zadatak, može ga odobriti postavljanjem statusa provjere na „Valjano”, nakon čega se može pokrenuti. Kada ga izradi administrator, superkorisnik ga zatim mora urediti i postaviti na „Valjano”."
+
+msgctxt "handbook"
+msgid "Scanner settings"
+msgstr "Postavke skenera"
+
+msgctxt "handbook"
+msgid "<b>Scan images:</b> uses OCR (Optical Character Recognition) to find matches in images that the scanner comes across."
+msgstr "<b>Skeniraj slike:</b> koristi OCR (optičko prepoznavanje znakova) za podudaranja u slikama."
+
+msgctxt "handbook"
+msgid "<b>Check date of last modification:</b> skips files that have not changed since the last scan. This makes the scan faster and does not show matches that have already been handled again."
+msgstr "<b>Provjeri datum zadnje izmjene:</b> preskače datoteke nepromijenjene od prošlog skeniranja. Brže je i obrađena podudaranja ne vraćaju se."
+
+msgctxt "handbook"
+msgid "<b>Only notify superadmin:</b> withholds matches from their owners. They go to users with permission to view the \"Withheld\" tab in the report module, who can then hand them out to the owners."
+msgstr "<b>Obavijesti samo superadministratora:</b> zadržava podudaranja od vlasnika. Idu korisnicima s pravom na karticu zadržanih rezultata, koji ih mogu raspodijeliti."
+
+msgctxt "handbook"
+msgid "This is meant for test scans and first scans, so that the kinds of matches can be checked, and the rules changed if necessary, before a real scan is started."
+msgstr "Namijenjeno je probnim i prvim skeniranjima, da vidite koja se podudaranja pojavljuju i prilagodite pravila prije pravog skeniranja."
+
+msgctxt "handbook"
+msgid "<b>Keep false positives:</b> keeps matches handled as false positives, so that they do not come back when a scan is run again."
+msgstr "<b>Zadrži lažno pozitivne:</b> čuva podudaranja obrađena kao lažno pozitivna da se ne vrate."
+
+msgctxt "handbook"
+msgid "Remediators"
+msgstr "Čistači"
+
+msgctxt "handbook"
+msgid "Sometimes a match is not assigned to a particular user, for example when the owner of a file no longer exists as a user in the organisation. This is solved by appointing a remediator on the scanner job. OSdatascanner then assigns these matches to the chosen remediators."
+msgstr "Katkad se podudaranje ne dodijeli nikome, primjerice kad vlasnik datoteke više nije u organizaciji. Tada se na zadatku određuje čistač kojem ih OSdatascanner dodjeljuje."
+
+msgctxt "handbook"
+msgid "A user can also be a universal remediator, which makes them a remediator on all scanner jobs that are created."
+msgstr "Korisnik može biti i univerzalni čistač, za sve zadatke."
+
+msgctxt "handbook"
+msgid "To make a user a universal remediator, you need access to the organisation in the administration module. Open the list of accounts, choose the user, and switch universal remediator on or off."
+msgstr "Za određivanje univerzalnog čistača potreban je pristup organizaciji u administracijskom modulu. Otvorite popis računa, odaberite korisnika i uključite ili isključite opciju."
+
+msgctxt "handbook"
+msgid "Add rule"
+msgstr "Dodavanje pravila"
+
+msgctxt "handbook"
+msgid "A scanner job needs a rule to decide what counts as a match. Rules are explained in the section <a href=\"#rules\">Rules</a>."
+msgstr "Zadatak skeniranja treba pravilo koje određuje što je podudaranje. Pravila su objašnjena u odjeljku <a href=\"#rules\">Pravila</a>."
+
+msgctxt "handbook"
+msgid "Schedule the scan"
+msgstr "Zakazivanje skeniranja"
+
+msgctxt "handbook"
+msgid "After filling in the form, you can schedule how often the scan runs: daily, weekly, monthly or yearly, or on a particular date. The scan then starts by itself on that date or at that interval."
+msgstr "Nakon ispunjavanja obrasca možete zakazati učestalost: dnevno, tjedno, mjesečno, godišnje ili na određeni datum. Skeniranje počinje samo."
+
+msgctxt "handbook"
+msgid "Note that the form differs depending on the type of scanner."
+msgstr "Obrazac se razlikuje prema vrsti skenera."
+
+msgctxt "handbook"
+msgid "Scanner job - Web scanning"
+msgstr "Zadatak skeniranja - Skeniranje weba"
+
+msgctxt "handbook"
+msgid "The web scanner can scan all relevant kinds of data on a website, including:"
+msgstr "Web-skener može skenirati sve bitne vrste podataka na web-mjestu, među njima:"
+
+msgctxt "handbook"
+msgid "HTML content on websites and intranets"
+msgstr "HTML sadržaj na web-mjestima i intranetu"
+
+msgctxt "handbook"
+msgid "Office documents, spreadsheets and presentations"
+msgstr "Office dokumente, proračunske tablice i prezentacije"
+
+msgctxt "handbook"
+msgid "Scanned documents and photocopies"
+msgstr "Skenirane dokumente i fotokopije"
+
+msgctxt "handbook"
+msgid "Images and PDF files (OCR scanning)"
+msgstr "Slike i PDF datoteke (OCR)"
+
+msgctxt "handbook"
+msgid "The web scanner can also follow a sitemap and scan data that no other page links to. It can also find dead links and tell the relevant people that a link needs updating."
+msgstr "Web-skener može slijediti kartu web-mjesta i skenirati podatke bez poveznica. Može pronaći i mrtve poveznice te obavijestiti prave osobe."
+
+msgctxt "handbook"
+msgid "The result of the scan is a report that builds up as the scan runs. The results go to the relevant remediator and appear in the report module. To create a web scan, click \"Add scannerjob\" and choose a website."
+msgstr "Rezultat je izvještaj koji nastaje tijekom skeniranja. Rezultati idu čistaču i vide se u modulu izvještaja. Kliknite „Dodaj zadatak skeniranja” i odaberite web-mjesto."
+
+msgctxt "handbook"
+msgid "Particular to this form:"
+msgstr "Posebnosti ovog obrasca:"
+
+msgctxt "handbook"
+msgid "You must give the URL of the website to scan."
+msgstr "Morate navesti URL web-mjesta."
+
+msgctxt "handbook"
+msgid "The scanner can be set to fetch the sitemap from the server automatically. This only works if there is a sitemap. You can also upload a sitemap index file in <a href=\"https://www.sitemaps.org/protocol.html\">Sitemap 0.9 format</a> directly to the scanner."
+msgstr "Skener može automatski preuzeti kartu web-mjesta s poslužitelja ako postoji. Možete i prenijeti indeksnu datoteku u <a href=\"https://www.sitemaps.org/protocol.html\">formatu Sitemap 0.9</a>."
+
+msgctxt "handbook"
+msgid "The scanner can check the website for dead links: choose \"Check dead links\" in the scanner settings."
+msgstr "Skener može tražiti mrtve poveznice: odaberite „Provjeri neispravne poveznice” u njegovim postavkama."
+
+msgctxt "handbook"
+msgid "Scanner job - File scanning"
+msgstr "Zadatak skeniranja - Skeniranje datoteka"
+
+msgctxt "handbook"
+msgid "The owner of a file is the user who created it. Note that if another user moves all the files from one folder to another, the system regards that user as the owner, and they are then given the matches found in the files instead of the original owner."
+msgstr "Vlasnik datoteke je onaj tko ju je izradio. Ako drugi korisnik premjesti sve datoteke, sustav ga smatra vlasnikom i dodjeljuje mu podudaranja."
+
+msgctxt "handbook"
+msgid "To scan one or more local file drives, OSdatascanner must be placed on an internal server at the customer."
+msgstr "Za lokalne diskove OSdatascanner mora biti na internom poslužitelju kupca."
+
+msgctxt "handbook"
+msgid "The file scanner scans files in memory where possible, so sensitive personal data is never stored in OSdatascanner. Files fetched to the server are scanned continuously, and scanned files are overwritten as the scan goes on. This makes it possible to scan large amounts of data without running out of capacity on the server."
+msgstr "Skener datoteka koliko je moguće radi u memoriji, pa se osjetljivi osobni podaci nikad ne pohranjuju u OSdatascanneru. Datoteke se stalno skeniraju i prepisuju, što omogućuje velike količine."
+
+msgctxt "handbook"
+msgid "Using the metadata of the files, the scanner can check whether they have been scanned before and so avoid scanning them twice."
+msgstr "Pomoću metapodataka skener vidi je li datoteka već skenirana."
+
+msgctxt "handbook"
+msgid "To create a file scan, click \"Add scannerjob\" and choose a network drive."
+msgstr "Kliknite „Dodaj zadatak skeniranja” i odaberite mrežni disk."
+
+msgctxt "handbook"
+msgid "Give the UNC path"
+msgstr "Navedite UNC putanju"
+
+msgctxt "handbook"
+msgid "Give the drive to scan"
+msgstr "Navedite disk za skeniranje"
+
+msgctxt "handbook"
+msgid "Enter the user domain, user name and password."
+msgstr "Unesite domenu, korisničko ime i lozinku."
+
+msgctxt "handbook"
+msgid "Office 365 file scan - OneDrive/SharePoint (MSGraph)"
+msgstr "Skeniranje datoteka Office 365 - OneDrive/SharePoint (MSGraph)"
+
+msgctxt "handbook"
+msgid "To scan OneDrive or SharePoint, click \"Add scannerjob\" and choose the Microsoft 365 files source."
+msgstr "Za OneDrive ili SharePoint kliknite „Dodaj zadatak skeniranja” i odaberite izvor datoteka Microsoft 365."
+
+msgctxt "handbook"
+msgid "The first time, an administrator of the Microsoft tenant is asked to approve access. The approval is saved as a grant and reused, so it is only needed once."
+msgstr "Prvi put administrator Microsoftova klijenta mora odobriti pristup. Odobrenje se sprema kao ovlaštenje i ponovno koristi."
+
+msgctxt "handbook"
+msgid "You must state whether to scan SharePoint folders, OneDrive drives or both."
+msgstr "Navedite skeniraju li se mape SharePointa, diskovi OneDrivea ili oboje."
+
+msgctxt "handbook"
+msgid "Under \"Add users\", you choose whether to scan all users of the organisation or only users of particular organisational units."
+msgstr "Pod „Dodaj korisnike” birate sve korisnike ili samo one određenih jedinica."
+
+msgctxt "handbook"
+msgid "Office 365 Teams file scan - Microsoft Teams (MSGraph)"
+msgstr "Skeniranje datoteka u Teamsu - Microsoft Teams (MSGraph)"
+
+msgctxt "handbook"
+msgid "To scan files shared in Microsoft Teams, click \"Add scannerjob\" and choose the Microsoft Teams source."
+msgstr "Za datoteke dijeljene u Microsoft Teamsu kliknite „Dodaj zadatak skeniranja” i odaberite izvor Microsoft Teams."
+
+msgctxt "handbook"
+msgid "As for the other Microsoft 365 sources, access must have been approved by an administrator of the Microsoft tenant."
+msgstr "Kao i za druge izvore Microsoft 365, administrator klijenta mora biti odobrio pristup."
+
+msgctxt "handbook"
+msgid "Note that a Teams scan does not scan messages between colleagues, only the files shared through Microsoft Teams."
+msgstr "Skeniranje Teamsa ne skenira poruke među kolegama, samo dijeljene datoteke."
+
+msgctxt "handbook"
+msgid "Scanner job - E-mail scanning"
+msgstr "Zadatak skeniranja - Skeniranje e-pošte"
+
+msgctxt "handbook"
+msgid "In an e-mail scan, e-mails and mail folders are fetched into the memory of the scanning server and scanned there. Like files, e-mails are not stored on the server."
+msgstr "Pri skeniranju e-pošte poruke i mape učitavaju se u memoriju poslužitelja. Kao ni datoteke, ne spremaju se na njega."
+
+msgctxt "handbook"
+msgid "When an e-mail scan has finished, a report is sent to the data controllers through the report module. It shows where the unsafe e-mails with sensitive personal data are."
+msgstr "Nakon skeniranja voditeljima obrade šalje se izvještaj putem modula izvještaja o tome gdje su nesigurne poruke s osjetljivim podacima."
+
+msgctxt "handbook"
+msgid "Exchange (on-premises)"
+msgstr "Exchange (lokalni)"
+
+msgctxt "handbook"
+msgid "To create an Exchange scanner job, click \"Add scannerjob\" and choose an Exchange server."
+msgstr "Kliknite „Dodaj zadatak skeniranja” i odaberite Exchange poslužitelj."
+
+msgctxt "handbook"
+msgid "Give the domain, which is what comes after @ in an e-mail address."
+msgstr "Navedite domenu, odnosno ono iza znaka @."
+
+msgctxt "handbook"
+msgid "Give the service endpoint."
+msgstr "Navedite krajnju točku usluge."
+
+msgctxt "handbook"
+msgid "Enter the user name and password."
+msgstr "Unesite korisničko ime i lozinku."
+
+msgctxt "handbook"
+msgid "List the e-mail addresses to scan by hand, or choose them from an extract from AD."
+msgstr "Unesite adrese ručno ili ih odaberite iz izvoda iz AD-a."
+
+msgctxt "handbook"
+msgid "Office 365 e-mail scan (MSGraph)"
+msgstr "Skeniranje e-pošte Office 365 (MSGraph)"
+
+msgctxt "handbook"
+msgid "To scan e-mail in Microsoft 365, click \"Add scannerjob\" and choose the Microsoft 365 e-mail source."
+msgstr "Kliknite „Dodaj zadatak skeniranja” i odaberite izvor e-pošte Microsoft 365."
+
+msgctxt "handbook"
+msgid "Access must have been approved by an administrator of the Microsoft tenant; the approval is saved as a grant and reused."
+msgstr "Administrator Microsoftova klijenta mora biti odobrio pristup; odobrenje se sprema kao ovlaštenje."
+
+msgctxt "handbook"
+msgid "Under \"Add users\", you choose whether to scan all users of the organisation or only users of particular imported organisational units (see <a href=\"#msgraph\">Importing with Microsoft Graph</a>)."
+msgstr "Pod „Dodaj korisnike” birate sve korisnike ili samo one određenih uvezenih jedinica (vidi <a href=\"#msgraph\">Uvoz putem Microsoft Grapha</a>)."
+
+msgctxt "handbook"
+msgid "State whether to scan the deleted items folder."
+msgstr "Navedite skenira li se mapa izbrisanih stavki."
+
+msgctxt "handbook"
+msgid "State whether to scan the sync issues folder."
+msgstr "Navedite skenira li se mapa problema sa sinkronizacijom."
+
+msgctxt "handbook"
+msgid "Scanner job - Calendar scanning"
+msgstr "Zadatak skeniranja - Skeniranje kalendara"
+
+msgctxt "handbook"
+msgid "The calendar scanner scans the events in the calendars of the chosen users. When the scan has finished, the owner of the calendar gets a report in the report module, showing which sensitive personal data was found and where in the calendar it is."
+msgstr "Skener kalendara skenira događaje odabranih korisnika. Vlasnik zatim u modulu izvještaja dobiva izvještaj o pronađenim osjetljivim podacima i njihovu mjestu."
+
+msgctxt "handbook"
+msgid "To scan calendars in Microsoft 365, click \"Add scannerjob\" and choose the Microsoft 365 calendar source."
+msgstr "Kliknite „Dodaj zadatak skeniranja” i odaberite izvor kalendara Microsoft 365."
+
+msgctxt "handbook"
+msgid "Rules are configured under \"Rules\" in the menu."
+msgstr "Pravila se postavljaju pod „Pravila” u izborniku."
+
+msgctxt "handbook"
+msgid "System rules"
+msgstr "Sustavska pravila"
+
+msgctxt "handbook"
+msgid "OSdatascanner comes with some built-in system rules. They are more complex algorithms and therefore cannot be edited. One example is the CPR rule, which scans for Danish personal identification numbers and works out how likely it is that a match is a real one (and not, for example, a production unit number)."
+msgstr "OSdatascanner ima ugrađena sustavska pravila. To su složeni algoritmi koji se ne mogu uređivati. Pravilo CPR, primjerice, traži danske matične brojeve i računa koliko je vjerojatno da je podudaranje stvarno (a ne npr. broj proizvodne jedinice)."
+
+msgctxt "handbook"
+msgid "User rules"
+msgstr "Korisnička pravila"
+
+msgctxt "handbook"
+msgid "Administrators can add their own rules, so that the system scans for particular phrases. User rules can be built as regular expressions. A user who knows regular expressions can create rules freely. Others can create rules with the rule builder, based on rules that are already defined. For a guide to regular expressions in Danish, Computerworld has written an introduction, which you can start by reading <a href=\"https://www.computerworld.dk/uploads/eksperten-guider/1156-Regulaere-udtryk%%2C-1.-del.pdf\">here</a>."
+msgstr "Administratori mogu dodati vlastita pravila za traženje određenih izraza, u obliku regularnih izraza. Tko ih poznaje, slobodno izrađuje pravila; ostali mogu koristiti graditelj pravila s već definiranim pravilima. Computerworld je na danskom napisao uvod u regularne izraze, koji možete pročitati <a href=\"https://www.computerworld.dk/uploads/eksperten-guider/1156-Regulaere-udtryk%%2C-1.-del.pdf\">ovdje</a>."
+
+msgctxt "handbook"
+msgid "Creating a rule"
+msgstr "Izrada pravila"
+
+msgctxt "handbook"
+msgid "To create a new user rule, click the \"Add rule\" button on the right of the page."
+msgstr "Kliknite „Dodaj pravilo” na desnoj strani stranice."
+
+msgctxt "handbook"
+msgid "This opens the menu for creating a rule. Give the rule a name, choose the correct organisation and add all the expressions that must occur for the scanner to report a match."
+msgstr "Otvara se izbornik za izradu. Dajte pravilu naziv, odaberite organizaciju i dodajte sve izraze koji se moraju pojaviti za podudaranje."
+
+msgctxt "handbook"
+msgid "Administration module - Add rule"
+msgstr "Administracijski modul - Dodavanje pravila"
+
+msgctxt "handbook"
+msgid "Options in the rule builder"
+msgstr "Mogućnosti graditelja pravila"
+
+msgctxt "handbook"
+msgid "A rule consists of one or more regular expressions. You do not need to write a whole regular expression from scratch, as a rule can be built from blocks of regular expressions."
+msgstr "Pravilo se sastoji od jednog ili više regularnih izraza. Ne morate ga pisati od nule jer se može složiti od blokova."
+
+msgctxt "handbook"
+msgid "<b>All of:</b> needs at least two expressions, such as CPR number and address, and only reports a match when both occur in the scanned object."
+msgstr "<b>Svi od:</b> traži najmanje dva izraza, npr. CPR broj i adresu, i daje podudaranje samo ako se pojave oba."
+
+msgctxt "handbook"
+msgid "<b>One of:</b> also needs at least two expressions, but unlike \"All of\" it reports a match when just one of them occurs in the scanned object."
+msgstr "<b>Jedan od:</b> također traži dva, ali dovoljan je jedan."
+
+msgctxt "handbook"
+msgid "<b>Not:</b> excludes the chosen expression, so that it is not reported as a match."
+msgstr "<b>Ne:</b> isključuje odabrani izraz."
+
+msgctxt "handbook"
+msgid "<b>CPR number:</b> a system rule that matches valid Danish personal identification numbers."
+msgstr "<b>CPR broj:</b> sustavsko pravilo za valjane danske matične brojeve."
+
+msgctxt "handbook"
+msgid "<b>Regular expression:</b> lets the user build a rule from scratch with regular expressions."
+msgstr "<b>Regularni izraz:</b> izrada pravila od nule."
+
+msgctxt "handbook"
+msgid "<b>Personal names:</b> matches Danish first names and surnames."
+msgstr "<b>Osobna imena:</b> prepoznaje danska imena i prezimena."
+
+msgctxt "handbook"
+msgid "<b>Address:</b> matches Danish addresses."
+msgstr "<b>Adresa:</b> prepoznaje danske adrese."
+
+msgctxt "handbook"
+msgid "<b>E-mail header:</b> looks through the header fields of an e-mail. You must state which field to search; entering \"subject\", for example, scans the subject field."
+msgstr "<b>Zaglavlje e-pošte:</b> pretražuje polja zaglavlja. Navedite polje; sa „subject” npr. skenira se predmet."
+
+msgctxt "handbook"
+msgid "Several rules in one scan"
+msgstr "Više pravila u jednom skeniranju"
+
+msgctxt "handbook"
+msgid "A scanner job has one rule of its own. To match on several things, build a rule that combines them. For example, a rule that looks for both CPR numbers and addresses reports a match depending on its condition: with \"One of\", a match is found when either a CPR number or an address is found; with \"All of\", only when both are found. Rules from scanning packs that are switched on for the organisation can be added to a scanner job as well."
+msgstr "Zadatak ima jedno vlastito pravilo. Za više stvari izradite pravilo koje ih kombinira: uz „Jedan od” dovoljan je CPR broj ili adresa; uz „Svi od” potrebno je oboje. Zadatku se mogu dodati i pravila iz paketa skeniranja uključenih za organizaciju."
+
+msgctxt "handbook"
+msgid "The administration module is aimed at administrators and superusers, while the report module is meant for employees. This is where each user handles the matches found by a scan. Matches are assigned to the user who is responsible for the data source in which they were found."
+msgstr "Administracijski modul namijenjen je administratorima i superkorisnicima, a modul izvještaja zaposlenicima. Ondje svatko obrađuje podudaranja, dodijeljena odgovornoj osobi za izvor podataka."
+
+msgctxt "handbook"
+msgid "How matches are handled, and how the report module works for its users, is described in the user manual on the Help page of the report module."
+msgstr "Obrada podudaranja i korištenje modula izvještaja opisani su u korisničkom priručniku na stranici pomoći modula."
+
+msgctxt "handbook"
+msgid "Technical implementation and setup of OSdatascanner"
+msgstr "Tehnička implementacija i postavljanje OSdatascannera"
+
+msgctxt "handbook"
+msgid "The following must be in place before Magenta can begin installing OSdatascanner."
+msgstr "Sljedeće mora biti spremno prije nego što Magenta može instalirati OSdatascanner."
+
+msgctxt "handbook"
+msgid "Server specifications"
+msgstr "Zahtjevi za poslužitelje"
+
+msgctxt "handbook"
+msgid "OSdatascanner needs two Ubuntu 24.04 LTS servers (no GUI needed) with SSH access and a user with administrator rights."
+msgstr "OSdatascanner treba dva poslužitelja s Ubuntu 24.04 LTS (bez grafičkog sučelja), sa SSH pristupom i korisnikom s administratorskim pravima."
+
+msgctxt "handbook"
+msgid "One server runs the scanner engine and the message queues that OSdatascanner uses for internal communication. Here disk space matters less than the number of CPUs and the amount of RAM. A suitable setup could be"
+msgstr "Jedan pokreće pogon za skeniranje i redove poruka. Ovdje je disk manje važan od procesora i memorije. Primjerena konfiguracija bila bi"
+
+msgctxt "handbook"
+msgid "8+ CPU cores"
+msgstr "8+ procesorskih jezgri"
+
+msgctxt "handbook"
+msgid "32-64 GB RAM"
+msgstr "32-64 GB RAM-a"
+
+msgctxt "handbook"
+msgid "256 GB disk space"
+msgstr "256 GB prostora na disku"
+
+msgctxt "handbook"
+msgid "The more cores the scanner engine server has, the more files can be scanned at the same time."
+msgstr "Što više jezgri ima poslužitelj pogona, to se više datoteka skenira istodobno."
+
+msgctxt "handbook"
+msgid "The other server runs the web and database servers, so it needs more disk space for organisational information, results and so on. A suitable setup could be"
+msgstr "Drugi pokreće web-poslužitelje i poslužitelje baza podataka te treba više prostora. Primjerena konfiguracija bila bi"
+
+msgctxt "handbook"
+msgid "4 CPU cores"
+msgstr "4 procesorske jezgre"
+
+msgctxt "handbook"
+msgid "8-16 GB RAM"
+msgstr "8-16 GB RAM-a"
+
+msgctxt "handbook"
+msgid "500+ GB disk space"
+msgstr "500+ GB prostora na disku"
+
+msgctxt "handbook"
+msgid "<b>Note:</b> OSdatascanner assumes that the disk space is on the \"/\" path. If the disks are divided differently, tell Magenta, so that the database and so on can be set up to use the path you want, for example \"/data\"."
+msgstr "<b>Napomena:</b> OSdatascanner pretpostavlja da je prostor na putanji „/”. Ako je drukčije podijeljen, javite Magenti da se koristi željena putanja, npr. „/data”."
+
+msgctxt "handbook"
+msgid "OSdatascanner can be spread over more servers, depending on how large the data sources are and how quickly they need to be scanned."
+msgstr "OSdatascanner se može rasporediti na više poslužitelja, ovisno o veličini izvora i željenoj brzini."
+
+msgctxt "handbook"
+msgid "SSL certificates"
+msgstr "SSL certifikati"
+
+msgctxt "handbook"
+msgid "Magenta sets up the administration and report modules of OSdatascanner on domains named like this: <i>organisation</i>.os2datascanner.dk."
+msgstr "Magenta postavlja module na domene oblika <i>organizacija</i>.os2datascanner.dk."
+
+msgctxt "handbook"
+msgid "The domains are still only available internally at the customer, but this lets Magenta set up SSL certificates and DNS."
+msgstr "Domene su dostupne samo interno kod kupca, ali Magenti omogućuju postavljanje SSL certifikata i DNS-a."
+
+msgctxt "handbook"
+msgid "Service accounts for OSdatascanner"
+msgstr "Servisni računi za OSdatascanner"
+
+msgctxt "handbook"
+msgid "Depending on the data source scanned, the corresponding users must be set up with the right privileges."
+msgstr "Ovisno o izvoru, treba izraditi odgovarajuće korisnike s potrebnim pravima."
+
+msgctxt "handbook"
+msgid "<b>File scan:</b> one user with access to the network drives, so that file scans can run."
+msgstr "<b>Skeniranje datoteka:</b> jedan korisnik s pristupom mrežnim diskovima."
+
+msgctxt "handbook"
+msgid "<b>Exchange services:</b> one Exchange service account with the Application Impersonation management role"
+msgstr "<b>Usluge Exchange:</b> jedan Exchange servisni račun s ulogom Application Impersonation"
+
+msgctxt "handbook"
+msgid "If OSdatascanner is to be able to delete, these accounts also need write access."
+msgstr "Za brisanje računi trebaju i pravo pisanja."
+
+msgctxt "handbook"
+msgid "SSO"
+msgstr "SSO"
+
+msgctxt "handbook"
+msgid "To set up single sign-on, the following is needed from the customer:"
+msgstr "Za jedinstvenu prijavu od kupca je potrebno:"
+
+msgctxt "handbook"
+msgid "A federation metadata URL or file"
+msgstr "URL ili datoteka s metapodacima federacije"
+
+msgctxt "handbook"
+msgid "The NameID format, if relevant"
+msgstr "Format NameID, ako je potrebno"
+
+msgctxt "handbook"
+msgid "For a full guide to setting up single sign-on between OSdatascanner and the customer's identity provider, see the technical documentation of OSdatascanner <a href=\"https://os2datascanner.readthedocs.io/single-sign-on/#\">here</a>."
+msgstr "Potpun vodič za jedinstvenu prijavu između OSdatascannera i kupčeva davatelja identiteta nalazi se <a href=\"https://os2datascanner.readthedocs.io/single-sign-on/#\">ovdje</a>, u tehničkoj dokumentaciji."
+
+msgctxt "handbook"
+msgid "Opening matches in the browser for file scans"
+msgstr "Otvaranje podudaranja iz datoteka u pregledniku"
+
+msgctxt "handbook"
+msgid "For security reasons, most modern browsers do not allow files to be opened through the file:// protocol."
+msgstr "Iz sigurnosnih razloga većina modernih preglednika ne dopušta otvaranje datoteka protokolom file://."
+
+msgctxt "handbook"
+msgid "To use \"Open file/folder\" for files, you therefore need to:"
+msgstr "Za „Otvori datoteku/mapu” zato treba:"
+
+msgctxt "handbook"
+msgid "Use Microsoft Edge"
+msgstr "Koristiti Microsoft Edge"
+
+msgctxt "handbook"
+msgid "Set the IntranetFileLinksEnabled policy in the registry. (<a href=\"https://docs.microsoft.com/en-us/deployedge/microsoft-edge-policies#intranetfilelinksenabled\">Link to the policy</a>)"
+msgstr "Postaviti pravilo IntranetFileLinksEnabled u registru. (<a href=\"https://docs.microsoft.com/en-us/deployedge/microsoft-edge-policies#intranetfilelinksenabled\">Poveznica na pravilo</a>)"
+
+msgctxt "handbook"
+msgid "Add the agreed domains of OSdatascanner to \"Local Intranet\" in the browser"
+msgstr "Dodati dogovorene domene u „Lokalni intranet” preglednika"
+
+msgctxt "handbook"
+msgid "Opening matches in the browser for e-mail scans"
+msgstr "Otvaranje podudaranja iz e-pošte u pregledniku"
+
+msgctxt "handbook"
+msgid "The report module uses the \"Outlook://\" protocol to open e-mails. Up to Outlook 2007 this worked without further setup, but in newer versions of Outlook the protocol must be added to the Windows registry by hand. It is done the same way for Outlook 2010, 2013 and 2016, but the path to Outlook.exe differs. For Outlook 2016 it can look like this: \"C:\\Program Files (x86)\\Microsoft Office\\root\\ Office16\\outlook.exe\"."
+msgstr "Modul izvještaja otvara poruke protokolom „Outlook://”. Do Outlooka 2007 radilo je bez postavljanja; u novijim verzijama protokol se ručno dodaje u registar. Za Outlook 2010, 2013 i 2016 postupak je isti, razlikuje se samo putanja do Outlook.exe. Za Outlook 2016 može biti: „C:\\Program Files (x86)\\Microsoft Office\\root\\ Office16\\outlook.exe”."
+
+msgctxt "handbook"
+msgid "Set it up as follows:"
+msgstr "Postupite ovako:"
+
+msgctxt "handbook"
+msgid "Open the Windows registry editor and select the key <b>HKEY_CLASS_ROOT</b> at the root of the tree."
+msgstr "Otvorite uređivač registra i odaberite ključ <b>HKEY_CLASS_ROOT</b> u korijenu."
+
+msgctxt "handbook"
+msgid "Add a new key called <b>outlook</b>"
+msgstr "Dodajte novi ključ naziva <b>outlook</b>"
+
+msgctxt "handbook"
+msgid "Select the key and enter <b>URL:Outlook Folders</b> in its \"value data\" field."
+msgstr "Odaberite ključ i u polje podataka unesite <b>URL:Outlook Folders</b>."
+
+msgctxt "handbook"
+msgid "Select the outlook key and click Edit > New > String value"
+msgstr "Odaberite ključ outlook i kliknite Uredi > Novo > Vrijednost niza"
+
+msgctxt "handbook"
+msgid "Name it <b>URL Protocol</b> and create it."
+msgstr "Nazovite je <b>URL Protocol</b> i izradite."
+
+msgctxt "handbook"
+msgid "Select the outlook key and click Edit > New > Key"
+msgstr "Odaberite ključ outlook i kliknite Uredi > Novo > Ključ"
+
+msgctxt "handbook"
+msgid "Add a subkey called <b>DefaultIcon</b>"
+msgstr "Dodajte potključ naziva <b>DefaultIcon</b>"
+
+msgctxt "handbook"
+msgid "Select the DefaultIcon key and enter the text: C:\\Program Files\\Microsoft Office\\Office12\\OUTLOOK.EXE - Note: this path will probably be different. Find out where Outlook.exe is on the customer's systems, and check whether the customer has installed a 32-bit or 64-bit edition of Outlook."
+msgstr "Odaberite DefaultIcon i unesite: C:\\Program Files\\Microsoft Office\\Office12\\OUTLOOK.EXE - Napomena: putanja je vjerojatno druga. Provjerite gdje je Outlook.exe i je li 32-bitni ili 64-bitni."
+
+msgctxt "handbook"
+msgid "Add a subkey <b>\\shell\\open\\command.</b>"
+msgstr "Dodajte potključ <b>\\shell\\open\\command.</b>"
+
+msgctxt "handbook"
+msgid "Select the key command under shell\\open, edit the (Default) string value and add the value: \"C:\\Program Files\\Microsoft Office\\Office12\\ OUTLOOK.EXE\" /select \"%%1\"."
+msgstr "Odaberite ključ command pod shell\\open, uredite vrijednost (Zadano) i unesite: „C:\\Program Files\\Microsoft Office\\Office12\\ OUTLOOK.EXE\" /select \"%%1”."
+
+msgctxt "handbook"
+msgid "Firewall access"
+msgstr "Pristup u vatrozidu"
+
+msgctxt "handbook"
+msgid "Magenta needs to be able to make TCP connections from your two servers to ports 4505 and 4506 on saltmaster.os2ds.magentahosted.dk, that is, outgoing traffic from your network."
+msgstr "Magenta mora s vaša dva poslužitelja moći uspostaviti TCP veze na priključke 4505 i 4506 na saltmaster.os2ds.magentahosted.dk, odnosno izlazni promet."
+
+msgctxt "handbook"
+msgid "The server is set up to receive and send traffic only to one IP address or domain and the stated ports. This is not an opening in the firewall to the whole internet, but a restriction that makes OSdatascanner safe to use."
+msgstr "Poslužitelj razmjenjuje promet samo s jednom IP adresom ili domenom i navedenim priključcima. To nije otvaranje prema cijelom internetu, nego ograničenje koje korištenje čini sigurnim."
+
+msgctxt "handbook"
+msgid "Internally, the organisation's users must be able to open TLS connections on port <b>443</b> to the administration and report modules. Make sure that the organisation's firewall and VPN settings do not block this."
+msgstr "Interno korisnici moraju moći otvarati TLS veze na priključku <b>443</b> prema oba modula. Provjerite da ih vatrozid i VPN ne blokiraju."
+
+msgctxt "handbook"
+msgid "E-mail sending and notifications"
+msgstr "Slanje e-pošte i obavijesti"
+
+msgctxt "handbook"
+msgid "E-mail is sent through the mail server set for the installation (EMAIL_HOST). The System setup page and the installation setup guide show whether it is set."
+msgstr "E-pošta se šalje putem poslužitelja pošte postavljenog za instalaciju (EMAIL_HOST). Stranica „Postavljanje sustava” i čarobnjak za instalaciju pokazuju je li postavljen."
+
+msgctxt "handbook"
+msgid "For GDPR compliance, if an external mail service is used, choose one that keeps the content and metadata of the e-mails inside the EU. The e-mails never contain sensitive personal data: they only give an overview of how many matches have been found, or how much data has been scanned."
+msgstr "Ako se koristi vanjska usluga e-pošte, radi GDPR-a odaberite onu koja sadržaj i metapodatke drži u EU. Poruke nikad ne sadrže osjetljive osobne podatke, samo broj podudaranja ili količinu skeniranog."
+
+msgctxt "handbook"
+msgid "The server running the web applications sends the e-mails and must therefore be able to reach the mail server on its port (often 587 for encrypted e-mail)."
+msgstr "Poslužitelj web-aplikacija šalje poruke i mora dosegnuti poslužitelj pošte na njegovu priključku (često 587 za šifriranu poštu)."
+
+msgctxt "handbook"
+msgid "Teams scans"
+msgstr "Skeniranja Teamsa"
+
+msgctxt "handbook"
+msgid "To scan Teams, these permissions must be set on the Azure app:"
+msgstr "Za skeniranje Teamsa aplikaciji u Azureu treba dodijeliti ova dopuštenja:"
+
+msgctxt "handbook"
+msgid "Directory.Read.All"
+msgstr "Directory.Read.All"
+
+msgctxt "handbook"
+msgid "Team.ReadBasic.All"
+msgstr "Team.ReadBasic.All"
+
+msgctxt "handbook"
+msgid "Architecture and security"
+msgstr "Arhitektura i sigurnost"
+
+msgctxt "handbook"
+msgid "OSdatascanner is made to help organisations comply with the EU General Data Protection Regulation (GDPR). It is designed to find personally identifiable data and to store only references to what it finds. The system architecture is built on the same idea."
+msgstr "OSdatascanner pomaže organizacijama poštivati Opću uredbu o zaštiti podataka (GDPR). Pronalazi podatke koji identificiraju i pohranjuje samo upućivanja na pronađeno. Arhitektura slijedi istu zamisao."
+
+msgctxt "handbook"
+msgid "OSdatascanner must not contribute to personal data becoming available to anyone other than those who are allowed to see it."
+msgstr "OSdatascanner ne smije učiniti osobne podatke dostupnima neovlaštenima."
+
+msgctxt "handbook"
+msgid "The system architecture"
+msgstr "Arhitektura sustava"
+
+msgctxt "handbook"
+msgid "OSdatascanner is designed on several security principles, the most important of which is isolation. It is divided into modules, each with its own area of responsibility:"
+msgstr "OSdatascanner temelji se na više sigurnosnih načela, od kojih je najvažnije izolacija. Podijeljen je na module s vlastitim odgovornostima:"
+
+msgctxt "handbook"
+msgid "OSdatascanner can be divided into three main modules."
+msgstr "OSdatascanner se može podijeliti na tri glavna modula."
+
+msgctxt "handbook"
+msgid "The administration module manages which data sources are scanned. It is a web application for system administrators and system owners, who plan and set up the rules and data sources to scan. Its users must be created by hand, unless they sign in through the organisation's single sign-on. All data about access to data sources is AES encrypted."
+msgstr "Administracijski modul određuje koji se izvori skeniraju. To je web-aplikacija za administratore i vlasnike sustava. Korisnici se izrađuju ručno, osim ako se prijavljuju jedinstvenom prijavom organizacije. Podaci o pristupu izvorima šifrirani su AES-om."
+
+msgctxt "handbook"
+msgid "The scanner engine is a set of processes, each with its own task in processing data from the sources to be scanned. The processes communicate only through message queues and therefore use no database and do not store the data they process. They have limited access to the engine server and can, for example, only create temporary files. Data to be processed may be placed on the server temporarily, but only for as long as it is being processed."
+msgstr "Pogon za skeniranje skup je procesa s vlastitim zadacima. Komuniciraju samo redovima poruka, ne koriste bazu podataka i ne zadržavaju podatke. Imaju ograničen pristup poslužitelju i npr. izrađuju samo privremene datoteke. Podaci ostaju samo dok se obrađuju."
+
+msgctxt "handbook"
+msgid "The report module shows the results found by the scanner engine to the relevant users. From the metadata of the scanned objects it can tell who is responsible for them and assign matches to the right person. Its users are typically created automatically through organisational import or single sign-on. All data in the report module has been filtered to remove passwords, API keys and the like, so the customer can safely give every user in the organisation access to it."
+msgstr "Modul izvještaja prikazuje rezultate odgovarajućim korisnicima. Iz metapodataka se vidi tko je odgovoran. Korisnici se obično izrađuju automatski uvozom ili jedinstvenom prijavom. Podaci su filtrirani tako da su uklonjene lozinke, API ključevi i slično, pa kupac sigurno može dati pristup svima."
+
+msgctxt "handbook"
+msgid "All three modules communicate through a message queue. They are therefore loosely coupled and can each run on their own server. All communication between the three modules is encrypted."
+msgstr "Tri modula komuniciraju putem reda poruka. Labavo su povezani i mogu raditi na zasebnim poslužiteljima. Sva je komunikacija šifrirana."
+
+msgctxt "handbook"
+msgid "Recommendation"
+msgstr "Preporuka"
+
+msgctxt "handbook"
+msgid "It is strongly recommended to install OSdatascanner on the same network as the data sources it is meant to scan, so that data never leaves the organisation's network."
+msgstr "Snažno se preporučuje instalirati OSdatascanner u istoj mreži kao i izvore, da podaci nikad ne napuste mrežu organizacije."
+
+msgctxt "handbook"
+msgid "For full technical documentation and a look at the code, visit our GitHub repository: <a href=\"https://github.com/magenta-aps/osdatascanner\">https://github.com/magenta-aps/osdatascanner</a>."
+msgstr "Potpuna tehnička dokumentacija i kod nalaze se u našem GitHub repozitoriju: <a href=\"https://github.com/magenta-aps/osdatascanner\">https://github.com/magenta-aps/osdatascanner</a>."
+
+msgctxt "handbook"
+msgid "Supported file formats"
+msgstr "Podržani formati datoteka"
+
+msgctxt "handbook"
+msgid "Supported data sources"
+msgstr "Podržani izvori podataka"
+
+msgctxt "handbook"
+msgid "Web sources (websites)"
+msgstr "Web-izvori (web-mjesta)"
+
+msgctxt "handbook"
+msgid "Local files"
+msgstr "Lokalne datoteke"
+
+msgctxt "handbook"
+msgid "Local e-mail (MS Exchange)"
+msgstr "Lokalna e-pošta (MS Exchange)"
+
+msgctxt "handbook"
+msgid "Office 365 cloud sources (Outlook, OneDrive, Calendar, Teams)"
+msgstr "Izvori u oblaku Office 365 (Outlook, OneDrive, Kalendar, Teams)"
+
+msgctxt "handbook"
+msgid "The screenshots in this handbook show the Danish user interface."
+msgstr "Snimke zaslona u ovom priručniku prikazuju dansko sučelje."
+
+msgctxt "handbook"
+msgid "What each role may do is set on the \"Roles\" page of the administration module."
+msgstr "Što smije svaka uloga postavlja se na stranici „Uloge” administracijskog modula."
+
+msgctxt "handbook"
+msgid "An import that would remove too many accounts is stopped before it changes anything. The limit is set in the LDAP configuration; it is on for new configurations."
+msgstr "Uvoz koji bi uklonio previše računa zaustavlja se prije nego što išta promijeni. Ograničenje se postavlja u LDAP konfiguraciji i uključeno je za nove konfiguracije."
+
+msgctxt "handbook"
+msgid "Calendars on an Exchange server"
+msgstr "Kalendari na Exchange poslužitelju"
+
+msgctxt "handbook"
+msgid "Google Drive, Google shared drives and Gmail"
+msgstr "Google Disk, Googleovi dijeljeni diskovi i Gmail"
+
+msgctxt "handbook"
+msgid "Dropbox"
+msgstr "Dropbox"
+
+msgctxt "handbook"
+msgid "Chosen SharePoint sites in Microsoft 365"
+msgstr "Odabrana SharePoint mjesta u Microsoft 365"
+
+msgctxt "handbook"
+msgid "The SBSYS case system"
+msgstr "Sustav za predmete SBSYS"

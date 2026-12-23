@@ -9368,3 +9368,1271 @@ msgstr "Acest asistent se deschide când creați o sarcină de scanare."
 
 msgid "Choose \"Save draft and exit\" to continue later. Saved drafts are listed where you start a new scanner job."
 msgstr "Alegeți „Salvați ciorna și ieșiți” pentru a continua mai târziu. Ciornele salvate apar acolo unde începeți o sarcină de scanare nouă."
+
+msgctxt "handbook"
+msgid "1. Introduction"
+msgstr "1. Introducere"
+
+msgctxt "handbook"
+msgid "2. About OSdatascanner"
+msgstr "2. Despre OSdatascanner"
+
+msgctxt "handbook"
+msgid "The modules of OSdatascanner"
+msgstr "Modulele OSdatascanner"
+
+msgctxt "handbook"
+msgid "User types in OSdatascanner"
+msgstr "Tipuri de utilizatori în OSdatascanner"
+
+msgctxt "handbook"
+msgid "Configurable features in OSdatascanner"
+msgstr "Funcții configurabile în OSdatascanner"
+
+msgctxt "handbook"
+msgid "3. Importing the organisational structure"
+msgstr "3. Importul structurii organizaționale"
+
+msgctxt "handbook"
+msgid "Importing with Microsoft Graph"
+msgstr "Import prin Microsoft Graph"
+
+msgctxt "handbook"
+msgid "Importing with LDAP"
+msgstr "Import prin LDAP"
+
+msgctxt "handbook"
+msgid "Using the imported structure"
+msgstr "Folosirea structurii importate"
+
+msgctxt "handbook"
+msgid "Synchronising the structure between the modules"
+msgstr "Sincronizarea structurii între module"
+
+msgctxt "handbook"
+msgid "4. The administration module"
+msgstr "4. Modulul de administrare"
+
+msgctxt "handbook"
+msgid "Scanner jobs"
+msgstr "Sarcini de scanare"
+
+msgctxt "handbook"
+msgid "Rules"
+msgstr "Reguli"
+
+msgctxt "handbook"
+msgid "5. The report module"
+msgstr "5. Modulul de rapoarte"
+
+msgctxt "handbook"
+msgid "6. Appendix"
+msgstr "6. Anexă"
+
+msgctxt "handbook"
+msgid "The implementation handbook is a living document that Magenta keeps updating, based on feedback from users and customers and on new experience."
+msgstr "Manualul de implementare este un document viu, pe care Magenta îl actualizează continuu pe baza observațiilor utilizatorilor și clienților și a experienței dobândite."
+
+msgctxt "handbook"
+msgid "The purpose of the implementation handbook is to guide users of OSdatascanner through getting the system started. The customer has the overall responsibility for the organisational implementation of OSdatascanner, while Magenta takes on the technical responsibility."
+msgstr "Scopul manualului de implementare este să îi ghideze pe utilizatorii OSdatascanner în punerea în funcțiune a sistemului. Clientul poartă responsabilitatea generală pentru implementarea organizațională a OSdatascanner, iar Magenta își asumă responsabilitatea tehnică."
+
+msgctxt "handbook"
+msgid "The implementation handbook has six parts:"
+msgstr "Manualul de implementare are șase părți:"
+
+msgctxt "handbook"
+msgid "The first part is a short introduction to the user and administrator handbook."
+msgstr "Prima parte este o scurtă introducere în manualul utilizatorului și al administratorului."
+
+msgctxt "handbook"
+msgid "The second part covers OSdatascanner and what it does. It presents the solution in its wider context and introduces the basic logic of the system with explanations and screenshots."
+msgstr "A doua parte tratează OSdatascanner și funcțiile sale. Prezintă soluția într-un context mai larg și introduce logica de bază a sistemului prin explicații și capturi de ecran."
+
+msgctxt "handbook"
+msgid "The third part covers importing an organisational structure. It goes through importing with Microsoft Graph and LDAP, and how the system uses the organisational structure."
+msgstr "A treia parte tratează importul unei structuri organizaționale: prin Microsoft Graph și LDAP și felul în care sistemul folosește structura."
+
+msgctxt "handbook"
+msgid "The fourth part goes through the administration module and its parts: scanner jobs and how to create them, and rules and how to use them."
+msgstr "A patra parte parcurge modulul de administrare și componentele sale: sarcinile de scanare și crearea lor, regulile și folosirea lor."
+
+msgctxt "handbook"
+msgid "The fifth part is about the report module. It goes through the user interface, how a user signs in, ways of handling matches, and the overviews the module contains, among other things."
+msgstr "A cincea parte tratează modulul de rapoarte: printre altele, interfața, autentificarea, gestionarea potrivirilor și prezentările de ansamblu."
+
+msgctxt "handbook"
+msgid "The sixth part contains appendices and a guide to the technical implementation of OSdatascanner."
+msgstr "A șasea parte conține anexe și un ghid de implementare tehnică a OSdatascanner."
+
+msgctxt "handbook"
+msgid "OSdatascanner is a scanning tool made to help with GDPR compliance across IT systems."
+msgstr "OSdatascanner este un instrument de scanare care ajută la respectarea GDPR în toate sistemele informatice."
+
+msgctxt "handbook"
+msgid "OSdatascanner can scan different data sources, which are listed <a href=\"#sources\">here</a>."
+msgstr "OSdatascanner poate scana diverse surse de date, enumerate <a href=\"#sources\">aici</a>."
+
+msgctxt "handbook"
+msgid "The configuration of the network decides what OSdatascanner can scan, and what is needed before the system can start a scan. To scan network drives, for example, OSdatascanner must be installed on a server behind the user's firewall. Scanning a website, on the other hand, needs no local installation."
+msgstr "Configurația rețelei hotărăște ce poate scana OSdatascanner și ce este necesar înainte de a porni o scanare. Pentru unități de rețea, de exemplu, OSdatascanner trebuie instalat pe un server în spatele paravanului de protecție al utilizatorului. Scanarea unui site web nu cere în schimb nicio instalare locală."
+
+msgctxt "handbook"
+msgid "OSdatascanner has two modules that users work in: an administration module and a report module."
+msgstr "OSdatascanner are două module în care lucrează utilizatorii: un modul de administrare și un modul de rapoarte."
+
+msgctxt "handbook"
+msgid "In the <b>administration module</b>, a user with administrator rights configures the system, including creating and editing scans. Only administrators have access to this module."
+msgstr "În <b>modulul de administrare</b>, un utilizator cu drepturi de administrator configurează sistemul, inclusiv creează și editează scanări. Numai administratorii au acces la acest modul."
+
+msgctxt "handbook"
+msgid "The <b>report module</b> gives users an overview of the matches that a scan has found and assigned to them. Everyone in the organisation has access to the module, but it only shows the results that belong to the individual user."
+msgstr "<b>Modulul de rapoarte</b> le oferă utilizatorilor o imagine a potrivirilor găsite de o scanare și atribuite lor. Toți cei din organizație au acces, dar fiecare își vede numai rezultatele proprii."
+
+msgctxt "handbook"
+msgid "Superuser"
+msgstr "Superutilizator"
+
+msgctxt "handbook"
+msgid "Has access to the administration and report modules and can approve scanner jobs."
+msgstr "Are acces la modulele de administrare și de rapoarte și poate aproba sarcini de scanare."
+
+msgctxt "handbook"
+msgid "Administrator"
+msgstr "Administrator"
+
+msgctxt "handbook"
+msgid "Has access to the administration module, but cannot approve scanner jobs."
+msgstr "Are acces la modulul de administrare, dar nu poate aproba sarcini de scanare."
+
+msgctxt "handbook"
+msgid "Manager"
+msgstr "Conducător"
+
+msgctxt "handbook"
+msgid "Has access to management information, including data about the departments <br> and employees that they manage."
+msgstr "Are acces la informații de conducere, inclusiv date despre departamentele <br> și angajații pe care îi conduce."
+
+msgctxt "handbook"
+msgid "DPO"
+msgstr "DPO"
+
+msgctxt "handbook"
+msgid "Has access to statistics, including how many results have been handled <br> or not handled in the department that they are responsible for."
+msgstr "Are acces la statistici, inclusiv numărul de rezultate tratate <br> sau netratate din departamentul de care răspunde."
+
+msgctxt "handbook"
+msgid "Employee"
+msgstr "Angajat"
+
+msgctxt "handbook"
+msgid "Can see and handle the matches assigned to them in the report module."
+msgstr "Poate vedea și trata în modulul de rapoarte potrivirile care îi sunt atribuite."
+
+msgctxt "handbook"
+msgid "\"End users\" means this type of user."
+msgstr "Prin „utilizatori finali” se înțelege acest tip de utilizator."
+
+msgctxt "handbook"
+msgid "New features are added to OSdatascanner all the time, and they can be switched on or off as the customer needs. This section goes through the features that can be configured."
+msgstr "OSdatascanner primește continuu funcții noi, care pot fi activate sau dezactivate după nevoile clientului. Această secțiune trece în revistă funcțiile configurabile."
+
+msgctxt "handbook"
+msgid "Deleting e-mails"
+msgstr "Ștergerea e-mailurilor"
+
+msgctxt "handbook"
+msgid "This feature makes it possible to delete e-mails from the report module. When a match is found in an e-mail, it is assigned to the user of that e-mail address. This ensures that only users with explicit access to the address can handle the matches found in its inbox. <br> If the user decides that a match is correct and the e-mail should be deleted, they can use the delete button on the result. The e-mail is deleted, and the result is automatically marked as handled in the report module."
+msgstr "Funcția permite ștergerea e-mailurilor din modulul de rapoarte. O potrivire găsită într-un e-mail este atribuită utilizatorului acelei adrese. Astfel, numai cei cu acces explicit la adresă pot trata potrivirile din căsuța respectivă. <br> Dacă utilizatorul consideră că potrivirea este corectă și e-mailul trebuie șters, poate folosi butonul de ștergere al rezultatului. E-mailul este șters, iar rezultatul este marcat automat ca tratat în modulul de rapoarte."
+
+msgctxt "handbook"
+msgid "Report module - Front page"
+msgstr "Modulul de rapoarte - Pagina principală"
+
+msgctxt "handbook"
+msgid "Once the feature has been set up, superusers and administrators can switch it on or off for the organisation in the administration module."
+msgstr "După configurarea funcției, superutilizatorii și administratorii o pot activa sau dezactiva pentru organizație în modulul de administrare."
+
+msgctxt "handbook"
+msgid "Advantages of allowing e-mails to be deleted from the report module:"
+msgstr "Avantajele ștergerii e-mailurilor din modulul de rapoarte:"
+
+msgctxt "handbook"
+msgid "<b>Efficiency:</b> As the user can delete e-mails from the report module, there is no need to open a mailbox to delete them."
+msgstr "<b>Eficiență:</b> deoarece utilizatorul poate șterge e-mailuri din modulul de rapoarte, nu trebuie să deschidă o căsuță poștală pentru asta."
+
+msgctxt "handbook"
+msgid "<b>Simpler workflow:</b> Handling matches in e-mails is easier to follow when the whole process stays in the report module."
+msgstr "<b>Proces mai simplu:</b> tratarea potrivirilor din e-mailuri este mai clară când totul are loc în modulul de rapoarte."
+
+msgctxt "handbook"
+msgid "<b>Automatic handling:</b> When the feature is used, OSdatascanner automatically treats the match as deleted."
+msgstr "<b>Tratare automată:</b> la folosirea funcției, OSdatascanner consideră automat potrivirea ca ștearsă."
+
+msgctxt "handbook"
+msgid "Be aware of:"
+msgstr "De reținut:"
+
+msgctxt "handbook"
+msgid "<b>Write access:</b> To use the feature, OSdatascanner needs write access to the organisation's Microsoft applications."
+msgstr "<b>Drept de scriere:</b> funcția cere ca OSdatascanner să aibă acces de scriere la aplicațiile Microsoft ale organizației."
+
+msgctxt "handbook"
+msgid "<b>Judgement:</b> Although the feature is available and easy to use, you should still decide whether a match is correct and how to handle it."
+msgstr "<b>Discernământ:</b> deși funcția este simplă, trebuie totuși apreciat dacă potrivirea este corectă și cum trebuie tratată."
+
+msgctxt "handbook"
+msgid "<b>Deletion:</b> As a rule, deleted e-mails cannot be restored. The user should therefore be sure of what is being deleted before using the feature."
+msgstr "<b>Ștergere:</b> de regulă, e-mailurile șterse nu pot fi recuperate. Verificați bine ce ștergeți."
+
+msgctxt "handbook"
+msgid "Deleting files"
+msgstr "Ștergerea fișierelor"
+
+msgctxt "handbook"
+msgid "This feature makes it possible to delete files from OneDrive, SharePoint and local file servers directly from the report module."
+msgstr "Funcția permite ștergerea fișierelor de pe OneDrive, SharePoint și servere locale de fișiere direct din modulul de rapoarte."
+
+msgctxt "handbook"
+msgid "When a match is found in a file, it is assigned to the user who created the file. This ensures that only the creator of the file is given the matches that a scan finds in it."
+msgstr "O potrivire găsită într-un fișier este atribuită utilizatorului care a creat fișierul. Astfel, numai creatorul primește potrivirile găsite în el."
+
+msgctxt "handbook"
+msgid "If the user decides that a match is correct and the file should be deleted, they can use the delete button on the result. The file is deleted, and the result is automatically marked as handled in the report module."
+msgstr "Dacă utilizatorul consideră că potrivirea este corectă și fișierul trebuie șters, poate folosi butonul de ștergere al rezultatului. Fișierul este șters, iar rezultatul este marcat automat ca tratat."
+
+msgctxt "handbook"
+msgid "Advantages of allowing files to be deleted:"
+msgstr "Avantajele ștergerii fișierelor:"
+
+msgctxt "handbook"
+msgid "<b>Efficiency:</b> As the user can delete OneDrive files from the report module, there is no need to open the file in OneDrive to delete it."
+msgstr "<b>Eficiență:</b> deoarece utilizatorul poate șterge fișiere OneDrive din modulul de rapoarte, nu trebuie să deschidă fișierul în OneDrive."
+
+msgctxt "handbook"
+msgid "<b>Simpler workflow:</b> Handling matches is easier to follow when the whole process stays in the report module."
+msgstr "<b>Proces mai simplu:</b> tratarea potrivirilor este mai clară când totul are loc în modulul de rapoarte."
+
+msgctxt "handbook"
+msgid "<b>Write access:</b> To use the feature, OSdatascanner needs write access to the organisation's Microsoft applications or file server."
+msgstr "<b>Drept de scriere:</b> funcția cere ca OSdatascanner să aibă acces de scriere la aplicațiile Microsoft sau la serverul de fișiere al organizației."
+
+msgctxt "handbook"
+msgid "<b>Deletion:</b> A file deleted through the report module is moved to the recycle bin, so it can still be restored if it was deleted by mistake. It can no longer be restored once it has been deleted from the recycle bin."
+msgstr "<b>Ștergere:</b> un fișier șters din modulul de rapoarte ajunge în coșul de gunoi și poate fi recuperat în caz de greșeală. Nu mai este posibil după ce este șters din coș."
+
+msgctxt "handbook"
+msgid "Be aware that files do not stay in the recycle bin forever. For the exact time limit, ask a project manager or the person responsible for IT."
+msgstr "Fișierele nu rămân în coș pentru totdeauna. Întrebați un manager de proiect sau responsabilul IT care este termenul exact."
+
+msgctxt "handbook"
+msgid "E-mail categorisation"
+msgstr "Clasificarea e-mailurilor"
+
+msgctxt "handbook"
+msgid "The built-in e-mail categorisation of OSdatascanner makes it easy to sort e-mails that contain matches. These e-mails are given the category \"OSdatascanner Match\" in the user's inbox. E-mails containing matches are categorised while a scanner job runs."
+msgstr "Clasificarea integrată din OSdatascanner ușurează sortarea e-mailurilor cu potriviri. Acestea primesc categoria „OSdatascanner Match” în căsuța de intrare. Clasificarea are loc în timp ce rulează o sarcină de scanare."
+
+msgctxt "handbook"
+msgid "Users can also give an e-mail the category \"OSdatascanner False Positive\". OSdatascanner then no longer regards the content of the e-mail as a match, and it is not included in the report module."
+msgstr "Utilizatorii pot da unui e-mail și categoria „OSdatascanner False Positive”. OSdatascanner nu mai consideră atunci conținutul o potrivire și nu îl include în modulul de rapoarte."
+
+msgctxt "handbook"
+msgid "The organisation must decide whether the feature is switched on for all employees or whether each employee chooses. The feature can also be switched off completely, so that no employee has access to it. A superuser or administrator sets this on the organisation in the administration module."
+msgstr "Organizația trebuie să hotărască dacă funcția este activă pentru toți angajații sau alege fiecare. Poate fi și dezactivată complet. Un superutilizator sau administrator stabilește aceasta la organizație, în modulul de administrare."
+
+msgctxt "handbook"
+msgid "Administration module - Organisation - Microsoft tenant settings - Outlook category settings"
+msgstr "Modulul de administrare - Organizație - Setările tenantului Microsoft - Setările categoriilor Outlook"
+
+msgctxt "handbook"
+msgid "Allow users to categorise e-mails"
+msgstr "Permite utilizatorilor să clasifice e-mailuri"
+
+msgctxt "handbook"
+msgid "With the setting \"Allow users to categorise e-mails\" switched on, users can choose for themselves whether to use the feature. They click their user icon in the report module, go to \"Show account\", where the settings for e-mail categorisation are shown, and select \"Categorise e-mails\" under the Outlook settings."
+msgstr "Când setarea „Permite utilizatorilor să clasifice e-mailuri” este activă, fiecare alege dacă folosește funcția. Utilizatorul apasă pictograma sa în modulul de rapoarte, merge la „Vezi contul”, unde apar setările, și alege „Clasifică e-mailurile” la setările Outlook."
+
+msgctxt "handbook"
+msgid "Report module - Show account"
+msgstr "Modulul de rapoarte - Vezi contul"
+
+msgctxt "handbook"
+msgid "Switch on automatic categorisation for the whole organisation"
+msgstr "Activarea clasificării automate pentru întreaga organizație"
+
+msgctxt "handbook"
+msgid "With the setting for automatic categorisation for the whole organisation switched on, the feature applies to all employees. Users see its settings by clicking their user icon in the report module and going to \"Show account\"."
+msgstr "Când clasificarea automată pentru întreaga organizație este activă, funcția se aplică tuturor angajaților. Utilizatorii îi văd setările apăsând pictograma lor în modulul de rapoarte și mergând la „Vezi contul”."
+
+msgctxt "handbook"
+msgid "Advantages of e-mail categorisation:"
+msgstr "Avantajele clasificării e-mailurilor:"
+
+msgctxt "handbook"
+msgid "<b>Structure:</b> The feature gives the user's inbox a clear structure by marking the e-mails in which OSdatascanner has found a match."
+msgstr "<b>Structură:</b> funcția ordonează clar căsuța de intrare, marcând e-mailurile în care OSdatascanner a găsit o potrivire."
+
+msgctxt "handbook"
+msgid "<b>False positives:</b> The user can mark e-mails with the \"False positive\" category. This tells OSdatascanner that any match in that e-mail is a false positive and should not be treated as a match."
+msgstr "<b>Fals pozitive:</b> utilizatorul poate marca e-mailuri cu categoria „False Positive”. OSdatascanner știe astfel că orice potrivire din acel e-mail este un fals pozitiv."
+
+msgctxt "handbook"
+msgid "<b>Efficiency:</b> The categories make e-mails with matches easy to find, so users can handle them directly in Outlook. This saves the clicks needed to switch between applications."
+msgstr "<b>Eficiență:</b> categoriile permit găsirea ușoară a acestor e-mailuri și tratarea lor direct în Outlook, fără a schimba aplicația."
+
+msgctxt "handbook"
+msgid "<b>Customisable:</b> Users can change the colours of the categories to suit themselves."
+msgstr "<b>Personalizabil:</b> utilizatorii pot schimba culorile categoriilor după preferință."
+
+msgctxt "handbook"
+msgid "<b>Individual:</b> As not every user wants changes to how their e-mail is organised, each user can switch the feature on or off."
+msgstr "<b>Individual:</b> nu toți vor schimbări în organizarea e-mailului, așa că fiecare poate activa sau dezactiva funcția."
+
+msgctxt "handbook"
+msgid "<b>Feedback:</b> At the next scan, OSdatascanner automatically marks results as handled if they have been deleted in Outlook."
+msgstr "<b>Reacție:</b> la scanarea următoare, OSdatascanner marchează automat ca tratate rezultatele șterse în Outlook."
+
+msgctxt "handbook"
+msgid "<b>Write access:</b> To use e-mail categorisation, OSdatascanner needs write access to the organisation's Microsoft applications."
+msgstr "<b>Drept de scriere:</b> clasificarea cere ca OSdatascanner să aibă acces de scriere la aplicațiile Microsoft ale organizației."
+
+msgctxt "handbook"
+msgid "<b>Handling:</b> Not everything can be done from the user's inbox. If an e-mail is neither to be deleted nor treated as a false positive, it must still be handled in the report module, for example by archiving."
+msgstr "<b>Tratare:</b> nu totul se poate face din căsuța de intrare. Dacă un e-mail nu trebuie nici șters, nici considerat fals pozitiv, trebuie tratat în modulul de rapoarte, de exemplu prin arhivare."
+
+msgctxt "handbook"
+msgid "<b>Feedback:</b> If an e-mail containing a match is deleted from the inbox, the match stays visible in the report module until the next scan has finished. When categories are used, Magenta therefore recommends that the user cleans up in Outlook only."
+msgstr "<b>Reacție:</b> dacă un e-mail cu potrivire este șters din căsuța de intrare, potrivirea rămâne vizibilă în modulul de rapoarte până la încheierea scanării următoare. Cu categorii, Magenta recomandă așadar curățarea numai în Outlook."
+
+msgctxt "handbook"
+msgid "Extended handling options"
+msgstr "Opțiuni extinse de tratare"
+
+msgctxt "handbook"
+msgid "Extended handling options give the user a list of choices for stating how a match has been handled."
+msgstr "Opțiunile extinse de tratare oferă o listă pentru a indica felul în care a fost tratată o potrivire."
+
+msgctxt "handbook"
+msgid "Advantages of extended handling options:"
+msgstr "Avantajele opțiunilor extinse:"
+
+msgctxt "handbook"
+msgid "<b>Precision:</b> The user can state exactly how a match has been handled. Choosing the action taken for each match makes the process clear and traceable."
+msgstr "<b>Precizie:</b> utilizatorul poate indica exact cum a fost tratată fiecare potrivire, ceea ce face procesul clar și urmăribil."
+
+msgctxt "handbook"
+msgid "<b>An extra click:</b> The feature adds one click to handling a match."
+msgstr "<b>Un clic în plus:</b> funcția adaugă un clic la tratare."
+
+msgctxt "handbook"
+msgid "Error messages"
+msgstr "Mesaje de eroare"
+
+msgctxt "handbook"
+msgid "The administration module has a tab for error messages, which shows any errors that occur during a scan. It is the place to watch for errors that may affect how a scan runs."
+msgstr "Modulul de administrare are o filă cu erorile apărute în timpul unei scanări. Acolo se urmăresc erorile care îi pot afecta desfășurarea."
+
+msgctxt "handbook"
+msgid "Advantages of error messages:"
+msgstr "Avantajele mesajelor de eroare:"
+
+msgctxt "handbook"
+msgid "<b>Overview:</b> The user gets a list of the errors that can occur during a scan, so administrators can keep track of problems and irregularities."
+msgstr "<b>Imagine de ansamblu:</b> utilizatorul primește o listă a erorilor posibile, iar administratorii pot urmări problemele și neregulile."
+
+msgctxt "handbook"
+msgid "<b>Troubleshooting:</b> If a scanner job does not find the expected matches because of an error, the cause may be found on the error page, for example by looking at how many errors occurred during the scan."
+msgstr "<b>Depanare:</b> dacă o sarcină nu găsește potrivirile așteptate din cauza unei erori, cauza poate fi găsită pe pagina de erori, de exemplu după numărul lor."
+
+msgctxt "handbook"
+msgid "<b>Critical and non-critical errors:</b> Not every error message is critical, and the scanner job can still complete correctly. When many objects are scanned, some will naturally be unavailable, for instance because they are open. An error message is still produced. It is therefore important to tell apart errors that do not prevent a correct scan from critical ones, such as missing access to objects."
+msgstr "<b>Erori critice și necritice:</b> nu orice mesaj este critic, iar sarcina se poate încheia corect. La scanarea multor obiecte, unele nu sunt disponibile, de exemplu pentru că sunt deschise. Totuși se generează un mesaj. Trebuie deosebite erorile care nu împiedică o scanare corectă de cele critice, cum ar fi lipsa accesului la obiecte."
+
+msgctxt "handbook"
+msgid "Archive"
+msgstr "Arhivă"
+
+msgctxt "handbook"
+msgid "The archive page gives users access to the matches they have handled earlier. The status of each result can be edited there, for example if a match was handled by mistake. Undoing or editing a result only changes where the match appears in the report module, not the file or its content. The archive page is available by default, but an organisation can switch it off."
+msgstr "Pagina de arhivă dă acces la potrivirile deja tratate. Acolo se poate schimba starea fiecărui rezultat, de exemplu după o greșeală. Anularea sau editarea schimbă doar locul în care apare în modulul de rapoarte, nu fișierul sau conținutul. Arhiva este disponibilă implicit, dar o organizație o poate dezactiva."
+
+msgctxt "handbook"
+msgid "Advantages of the archive:"
+msgstr "Avantajele arhivei:"
+
+msgctxt "handbook"
+msgid "<b>Overview:</b> The archive page shows clearly which matches have been handled, giving an overview of earlier work."
+msgstr "<b>Privire de ansamblu:</b> arată clar ce potriviri au fost tratate."
+
+msgctxt "handbook"
+msgid "<b>Filtering:</b> Users can filter the archive page to search and sort handled matches by criteria such as scanner job, type of source and handling status."
+msgstr "<b>Filtrare:</b> utilizatorii pot filtra pentru a căuta și sorta potrivirile după sarcina de scanare, tipul sursei și stare."
+
+msgctxt "handbook"
+msgid "<b>Undo:</b> If a match was handled by mistake, the user can undo it on the archive page. This moves the match back from the archive to the report module."
+msgstr "<b>Anulare:</b> dacă o potrivire a fost tratată din greșeală, se poate anula din arhivă, iar potrivirea revine în modulul de rapoarte."
+
+msgctxt "handbook"
+msgid "Be aware that this only affects the report module and does not change how the match has actually been dealt with."
+msgstr "Aceasta afectează numai modulul de rapoarte și nu schimbă felul în care a fost de fapt tratată potrivirea."
+
+msgctxt "handbook"
+msgid "<b>Edit:</b> Combined with the extended handling options, the archive page lets users change the handling status of a match, for example from \"edited\" to \"deleted\"."
+msgstr "<b>Editare:</b> împreună cu opțiunile extinse, starea unei potriviri poate fi schimbată, de exemplu din „editat” în „șters”."
+
+msgctxt "handbook"
+msgid "Support button"
+msgstr "Butonul de asistență"
+
+msgctxt "handbook"
+msgid "The support button gives end users an easy way to ask questions about the report module. An organisation chooses whether to show it and how support is contacted: through a website or by e-mail. The user manual is on the Help page of the report module."
+msgstr "Butonul de asistență le oferă utilizatorilor finali o cale simplă de a pune întrebări despre modulul de rapoarte. Organizația alege dacă este afișat și cum se contactează asistența: printr-un site web sau prin e-mail. Manualul utilizatorului se află pe pagina de ajutor a modulului de rapoarte."
+
+msgctxt "handbook"
+msgid "Advantages of the support button:"
+msgstr "Avantajele butonului de asistență:"
+
+msgctxt "handbook"
+msgid "<b>Response time:</b> Users quickly find out where to get answers, which saves waiting and helps them get on with their work."
+msgstr "<b>Timp de răspuns:</b> utilizatorii află repede unde primesc răspunsuri, ceea ce scurtează așteptarea."
+
+msgctxt "handbook"
+msgid "Notifying end users"
+msgstr "Notificarea utilizatorilor finali"
+
+msgctxt "handbook"
+msgid "End users can be notified when they have matches in the report module that need handling. The interval is set in the administration module: click the name of the organisation under \"Organisations\" and go to the e-mail notification interval. E-mails are then sent at that interval to the end users who have matches."
+msgstr "Utilizatorii finali pot fi anunțați când au potriviri de tratat. Intervalul se stabilește în modulul de administrare: apăsați numele organizației în „Organizații” și mergeți la intervalul notificărilor prin e-mail. E-mailurile sunt trimise la acel interval celor cu potriviri."
+
+msgctxt "handbook"
+msgid "By default, e-mails are sent every Friday. Note that no e-mails are sent to end users for matches that are withheld with \"Only notify superadmin\"."
+msgstr "Implicit, e-mailurile sunt trimise în fiecare vineri. Utilizatorii finali nu primesc e-mail pentru potrivirile reținute cu „Anunță doar superadministratorul”."
+
+msgctxt "handbook"
+msgid "CSV export"
+msgstr "Export CSV"
+
+msgctxt "handbook"
+msgid "OSdatascanner offers two CSV exports: one from the DPO overview and one from the manager overview. An organisation can switch on both, or only the one it needs."
+msgstr "OSdatascanner are două exporturi CSV: din prezentarea DPO și din prezentarea conducătorului. O organizație le poate activa pe ambele sau numai pe cel necesar."
+
+msgctxt "handbook"
+msgid "When CSV export is switched on, a button labelled \"Export CSV\" appears on the page."
+msgstr "Când exportul CSV este activ, pe pagină apare butonul „Exportă CSV”."
+
+msgctxt "handbook"
+msgid "A user can export data for the departments that they are the manager or DPO of. The DPO overview can also export data for the whole organisation."
+msgstr "Un utilizator poate exporta date despre departamentele pe care le conduce sau pentru care este DPO. Din prezentarea DPO se pot exporta și date pentru întreaga organizație."
+
+msgctxt "handbook"
+msgid "What an export contains depends on where it is made."
+msgstr "Conținutul depinde de locul din care se face exportul."
+
+msgctxt "handbook"
+msgid "<b>DPO overview:</b> <br> An export from the DPO overview can show overall data for the whole organisation, for scanner jobs or for departments. It contains, among other things, the handling status of results, the number of results by status (handled or not handled), the number of new results per month and similar data. An example is shown below."
+msgstr "<b>Prezentarea DPO:</b> <br> Un export de aici poate arăta date generale despre organizație, sarcini de scanare sau departamente. Conține, printre altele, starea tratării, numărul de rezultate pe stări, numărul de rezultate noi pe lună și date similare. Mai jos este un exemplu."
+
+msgctxt "handbook"
+msgid "CSV export - DPO overview"
+msgstr "Export CSV - Prezentarea DPO"
+
+msgctxt "handbook"
+msgid "<b>Manager overview:</b> <br> On the manager overview, users can export user statistics for the departments that they manage. The export contains data about the users in the chosen department, including how many matches each user has been given, which department the export covers and the status of each user's clean-up work."
+msgstr "<b>Prezentarea conducătorului:</b> <br> Aici utilizatorii pot exporta statistici pentru departamentele pe care le conduc. Exportul conține date despre utilizatorii departamentului, printre care numărul de potriviri atribuite fiecăruia, departamentul și stadiul curățării."
+
+msgctxt "handbook"
+msgid "CSV export - Manager overview"
+msgstr "Export CSV - Prezentarea conducătorului"
+
+msgctxt "handbook"
+msgid "Organisational structures can be imported with Microsoft Graph, LDAP, OS2mo or Google Workspace. The source is chosen on the customer, and the import is set up on the \"Organisations\" page of the administration module, where the imported structure is also shown. The customer setup guide leads through the steps."
+msgstr "Structurile organizaționale pot fi importate prin Microsoft Graph, LDAP, OS2mo sau Google Workspace. Sursa se alege la client, iar importul se configurează pe pagina „Organizații” a modulului de administrare, unde este afișată și structura. Asistentul de configurare a clientului vă conduce prin pași."
+
+msgctxt "handbook"
+msgid "OSdatascanner reads from Microsoft 365 through an app registration in Microsoft Entra, which is set once for the installation (MSGRAPH_APP_ID and MSGRAPH_CLIENT_SECRET). The System setup page shows whether it is set and how to set it. Read more <a href=\"https://os2datascanner.readthedocs.io/azure/azure-setup-guide/\">here.</a>"
+msgstr "OSdatascanner citește din Microsoft 365 printr-o înregistrare de aplicație în Microsoft Entra, stabilită o singură dată pentru instalare (MSGRAPH_APP_ID și MSGRAPH_CLIENT_SECRET). Pagina „Configurarea sistemului” arată dacă este setată și cum se setează. Aflați mai multe <a href=\"https://os2datascanner.readthedocs.io/azure/azure-setup-guide/\">aici.</a>"
+
+msgctxt "handbook"
+msgid "Then click \"Set up import\" in the organisation's row. An administrator of the customer's Microsoft tenant approves read access once. Save the configuration and start the synchronisation, and the organisational structure is read into OSdatascanner. You can preview the import first. Note that structures imported with Microsoft Graph are \"flat\": the units know nothing about the units above or below them, only which users belong to them."
+msgstr "Apoi apăsați „Configurează importul” pe rândul organizației. Un administrator al tenantului Microsoft al clientului aprobă o dată accesul de citire. Salvați configurația și porniți sincronizarea, iar structura este citită în OSdatascanner. Puteți previzualiza întâi importul. Structurile importate prin Microsoft Graph sunt „plate”: unitățile nu știu nimic despre unitățile superioare sau inferioare, doar ce utilizatori le aparțin."
+
+msgctxt "handbook"
+msgid "To import a structure with LDAP, the organisation must be kept on an LDAP server (we test with both Microsoft Active Directory and OpenLDAP). Both unencrypted and encrypted LDAP connections are supported. An LDAP import takes more setting up than Microsoft Graph, but every field has a help text."
+msgstr "Pentru import prin LDAP, organizația trebuie să fie pe un server LDAP (testăm cu Microsoft Active Directory și OpenLDAP). Sunt acceptate conexiuni LDAP criptate și necriptate. Necesită mai multă configurare decât Microsoft Graph, dar fiecare câmp are un text de ajutor."
+
+msgctxt "handbook"
+msgid "It is a good idea to have this information ready:"
+msgstr "Este bine să aveți pregătite următoarele informații:"
+
+msgctxt "handbook"
+msgid "The URL of the LDAP server"
+msgstr "URL-ul serverului LDAP"
+
+msgctxt "handbook"
+msgid "The user name and password of an LDAP service account"
+msgstr "Numele de utilizator și parola unui cont de serviciu LDAP"
+
+msgctxt "handbook"
+msgid "The LDAP DN of the part of the LDAP hierarchy to import users from"
+msgstr "DN-ul LDAP al părții din ierarhie din care se importă utilizatorii"
+
+msgctxt "handbook"
+msgid "Object Security Identifier (SID) - the name of the LDAP attribute that contains the SID"
+msgstr "Object Security Identifier (SID) - numele atributului LDAP care conține SID-ul"
+
+msgctxt "handbook"
+msgid "The owner of a local file is decided from the SID of the user who created it. OSdatascanner uses this value to identify the owner, so that the right user is given the matches in the files they have created."
+msgstr "Proprietarul unui fișier local este stabilit după SID-ul utilizatorului care l-a creat. OSdatascanner folosește această valoare pentru a-l identifica, astfel încât utilizatorul potrivit să primească potrivirile din fișierele sale."
+
+msgctxt "handbook"
+msgid "Be aware that if a user copies files from one folder to another, they then appear as the owner of all of them, because a file moved to another folder is created anew. The user who moved the files is therefore given the matches found in them."
+msgstr "Dacă un utilizator copiază fișiere dintr-un dosar în altul, apare apoi ca proprietar al tuturor, deoarece un fișier mutat este creat din nou. Cel care le-a mutat primește astfel potrivirile din ele."
+
+msgctxt "handbook"
+msgid "Once an organisational structure has been imported, a scanner job can be set up to scan only objects belonging to the users of one or more organisational units. A unit can, for example, hold all employees of a department, so that only the users of that department are scanned."
+msgstr "După importul unei structuri, o sarcină de scanare poate fi limitată la obiectele utilizatorilor din una sau mai multe unități. O unitate poate cuprinde, de exemplu, toți angajații unui departament."
+
+msgctxt "handbook"
+msgid "Once an organisational structure has been imported, the report module is automatically synchronised with the administration module, so that the structure exists in the report module too."
+msgstr "După importul unei structuri, modulul de rapoarte este sincronizat automat cu cel de administrare, astfel încât structura există și acolo."
+
+msgctxt "handbook"
+msgid "The administration module is for the organisation's administrators and superusers, who are responsible for OSdatascanner. These are its main sections:"
+msgstr "Modulul de administrare este pentru administratorii și superutilizatorii organizației, care răspund de OSdatascanner. Secțiunile principale sunt:"
+
+msgctxt "handbook"
+msgid "<b>Scanner status:</b> An overview of running and finished scanner jobs."
+msgstr "<b>Starea scanărilor:</b> sarcinile în curs și încheiate."
+
+msgctxt "handbook"
+msgid "<b>Scanner jobs:</b> Manage the organisation's scanner jobs, including adding, deleting and editing them."
+msgstr "<b>Sarcini de scanare:</b> gestionarea sarcinilor organizației: adăugare, ștergere și editare."
+
+msgctxt "handbook"
+msgid "<b>Rules:</b> Configure the organisation's rules, which define what a scan identifies as a match."
+msgstr "<b>Reguli:</b> configurarea regulilor, care stabilesc ce consideră o scanare drept potrivire."
+
+msgctxt "handbook"
+msgid "<b>Organisations:</b> Manage the settings and configuration of each organisation."
+msgstr "<b>Organizații:</b> gestionarea setărilor și configurației fiecărei organizații."
+
+msgctxt "handbook"
+msgid "<b>Other pages:</b> Depending on your permissions, the menu also has Grants, Customers, Roles, Audit log, Packs and System setup."
+msgstr "<b>Alte pagini:</b> în funcție de drepturi, meniul mai cuprinde Autorizări, Clienți, Roluri, Jurnal de audit, Pachete și Configurarea sistemului."
+
+msgctxt "handbook"
+msgid "Scanner jobs are the core of OSdatascanner: this is where administrators decide what the system scans, and when. To create a scanner job, first go to the \"Scannerjob\" page."
+msgstr "Sarcinile de scanare sunt esența OSdatascanner: aici administratorii hotărăsc ce scanează sistemul și când. Pentru a crea una, mergeți întâi la pagina „Joburi de scanare”."
+
+msgctxt "handbook"
+msgid "Creating a scanner job"
+msgstr "Crearea unei sarcini de scanare"
+
+msgctxt "handbook"
+msgid "Click \"Add scannerjob\" and choose the type of source. A guide then leads through the steps of the form, and you can save a draft and continue later."
+msgstr "Apăsați „Adăugați un job de scanare” și alegeți tipul sursei. Un asistent vă conduce prin pași; puteți salva o ciornă și continua mai târziu."
+
+msgctxt "handbook"
+msgid "General:"
+msgstr "Generalități:"
+
+msgctxt "handbook"
+msgid "Administration module - Create scanner job"
+msgstr "Modulul de administrare - Creare sarcină de scanare"
+
+msgctxt "handbook"
+msgid "All administrators can create scanner jobs, but only a superuser can approve one. The work of creating scanner jobs can therefore be shared, while the responsibility for what may actually run rests with a gatekeeper in the organisation."
+msgstr "Toți administratorii pot crea sarcini, dar numai un superutilizator le poate aproba. Astfel munca se împarte, iar răspunderea pentru ce poate rula revine unui supraveghetor din organizație."
+
+msgctxt "handbook"
+msgid "When a superuser creates a scanner job, it can be approved by setting its validation status to \"Valid\", and the scan can then run. When an administrator creates a scan, a superuser must afterwards edit the scanner job and set the status to \"Valid\". After that the scan can run."
+msgstr "Când un superutilizator creează o sarcină, o poate aproba punând starea de validare pe „Valid”; apoi scanarea poate rula. Când o creează un administrator, un superutilizator trebuie apoi să o editeze și să pună starea pe „Valid”."
+
+msgctxt "handbook"
+msgid "Scanner settings"
+msgstr "Setările scanerului"
+
+msgctxt "handbook"
+msgid "<b>Scan images:</b> uses OCR (Optical Character Recognition) to find matches in images that the scanner comes across."
+msgstr "<b>Scanează imagini:</b> folosește OCR (recunoaștere optică a caracterelor) pentru a găsi potriviri în imagini."
+
+msgctxt "handbook"
+msgid "<b>Check date of last modification:</b> skips files that have not changed since the last scan. This makes the scan faster and does not show matches that have already been handled again."
+msgstr "<b>Verifică data ultimei modificări:</b> omite fișierele nemodificate de la scanarea anterioară. Este mai rapid, iar potrivirile tratate nu reapar."
+
+msgctxt "handbook"
+msgid "<b>Only notify superadmin:</b> withholds matches from their owners. They go to users with permission to view the \"Withheld\" tab in the report module, who can then hand them out to the owners."
+msgstr "<b>Anunță doar superadministratorul:</b> reține potrivirile față de proprietari. Ele ajung la utilizatorii cu drept la fila rezultatelor reținute din modulul de rapoarte, care le pot distribui."
+
+msgctxt "handbook"
+msgid "This is meant for test scans and first scans, so that the kinds of matches can be checked, and the rules changed if necessary, before a real scan is started."
+msgstr "Este destinat scanărilor de probă și primelor scanări, pentru a vedea ce potriviri apar și a ajusta regulile înainte de o scanare reală."
+
+msgctxt "handbook"
+msgid "<b>Keep false positives:</b> keeps matches handled as false positives, so that they do not come back when a scan is run again."
+msgstr "<b>Păstrează fals pozitivele:</b> păstrează potrivirile tratate ca fals pozitive, ca să nu revină la o nouă scanare."
+
+msgctxt "handbook"
+msgid "Remediators"
+msgstr "Curățitori"
+
+msgctxt "handbook"
+msgid "Sometimes a match is not assigned to a particular user, for example when the owner of a file no longer exists as a user in the organisation. This is solved by appointing a remediator on the scanner job. OSdatascanner then assigns these matches to the chosen remediators."
+msgstr "Uneori o potrivire nu este atribuită nimănui, de exemplu când proprietarul fișierului nu mai este în organizație. Se desemnează atunci un curățitor la sarcină, căruia OSdatascanner i le atribuie."
+
+msgctxt "handbook"
+msgid "A user can also be a universal remediator, which makes them a remediator on all scanner jobs that are created."
+msgstr "Un utilizator poate fi și curățitor universal, pentru toate sarcinile create."
+
+msgctxt "handbook"
+msgid "To make a user a universal remediator, you need access to the organisation in the administration module. Open the list of accounts, choose the user, and switch universal remediator on or off."
+msgstr "Pentru a numi un curățitor universal este nevoie de acces la organizație în modulul de administrare. Deschideți lista de conturi, alegeți utilizatorul și activați sau dezactivați opțiunea."
+
+msgctxt "handbook"
+msgid "Add rule"
+msgstr "Adăugarea unei reguli"
+
+msgctxt "handbook"
+msgid "A scanner job needs a rule to decide what counts as a match. Rules are explained in the section <a href=\"#rules\">Rules</a>."
+msgstr "O sarcină de scanare are nevoie de o regulă care stabilește ce este o potrivire. Regulile sunt explicate în secțiunea <a href=\"#rules\">Reguli</a>."
+
+msgctxt "handbook"
+msgid "Schedule the scan"
+msgstr "Programarea scanării"
+
+msgctxt "handbook"
+msgid "After filling in the form, you can schedule how often the scan runs: daily, weekly, monthly or yearly, or on a particular date. The scan then starts by itself on that date or at that interval."
+msgstr "După completarea formularului puteți programa frecvența: zilnic, săptămânal, lunar, anual sau la o dată anume. Scanarea pornește singură."
+
+msgctxt "handbook"
+msgid "Note that the form differs depending on the type of scanner."
+msgstr "Formularul diferă după tipul scanerului."
+
+msgctxt "handbook"
+msgid "Scanner job - Web scanning"
+msgstr "Sarcină de scanare - Scanare web"
+
+msgctxt "handbook"
+msgid "The web scanner can scan all relevant kinds of data on a website, including:"
+msgstr "Scanerul web poate scana toate tipurile relevante de date ale unui site, printre care:"
+
+msgctxt "handbook"
+msgid "HTML content on websites and intranets"
+msgstr "Conținut HTML de pe site-uri web și intranet"
+
+msgctxt "handbook"
+msgid "Office documents, spreadsheets and presentations"
+msgstr "Documente, foi de calcul și prezentări Office"
+
+msgctxt "handbook"
+msgid "Scanned documents and photocopies"
+msgstr "Documente scanate și fotocopii"
+
+msgctxt "handbook"
+msgid "Images and PDF files (OCR scanning)"
+msgstr "Imagini și fișiere PDF (OCR)"
+
+msgctxt "handbook"
+msgid "The web scanner can also follow a sitemap and scan data that no other page links to. It can also find dead links and tell the relevant people that a link needs updating."
+msgstr "Scanerul web poate urma o hartă a site-ului și scana date către care nu există legături. Poate găsi și legături moarte și anunța persoanele potrivite."
+
+msgctxt "handbook"
+msgid "The result of the scan is a report that builds up as the scan runs. The results go to the relevant remediator and appear in the report module. To create a web scan, click \"Add scannerjob\" and choose a website."
+msgstr "Rezultatul este un raport construit în timpul scanării. Rezultatele ajung la curățitor și apar în modulul de rapoarte. Pentru o scanare web, apăsați „Adăugați un job de scanare” și alegeți un site web."
+
+msgctxt "handbook"
+msgid "Particular to this form:"
+msgstr "Particularitățile acestui formular:"
+
+msgctxt "handbook"
+msgid "You must give the URL of the website to scan."
+msgstr "Trebuie să indicați URL-ul site-ului de scanat."
+
+msgctxt "handbook"
+msgid "The scanner can be set to fetch the sitemap from the server automatically. This only works if there is a sitemap. You can also upload a sitemap index file in <a href=\"https://www.sitemaps.org/protocol.html\">Sitemap 0.9 format</a> directly to the scanner."
+msgstr "Scanerul poate prelua automat harta site-ului de pe server, dacă există. Puteți încărca și direct un fișier index în <a href=\"https://www.sitemaps.org/protocol.html\">formatul Sitemap 0.9</a>."
+
+msgctxt "handbook"
+msgid "The scanner can check the website for dead links: choose \"Check dead links\" in the scanner settings."
+msgstr "Scanerul poate căuta legături moarte: alegeți „Verifică linkurile nefuncționale” în setările lui."
+
+msgctxt "handbook"
+msgid "Scanner job - File scanning"
+msgstr "Sarcină de scanare - Scanare de fișiere"
+
+msgctxt "handbook"
+msgid "The owner of a file is the user who created it. Note that if another user moves all the files from one folder to another, the system regards that user as the owner, and they are then given the matches found in the files instead of the original owner."
+msgstr "Proprietarul unui fișier este cel care l-a creat. Dacă alt utilizator mută toate fișierele în alt dosar, sistemul îl consideră proprietar și îi atribuie potrivirile."
+
+msgctxt "handbook"
+msgid "To scan one or more local file drives, OSdatascanner must be placed on an internal server at the customer."
+msgstr "Pentru a scana unități locale, OSdatascanner trebuie instalat pe un server intern al clientului."
+
+msgctxt "handbook"
+msgid "The file scanner scans files in memory where possible, so sensitive personal data is never stored in OSdatascanner. Files fetched to the server are scanned continuously, and scanned files are overwritten as the scan goes on. This makes it possible to scan large amounts of data without running out of capacity on the server."
+msgstr "Scanerul de fișiere lucrează pe cât posibil în memorie, așa că datele personale sensibile nu sunt niciodată stocate în OSdatascanner. Fișierele aduse pe server sunt scanate continuu și suprascrise, ceea ce permite volume mari fără a depăși capacitatea serverului."
+
+msgctxt "handbook"
+msgid "Using the metadata of the files, the scanner can check whether they have been scanned before and so avoid scanning them twice."
+msgstr "Cu ajutorul metadatelor, scanerul vede dacă fișierele au mai fost scanate și evită repetarea."
+
+msgctxt "handbook"
+msgid "To create a file scan, click \"Add scannerjob\" and choose a network drive."
+msgstr "Pentru o scanare de fișiere, apăsați „Adăugați un job de scanare” și alegeți o unitate de rețea."
+
+msgctxt "handbook"
+msgid "Give the UNC path"
+msgstr "Indicați calea UNC"
+
+msgctxt "handbook"
+msgid "Give the drive to scan"
+msgstr "Indicați unitatea de scanat"
+
+msgctxt "handbook"
+msgid "Enter the user domain, user name and password."
+msgstr "Introduceți domeniul, numele de utilizator și parola."
+
+msgctxt "handbook"
+msgid "Office 365 file scan - OneDrive/SharePoint (MSGraph)"
+msgstr "Scanare de fișiere Office 365 - OneDrive/SharePoint (MSGraph)"
+
+msgctxt "handbook"
+msgid "To scan OneDrive or SharePoint, click \"Add scannerjob\" and choose the Microsoft 365 files source."
+msgstr "Pentru a scana OneDrive sau SharePoint, apăsați „Adăugați un job de scanare” și alegeți sursa de fișiere Microsoft 365."
+
+msgctxt "handbook"
+msgid "The first time, an administrator of the Microsoft tenant is asked to approve access. The approval is saved as a grant and reused, so it is only needed once."
+msgstr "Prima dată, un administrator al tenantului Microsoft trebuie să aprobe accesul. Aprobarea se păstrează ca autorizare și se refolosește."
+
+msgctxt "handbook"
+msgid "You must state whether to scan SharePoint folders, OneDrive drives or both."
+msgstr "Indicați dacă se scanează dosare SharePoint, unități OneDrive sau ambele."
+
+msgctxt "handbook"
+msgid "Under \"Add users\", you choose whether to scan all users of the organisation or only users of particular organisational units."
+msgstr "La „Adaugă utilizatori” alegeți dacă se scanează toți utilizatorii sau numai cei din anumite unități."
+
+msgctxt "handbook"
+msgid "Office 365 Teams file scan - Microsoft Teams (MSGraph)"
+msgstr "Scanare de fișiere Teams - Microsoft Teams (MSGraph)"
+
+msgctxt "handbook"
+msgid "To scan files shared in Microsoft Teams, click \"Add scannerjob\" and choose the Microsoft Teams source."
+msgstr "Pentru fișierele partajate în Microsoft Teams, apăsați „Adăugați un job de scanare” și alegeți sursa Microsoft Teams."
+
+msgctxt "handbook"
+msgid "As for the other Microsoft 365 sources, access must have been approved by an administrator of the Microsoft tenant."
+msgstr "Ca la celelalte surse Microsoft 365, un administrator al tenantului trebuie să fi aprobat accesul."
+
+msgctxt "handbook"
+msgid "Note that a Teams scan does not scan messages between colleagues, only the files shared through Microsoft Teams."
+msgstr "O scanare Teams nu scanează mesajele dintre colegi, ci numai fișierele partajate prin Teams."
+
+msgctxt "handbook"
+msgid "Scanner job - E-mail scanning"
+msgstr "Sarcină de scanare - Scanare de e-mail"
+
+msgctxt "handbook"
+msgid "In an e-mail scan, e-mails and mail folders are fetched into the memory of the scanning server and scanned there. Like files, e-mails are not stored on the server."
+msgstr "La scanarea e-mailului, mesajele și dosarele sunt încărcate în memoria serverului. Ca și fișierele, e-mailurile nu sunt salvate pe server."
+
+msgctxt "handbook"
+msgid "When an e-mail scan has finished, a report is sent to the data controllers through the report module. It shows where the unsafe e-mails with sensitive personal data are."
+msgstr "După scanare, responsabilii cu datele primesc prin modulul de rapoarte un raport despre locul e-mailurilor nesigure cu date sensibile."
+
+msgctxt "handbook"
+msgid "Exchange (on-premises)"
+msgstr "Exchange (local)"
+
+msgctxt "handbook"
+msgid "To create an Exchange scanner job, click \"Add scannerjob\" and choose an Exchange server."
+msgstr "Pentru o sarcină Exchange, apăsați „Adăugați un job de scanare” și alegeți un server Exchange."
+
+msgctxt "handbook"
+msgid "Give the domain, which is what comes after @ in an e-mail address."
+msgstr "Indicați domeniul, adică ce urmează după @ într-o adresă."
+
+msgctxt "handbook"
+msgid "Give the service endpoint."
+msgstr "Indicați punctul final al serviciului."
+
+msgctxt "handbook"
+msgid "Enter the user name and password."
+msgstr "Introduceți numele de utilizator și parola."
+
+msgctxt "handbook"
+msgid "List the e-mail addresses to scan by hand, or choose them from an extract from AD."
+msgstr "Scrieți adresele manual sau alegeți-le dintr-un extras din AD."
+
+msgctxt "handbook"
+msgid "Office 365 e-mail scan (MSGraph)"
+msgstr "Scanare de e-mail Office 365 (MSGraph)"
+
+msgctxt "handbook"
+msgid "To scan e-mail in Microsoft 365, click \"Add scannerjob\" and choose the Microsoft 365 e-mail source."
+msgstr "Pentru e-mailul din Microsoft 365, apăsați „Adăugați un job de scanare” și alegeți sursa de e-mail Microsoft 365."
+
+msgctxt "handbook"
+msgid "Access must have been approved by an administrator of the Microsoft tenant; the approval is saved as a grant and reused."
+msgstr "Un administrator al tenantului Microsoft trebuie să fi aprobat accesul; aprobarea se păstrează ca autorizare și se refolosește."
+
+msgctxt "handbook"
+msgid "Under \"Add users\", you choose whether to scan all users of the organisation or only users of particular imported organisational units (see <a href=\"#msgraph\">Importing with Microsoft Graph</a>)."
+msgstr "La „Adaugă utilizatori” alegeți dacă se scanează toți utilizatorii sau numai cei din anumite unități importate (vedeți <a href=\"#msgraph\">Import prin Microsoft Graph</a>)."
+
+msgctxt "handbook"
+msgid "State whether to scan the deleted items folder."
+msgstr "Indicați dacă se scanează dosarul de elemente șterse."
+
+msgctxt "handbook"
+msgid "State whether to scan the sync issues folder."
+msgstr "Indicați dacă se scanează dosarul de probleme de sincronizare."
+
+msgctxt "handbook"
+msgid "Scanner job - Calendar scanning"
+msgstr "Sarcină de scanare - Scanare de calendare"
+
+msgctxt "handbook"
+msgid "The calendar scanner scans the events in the calendars of the chosen users. When the scan has finished, the owner of the calendar gets a report in the report module, showing which sensitive personal data was found and where in the calendar it is."
+msgstr "Scanerul de calendare scanează evenimentele utilizatorilor aleși. Apoi proprietarul primește în modulul de rapoarte un raport cu datele sensibile găsite și locul lor."
+
+msgctxt "handbook"
+msgid "To scan calendars in Microsoft 365, click \"Add scannerjob\" and choose the Microsoft 365 calendar source."
+msgstr "Pentru calendarele Microsoft 365, apăsați „Adăugați un job de scanare” și alegeți sursa de calendare."
+
+msgctxt "handbook"
+msgid "Rules are configured under \"Rules\" in the menu."
+msgstr "Regulile se configurează la „Reguli” în meniu."
+
+msgctxt "handbook"
+msgid "System rules"
+msgstr "Reguli de sistem"
+
+msgctxt "handbook"
+msgid "OSdatascanner comes with some built-in system rules. They are more complex algorithms and therefore cannot be edited. One example is the CPR rule, which scans for Danish personal identification numbers and works out how likely it is that a match is a real one (and not, for example, a production unit number)."
+msgstr "OSdatascanner are reguli de sistem integrate. Sunt algoritmi complecși, care nu pot fi editați. Regula CPR, de exemplu, caută numere de identificare daneze și calculează cât de probabil este ca o potrivire să fie reală (și nu, de exemplu, un număr de unitate de producție)."
+
+msgctxt "handbook"
+msgid "User rules"
+msgstr "Reguli de utilizator"
+
+msgctxt "handbook"
+msgid "Administrators can add their own rules, so that the system scans for particular phrases. User rules can be built as regular expressions. A user who knows regular expressions can create rules freely. Others can create rules with the rule builder, based on rules that are already defined. For a guide to regular expressions in Danish, Computerworld has written an introduction, which you can start by reading <a href=\"https://www.computerworld.dk/uploads/eksperten-guider/1156-Regulaere-udtryk%%2C-1.-del.pdf\">here</a>."
+msgstr "Administratorii pot adăuga reguli proprii pentru a căuta anumite formulări. Pot fi construite ca expresii regulate. Cine le cunoaște poate crea reguli liber; ceilalți pot folosi constructorul de reguli cu reguli deja definite. Computerworld a scris în daneză o introducere în expresii regulate, pe care o puteți citi <a href=\"https://www.computerworld.dk/uploads/eksperten-guider/1156-Regulaere-udtryk%%2C-1.-del.pdf\">aici</a>."
+
+msgctxt "handbook"
+msgid "Creating a rule"
+msgstr "Crearea unei reguli"
+
+msgctxt "handbook"
+msgid "To create a new user rule, click the \"Add rule\" button on the right of the page."
+msgstr "Pentru o regulă nouă, apăsați „Adăugați o regulă” în dreapta paginii."
+
+msgctxt "handbook"
+msgid "This opens the menu for creating a rule. Give the rule a name, choose the correct organisation and add all the expressions that must occur for the scanner to report a match."
+msgstr "Se deschide meniul de creare. Dați regulii un nume, alegeți organizația și adăugați toate expresiile care trebuie să apară pentru o potrivire."
+
+msgctxt "handbook"
+msgid "Administration module - Add rule"
+msgstr "Modulul de administrare - Adăugare regulă"
+
+msgctxt "handbook"
+msgid "Options in the rule builder"
+msgstr "Opțiunile constructorului de reguli"
+
+msgctxt "handbook"
+msgid "A rule consists of one or more regular expressions. You do not need to write a whole regular expression from scratch, as a rule can be built from blocks of regular expressions."
+msgstr "O regulă constă din una sau mai multe expresii regulate. Nu trebuie scrisă de la zero, deoarece poate fi alcătuită din blocuri."
+
+msgctxt "handbook"
+msgid "<b>All of:</b> needs at least two expressions, such as CPR number and address, and only reports a match when both occur in the scanned object."
+msgstr "<b>Toate:</b> cere cel puțin două expresii, de exemplu număr CPR și adresă, și dă potrivire numai dacă apar amândouă."
+
+msgctxt "handbook"
+msgid "<b>One of:</b> also needs at least two expressions, but unlike \"All of\" it reports a match when just one of them occurs in the scanned object."
+msgstr "<b>Una dintre:</b> cere tot cel puțin două, dar ajunge să apară una."
+
+msgctxt "handbook"
+msgid "<b>Not:</b> excludes the chosen expression, so that it is not reported as a match."
+msgstr "<b>Nu:</b> exclude expresia aleasă."
+
+msgctxt "handbook"
+msgid "<b>CPR number:</b> a system rule that matches valid Danish personal identification numbers."
+msgstr "<b>Număr CPR:</b> regulă de sistem care recunoaște numere de identificare daneze valide."
+
+msgctxt "handbook"
+msgid "<b>Regular expression:</b> lets the user build a rule from scratch with regular expressions."
+msgstr "<b>Expresie regulată:</b> permite crearea unei reguli de la zero."
+
+msgctxt "handbook"
+msgid "<b>Personal names:</b> matches Danish first names and surnames."
+msgstr "<b>Nume de persoane:</b> recunoaște prenume și nume daneze."
+
+msgctxt "handbook"
+msgid "<b>Address:</b> matches Danish addresses."
+msgstr "<b>Adresă:</b> recunoaște adrese daneze."
+
+msgctxt "handbook"
+msgid "<b>E-mail header:</b> looks through the header fields of an e-mail. You must state which field to search; entering \"subject\", for example, scans the subject field."
+msgstr "<b>Antet de e-mail:</b> caută în câmpurile antetului. Indicați câmpul; cu „subject”, de exemplu, se scanează subiectul."
+
+msgctxt "handbook"
+msgid "Several rules in one scan"
+msgstr "Mai multe reguli într-o scanare"
+
+msgctxt "handbook"
+msgid "A scanner job has one rule of its own. To match on several things, build a rule that combines them. For example, a rule that looks for both CPR numbers and addresses reports a match depending on its condition: with \"One of\", a match is found when either a CPR number or an address is found; with \"All of\", only when both are found. Rules from scanning packs that are switched on for the organisation can be added to a scanner job as well."
+msgstr "O sarcină are o regulă proprie. Pentru a căuta mai multe lucruri, construiți o regulă care le combină: cu „Una dintre” ajunge un număr CPR sau o adresă; cu „Toate” trebuie amândouă. La o sarcină se pot adăuga și reguli din pachetele de scanare activate pentru organizație."
+
+msgctxt "handbook"
+msgid "The administration module is aimed at administrators and superusers, while the report module is meant for employees. This is where each user handles the matches found by a scan. Matches are assigned to the user who is responsible for the data source in which they were found."
+msgstr "Modulul de administrare se adresează administratorilor și superutilizatorilor, iar cel de rapoarte angajaților. Aici fiecare tratează potrivirile, atribuite celui care răspunde de sursa de date."
+
+msgctxt "handbook"
+msgid "How matches are handled, and how the report module works for its users, is described in the user manual on the Help page of the report module."
+msgstr "Tratarea potrivirilor și folosirea modulului de rapoarte sunt descrise în manualul utilizatorului, pe pagina de ajutor a modulului."
+
+msgctxt "handbook"
+msgid "Technical implementation and setup of OSdatascanner"
+msgstr "Implementarea și configurarea tehnică a OSdatascanner"
+
+msgctxt "handbook"
+msgid "The following must be in place before Magenta can begin installing OSdatascanner."
+msgstr "Următoarele trebuie pregătite înainte ca Magenta să poată instala OSdatascanner."
+
+msgctxt "handbook"
+msgid "Server specifications"
+msgstr "Cerințe pentru servere"
+
+msgctxt "handbook"
+msgid "OSdatascanner needs two Ubuntu 24.04 LTS servers (no GUI needed) with SSH access and a user with administrator rights."
+msgstr "OSdatascanner are nevoie de două servere cu Ubuntu 24.04 LTS (fără interfață grafică), cu acces SSH și un utilizator cu drepturi de administrator."
+
+msgctxt "handbook"
+msgid "One server runs the scanner engine and the message queues that OSdatascanner uses for internal communication. Here disk space matters less than the number of CPUs and the amount of RAM. A suitable setup could be"
+msgstr "Un server rulează motorul de scanare și cozile de mesaje interne. Aici spațiul pe disc contează mai puțin decât procesoarele și memoria. O configurație potrivită ar fi"
+
+msgctxt "handbook"
+msgid "8+ CPU cores"
+msgstr "8+ nuclee de procesor"
+
+msgctxt "handbook"
+msgid "32-64 GB RAM"
+msgstr "32-64 GB RAM"
+
+msgctxt "handbook"
+msgid "256 GB disk space"
+msgstr "256 GB spațiu pe disc"
+
+msgctxt "handbook"
+msgid "The more cores the scanner engine server has, the more files can be scanned at the same time."
+msgstr "Cu cât serverul motorului are mai multe nuclee, cu atât se pot scana mai multe fișiere simultan."
+
+msgctxt "handbook"
+msgid "The other server runs the web and database servers, so it needs more disk space for organisational information, results and so on. A suitable setup could be"
+msgstr "Celălalt server rulează serverele web și de baze de date și are nevoie de mai mult spațiu. O configurație potrivită ar fi"
+
+msgctxt "handbook"
+msgid "4 CPU cores"
+msgstr "4 nuclee de procesor"
+
+msgctxt "handbook"
+msgid "8-16 GB RAM"
+msgstr "8-16 GB RAM"
+
+msgctxt "handbook"
+msgid "500+ GB disk space"
+msgstr "500+ GB spațiu pe disc"
+
+msgctxt "handbook"
+msgid "<b>Note:</b> OSdatascanner assumes that the disk space is on the \"/\" path. If the disks are divided differently, tell Magenta, so that the database and so on can be set up to use the path you want, for example \"/data\"."
+msgstr "<b>Notă:</b> OSdatascanner presupune că spațiul se află pe calea „/”. Dacă este împărțit altfel, anunțați Magenta, ca baza de date și restul să folosească calea dorită, de exemplu „/data”."
+
+msgctxt "handbook"
+msgid "OSdatascanner can be spread over more servers, depending on how large the data sources are and how quickly they need to be scanned."
+msgstr "OSdatascanner poate fi distribuit pe mai multe servere, după mărimea surselor și viteza dorită."
+
+msgctxt "handbook"
+msgid "SSL certificates"
+msgstr "Certificate SSL"
+
+msgctxt "handbook"
+msgid "Magenta sets up the administration and report modules of OSdatascanner on domains named like this: <i>organisation</i>.os2datascanner.dk."
+msgstr "Magenta instalează modulele pe domenii de forma <i>organizație</i>.os2datascanner.dk."
+
+msgctxt "handbook"
+msgid "The domains are still only available internally at the customer, but this lets Magenta set up SSL certificates and DNS."
+msgstr "Domeniile rămân accesibile numai intern la client, dar permit Magenta să configureze certificate SSL și DNS."
+
+msgctxt "handbook"
+msgid "Service accounts for OSdatascanner"
+msgstr "Conturi de serviciu pentru OSdatascanner"
+
+msgctxt "handbook"
+msgid "Depending on the data source scanned, the corresponding users must be set up with the right privileges."
+msgstr "În funcție de sursă, trebuie create conturile corespunzătoare cu drepturile necesare."
+
+msgctxt "handbook"
+msgid "<b>File scan:</b> one user with access to the network drives, so that file scans can run."
+msgstr "<b>Scanare de fișiere:</b> un utilizator cu acces la unitățile de rețea."
+
+msgctxt "handbook"
+msgid "<b>Exchange services:</b> one Exchange service account with the Application Impersonation management role"
+msgstr "<b>Servicii Exchange:</b> un cont de serviciu Exchange cu rolul Application Impersonation"
+
+msgctxt "handbook"
+msgid "If OSdatascanner is to be able to delete, these accounts also need write access."
+msgstr "Pentru a putea șterge, aceste conturi au nevoie și de acces de scriere."
+
+msgctxt "handbook"
+msgid "SSO"
+msgstr "SSO"
+
+msgctxt "handbook"
+msgid "To set up single sign-on, the following is needed from the customer:"
+msgstr "Pentru autentificarea unică sunt necesare de la client:"
+
+msgctxt "handbook"
+msgid "A federation metadata URL or file"
+msgstr "Un URL sau fișier cu metadate de federare"
+
+msgctxt "handbook"
+msgid "The NameID format, if relevant"
+msgstr "Formatul NameID, dacă este cazul"
+
+msgctxt "handbook"
+msgid "For a full guide to setting up single sign-on between OSdatascanner and the customer's identity provider, see the technical documentation of OSdatascanner <a href=\"https://os2datascanner.readthedocs.io/single-sign-on/#\">here</a>."
+msgstr "Ghidul complet al autentificării unice între OSdatascanner și furnizorul de identitate al clientului se află <a href=\"https://os2datascanner.readthedocs.io/single-sign-on/#\">aici</a>, în documentația tehnică."
+
+msgctxt "handbook"
+msgid "Opening matches in the browser for file scans"
+msgstr "Deschiderea în browser a potrivirilor din fișiere"
+
+msgctxt "handbook"
+msgid "For security reasons, most modern browsers do not allow files to be opened through the file:// protocol."
+msgstr "Din motive de securitate, majoritatea browserelor moderne nu permit deschiderea fișierelor prin protocolul file://."
+
+msgctxt "handbook"
+msgid "To use \"Open file/folder\" for files, you therefore need to:"
+msgstr "Pentru „Deschide fișierul/dosarul” trebuie așadar:"
+
+msgctxt "handbook"
+msgid "Use Microsoft Edge"
+msgstr "Folosit Microsoft Edge"
+
+msgctxt "handbook"
+msgid "Set the IntranetFileLinksEnabled policy in the registry. (<a href=\"https://docs.microsoft.com/en-us/deployedge/microsoft-edge-policies#intranetfilelinksenabled\">Link to the policy</a>)"
+msgstr "Setată politica IntranetFileLinksEnabled în registry. (<a href=\"https://docs.microsoft.com/en-us/deployedge/microsoft-edge-policies#intranetfilelinksenabled\">Legătură către politică</a>)"
+
+msgctxt "handbook"
+msgid "Add the agreed domains of OSdatascanner to \"Local Intranet\" in the browser"
+msgstr "Adăugate domeniile convenite în „Intranet local” din browser"
+
+msgctxt "handbook"
+msgid "Opening matches in the browser for e-mail scans"
+msgstr "Deschiderea în browser a potrivirilor din e-mail"
+
+msgctxt "handbook"
+msgid "The report module uses the \"Outlook://\" protocol to open e-mails. Up to Outlook 2007 this worked without further setup, but in newer versions of Outlook the protocol must be added to the Windows registry by hand. It is done the same way for Outlook 2010, 2013 and 2016, but the path to Outlook.exe differs. For Outlook 2016 it can look like this: \"C:\\Program Files (x86)\\Microsoft Office\\root\\ Office16\\outlook.exe\"."
+msgstr "Modulul de rapoarte deschide e-mailuri cu protocolul „Outlook://”. Până la Outlook 2007 funcționa fără configurare; la versiunile noi trebuie adăugat manual în registry. La Outlook 2010, 2013 și 2016 se face la fel, diferă doar calea Outlook.exe. Pentru Outlook 2016 poate fi: „C:\\Program Files (x86)\\Microsoft Office\\root\\ Office16\\outlook.exe”."
+
+msgctxt "handbook"
+msgid "Set it up as follows:"
+msgstr "Procedați astfel:"
+
+msgctxt "handbook"
+msgid "Open the Windows registry editor and select the key <b>HKEY_CLASS_ROOT</b> at the root of the tree."
+msgstr "Deschideți Editorul de registry și selectați cheia <b>HKEY_CLASS_ROOT</b> de la rădăcină."
+
+msgctxt "handbook"
+msgid "Add a new key called <b>outlook</b>"
+msgstr "Adăugați o cheie nouă numită <b>outlook</b>"
+
+msgctxt "handbook"
+msgid "Select the key and enter <b>URL:Outlook Folders</b> in its \"value data\" field."
+msgstr "Selectați cheia și introduceți <b>URL:Outlook Folders</b> în câmpul de date."
+
+msgctxt "handbook"
+msgid "Select the outlook key and click Edit > New > String value"
+msgstr "Selectați cheia outlook și apăsați Editare > Nou > Valoare șir"
+
+msgctxt "handbook"
+msgid "Name it <b>URL Protocol</b> and create it."
+msgstr "Numiți-o <b>URL Protocol</b> și creați-o."
+
+msgctxt "handbook"
+msgid "Select the outlook key and click Edit > New > Key"
+msgstr "Selectați cheia outlook și apăsați Editare > Nou > Cheie"
+
+msgctxt "handbook"
+msgid "Add a subkey called <b>DefaultIcon</b>"
+msgstr "Adăugați o subcheie numită <b>DefaultIcon</b>"
+
+msgctxt "handbook"
+msgid "Select the DefaultIcon key and enter the text: C:\\Program Files\\Microsoft Office\\Office12\\OUTLOOK.EXE - Note: this path will probably be different. Find out where Outlook.exe is on the customer's systems, and check whether the customer has installed a 32-bit or 64-bit edition of Outlook."
+msgstr "Selectați DefaultIcon și introduceți: C:\\Program Files\\Microsoft Office\\Office12\\OUTLOOK.EXE - Notă: calea este probabil alta. Aflați unde este Outlook.exe la client și dacă este pe 32 sau 64 de biți."
+
+msgctxt "handbook"
+msgid "Add a subkey <b>\\shell\\open\\command.</b>"
+msgstr "Adăugați o subcheie <b>\\shell\\open\\command.</b>"
+
+msgctxt "handbook"
+msgid "Select the key command under shell\\open, edit the (Default) string value and add the value: \"C:\\Program Files\\Microsoft Office\\Office12\\ OUTLOOK.EXE\" /select \"%%1\"."
+msgstr "Selectați cheia command de sub shell\\open, editați valoarea (Implicit) și introduceți: „C:\\Program Files\\Microsoft Office\\Office12\\ OUTLOOK.EXE\" /select \"%%1”."
+
+msgctxt "handbook"
+msgid "Firewall access"
+msgstr "Accesul în paravanul de protecție"
+
+msgctxt "handbook"
+msgid "Magenta needs to be able to make TCP connections from your two servers to ports 4505 and 4506 on saltmaster.os2ds.magentahosted.dk, that is, outgoing traffic from your network."
+msgstr "Magenta trebuie să poată stabili de pe cele două servere conexiuni TCP către porturile 4505 și 4506 de la saltmaster.os2ds.magentahosted.dk, adică trafic de ieșire."
+
+msgctxt "handbook"
+msgid "The server is set up to receive and send traffic only to one IP address or domain and the stated ports. This is not an opening in the firewall to the whole internet, but a restriction that makes OSdatascanner safe to use."
+msgstr "Serverul face schimb de trafic numai cu o adresă IP sau un domeniu și porturile indicate. Nu este o deschidere spre tot internetul, ci o restricție care face folosirea sigură."
+
+msgctxt "handbook"
+msgid "Internally, the organisation's users must be able to open TLS connections on port <b>443</b> to the administration and report modules. Make sure that the organisation's firewall and VPN settings do not block this."
+msgstr "Intern, utilizatorii trebuie să poată deschide conexiuni TLS pe portul <b>443</b> către cele două module. Verificați ca paravanul și VPN-ul să nu le blocheze."
+
+msgctxt "handbook"
+msgid "E-mail sending and notifications"
+msgstr "Trimiterea e-mailurilor și notificările"
+
+msgctxt "handbook"
+msgid "E-mail is sent through the mail server set for the installation (EMAIL_HOST). The System setup page and the installation setup guide show whether it is set."
+msgstr "E-mailurile sunt trimise prin serverul de e-mail stabilit pentru instalare (EMAIL_HOST). Pagina „Configurarea sistemului” și asistentul de instalare arată dacă este setat."
+
+msgctxt "handbook"
+msgid "For GDPR compliance, if an external mail service is used, choose one that keeps the content and metadata of the e-mails inside the EU. The e-mails never contain sensitive personal data: they only give an overview of how many matches have been found, or how much data has been scanned."
+msgstr "Dacă se folosește un serviciu extern de e-mail, pentru GDPR alegeți unul care păstrează conținutul și metadatele în UE. E-mailurile nu conțin niciodată date personale sensibile, doar numărul potrivirilor sau volumul scanat."
+
+msgctxt "handbook"
+msgid "The server running the web applications sends the e-mails and must therefore be able to reach the mail server on its port (often 587 for encrypted e-mail)."
+msgstr "Serverul aplicațiilor web trimite e-mailurile și trebuie să ajungă la serverul de e-mail pe portul lui (adesea 587 pentru e-mail criptat)."
+
+msgctxt "handbook"
+msgid "Teams scans"
+msgstr "Scanări Teams"
+
+msgctxt "handbook"
+msgid "To scan Teams, these permissions must be set on the Azure app:"
+msgstr "Pentru scanarea Teams, aplicației Azure trebuie să i se dea aceste permisiuni:"
+
+msgctxt "handbook"
+msgid "Directory.Read.All"
+msgstr "Directory.Read.All"
+
+msgctxt "handbook"
+msgid "Team.ReadBasic.All"
+msgstr "Team.ReadBasic.All"
+
+msgctxt "handbook"
+msgid "Architecture and security"
+msgstr "Arhitectură și securitate"
+
+msgctxt "handbook"
+msgid "OSdatascanner is made to help organisations comply with the EU General Data Protection Regulation (GDPR). It is designed to find personally identifiable data and to store only references to what it finds. The system architecture is built on the same idea."
+msgstr "OSdatascanner ajută organizațiile să respecte Regulamentul general privind protecția datelor (GDPR). Caută date identificabile și păstrează numai trimiteri la ce găsește. Arhitectura urmează aceeași idee."
+
+msgctxt "handbook"
+msgid "OSdatascanner must not contribute to personal data becoming available to anyone other than those who are allowed to see it."
+msgstr "OSdatascanner nu trebuie să facă datele personale accesibile celor neautorizați."
+
+msgctxt "handbook"
+msgid "The system architecture"
+msgstr "Arhitectura sistemului"
+
+msgctxt "handbook"
+msgid "OSdatascanner is designed on several security principles, the most important of which is isolation. It is divided into modules, each with its own area of responsibility:"
+msgstr "OSdatascanner se bazează pe mai multe principii de securitate, cel mai important fiind izolarea. Este împărțit în module cu responsabilități proprii:"
+
+msgctxt "handbook"
+msgid "OSdatascanner can be divided into three main modules."
+msgstr "OSdatascanner poate fi împărțit în trei module principale."
+
+msgctxt "handbook"
+msgid "The administration module manages which data sources are scanned. It is a web application for system administrators and system owners, who plan and set up the rules and data sources to scan. Its users must be created by hand, unless they sign in through the organisation's single sign-on. All data about access to data sources is AES encrypted."
+msgstr "Modulul de administrare gestionează ce surse sunt scanate. Este o aplicație web pentru administratorii și proprietarii sistemului. Utilizatorii trebuie creați manual, dacă nu se autentifică prin autentificarea unică a organizației. Datele de acces la surse sunt criptate cu AES."
+
+msgctxt "handbook"
+msgid "The scanner engine is a set of processes, each with its own task in processing data from the sources to be scanned. The processes communicate only through message queues and therefore use no database and do not store the data they process. They have limited access to the engine server and can, for example, only create temporary files. Data to be processed may be placed on the server temporarily, but only for as long as it is being processed."
+msgstr "Motorul de scanare este un set de procese cu sarcini proprii. Comunică doar prin cozi de mesaje, nu folosesc bază de date și nu păstrează datele prelucrate. Au acces limitat la server și pot crea, de exemplu, doar fișiere temporare. Datele rămân numai cât sunt prelucrate."
+
+msgctxt "handbook"
+msgid "The report module shows the results found by the scanner engine to the relevant users. From the metadata of the scanned objects it can tell who is responsible for them and assign matches to the right person. Its users are typically created automatically through organisational import or single sign-on. All data in the report module has been filtered to remove passwords, API keys and the like, so the customer can safely give every user in the organisation access to it."
+msgstr "Modulul de rapoarte arată rezultatele utilizatorilor potriviți. Din metadate se află cine răspunde de obiecte și i se atribuie potrivirile. Utilizatorii sunt creați de obicei automat prin import sau autentificare unică. Datele sunt filtrate pentru a elimina parole, chei API și altele, deci clientul poate da acces tuturor în siguranță."
+
+msgctxt "handbook"
+msgid "All three modules communicate through a message queue. They are therefore loosely coupled and can each run on their own server. All communication between the three modules is encrypted."
+msgstr "Cele trei module comunică printr-o coadă de mesaje. Sunt slab cuplate și pot rula pe servere separate. Toată comunicarea este criptată."
+
+msgctxt "handbook"
+msgid "Recommendation"
+msgstr "Recomandare"
+
+msgctxt "handbook"
+msgid "It is strongly recommended to install OSdatascanner on the same network as the data sources it is meant to scan, so that data never leaves the organisation's network."
+msgstr "Se recomandă insistent instalarea OSdatascanner în aceeași rețea cu sursele, ca datele să nu părăsească rețeaua organizației."
+
+msgctxt "handbook"
+msgid "For full technical documentation and a look at the code, visit our GitHub repository: <a href=\"https://github.com/magenta-aps/osdatascanner\">https://github.com/magenta-aps/osdatascanner</a>."
+msgstr "Documentația tehnică completă și codul se află în depozitul nostru GitHub: <a href=\"https://github.com/magenta-aps/osdatascanner\">https://github.com/magenta-aps/osdatascanner</a>."
+
+msgctxt "handbook"
+msgid "Supported file formats"
+msgstr "Formate de fișiere acceptate"
+
+msgctxt "handbook"
+msgid "Supported data sources"
+msgstr "Surse de date acceptate"
+
+msgctxt "handbook"
+msgid "Web sources (websites)"
+msgstr "Surse web (site-uri)"
+
+msgctxt "handbook"
+msgid "Local files"
+msgstr "Fișiere locale"
+
+msgctxt "handbook"
+msgid "Local e-mail (MS Exchange)"
+msgstr "E-mail local (MS Exchange)"
+
+msgctxt "handbook"
+msgid "Office 365 cloud sources (Outlook, OneDrive, Calendar, Teams)"
+msgstr "Surse cloud Office 365 (Outlook, OneDrive, Calendar, Teams)"
+
+msgctxt "handbook"
+msgid "The screenshots in this handbook show the Danish user interface."
+msgstr "Capturile de ecran din acest manual arată interfața în daneză."
+
+msgctxt "handbook"
+msgid "What each role may do is set on the \"Roles\" page of the administration module."
+msgstr "Ce poate face fiecare rol se stabilește pe pagina „Roluri” a modulului de administrare."
+
+msgctxt "handbook"
+msgid "An import that would remove too many accounts is stopped before it changes anything. The limit is set in the LDAP configuration; it is on for new configurations."
+msgstr "Un import care ar elimina prea multe conturi este oprit înainte de a schimba ceva. Limita se stabilește în configurația LDAP și este activă la configurațiile noi."
+
+msgctxt "handbook"
+msgid "Calendars on an Exchange server"
+msgstr "Calendare de pe un server Exchange"
+
+msgctxt "handbook"
+msgid "Google Drive, Google shared drives and Gmail"
+msgstr "Google Drive, unitățile partajate Google și Gmail"
+
+msgctxt "handbook"
+msgid "Dropbox"
+msgstr "Dropbox"
+
+msgctxt "handbook"
+msgid "Chosen SharePoint sites in Microsoft 365"
+msgstr "Site-uri SharePoint alese din Microsoft 365"
+
+msgctxt "handbook"
+msgid "The SBSYS case system"
+msgstr "Sistemul de gestionare a dosarelor SBSYS"

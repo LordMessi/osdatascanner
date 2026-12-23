@@ -9370,3 +9370,1271 @@ msgstr "Dieser Assistent öffnet sich, wenn Sie einen Scanauftrag anlegen."
 
 msgid "Choose \"Save draft and exit\" to continue later. Saved drafts are listed where you start a new scanner job."
 msgstr "Wählen Sie \"Entwurf speichern und schließen\", um später fortzufahren. Gespeicherte Entwürfe werden dort angezeigt, wo Sie einen neuen Scanauftrag beginnen."
+
+msgctxt "handbook"
+msgid "1. Introduction"
+msgstr "1. Einleitung"
+
+msgctxt "handbook"
+msgid "2. About OSdatascanner"
+msgstr "2. Über OSdatascanner"
+
+msgctxt "handbook"
+msgid "The modules of OSdatascanner"
+msgstr "Die Module von OSdatascanner"
+
+msgctxt "handbook"
+msgid "User types in OSdatascanner"
+msgstr "Benutzertypen in OSdatascanner"
+
+msgctxt "handbook"
+msgid "Configurable features in OSdatascanner"
+msgstr "Konfigurierbare Funktionen in OSdatascanner"
+
+msgctxt "handbook"
+msgid "3. Importing the organisational structure"
+msgstr "3. Import der Organisationsstruktur"
+
+msgctxt "handbook"
+msgid "Importing with Microsoft Graph"
+msgstr "Import über Microsoft Graph"
+
+msgctxt "handbook"
+msgid "Importing with LDAP"
+msgstr "Import über LDAP"
+
+msgctxt "handbook"
+msgid "Using the imported structure"
+msgstr "Verwendung der importierten Struktur"
+
+msgctxt "handbook"
+msgid "Synchronising the structure between the modules"
+msgstr "Synchronisierung der Struktur zwischen den Modulen"
+
+msgctxt "handbook"
+msgid "4. The administration module"
+msgstr "4. Das Administrationsmodul"
+
+msgctxt "handbook"
+msgid "Scanner jobs"
+msgstr "Scanaufträge"
+
+msgctxt "handbook"
+msgid "Rules"
+msgstr "Regeln"
+
+msgctxt "handbook"
+msgid "5. The report module"
+msgstr "5. Das Berichtsmodul"
+
+msgctxt "handbook"
+msgid "6. Appendix"
+msgstr "6. Anhang"
+
+msgctxt "handbook"
+msgid "The implementation handbook is a living document that Magenta keeps updating, based on feedback from users and customers and on new experience."
+msgstr "Das Implementierungshandbuch ist ein lebendes Dokument, das Magenta laufend auf Grundlage von Rückmeldungen der Benutzer und Kunden sowie neuer Erkenntnisse aktualisiert."
+
+msgctxt "handbook"
+msgid "The purpose of the implementation handbook is to guide users of OSdatascanner through getting the system started. The customer has the overall responsibility for the organisational implementation of OSdatascanner, while Magenta takes on the technical responsibility."
+msgstr "Das Implementierungshandbuch soll Benutzer von OSdatascanner durch die Inbetriebnahme des Systems führen. Der Kunde trägt die Gesamtverantwortung für die organisatorische Einführung von OSdatascanner, während Magenta die technische Verantwortung übernimmt."
+
+msgctxt "handbook"
+msgid "The implementation handbook has six parts:"
+msgstr "Das Implementierungshandbuch besteht aus sechs Teilen:"
+
+msgctxt "handbook"
+msgid "The first part is a short introduction to the user and administrator handbook."
+msgstr "Der erste Teil ist eine kurze Einführung in das Benutzer- und Administratorhandbuch."
+
+msgctxt "handbook"
+msgid "The second part covers OSdatascanner and what it does. It presents the solution in its wider context and introduces the basic logic of the system with explanations and screenshots."
+msgstr "Der zweite Teil behandelt OSdatascanner und seine Funktionen. Er stellt die Lösung im größeren Zusammenhang vor und führt mit Erklärungen und Bildschirmfotos in die grundlegende Logik des Systems ein."
+
+msgctxt "handbook"
+msgid "The third part covers importing an organisational structure. It goes through importing with Microsoft Graph and LDAP, and how the system uses the organisational structure."
+msgstr "Der dritte Teil behandelt den Import einer Organisationsstruktur. Er beschreibt den Import über Microsoft Graph und LDAP sowie die Nutzung der Organisationsstruktur im System."
+
+msgctxt "handbook"
+msgid "The fourth part goes through the administration module and its parts: scanner jobs and how to create them, and rules and how to use them."
+msgstr "Der vierte Teil geht durch das Administrationsmodul und seine Bestandteile: Scanaufträge und deren Erstellung sowie Regeln und deren Anwendung."
+
+msgctxt "handbook"
+msgid "The fifth part is about the report module. It goes through the user interface, how a user signs in, ways of handling matches, and the overviews the module contains, among other things."
+msgstr "Der fünfte Teil behandelt das Berichtsmodul. Er beschreibt unter anderem die Benutzeroberfläche, die Anmeldung, den Umgang mit Treffern und die Übersichten des Moduls."
+
+msgctxt "handbook"
+msgid "The sixth part contains appendices and a guide to the technical implementation of OSdatascanner."
+msgstr "Der sechste Teil enthält Anhänge und eine Anleitung zur technischen Implementierung von OSdatascanner."
+
+msgctxt "handbook"
+msgid "OSdatascanner is a scanning tool made to help with GDPR compliance across IT systems."
+msgstr "OSdatascanner ist ein Scanwerkzeug, das dabei hilft, die DSGVO über alle IT-Systeme hinweg einzuhalten."
+
+msgctxt "handbook"
+msgid "OSdatascanner can scan different data sources, which are listed <a href=\"#sources\">here</a>."
+msgstr "OSdatascanner kann verschiedene Datenquellen scannen, die <a href=\"#sources\">hier</a> aufgeführt sind."
+
+msgctxt "handbook"
+msgid "The configuration of the network decides what OSdatascanner can scan, and what is needed before the system can start a scan. To scan network drives, for example, OSdatascanner must be installed on a server behind the user's firewall. Scanning a website, on the other hand, needs no local installation."
+msgstr "Die Konfiguration des Netzwerks bestimmt, was OSdatascanner scannen kann und welche Voraussetzungen erfüllt sein müssen, damit ein Scan starten kann. Um beispielsweise Netzlaufwerke zu scannen, muss OSdatascanner auf einem Server hinter der Firewall des Benutzers installiert sein. Das Scannen einer Website erfordert dagegen keine lokale Installation."
+
+msgctxt "handbook"
+msgid "OSdatascanner has two modules that users work in: an administration module and a report module."
+msgstr "OSdatascanner hat zwei Module, mit denen Benutzer arbeiten: ein Administrationsmodul und ein Berichtsmodul."
+
+msgctxt "handbook"
+msgid "In the <b>administration module</b>, a user with administrator rights configures the system, including creating and editing scans. Only administrators have access to this module."
+msgstr "Im <b>Administrationsmodul</b> konfiguriert ein Benutzer mit Administratorrechten das System, einschließlich des Erstellens und Bearbeitens von Scans. Nur Administratoren haben Zugriff auf dieses Modul."
+
+msgctxt "handbook"
+msgid "The <b>report module</b> gives users an overview of the matches that a scan has found and assigned to them. Everyone in the organisation has access to the module, but it only shows the results that belong to the individual user."
+msgstr "Das <b>Berichtsmodul</b> gibt den Benutzern eine Übersicht über die Treffer, die ein Scan gefunden und ihnen zugewiesen hat. Alle in der Organisation haben Zugriff auf das Modul, es zeigt aber nur die Ergebnisse des jeweiligen Benutzers."
+
+msgctxt "handbook"
+msgid "Superuser"
+msgstr "Superuser"
+
+msgctxt "handbook"
+msgid "Has access to the administration and report modules and can approve scanner jobs."
+msgstr "Hat Zugriff auf das Administrations- und das Berichtsmodul und kann Scanaufträge genehmigen."
+
+msgctxt "handbook"
+msgid "Administrator"
+msgstr "Administrator"
+
+msgctxt "handbook"
+msgid "Has access to the administration module, but cannot approve scanner jobs."
+msgstr "Hat Zugriff auf das Administrationsmodul, kann aber keine Scanaufträge genehmigen."
+
+msgctxt "handbook"
+msgid "Manager"
+msgstr "Leiter"
+
+msgctxt "handbook"
+msgid "Has access to management information, including data about the departments <br> and employees that they manage."
+msgstr "Hat Zugriff auf Führungsinformationen, darunter Daten zu den Abteilungen <br> und Mitarbeitern, die diese Person leitet."
+
+msgctxt "handbook"
+msgid "DPO"
+msgstr "DSB"
+
+msgctxt "handbook"
+msgid "Has access to statistics, including how many results have been handled <br> or not handled in the department that they are responsible for."
+msgstr "Hat Zugriff auf Statistiken, darunter die Anzahl bearbeiteter <br> oder unbearbeiteter Ergebnisse in der Abteilung, für die diese Person zuständig ist."
+
+msgctxt "handbook"
+msgid "Employee"
+msgstr "Mitarbeiter"
+
+msgctxt "handbook"
+msgid "Can see and handle the matches assigned to them in the report module."
+msgstr "Kann die ihm zugewiesenen Treffer im Berichtsmodul ansehen und bearbeiten."
+
+msgctxt "handbook"
+msgid "\"End users\" means this type of user."
+msgstr "Mit „Endbenutzern“ ist dieser Benutzertyp gemeint."
+
+msgctxt "handbook"
+msgid "New features are added to OSdatascanner all the time, and they can be switched on or off as the customer needs. This section goes through the features that can be configured."
+msgstr "OSdatascanner erhält laufend neue Funktionen, die je nach Bedarf des Kunden ein- oder ausgeschaltet werden können. Dieser Abschnitt geht die konfigurierbaren Funktionen durch."
+
+msgctxt "handbook"
+msgid "Deleting e-mails"
+msgstr "Löschen von E-Mails"
+
+msgctxt "handbook"
+msgid "This feature makes it possible to delete e-mails from the report module. When a match is found in an e-mail, it is assigned to the user of that e-mail address. This ensures that only users with explicit access to the address can handle the matches found in its inbox. <br> If the user decides that a match is correct and the e-mail should be deleted, they can use the delete button on the result. The e-mail is deleted, and the result is automatically marked as handled in the report module."
+msgstr "Diese Funktion ermöglicht das Löschen von E-Mails aus dem Berichtsmodul. Wird in einer E-Mail ein Treffer gefunden, wird er dem Benutzer dieser E-Mail-Adresse zugewiesen. So ist sichergestellt, dass nur Benutzer mit ausdrücklichem Zugriff auf die Adresse die Treffer in deren Posteingang bearbeiten können. <br> Kommt der Benutzer zu dem Schluss, dass ein Treffer zutrifft und die E-Mail gelöscht werden soll, kann er die Löschschaltfläche beim Ergebnis verwenden. Die E-Mail wird gelöscht und das Ergebnis im Berichtsmodul automatisch als bearbeitet markiert."
+
+msgctxt "handbook"
+msgid "Report module - Front page"
+msgstr "Berichtsmodul - Startseite"
+
+msgctxt "handbook"
+msgid "Once the feature has been set up, superusers and administrators can switch it on or off for the organisation in the administration module."
+msgstr "Ist die Funktion eingerichtet, können Superuser und Administratoren sie im Administrationsmodul für die Organisation ein- oder ausschalten."
+
+msgctxt "handbook"
+msgid "Advantages of allowing e-mails to be deleted from the report module:"
+msgstr "Vorteile des Löschens von E-Mails im Berichtsmodul:"
+
+msgctxt "handbook"
+msgid "<b>Efficiency:</b> As the user can delete e-mails from the report module, there is no need to open a mailbox to delete them."
+msgstr "<b>Effizienz:</b> Da der Benutzer E-Mails aus dem Berichtsmodul löschen kann, muss er dafür kein Postfach öffnen."
+
+msgctxt "handbook"
+msgid "<b>Simpler workflow:</b> Handling matches in e-mails is easier to follow when the whole process stays in the report module."
+msgstr "<b>Einfacherer Ablauf:</b> Die Bearbeitung von Treffern in E-Mails ist übersichtlicher, wenn der gesamte Vorgang im Berichtsmodul bleibt."
+
+msgctxt "handbook"
+msgid "<b>Automatic handling:</b> When the feature is used, OSdatascanner automatically treats the match as deleted."
+msgstr "<b>Automatische Bearbeitung:</b> Bei Verwendung der Funktion behandelt OSdatascanner den Treffer automatisch als gelöscht."
+
+msgctxt "handbook"
+msgid "Be aware of:"
+msgstr "Beachten Sie:"
+
+msgctxt "handbook"
+msgid "<b>Write access:</b> To use the feature, OSdatascanner needs write access to the organisation's Microsoft applications."
+msgstr "<b>Schreibzugriff:</b> Für die Funktion benötigt OSdatascanner Schreibzugriff auf die Microsoft-Anwendungen der Organisation."
+
+msgctxt "handbook"
+msgid "<b>Judgement:</b> Although the feature is available and easy to use, you should still decide whether a match is correct and how to handle it."
+msgstr "<b>Abwägung:</b> Auch wenn die Funktion einfach zu nutzen ist, sollten Sie weiterhin prüfen, ob ein Treffer zutrifft und wie er zu behandeln ist."
+
+msgctxt "handbook"
+msgid "<b>Deletion:</b> As a rule, deleted e-mails cannot be restored. The user should therefore be sure of what is being deleted before using the feature."
+msgstr "<b>Löschen:</b> Gelöschte E-Mails können in der Regel nicht wiederhergestellt werden. Der Benutzer sollte sich daher vorher vergewissern, was gelöscht wird."
+
+msgctxt "handbook"
+msgid "Deleting files"
+msgstr "Löschen von Dateien"
+
+msgctxt "handbook"
+msgid "This feature makes it possible to delete files from OneDrive, SharePoint and local file servers directly from the report module."
+msgstr "Diese Funktion ermöglicht das Löschen von Dateien auf OneDrive, SharePoint und lokalen Dateiservern direkt aus dem Berichtsmodul."
+
+msgctxt "handbook"
+msgid "When a match is found in a file, it is assigned to the user who created the file. This ensures that only the creator of the file is given the matches that a scan finds in it."
+msgstr "Wird in einer Datei ein Treffer gefunden, wird er dem Benutzer zugewiesen, der die Datei erstellt hat. So erhält nur der Ersteller die bei einem Scan in der Datei gefundenen Treffer."
+
+msgctxt "handbook"
+msgid "If the user decides that a match is correct and the file should be deleted, they can use the delete button on the result. The file is deleted, and the result is automatically marked as handled in the report module."
+msgstr "Kommt der Benutzer zu dem Schluss, dass ein Treffer zutrifft und die Datei gelöscht werden soll, kann er die Löschschaltfläche beim Ergebnis verwenden. Die Datei wird gelöscht und das Ergebnis im Berichtsmodul automatisch als bearbeitet markiert."
+
+msgctxt "handbook"
+msgid "Advantages of allowing files to be deleted:"
+msgstr "Vorteile des Löschens von Dateien:"
+
+msgctxt "handbook"
+msgid "<b>Efficiency:</b> As the user can delete OneDrive files from the report module, there is no need to open the file in OneDrive to delete it."
+msgstr "<b>Effizienz:</b> Da der Benutzer OneDrive-Dateien aus dem Berichtsmodul löschen kann, muss er die Datei dafür nicht in OneDrive öffnen."
+
+msgctxt "handbook"
+msgid "<b>Simpler workflow:</b> Handling matches is easier to follow when the whole process stays in the report module."
+msgstr "<b>Einfacherer Ablauf:</b> Die Bearbeitung von Treffern ist übersichtlicher, wenn der gesamte Vorgang im Berichtsmodul bleibt."
+
+msgctxt "handbook"
+msgid "<b>Write access:</b> To use the feature, OSdatascanner needs write access to the organisation's Microsoft applications or file server."
+msgstr "<b>Schreibzugriff:</b> Für die Funktion benötigt OSdatascanner Schreibzugriff auf die Microsoft-Anwendungen oder den Dateiserver der Organisation."
+
+msgctxt "handbook"
+msgid "<b>Deletion:</b> A file deleted through the report module is moved to the recycle bin, so it can still be restored if it was deleted by mistake. It can no longer be restored once it has been deleted from the recycle bin."
+msgstr "<b>Löschen:</b> Eine über das Berichtsmodul gelöschte Datei wird in den Papierkorb verschoben und kann so bei versehentlichem Löschen wiederhergestellt werden. Erst wenn sie aus dem Papierkorb gelöscht wurde, ist das nicht mehr möglich."
+
+msgctxt "handbook"
+msgid "Be aware that files do not stay in the recycle bin forever. For the exact time limit, ask a project manager or the person responsible for IT."
+msgstr "Beachten Sie, dass Dateien nicht unbegrenzt im Papierkorb bleiben. Die genaue Frist erfahren Sie von der Projektleitung oder den IT-Verantwortlichen."
+
+msgctxt "handbook"
+msgid "E-mail categorisation"
+msgstr "E-Mail-Kategorisierung"
+
+msgctxt "handbook"
+msgid "The built-in e-mail categorisation of OSdatascanner makes it easy to sort e-mails that contain matches. These e-mails are given the category \"OSdatascanner Match\" in the user's inbox. E-mails containing matches are categorised while a scanner job runs."
+msgstr "Die integrierte E-Mail-Kategorisierung von OSdatascanner erleichtert das Sortieren von E-Mails mit Treffern. Diese E-Mails erhalten im Posteingang des Benutzers die Kategorie „OSdatascanner Match“. Während ein Scanauftrag läuft, werden E-Mails mit Treffern laufend kategorisiert."
+
+msgctxt "handbook"
+msgid "Users can also give an e-mail the category \"OSdatascanner False Positive\". OSdatascanner then no longer regards the content of the e-mail as a match, and it is not included in the report module."
+msgstr "Benutzer können einer E-Mail auch die Kategorie „OSdatascanner False Positive“ geben. OSdatascanner wertet den Inhalt der E-Mail dann nicht mehr als Treffer, und sie erscheint nicht im Berichtsmodul."
+
+msgctxt "handbook"
+msgid "The organisation must decide whether the feature is switched on for all employees or whether each employee chooses. The feature can also be switched off completely, so that no employee has access to it. A superuser or administrator sets this on the organisation in the administration module."
+msgstr "Die Organisation muss entscheiden, ob die Funktion für alle Mitarbeiter eingeschaltet wird oder ob jeder selbst wählt. Sie kann auch vollständig abgeschaltet werden, sodass kein Mitarbeiter Zugriff darauf hat. Ein Superuser oder Administrator stellt dies im Administrationsmodul bei der Organisation ein."
+
+msgctxt "handbook"
+msgid "Administration module - Organisation - Microsoft tenant settings - Outlook category settings"
+msgstr "Administrationsmodul - Organisation - Einstellungen zum Microsoft-Mandanten - Einstellungen zu Outlook-Kategorien"
+
+msgctxt "handbook"
+msgid "Allow users to categorise e-mails"
+msgstr "Benutzern das Kategorisieren von E-Mails erlauben"
+
+msgctxt "handbook"
+msgid "With the setting \"Allow users to categorise e-mails\" switched on, users can choose for themselves whether to use the feature. They click their user icon in the report module, go to \"Show account\", where the settings for e-mail categorisation are shown, and select \"Categorise e-mails\" under the Outlook settings."
+msgstr "Ist die Einstellung „Benutzern das Kategorisieren von E-Mails erlauben“ aktiv, können Benutzer selbst wählen, ob sie die Funktion nutzen. Sie klicken im Berichtsmodul auf ihr Benutzersymbol, gehen zu „Konto anzeigen“, wo die Einstellungen zur E-Mail-Kategorisierung angezeigt werden, und wählen unter den Outlook-Einstellungen „E-Mails kategorisieren“."
+
+msgctxt "handbook"
+msgid "Report module - Show account"
+msgstr "Berichtsmodul - Konto anzeigen"
+
+msgctxt "handbook"
+msgid "Switch on automatic categorisation for the whole organisation"
+msgstr "Automatische Kategorisierung für die ganze Organisation einschalten"
+
+msgctxt "handbook"
+msgid "With the setting for automatic categorisation for the whole organisation switched on, the feature applies to all employees. Users see its settings by clicking their user icon in the report module and going to \"Show account\"."
+msgstr "Ist die automatische Kategorisierung für die ganze Organisation eingeschaltet, gilt die Funktion für alle Mitarbeiter. Benutzer sehen die Einstellungen, indem sie im Berichtsmodul auf ihr Benutzersymbol klicken und zu „Konto anzeigen“ gehen."
+
+msgctxt "handbook"
+msgid "Advantages of e-mail categorisation:"
+msgstr "Vorteile der E-Mail-Kategorisierung:"
+
+msgctxt "handbook"
+msgid "<b>Structure:</b> The feature gives the user's inbox a clear structure by marking the e-mails in which OSdatascanner has found a match."
+msgstr "<b>Struktur:</b> Die Funktion schafft eine klare Struktur im Posteingang, indem E-Mails markiert werden, in denen OSdatascanner einen Treffer gefunden hat."
+
+msgctxt "handbook"
+msgid "<b>False positives:</b> The user can mark e-mails with the \"False positive\" category. This tells OSdatascanner that any match in that e-mail is a false positive and should not be treated as a match."
+msgstr "<b>Falschtreffer:</b> Der Benutzer kann E-Mails mit der Kategorie „False Positive“ markieren. Damit erfährt OSdatascanner, dass jeder Treffer in dieser E-Mail ein Falschtreffer ist und nicht als Treffer behandelt werden soll."
+
+msgctxt "handbook"
+msgid "<b>Efficiency:</b> The categories make e-mails with matches easy to find, so users can handle them directly in Outlook. This saves the clicks needed to switch between applications."
+msgstr "<b>Effizienz:</b> Durch die Kategorien lassen sich E-Mails mit Treffern leicht finden und direkt in Outlook bearbeiten. Das spart die Klicks zum Wechseln zwischen Anwendungen."
+
+msgctxt "handbook"
+msgid "<b>Customisable:</b> Users can change the colours of the categories to suit themselves."
+msgstr "<b>Anpassbar:</b> Benutzer können die Farben der Kategorien nach ihren Wünschen ändern."
+
+msgctxt "handbook"
+msgid "<b>Individual:</b> As not every user wants changes to how their e-mail is organised, each user can switch the feature on or off."
+msgstr "<b>Individuell:</b> Da nicht alle Benutzer Änderungen an der Ordnung ihrer E-Mails wünschen, kann jeder die Funktion selbst ein- oder ausschalten."
+
+msgctxt "handbook"
+msgid "<b>Feedback:</b> At the next scan, OSdatascanner automatically marks results as handled if they have been deleted in Outlook."
+msgstr "<b>Rückmeldung:</b> Beim nächsten Scan markiert OSdatascanner Ergebnisse automatisch als bearbeitet, wenn sie in Outlook gelöscht wurden."
+
+msgctxt "handbook"
+msgid "<b>Write access:</b> To use e-mail categorisation, OSdatascanner needs write access to the organisation's Microsoft applications."
+msgstr "<b>Schreibzugriff:</b> Für die E-Mail-Kategorisierung benötigt OSdatascanner Schreibzugriff auf die Microsoft-Anwendungen der Organisation."
+
+msgctxt "handbook"
+msgid "<b>Handling:</b> Not everything can be done from the user's inbox. If an e-mail is neither to be deleted nor treated as a false positive, it must still be handled in the report module, for example by archiving."
+msgstr "<b>Bearbeitung:</b> Nicht alles lässt sich aus dem Posteingang erledigen. Soll eine E-Mail weder gelöscht noch als Falschtreffer gewertet werden, muss sie weiterhin im Berichtsmodul bearbeitet werden, etwa durch Archivieren."
+
+msgctxt "handbook"
+msgid "<b>Feedback:</b> If an e-mail containing a match is deleted from the inbox, the match stays visible in the report module until the next scan has finished. When categories are used, Magenta therefore recommends that the user cleans up in Outlook only."
+msgstr "<b>Rückmeldung:</b> Wird eine E-Mail mit Treffer aus dem Posteingang gelöscht, bleibt der Treffer im Berichtsmodul sichtbar, bis der nächste Scan abgeschlossen ist. Bei Nutzung der Kategorien empfiehlt Magenta daher, nur in Outlook aufzuräumen."
+
+msgctxt "handbook"
+msgid "Extended handling options"
+msgstr "Erweiterte Bearbeitungsoptionen"
+
+msgctxt "handbook"
+msgid "Extended handling options give the user a list of choices for stating how a match has been handled."
+msgstr "Erweiterte Bearbeitungsoptionen bieten eine Auswahlliste, um anzugeben, wie ein Treffer bearbeitet wurde."
+
+msgctxt "handbook"
+msgid "Advantages of extended handling options:"
+msgstr "Vorteile der erweiterten Bearbeitungsoptionen:"
+
+msgctxt "handbook"
+msgid "<b>Precision:</b> The user can state exactly how a match has been handled. Choosing the action taken for each match makes the process clear and traceable."
+msgstr "<b>Genauigkeit:</b> Der Benutzer kann genau angeben, wie ein Treffer bearbeitet wurde. Die Wahl der Maßnahme zu jedem Treffer macht den Vorgang klar und nachvollziehbar."
+
+msgctxt "handbook"
+msgid "<b>An extra click:</b> The feature adds one click to handling a match."
+msgstr "<b>Ein zusätzlicher Klick:</b> Die Funktion fügt der Bearbeitung eines Treffers einen Klick hinzu."
+
+msgctxt "handbook"
+msgid "Error messages"
+msgstr "Fehlermeldungen"
+
+msgctxt "handbook"
+msgid "The administration module has a tab for error messages, which shows any errors that occur during a scan. It is the place to watch for errors that may affect how a scan runs."
+msgstr "Das Administrationsmodul hat eine Registerkarte für Fehlermeldungen, die Fehler während eines Scans anzeigt. Dort lassen sich Fehler überwachen, die den Ablauf eines Scans beeinträchtigen können."
+
+msgctxt "handbook"
+msgid "Advantages of error messages:"
+msgstr "Vorteile der Fehlermeldungen:"
+
+msgctxt "handbook"
+msgid "<b>Overview:</b> The user gets a list of the errors that can occur during a scan, so administrators can keep track of problems and irregularities."
+msgstr "<b>Übersicht:</b> Der Benutzer erhält eine Liste der Fehler, die während eines Scans auftreten können, sodass Administratoren Probleme und Unregelmäßigkeiten im Blick behalten."
+
+msgctxt "handbook"
+msgid "<b>Troubleshooting:</b> If a scanner job does not find the expected matches because of an error, the cause may be found on the error page, for example by looking at how many errors occurred during the scan."
+msgstr "<b>Fehlersuche:</b> Findet ein Scanauftrag wegen eines Fehlers die erwarteten Treffer nicht, lässt sich die Ursache womöglich auf der Fehlerseite finden, etwa anhand der Anzahl der Fehler während des Scans."
+
+msgctxt "handbook"
+msgid "<b>Critical and non-critical errors:</b> Not every error message is critical, and the scanner job can still complete correctly. When many objects are scanned, some will naturally be unavailable, for instance because they are open. An error message is still produced. It is therefore important to tell apart errors that do not prevent a correct scan from critical ones, such as missing access to objects."
+msgstr "<b>Kritische und unkritische Fehler:</b> Nicht jede Fehlermeldung ist kritisch, der Scanauftrag kann trotzdem korrekt abgeschlossen werden. Beim Scannen vieler Objekte sind einige naturgemäß nicht verfügbar, etwa weil sie geöffnet sind. Dennoch wird eine Fehlermeldung erzeugt. Deshalb ist es wichtig, Fehler, die einen korrekten Scan nicht verhindern, von kritischen zu unterscheiden, etwa fehlendem Zugriff auf Objekte."
+
+msgctxt "handbook"
+msgid "Archive"
+msgstr "Archiv"
+
+msgctxt "handbook"
+msgid "The archive page gives users access to the matches they have handled earlier. The status of each result can be edited there, for example if a match was handled by mistake. Undoing or editing a result only changes where the match appears in the report module, not the file or its content. The archive page is available by default, but an organisation can switch it off."
+msgstr "Die Archivseite bietet Zugriff auf früher bearbeitete Treffer. Dort lässt sich der Status jedes Ergebnisses ändern, etwa bei versehentlich bearbeiteten Treffern. Das Rückgängigmachen oder Bearbeiten eines Ergebnisses ändert nur, wo der Treffer im Berichtsmodul erscheint, nicht die Datei oder ihren Inhalt. Die Archivseite ist standardmäßig verfügbar, eine Organisation kann sie aber abschalten."
+
+msgctxt "handbook"
+msgid "Advantages of the archive:"
+msgstr "Vorteile des Archivs:"
+
+msgctxt "handbook"
+msgid "<b>Overview:</b> The archive page shows clearly which matches have been handled, giving an overview of earlier work."
+msgstr "<b>Überblick:</b> Die Archivseite zeigt klar, welche Treffer bearbeitet wurden, und gibt einen Überblick über frühere Arbeit."
+
+msgctxt "handbook"
+msgid "<b>Filtering:</b> Users can filter the archive page to search and sort handled matches by criteria such as scanner job, type of source and handling status."
+msgstr "<b>Filtern:</b> Benutzer können die Archivseite filtern, um bearbeitete Treffer nach Kriterien wie Scanauftrag, Quellentyp und Bearbeitungsstatus zu suchen und zu sortieren."
+
+msgctxt "handbook"
+msgid "<b>Undo:</b> If a match was handled by mistake, the user can undo it on the archive page. This moves the match back from the archive to the report module."
+msgstr "<b>Rückgängig:</b> Wurde ein Treffer versehentlich bearbeitet, kann dies auf der Archivseite rückgängig gemacht werden. Der Treffer wandert dann aus dem Archiv zurück ins Berichtsmodul."
+
+msgctxt "handbook"
+msgid "Be aware that this only affects the report module and does not change how the match has actually been dealt with."
+msgstr "Beachten Sie, dass dies nur das Berichtsmodul betrifft und nichts daran ändert, wie mit dem Treffer tatsächlich verfahren wurde."
+
+msgctxt "handbook"
+msgid "<b>Edit:</b> Combined with the extended handling options, the archive page lets users change the handling status of a match, for example from \"edited\" to \"deleted\"."
+msgstr "<b>Ändern:</b> Zusammen mit den erweiterten Bearbeitungsoptionen kann auf der Archivseite der Bearbeitungsstatus eines Treffers geändert werden, etwa von „bearbeitet“ zu „gelöscht“."
+
+msgctxt "handbook"
+msgid "Support button"
+msgstr "Support-Schaltfläche"
+
+msgctxt "handbook"
+msgid "The support button gives end users an easy way to ask questions about the report module. An organisation chooses whether to show it and how support is contacted: through a website or by e-mail. The user manual is on the Help page of the report module."
+msgstr "Die Support-Schaltfläche bietet Endbenutzern eine einfache Möglichkeit, Fragen zum Berichtsmodul zu stellen. Die Organisation wählt, ob sie angezeigt wird und wie der Support erreicht wird: über eine Website oder per E-Mail. Das Benutzerhandbuch befindet sich auf der Hilfeseite des Berichtsmoduls."
+
+msgctxt "handbook"
+msgid "Advantages of the support button:"
+msgstr "Vorteile der Support-Schaltfläche:"
+
+msgctxt "handbook"
+msgid "<b>Response time:</b> Users quickly find out where to get answers, which saves waiting and helps them get on with their work."
+msgstr "<b>Antwortzeit:</b> Benutzer finden schnell heraus, wo sie Antworten erhalten; das spart Wartezeit und hilft ihnen bei der Arbeit."
+
+msgctxt "handbook"
+msgid "Notifying end users"
+msgstr "Benachrichtigung der Endbenutzer"
+
+msgctxt "handbook"
+msgid "End users can be notified when they have matches in the report module that need handling. The interval is set in the administration module: click the name of the organisation under \"Organisations\" and go to the e-mail notification interval. E-mails are then sent at that interval to the end users who have matches."
+msgstr "Endbenutzer können benachrichtigt werden, wenn im Berichtsmodul Treffer auf ihre Bearbeitung warten. Das Intervall wird im Administrationsmodul eingestellt: Klicken Sie unter „Organisationen“ auf den Namen der Organisation und gehen Sie zum Intervall für E-Mail-Benachrichtigungen. Die E-Mails werden dann in diesem Intervall an die Endbenutzer mit Treffern gesendet."
+
+msgctxt "handbook"
+msgid "By default, e-mails are sent every Friday. Note that no e-mails are sent to end users for matches that are withheld with \"Only notify superadmin\"."
+msgstr "Standardmäßig werden E-Mails jeden Freitag gesendet. Beachten Sie, dass Endbenutzern für Treffer, die mit „Nur Superadmin benachrichtigen“ zurückgehalten werden, keine E-Mails gesendet werden."
+
+msgctxt "handbook"
+msgid "CSV export"
+msgstr "CSV-Export"
+
+msgctxt "handbook"
+msgid "OSdatascanner offers two CSV exports: one from the DPO overview and one from the manager overview. An organisation can switch on both, or only the one it needs."
+msgstr "OSdatascanner bietet zwei CSV-Exporte: einen aus der DSB-Übersicht und einen aus der Leiterübersicht. Eine Organisation kann beide einschalten oder nur den benötigten."
+
+msgctxt "handbook"
+msgid "When CSV export is switched on, a button labelled \"Export CSV\" appears on the page."
+msgstr "Ist der CSV-Export eingeschaltet, erscheint auf der Seite eine Schaltfläche „CSV exportieren“."
+
+msgctxt "handbook"
+msgid "A user can export data for the departments that they are the manager or DPO of. The DPO overview can also export data for the whole organisation."
+msgstr "Ein Benutzer kann Daten zu den Abteilungen exportieren, die er leitet oder für die er DSB ist. Aus der DSB-Übersicht lassen sich außerdem Daten für die gesamte Organisation exportieren."
+
+msgctxt "handbook"
+msgid "What an export contains depends on where it is made."
+msgstr "Der Inhalt eines Exports hängt davon ab, von wo er erstellt wird."
+
+msgctxt "handbook"
+msgid "<b>DPO overview:</b> <br> An export from the DPO overview can show overall data for the whole organisation, for scanner jobs or for departments. It contains, among other things, the handling status of results, the number of results by status (handled or not handled), the number of new results per month and similar data. An example is shown below."
+msgstr "<b>DSB-Übersicht:</b> <br> Ein Export aus der DSB-Übersicht kann Gesamtdaten zur ganzen Organisation, zu Scanaufträgen oder zu Abteilungen zeigen. Er enthält unter anderem den Bearbeitungsstatus der Ergebnisse, die Anzahl der Ergebnisse nach Status (bearbeitet oder unbearbeitet), die Anzahl neuer Ergebnisse pro Monat und ähnliche Daten. Unten sehen Sie ein Beispiel."
+
+msgctxt "handbook"
+msgid "CSV export - DPO overview"
+msgstr "CSV-Export - DSB-Übersicht"
+
+msgctxt "handbook"
+msgid "<b>Manager overview:</b> <br> On the manager overview, users can export user statistics for the departments that they manage. The export contains data about the users in the chosen department, including how many matches each user has been given, which department the export covers and the status of each user's clean-up work."
+msgstr "<b>Leiterübersicht:</b> <br> In der Leiterübersicht können Benutzer Benutzerstatistiken der Abteilungen exportieren, die sie leiten. Der Export enthält Daten zu den Benutzern der gewählten Abteilung, darunter die Anzahl der jedem Benutzer zugewiesenen Treffer, die betreffende Abteilung und den Stand der Aufräumarbeit jedes Benutzers."
+
+msgctxt "handbook"
+msgid "CSV export - Manager overview"
+msgstr "CSV-Export - Leiterübersicht"
+
+msgctxt "handbook"
+msgid "Organisational structures can be imported with Microsoft Graph, LDAP, OS2mo or Google Workspace. The source is chosen on the customer, and the import is set up on the \"Organisations\" page of the administration module, where the imported structure is also shown. The customer setup guide leads through the steps."
+msgstr "Organisationsstrukturen können mit Microsoft Graph, LDAP, OS2mo oder Google Workspace importiert werden. Die Quelle wird beim Kunden gewählt, und der Import wird auf der Seite „Organisationen“ des Administrationsmoduls eingerichtet, wo auch die importierte Struktur angezeigt wird. Der Einrichtungsassistent für Kunden führt durch die Schritte."
+
+msgctxt "handbook"
+msgid "OSdatascanner reads from Microsoft 365 through an app registration in Microsoft Entra, which is set once for the installation (MSGRAPH_APP_ID and MSGRAPH_CLIENT_SECRET). The System setup page shows whether it is set and how to set it. Read more <a href=\"https://os2datascanner.readthedocs.io/azure/azure-setup-guide/\">here.</a>"
+msgstr "OSdatascanner liest aus Microsoft 365 über eine App-Registrierung in Microsoft Entra, die einmal für die ganze Installation festgelegt wird (MSGRAPH_APP_ID und MSGRAPH_CLIENT_SECRET). Die Seite „Systemeinrichtung“ zeigt, ob sie gesetzt ist und wie man sie setzt. Mehr dazu <a href=\"https://os2datascanner.readthedocs.io/azure/azure-setup-guide/\">hier.</a>"
+
+msgctxt "handbook"
+msgid "Then click \"Set up import\" in the organisation's row. An administrator of the customer's Microsoft tenant approves read access once. Save the configuration and start the synchronisation, and the organisational structure is read into OSdatascanner. You can preview the import first. Note that structures imported with Microsoft Graph are \"flat\": the units know nothing about the units above or below them, only which users belong to them."
+msgstr "Klicken Sie dann in der Zeile der Organisation auf „Import einrichten“. Ein Administrator des Microsoft-Mandanten des Kunden genehmigt den Lesezugriff einmal. Speichern Sie die Konfiguration und starten Sie die Synchronisierung; die Organisationsstruktur wird dann in OSdatascanner eingelesen. Sie können den Import vorher in der Vorschau ansehen. Beachten Sie, dass mit Microsoft Graph importierte Strukturen „flach“ sind: Die Einheiten wissen nichts über über- oder untergeordnete Einheiten, nur welche Benutzer zu ihnen gehören."
+
+msgctxt "handbook"
+msgid "To import a structure with LDAP, the organisation must be kept on an LDAP server (we test with both Microsoft Active Directory and OpenLDAP). Both unencrypted and encrypted LDAP connections are supported. An LDAP import takes more setting up than Microsoft Graph, but every field has a help text."
+msgstr "Für den Import über LDAP muss die Organisation auf einem LDAP-Server geführt werden (wir testen mit Microsoft Active Directory und OpenLDAP). Unverschlüsselte und verschlüsselte LDAP-Verbindungen werden unterstützt. Ein LDAP-Import erfordert mehr Einrichtung als Microsoft Graph, aber jedes Feld hat einen Hilfetext."
+
+msgctxt "handbook"
+msgid "It is a good idea to have this information ready:"
+msgstr "Diese Angaben sollten Sie bereithalten:"
+
+msgctxt "handbook"
+msgid "The URL of the LDAP server"
+msgstr "Die URL des LDAP-Servers"
+
+msgctxt "handbook"
+msgid "The user name and password of an LDAP service account"
+msgstr "Benutzername und Passwort eines LDAP-Dienstkontos"
+
+msgctxt "handbook"
+msgid "The LDAP DN of the part of the LDAP hierarchy to import users from"
+msgstr "Den LDAP-DN des Teils der LDAP-Hierarchie, aus dem Benutzer importiert werden sollen"
+
+msgctxt "handbook"
+msgid "Object Security Identifier (SID) - the name of the LDAP attribute that contains the SID"
+msgstr "Object Security Identifier (SID) - der Name des LDAP-Attributs, das die SID enthält"
+
+msgctxt "handbook"
+msgid "The owner of a local file is decided from the SID of the user who created it. OSdatascanner uses this value to identify the owner, so that the right user is given the matches in the files they have created."
+msgstr "Der Besitzer einer lokalen Datei wird anhand der SID des Benutzers bestimmt, der sie erstellt hat. OSdatascanner identifiziert damit den Besitzer, damit der richtige Benutzer die Treffer in seinen Dateien erhält."
+
+msgctxt "handbook"
+msgid "Be aware that if a user copies files from one folder to another, they then appear as the owner of all of them, because a file moved to another folder is created anew. The user who moved the files is therefore given the matches found in them."
+msgstr "Beachten Sie: Kopiert ein Benutzer Dateien von einem Ordner in einen anderen, erscheint er als Besitzer aller Dateien, weil eine in einen anderen Ordner verschobene Datei neu angelegt wird. Der Benutzer, der die Dateien verschoben hat, erhält daher die darin gefundenen Treffer."
+
+msgctxt "handbook"
+msgid "Once an organisational structure has been imported, a scanner job can be set up to scan only objects belonging to the users of one or more organisational units. A unit can, for example, hold all employees of a department, so that only the users of that department are scanned."
+msgstr "Nach dem Import einer Organisationsstruktur kann ein Scanauftrag so eingerichtet werden, dass nur Objekte der Benutzer einer oder mehrerer Organisationseinheiten gescannt werden. Eine Einheit kann etwa alle Mitarbeiter einer Abteilung enthalten, sodass nur deren Benutzer gescannt werden."
+
+msgctxt "handbook"
+msgid "Once an organisational structure has been imported, the report module is automatically synchronised with the administration module, so that the structure exists in the report module too."
+msgstr "Nach dem Import einer Organisationsstruktur wird das Berichtsmodul automatisch mit dem Administrationsmodul synchronisiert, sodass die Struktur auch im Berichtsmodul vorhanden ist."
+
+msgctxt "handbook"
+msgid "The administration module is for the organisation's administrators and superusers, who are responsible for OSdatascanner. These are its main sections:"
+msgstr "Das Administrationsmodul richtet sich an die Administratoren und Superuser der Organisation, die für OSdatascanner verantwortlich sind. Seine wichtigsten Bereiche sind:"
+
+msgctxt "handbook"
+msgid "<b>Scanner status:</b> An overview of running and finished scanner jobs."
+msgstr "<b>Scanstatus:</b> Übersicht über laufende und abgeschlossene Scanaufträge."
+
+msgctxt "handbook"
+msgid "<b>Scanner jobs:</b> Manage the organisation's scanner jobs, including adding, deleting and editing them."
+msgstr "<b>Scanaufträge:</b> Verwaltung der Scanaufträge der Organisation, einschließlich Hinzufügen, Löschen und Bearbeiten."
+
+msgctxt "handbook"
+msgid "<b>Rules:</b> Configure the organisation's rules, which define what a scan identifies as a match."
+msgstr "<b>Regeln:</b> Konfiguration der Regeln der Organisation; sie bestimmen, was ein Scan als Treffer erkennt."
+
+msgctxt "handbook"
+msgid "<b>Organisations:</b> Manage the settings and configuration of each organisation."
+msgstr "<b>Organisationen:</b> Verwaltung der Einstellungen und Konfiguration jeder Organisation."
+
+msgctxt "handbook"
+msgid "<b>Other pages:</b> Depending on your permissions, the menu also has Grants, Customers, Roles, Audit log, Packs and System setup."
+msgstr "<b>Weitere Seiten:</b> Je nach Ihren Berechtigungen enthält das Menü auch Berechtigungen, Mandanten, Rollen, Prüfprotokoll, Pakete und Systemeinrichtung."
+
+msgctxt "handbook"
+msgid "Scanner jobs are the core of OSdatascanner: this is where administrators decide what the system scans, and when. To create a scanner job, first go to the \"Scannerjob\" page."
+msgstr "Scanaufträge sind der Kern von OSdatascanner: Hier legen Administratoren fest, was das System scannt und wann. Um einen Scanauftrag zu erstellen, gehen Sie zunächst auf die Seite „Scannerjobs“."
+
+msgctxt "handbook"
+msgid "Creating a scanner job"
+msgstr "Einen Scanauftrag erstellen"
+
+msgctxt "handbook"
+msgid "Click \"Add scannerjob\" and choose the type of source. A guide then leads through the steps of the form, and you can save a draft and continue later."
+msgstr "Klicken Sie auf „Scannerjob hinzufügen“ und wählen Sie die Art der Quelle. Ein Assistent führt dann durch die Schritte des Formulars; Sie können einen Entwurf speichern und später fortfahren."
+
+msgctxt "handbook"
+msgid "General:"
+msgstr "Allgemein:"
+
+msgctxt "handbook"
+msgid "Administration module - Create scanner job"
+msgstr "Administrationsmodul - Scanauftrag erstellen"
+
+msgctxt "handbook"
+msgid "All administrators can create scanner jobs, but only a superuser can approve one. The work of creating scanner jobs can therefore be shared, while the responsibility for what may actually run rests with a gatekeeper in the organisation."
+msgstr "Alle Administratoren können Scanaufträge erstellen, aber nur ein Superuser kann sie genehmigen. So lässt sich das Erstellen auf mehrere Personen verteilen, während die Verantwortung dafür, was tatsächlich laufen darf, bei einer Kontrollinstanz in der Organisation liegt."
+
+msgctxt "handbook"
+msgid "When a superuser creates a scanner job, it can be approved by setting its validation status to \"Valid\", and the scan can then run. When an administrator creates a scan, a superuser must afterwards edit the scanner job and set the status to \"Valid\". After that the scan can run."
+msgstr "Erstellt ein Superuser einen Scanauftrag, kann er ihn genehmigen, indem er den Validierungsstatus auf „Gültig“ setzt; dann kann der Scan laufen. Erstellt ein Administrator einen Scan, muss anschließend ein Superuser den Scanauftrag bearbeiten und den Status auf „Gültig“ setzen. Danach kann der Scan laufen."
+
+msgctxt "handbook"
+msgid "Scanner settings"
+msgstr "Scannereinstellungen"
+
+msgctxt "handbook"
+msgid "<b>Scan images:</b> uses OCR (Optical Character Recognition) to find matches in images that the scanner comes across."
+msgstr "<b>Bilder scannen:</b> nutzt OCR (optische Zeichenerkennung), um Treffer in Bildern zu finden, auf die der Scanner stößt."
+
+msgctxt "handbook"
+msgid "<b>Check date of last modification:</b> skips files that have not changed since the last scan. This makes the scan faster and does not show matches that have already been handled again."
+msgstr "<b>Änderungsdatum prüfen:</b> überspringt Dateien, die seit dem letzten Scan nicht geändert wurden. Das beschleunigt den Scan und zeigt bereits bearbeitete Treffer nicht erneut."
+
+msgctxt "handbook"
+msgid "<b>Only notify superadmin:</b> withholds matches from their owners. They go to users with permission to view the \"Withheld\" tab in the report module, who can then hand them out to the owners."
+msgstr "<b>Nur Superadmin benachrichtigen:</b> hält Treffer vor ihren Besitzern zurück. Sie gehen an Benutzer mit Berechtigung für die Registerkarte der zurückgehaltenen Ergebnisse im Berichtsmodul, die sie dann an die Besitzer verteilen können."
+
+msgctxt "handbook"
+msgid "This is meant for test scans and first scans, so that the kinds of matches can be checked, and the rules changed if necessary, before a real scan is started."
+msgstr "Dies ist für Testscans und erste Scans gedacht, damit vor einem echten Scan geprüft werden kann, welche Arten von Treffern auftreten, und die Regeln gegebenenfalls angepasst werden können."
+
+msgctxt "handbook"
+msgid "<b>Keep false positives:</b> keeps matches handled as false positives, so that they do not come back when a scan is run again."
+msgstr "<b>Falschtreffer behalten:</b> behält als Falschtreffer bearbeitete Treffer, damit sie bei einem erneuten Scan nicht wiederkehren."
+
+msgctxt "handbook"
+msgid "Remediators"
+msgstr "Bereiniger"
+
+msgctxt "handbook"
+msgid "Sometimes a match is not assigned to a particular user, for example when the owner of a file no longer exists as a user in the organisation. This is solved by appointing a remediator on the scanner job. OSdatascanner then assigns these matches to the chosen remediators."
+msgstr "Manchmal wird ein Treffer keinem bestimmten Benutzer zugewiesen, etwa wenn der Besitzer einer Datei nicht mehr als Benutzer in der Organisation existiert. Dafür wird beim Scanauftrag ein Bereiniger bestimmt. OSdatascanner weist diese Treffer dann den gewählten Bereinigern zu."
+
+msgctxt "handbook"
+msgid "A user can also be a universal remediator, which makes them a remediator on all scanner jobs that are created."
+msgstr "Ein Benutzer kann auch universeller Bereiniger sein und ist dann Bereiniger aller Scanaufträge, die erstellt werden."
+
+msgctxt "handbook"
+msgid "To make a user a universal remediator, you need access to the organisation in the administration module. Open the list of accounts, choose the user, and switch universal remediator on or off."
+msgstr "Um einen Benutzer zum universellen Bereiniger zu machen, benötigen Sie im Administrationsmodul Zugriff auf die Organisation. Öffnen Sie die Kontenliste, wählen Sie den Benutzer und schalten Sie den universellen Bereiniger ein oder aus."
+
+msgctxt "handbook"
+msgid "Add rule"
+msgstr "Regel hinzufügen"
+
+msgctxt "handbook"
+msgid "A scanner job needs a rule to decide what counts as a match. Rules are explained in the section <a href=\"#rules\">Rules</a>."
+msgstr "Ein Scanauftrag braucht eine Regel, die bestimmt, was als Treffer gilt. Regeln werden im Abschnitt <a href=\"#rules\">Regeln</a> erklärt."
+
+msgctxt "handbook"
+msgid "Schedule the scan"
+msgstr "Scan planen"
+
+msgctxt "handbook"
+msgid "After filling in the form, you can schedule how often the scan runs: daily, weekly, monthly or yearly, or on a particular date. The scan then starts by itself on that date or at that interval."
+msgstr "Nach dem Ausfüllen des Formulars können Sie planen, wie oft der Scan läuft: täglich, wöchentlich, monatlich oder jährlich, oder an einem bestimmten Datum. Der Scan startet dann selbstständig."
+
+msgctxt "handbook"
+msgid "Note that the form differs depending on the type of scanner."
+msgstr "Beachten Sie, dass sich das Formular je nach Scannertyp unterscheidet."
+
+msgctxt "handbook"
+msgid "Scanner job - Web scanning"
+msgstr "Scanauftrag - Webscan"
+
+msgctxt "handbook"
+msgid "The web scanner can scan all relevant kinds of data on a website, including:"
+msgstr "Der Webscanner kann alle relevanten Datenarten auf einer Website scannen, darunter:"
+
+msgctxt "handbook"
+msgid "HTML content on websites and intranets"
+msgstr "HTML-Inhalte auf Websites und im Intranet"
+
+msgctxt "handbook"
+msgid "Office documents, spreadsheets and presentations"
+msgstr "Office-Dokumente, Tabellen und Präsentationen"
+
+msgctxt "handbook"
+msgid "Scanned documents and photocopies"
+msgstr "Gescannte Dokumente und Fotokopien"
+
+msgctxt "handbook"
+msgid "Images and PDF files (OCR scanning)"
+msgstr "Bilder und PDF-Dateien (OCR-Scan)"
+
+msgctxt "handbook"
+msgid "The web scanner can also follow a sitemap and scan data that no other page links to. It can also find dead links and tell the relevant people that a link needs updating."
+msgstr "Der Webscanner kann auch einer Sitemap folgen und Daten scannen, auf die keine andere Seite verweist. Er kann außerdem tote Links finden und die zuständigen Personen informieren, dass ein Link aktualisiert werden muss."
+
+msgctxt "handbook"
+msgid "The result of the scan is a report that builds up as the scan runs. The results go to the relevant remediator and appear in the report module. To create a web scan, click \"Add scannerjob\" and choose a website."
+msgstr "Das Ergebnis des Scans ist ein Bericht, der während des Scans entsteht. Die Ergebnisse gehen an den zuständigen Bereiniger und erscheinen im Berichtsmodul. Um einen Webscan zu erstellen, klicken Sie auf „Scannerjob hinzufügen“ und wählen eine Website."
+
+msgctxt "handbook"
+msgid "Particular to this form:"
+msgstr "Besonderheiten dieses Formulars:"
+
+msgctxt "handbook"
+msgid "You must give the URL of the website to scan."
+msgstr "Sie müssen die URL der zu scannenden Website angeben."
+
+msgctxt "handbook"
+msgid "The scanner can be set to fetch the sitemap from the server automatically. This only works if there is a sitemap. You can also upload a sitemap index file in <a href=\"https://www.sitemaps.org/protocol.html\">Sitemap 0.9 format</a> directly to the scanner."
+msgstr "Der Scanner kann die Sitemap automatisch vom Server abrufen. Das funktioniert nur, wenn eine Sitemap vorhanden ist. Sie können auch eine Sitemap-Indexdatei im <a href=\"https://www.sitemaps.org/protocol.html\">Format Sitemap 0.9</a> direkt zum Scanner hochladen."
+
+msgctxt "handbook"
+msgid "The scanner can check the website for dead links: choose \"Check dead links\" in the scanner settings."
+msgstr "Der Scanner kann die Website auf tote Links prüfen: Wählen Sie in den Scannereinstellungen „Tote Links prüfen“."
+
+msgctxt "handbook"
+msgid "Scanner job - File scanning"
+msgstr "Scanauftrag - Dateiscan"
+
+msgctxt "handbook"
+msgid "The owner of a file is the user who created it. Note that if another user moves all the files from one folder to another, the system regards that user as the owner, and they are then given the matches found in the files instead of the original owner."
+msgstr "Besitzer einer Datei ist der Benutzer, der sie erstellt hat. Verschiebt ein anderer Benutzer alle Dateien in einen anderen Ordner, betrachtet das System ihn als Besitzer, und er erhält dann anstelle des ursprünglichen Besitzers die in den Dateien gefundenen Treffer."
+
+msgctxt "handbook"
+msgid "To scan one or more local file drives, OSdatascanner must be placed on an internal server at the customer."
+msgstr "Um lokale Dateilaufwerke zu scannen, muss OSdatascanner auf einem internen Server beim Kunden betrieben werden."
+
+msgctxt "handbook"
+msgid "The file scanner scans files in memory where possible, so sensitive personal data is never stored in OSdatascanner. Files fetched to the server are scanned continuously, and scanned files are overwritten as the scan goes on. This makes it possible to scan large amounts of data without running out of capacity on the server."
+msgstr "Der Dateiscanner scannt Dateien möglichst im Arbeitsspeicher, sodass sensible personenbezogene Daten nie in OSdatascanner gespeichert werden. Auf den Server geholte Dateien werden fortlaufend gescannt, und gescannte Dateien werden dabei überschrieben. So lassen sich große Datenmengen scannen, ohne die Kapazität des Servers zu überschreiten."
+
+msgctxt "handbook"
+msgid "Using the metadata of the files, the scanner can check whether they have been scanned before and so avoid scanning them twice."
+msgstr "Anhand der Metadaten kann der Scanner prüfen, ob Dateien schon einmal gescannt wurden, und so doppeltes Scannen vermeiden."
+
+msgctxt "handbook"
+msgid "To create a file scan, click \"Add scannerjob\" and choose a network drive."
+msgstr "Um einen Dateiscan zu erstellen, klicken Sie auf „Scannerjob hinzufügen“ und wählen ein Netzlaufwerk."
+
+msgctxt "handbook"
+msgid "Give the UNC path"
+msgstr "Den UNC-Pfad angeben"
+
+msgctxt "handbook"
+msgid "Give the drive to scan"
+msgstr "Das zu scannende Laufwerk angeben"
+
+msgctxt "handbook"
+msgid "Enter the user domain, user name and password."
+msgstr "Benutzerdomäne, Benutzername und Passwort eingeben."
+
+msgctxt "handbook"
+msgid "Office 365 file scan - OneDrive/SharePoint (MSGraph)"
+msgstr "Office-365-Dateiscan - OneDrive/SharePoint (MSGraph)"
+
+msgctxt "handbook"
+msgid "To scan OneDrive or SharePoint, click \"Add scannerjob\" and choose the Microsoft 365 files source."
+msgstr "Um OneDrive oder SharePoint zu scannen, klicken Sie auf „Scannerjob hinzufügen“ und wählen die Quelle für Dateien in Microsoft 365."
+
+msgctxt "handbook"
+msgid "The first time, an administrator of the Microsoft tenant is asked to approve access. The approval is saved as a grant and reused, so it is only needed once."
+msgstr "Beim ersten Mal wird ein Administrator des Microsoft-Mandanten gebeten, den Zugriff zu genehmigen. Die Genehmigung wird als Berechtigung gespeichert und wiederverwendet; sie ist also nur einmal nötig."
+
+msgctxt "handbook"
+msgid "You must state whether to scan SharePoint folders, OneDrive drives or both."
+msgstr "Sie müssen angeben, ob SharePoint-Ordner, OneDrive-Laufwerke oder beides gescannt werden sollen."
+
+msgctxt "handbook"
+msgid "Under \"Add users\", you choose whether to scan all users of the organisation or only users of particular organisational units."
+msgstr "Unter „Benutzer hinzufügen“ wählen Sie, ob alle Benutzer der Organisation oder nur die bestimmter Organisationseinheiten gescannt werden."
+
+msgctxt "handbook"
+msgid "Office 365 Teams file scan - Microsoft Teams (MSGraph)"
+msgstr "Office-365-Teams-Dateiscan - Microsoft Teams (MSGraph)"
+
+msgctxt "handbook"
+msgid "To scan files shared in Microsoft Teams, click \"Add scannerjob\" and choose the Microsoft Teams source."
+msgstr "Um in Microsoft Teams geteilte Dateien zu scannen, klicken Sie auf „Scannerjob hinzufügen“ und wählen die Quelle Microsoft Teams."
+
+msgctxt "handbook"
+msgid "As for the other Microsoft 365 sources, access must have been approved by an administrator of the Microsoft tenant."
+msgstr "Wie bei den anderen Microsoft-365-Quellen muss ein Administrator des Microsoft-Mandanten den Zugriff genehmigt haben."
+
+msgctxt "handbook"
+msgid "Note that a Teams scan does not scan messages between colleagues, only the files shared through Microsoft Teams."
+msgstr "Beachten Sie, dass ein Teams-Scan keine Nachrichten zwischen Kollegen scannt, sondern nur die über Microsoft Teams geteilten Dateien."
+
+msgctxt "handbook"
+msgid "Scanner job - E-mail scanning"
+msgstr "Scanauftrag - E-Mail-Scan"
+
+msgctxt "handbook"
+msgid "In an e-mail scan, e-mails and mail folders are fetched into the memory of the scanning server and scanned there. Like files, e-mails are not stored on the server."
+msgstr "Bei einem E-Mail-Scan werden E-Mails und Ordner in den Arbeitsspeicher des Scanservers geholt und dort gescannt. Wie Dateien werden E-Mails nicht auf dem Server gespeichert."
+
+msgctxt "handbook"
+msgid "When an e-mail scan has finished, a report is sent to the data controllers through the report module. It shows where the unsafe e-mails with sensitive personal data are."
+msgstr "Nach Abschluss eines E-Mail-Scans wird über das Berichtsmodul ein Bericht an die Verantwortlichen gesendet. Er zeigt, wo die unsicheren E-Mails mit sensiblen personenbezogenen Daten liegen."
+
+msgctxt "handbook"
+msgid "Exchange (on-premises)"
+msgstr "Exchange (lokal)"
+
+msgctxt "handbook"
+msgid "To create an Exchange scanner job, click \"Add scannerjob\" and choose an Exchange server."
+msgstr "Um einen Exchange-Scanauftrag zu erstellen, klicken Sie auf „Scannerjob hinzufügen“ und wählen einen Exchange-Server."
+
+msgctxt "handbook"
+msgid "Give the domain, which is what comes after @ in an e-mail address."
+msgstr "Die Domäne angeben, also das, was in einer E-Mail-Adresse nach @ steht."
+
+msgctxt "handbook"
+msgid "Give the service endpoint."
+msgstr "Den Dienstendpunkt angeben."
+
+msgctxt "handbook"
+msgid "Enter the user name and password."
+msgstr "Benutzername und Passwort eingeben."
+
+msgctxt "handbook"
+msgid "List the e-mail addresses to scan by hand, or choose them from an extract from AD."
+msgstr "Die zu scannenden E-Mail-Adressen von Hand auflisten oder aus einem Auszug aus dem AD wählen."
+
+msgctxt "handbook"
+msgid "Office 365 e-mail scan (MSGraph)"
+msgstr "Office-365-E-Mail-Scan (MSGraph)"
+
+msgctxt "handbook"
+msgid "To scan e-mail in Microsoft 365, click \"Add scannerjob\" and choose the Microsoft 365 e-mail source."
+msgstr "Um E-Mails in Microsoft 365 zu scannen, klicken Sie auf „Scannerjob hinzufügen“ und wählen die Quelle für E-Mails in Microsoft 365."
+
+msgctxt "handbook"
+msgid "Access must have been approved by an administrator of the Microsoft tenant; the approval is saved as a grant and reused."
+msgstr "Ein Administrator des Microsoft-Mandanten muss den Zugriff genehmigt haben; die Genehmigung wird als Berechtigung gespeichert und wiederverwendet."
+
+msgctxt "handbook"
+msgid "Under \"Add users\", you choose whether to scan all users of the organisation or only users of particular imported organisational units (see <a href=\"#msgraph\">Importing with Microsoft Graph</a>)."
+msgstr "Unter „Benutzer hinzufügen“ wählen Sie, ob alle Benutzer der Organisation oder nur die bestimmter importierter Organisationseinheiten gescannt werden (siehe <a href=\"#msgraph\">Import über Microsoft Graph</a>)."
+
+msgctxt "handbook"
+msgid "State whether to scan the deleted items folder."
+msgstr "Angeben, ob der Ordner für gelöschte Elemente gescannt werden soll."
+
+msgctxt "handbook"
+msgid "State whether to scan the sync issues folder."
+msgstr "Angeben, ob der Ordner für Synchronisierungsprobleme gescannt werden soll."
+
+msgctxt "handbook"
+msgid "Scanner job - Calendar scanning"
+msgstr "Scanauftrag - Kalenderscan"
+
+msgctxt "handbook"
+msgid "The calendar scanner scans the events in the calendars of the chosen users. When the scan has finished, the owner of the calendar gets a report in the report module, showing which sensitive personal data was found and where in the calendar it is."
+msgstr "Der Kalenderscanner scannt die Termine in den Kalendern der gewählten Benutzer. Nach Abschluss erhält der Besitzer des Kalenders im Berichtsmodul einen Bericht, der zeigt, welche sensiblen personenbezogenen Daten gefunden wurden und wo im Kalender sie stehen."
+
+msgctxt "handbook"
+msgid "To scan calendars in Microsoft 365, click \"Add scannerjob\" and choose the Microsoft 365 calendar source."
+msgstr "Um Kalender in Microsoft 365 zu scannen, klicken Sie auf „Scannerjob hinzufügen“ und wählen die Kalenderquelle von Microsoft 365."
+
+msgctxt "handbook"
+msgid "Rules are configured under \"Rules\" in the menu."
+msgstr "Regeln werden im Menü unter „Regeln“ konfiguriert."
+
+msgctxt "handbook"
+msgid "System rules"
+msgstr "Systemregeln"
+
+msgctxt "handbook"
+msgid "OSdatascanner comes with some built-in system rules. They are more complex algorithms and therefore cannot be edited. One example is the CPR rule, which scans for Danish personal identification numbers and works out how likely it is that a match is a real one (and not, for example, a production unit number)."
+msgstr "OSdatascanner bringt einige integrierte Systemregeln mit. Sie sind komplexere Algorithmen und können daher nicht bearbeitet werden. Ein Beispiel ist die CPR-Regel, die nach dänischen Personennummern sucht und berechnet, wie wahrscheinlich ein Treffer echt ist (und nicht etwa eine Produktionseinheitsnummer)."
+
+msgctxt "handbook"
+msgid "User rules"
+msgstr "Benutzerregeln"
+
+msgctxt "handbook"
+msgid "Administrators can add their own rules, so that the system scans for particular phrases. User rules can be built as regular expressions. A user who knows regular expressions can create rules freely. Others can create rules with the rule builder, based on rules that are already defined. For a guide to regular expressions in Danish, Computerworld has written an introduction, which you can start by reading <a href=\"https://www.computerworld.dk/uploads/eksperten-guider/1156-Regulaere-udtryk%%2C-1.-del.pdf\">here</a>."
+msgstr "Administratoren können eigene Regeln hinzufügen, damit das System nach bestimmten Formulierungen sucht. Benutzerregeln können als reguläre Ausdrücke aufgebaut werden. Wer reguläre Ausdrücke kennt, kann frei Regeln erstellen. Andere können mit dem Regelbaukasten Regeln aus bereits definierten Regeln erstellen. Für eine dänische Anleitung zu regulären Ausdrücken hat Computerworld eine Einführung verfasst, die Sie <a href=\"https://www.computerworld.dk/uploads/eksperten-guider/1156-Regulaere-udtryk%%2C-1.-del.pdf\">hier</a> lesen können."
+
+msgctxt "handbook"
+msgid "Creating a rule"
+msgstr "Eine Regel erstellen"
+
+msgctxt "handbook"
+msgid "To create a new user rule, click the \"Add rule\" button on the right of the page."
+msgstr "Um eine neue Benutzerregel zu erstellen, klicken Sie rechts auf der Seite auf „Regel hinzufügen“."
+
+msgctxt "handbook"
+msgid "This opens the menu for creating a rule. Give the rule a name, choose the correct organisation and add all the expressions that must occur for the scanner to report a match."
+msgstr "Dadurch öffnet sich das Menü zum Erstellen einer Regel. Geben Sie der Regel einen Namen, wählen Sie die richtige Organisation und fügen Sie alle Ausdrücke hinzu, die vorkommen müssen, damit der Scanner einen Treffer meldet."
+
+msgctxt "handbook"
+msgid "Administration module - Add rule"
+msgstr "Administrationsmodul - Regel hinzufügen"
+
+msgctxt "handbook"
+msgid "Options in the rule builder"
+msgstr "Optionen im Regelbaukasten"
+
+msgctxt "handbook"
+msgid "A rule consists of one or more regular expressions. You do not need to write a whole regular expression from scratch, as a rule can be built from blocks of regular expressions."
+msgstr "Eine Regel besteht aus einem oder mehreren regulären Ausdrücken. Sie müssen keinen vollständigen regulären Ausdruck von Grund auf schreiben, denn eine Regel lässt sich aus Bausteinen regulärer Ausdrücke zusammensetzen."
+
+msgctxt "handbook"
+msgid "<b>All of:</b> needs at least two expressions, such as CPR number and address, and only reports a match when both occur in the scanned object."
+msgstr "<b>Alle von:</b> benötigt mindestens zwei Ausdrücke, etwa CPR-Nummer und Adresse, und meldet nur dann einen Treffer, wenn beide im gescannten Objekt vorkommen."
+
+msgctxt "handbook"
+msgid "<b>One of:</b> also needs at least two expressions, but unlike \"All of\" it reports a match when just one of them occurs in the scanned object."
+msgstr "<b>Eines von:</b> benötigt ebenfalls mindestens zwei Ausdrücke, meldet aber anders als „Alle von“ einen Treffer, wenn nur einer davon im gescannten Objekt vorkommt."
+
+msgctxt "handbook"
+msgid "<b>Not:</b> excludes the chosen expression, so that it is not reported as a match."
+msgstr "<b>Nicht:</b> schließt den gewählten Ausdruck aus, sodass er nicht als Treffer gemeldet wird."
+
+msgctxt "handbook"
+msgid "<b>CPR number:</b> a system rule that matches valid Danish personal identification numbers."
+msgstr "<b>CPR-Nummer:</b> eine Systemregel, die gültige dänische Personennummern erkennt."
+
+msgctxt "handbook"
+msgid "<b>Regular expression:</b> lets the user build a rule from scratch with regular expressions."
+msgstr "<b>Regulärer Ausdruck:</b> ermöglicht es, mit regulären Ausdrücken eine Regel von Grund auf zu erstellen."
+
+msgctxt "handbook"
+msgid "<b>Personal names:</b> matches Danish first names and surnames."
+msgstr "<b>Personennamen:</b> erkennt dänische Vor- und Nachnamen."
+
+msgctxt "handbook"
+msgid "<b>Address:</b> matches Danish addresses."
+msgstr "<b>Adresse:</b> erkennt dänische Adressen."
+
+msgctxt "handbook"
+msgid "<b>E-mail header:</b> looks through the header fields of an e-mail. You must state which field to search; entering \"subject\", for example, scans the subject field."
+msgstr "<b>E-Mail-Header:</b> durchsucht die Kopffelder einer E-Mail. Sie müssen angeben, welches Feld durchsucht werden soll; mit „subject“ wird zum Beispiel die Betreffzeile gescannt."
+
+msgctxt "handbook"
+msgid "Several rules in one scan"
+msgstr "Mehrere Regeln in einem Scan"
+
+msgctxt "handbook"
+msgid "A scanner job has one rule of its own. To match on several things, build a rule that combines them. For example, a rule that looks for both CPR numbers and addresses reports a match depending on its condition: with \"One of\", a match is found when either a CPR number or an address is found; with \"All of\", only when both are found. Rules from scanning packs that are switched on for the organisation can be added to a scanner job as well."
+msgstr "Ein Scanauftrag hat eine eigene Regel. Um auf mehrere Dinge zu prüfen, erstellen Sie eine Regel, die sie kombiniert. Eine Regel, die nach CPR-Nummern und Adressen sucht, meldet zum Beispiel je nach Bedingung einen Treffer: Mit „Eines von“ genügt eine CPR-Nummer oder eine Adresse; mit „Alle von“ müssen beide gefunden werden. Zusätzlich können Regeln aus Scanpaketen, die für die Organisation eingeschaltet sind, zu einem Scanauftrag hinzugefügt werden."
+
+msgctxt "handbook"
+msgid "The administration module is aimed at administrators and superusers, while the report module is meant for employees. This is where each user handles the matches found by a scan. Matches are assigned to the user who is responsible for the data source in which they were found."
+msgstr "Das Administrationsmodul richtet sich an Administratoren und Superuser, das Berichtsmodul dagegen an die Mitarbeiter. Hier bearbeitet jeder Benutzer die bei einem Scan gefundenen Treffer. Treffer werden dem Benutzer zugewiesen, der für die Datenquelle verantwortlich ist, in der sie gefunden wurden."
+
+msgctxt "handbook"
+msgid "How matches are handled, and how the report module works for its users, is described in the user manual on the Help page of the report module."
+msgstr "Wie Treffer bearbeitet werden und wie das Berichtsmodul für die Benutzer funktioniert, beschreibt das Benutzerhandbuch auf der Hilfeseite des Berichtsmoduls."
+
+msgctxt "handbook"
+msgid "Technical implementation and setup of OSdatascanner"
+msgstr "Technische Implementierung und Einrichtung von OSdatascanner"
+
+msgctxt "handbook"
+msgid "The following must be in place before Magenta can begin installing OSdatascanner."
+msgstr "Folgendes muss vorbereitet sein, bevor Magenta mit der Installation von OSdatascanner beginnen kann."
+
+msgctxt "handbook"
+msgid "Server specifications"
+msgstr "Serveranforderungen"
+
+msgctxt "handbook"
+msgid "OSdatascanner needs two Ubuntu 24.04 LTS servers (no GUI needed) with SSH access and a user with administrator rights."
+msgstr "OSdatascanner benötigt zwei Server mit Ubuntu 24.04 LTS (ohne grafische Oberfläche) mit SSH-Zugang und einem Benutzer mit Administratorrechten."
+
+msgctxt "handbook"
+msgid "One server runs the scanner engine and the message queues that OSdatascanner uses for internal communication. Here disk space matters less than the number of CPUs and the amount of RAM. A suitable setup could be"
+msgstr "Ein Server betreibt die Scan-Engine und die Nachrichtenwarteschlangen, über die OSdatascanner intern kommuniziert. Hier ist der Speicherplatz weniger wichtig als die Zahl der CPUs und der Arbeitsspeicher. Eine passende Ausstattung wäre"
+
+msgctxt "handbook"
+msgid "8+ CPU cores"
+msgstr "8+ CPU-Kerne"
+
+msgctxt "handbook"
+msgid "32-64 GB RAM"
+msgstr "32-64 GB RAM"
+
+msgctxt "handbook"
+msgid "256 GB disk space"
+msgstr "256 GB Speicherplatz"
+
+msgctxt "handbook"
+msgid "The more cores the scanner engine server has, the more files can be scanned at the same time."
+msgstr "Je mehr Kerne der Server der Scan-Engine hat, desto mehr Dateien können gleichzeitig gescannt werden."
+
+msgctxt "handbook"
+msgid "The other server runs the web and database servers, so it needs more disk space for organisational information, results and so on. A suitable setup could be"
+msgstr "Der andere Server betreibt die Web- und Datenbankserver und braucht daher mehr Speicherplatz für Organisationsinformationen, Ergebnisse usw. Eine passende Ausstattung wäre"
+
+msgctxt "handbook"
+msgid "4 CPU cores"
+msgstr "4 CPU-Kerne"
+
+msgctxt "handbook"
+msgid "8-16 GB RAM"
+msgstr "8-16 GB RAM"
+
+msgctxt "handbook"
+msgid "500+ GB disk space"
+msgstr "500+ GB Speicherplatz"
+
+msgctxt "handbook"
+msgid "<b>Note:</b> OSdatascanner assumes that the disk space is on the \"/\" path. If the disks are divided differently, tell Magenta, so that the database and so on can be set up to use the path you want, for example \"/data\"."
+msgstr "<b>Hinweis:</b> OSdatascanner geht davon aus, dass der Speicherplatz unter dem Pfad „/“ liegt. Ist er anders aufgeteilt, teilen Sie es Magenta mit, damit Datenbank usw. für den gewünschten Pfad eingerichtet werden, zum Beispiel „/data“."
+
+msgctxt "handbook"
+msgid "OSdatascanner can be spread over more servers, depending on how large the data sources are and how quickly they need to be scanned."
+msgstr "OSdatascanner kann auf weitere Server verteilt werden, je nachdem, wie groß die Datenquellen sind und wie schnell sie gescannt werden sollen."
+
+msgctxt "handbook"
+msgid "SSL certificates"
+msgstr "SSL-Zertifikate"
+
+msgctxt "handbook"
+msgid "Magenta sets up the administration and report modules of OSdatascanner on domains named like this: <i>organisation</i>.os2datascanner.dk."
+msgstr "Magenta richtet das Administrations- und das Berichtsmodul von OSdatascanner unter Domänen nach diesem Muster ein: <i>organisation</i>.os2datascanner.dk."
+
+msgctxt "handbook"
+msgid "The domains are still only available internally at the customer, but this lets Magenta set up SSL certificates and DNS."
+msgstr "Die Domänen sind weiterhin nur intern beim Kunden erreichbar, ermöglichen Magenta aber, SSL-Zertifikate und DNS einzurichten."
+
+msgctxt "handbook"
+msgid "Service accounts for OSdatascanner"
+msgstr "Dienstkonten für OSdatascanner"
+
+msgctxt "handbook"
+msgid "Depending on the data source scanned, the corresponding users must be set up with the right privileges."
+msgstr "Je nach gescannter Datenquelle müssen die entsprechenden Benutzer mit den richtigen Berechtigungen eingerichtet werden."
+
+msgctxt "handbook"
+msgid "<b>File scan:</b> one user with access to the network drives, so that file scans can run."
+msgstr "<b>Dateiscan:</b> ein Benutzer mit Zugriff auf die Netzlaufwerke, damit Dateiscans laufen können."
+
+msgctxt "handbook"
+msgid "<b>Exchange services:</b> one Exchange service account with the Application Impersonation management role"
+msgstr "<b>Exchange-Dienste:</b> ein Exchange-Dienstkonto mit der Verwaltungsrolle Application Impersonation"
+
+msgctxt "handbook"
+msgid "If OSdatascanner is to be able to delete, these accounts also need write access."
+msgstr "Soll OSdatascanner löschen können, benötigen diese Konten auch Schreibzugriff."
+
+msgctxt "handbook"
+msgid "SSO"
+msgstr "SSO"
+
+msgctxt "handbook"
+msgid "To set up single sign-on, the following is needed from the customer:"
+msgstr "Für die Einrichtung von Single Sign-on wird vom Kunden Folgendes benötigt:"
+
+msgctxt "handbook"
+msgid "A federation metadata URL or file"
+msgstr "Eine Federation-Metadata-URL oder -Datei"
+
+msgctxt "handbook"
+msgid "The NameID format, if relevant"
+msgstr "Gegebenenfalls das NameID-Format"
+
+msgctxt "handbook"
+msgid "For a full guide to setting up single sign-on between OSdatascanner and the customer's identity provider, see the technical documentation of OSdatascanner <a href=\"https://os2datascanner.readthedocs.io/single-sign-on/#\">here</a>."
+msgstr "Eine vollständige Anleitung zur Einrichtung von Single Sign-on zwischen OSdatascanner und dem Identitätsanbieter des Kunden finden Sie <a href=\"https://os2datascanner.readthedocs.io/single-sign-on/#\">hier</a> in der technischen Dokumentation von OSdatascanner."
+
+msgctxt "handbook"
+msgid "Opening matches in the browser for file scans"
+msgstr "Treffer aus Dateiscans im Browser öffnen"
+
+msgctxt "handbook"
+msgid "For security reasons, most modern browsers do not allow files to be opened through the file:// protocol."
+msgstr "Aus Sicherheitsgründen erlauben die meisten modernen Browser das Öffnen von Dateien über das Protokoll file:// nicht."
+
+msgctxt "handbook"
+msgid "To use \"Open file/folder\" for files, you therefore need to:"
+msgstr "Um „Datei/Ordner öffnen“ für Dateien zu nutzen, müssen Sie daher:"
+
+msgctxt "handbook"
+msgid "Use Microsoft Edge"
+msgstr "Microsoft Edge verwenden"
+
+msgctxt "handbook"
+msgid "Set the IntranetFileLinksEnabled policy in the registry. (<a href=\"https://docs.microsoft.com/en-us/deployedge/microsoft-edge-policies#intranetfilelinksenabled\">Link to the policy</a>)"
+msgstr "Die Richtlinie IntranetFileLinksEnabled in der Registrierung setzen. (<a href=\"https://docs.microsoft.com/en-us/deployedge/microsoft-edge-policies#intranetfilelinksenabled\">Link zur Richtlinie</a>)"
+
+msgctxt "handbook"
+msgid "Add the agreed domains of OSdatascanner to \"Local Intranet\" in the browser"
+msgstr "Die vereinbarten Domänen von OSdatascanner im Browser zum „Lokalen Intranet“ hinzufügen"
+
+msgctxt "handbook"
+msgid "Opening matches in the browser for e-mail scans"
+msgstr "Treffer aus E-Mail-Scans im Browser öffnen"
+
+msgctxt "handbook"
+msgid "The report module uses the \"Outlook://\" protocol to open e-mails. Up to Outlook 2007 this worked without further setup, but in newer versions of Outlook the protocol must be added to the Windows registry by hand. It is done the same way for Outlook 2010, 2013 and 2016, but the path to Outlook.exe differs. For Outlook 2016 it can look like this: \"C:\\Program Files (x86)\\Microsoft Office\\root\\ Office16\\outlook.exe\"."
+msgstr "Das Berichtsmodul öffnet E-Mails über das Protokoll „Outlook://“. Bis Outlook 2007 ging das ohne weitere Einrichtung, bei neueren Versionen muss das Protokoll von Hand in die Windows-Registrierung eingetragen werden. Für Outlook 2010, 2013 und 2016 geschieht das auf dieselbe Weise, nur der Pfad zu Outlook.exe ist unterschiedlich. Für Outlook 2016 kann er so aussehen: „C:\\Program Files (x86)\\Microsoft Office\\root\\ Office16\\outlook.exe“."
+
+msgctxt "handbook"
+msgid "Set it up as follows:"
+msgstr "So richten Sie es ein:"
+
+msgctxt "handbook"
+msgid "Open the Windows registry editor and select the key <b>HKEY_CLASS_ROOT</b> at the root of the tree."
+msgstr "Öffnen Sie den Windows-Registrierungseditor und wählen Sie den Schlüssel <b>HKEY_CLASS_ROOT</b> an der Wurzel des Baums."
+
+msgctxt "handbook"
+msgid "Add a new key called <b>outlook</b>"
+msgstr "Fügen Sie einen neuen Schlüssel namens <b>outlook</b> hinzu"
+
+msgctxt "handbook"
+msgid "Select the key and enter <b>URL:Outlook Folders</b> in its \"value data\" field."
+msgstr "Wählen Sie den Schlüssel und tragen Sie im Feld „Wert“ <b>URL:Outlook Folders</b> ein."
+
+msgctxt "handbook"
+msgid "Select the outlook key and click Edit > New > String value"
+msgstr "Wählen Sie den Schlüssel outlook und klicken Sie auf Bearbeiten > Neu > Zeichenfolge"
+
+msgctxt "handbook"
+msgid "Name it <b>URL Protocol</b> and create it."
+msgstr "Nennen Sie sie <b>URL Protocol</b> und legen Sie sie an."
+
+msgctxt "handbook"
+msgid "Select the outlook key and click Edit > New > Key"
+msgstr "Wählen Sie den Schlüssel outlook und klicken Sie auf Bearbeiten > Neu > Schlüssel"
+
+msgctxt "handbook"
+msgid "Add a subkey called <b>DefaultIcon</b>"
+msgstr "Fügen Sie einen Unterschlüssel namens <b>DefaultIcon</b> hinzu"
+
+msgctxt "handbook"
+msgid "Select the DefaultIcon key and enter the text: C:\\Program Files\\Microsoft Office\\Office12\\OUTLOOK.EXE - Note: this path will probably be different. Find out where Outlook.exe is on the customer's systems, and check whether the customer has installed a 32-bit or 64-bit edition of Outlook."
+msgstr "Wählen Sie den Schlüssel DefaultIcon und geben Sie den Text ein: C:\\Program Files\\Microsoft Office\\Office12\\OUTLOOK.EXE - Hinweis: Dieser Pfad ist vermutlich anders. Prüfen Sie, wo Outlook.exe auf den Systemen des Kunden liegt und ob der Kunde eine 32-Bit- oder 64-Bit-Version von Outlook installiert hat."
+
+msgctxt "handbook"
+msgid "Add a subkey <b>\\shell\\open\\command.</b>"
+msgstr "Fügen Sie einen Unterschlüssel <b>\\shell\\open\\command.</b> hinzu"
+
+msgctxt "handbook"
+msgid "Select the key command under shell\\open, edit the (Default) string value and add the value: \"C:\\Program Files\\Microsoft Office\\Office12\\ OUTLOOK.EXE\" /select \"%%1\"."
+msgstr "Wählen Sie den Schlüssel command unter shell\\open, bearbeiten Sie den Zeichenfolgenwert (Standard) und tragen Sie ein: „C:\\Program Files\\Microsoft Office\\Office12\\ OUTLOOK.EXE\" /select \"%%1“."
+
+msgctxt "handbook"
+msgid "Firewall access"
+msgstr "Firewall-Zugriff"
+
+msgctxt "handbook"
+msgid "Magenta needs to be able to make TCP connections from your two servers to ports 4505 and 4506 on saltmaster.os2ds.magentahosted.dk, that is, outgoing traffic from your network."
+msgstr "Magenta muss von Ihren zwei Servern TCP-Verbindungen zu den Ports 4505 und 4506 auf saltmaster.os2ds.magentahosted.dk aufbauen können, also ausgehenden Verkehr aus Ihrem Netzwerk."
+
+msgctxt "handbook"
+msgid "The server is set up to receive and send traffic only to one IP address or domain and the stated ports. This is not an opening in the firewall to the whole internet, but a restriction that makes OSdatascanner safe to use."
+msgstr "Der Server wird so eingerichtet, dass er nur Verkehr zu einer IP-Adresse oder Domäne und den genannten Ports sendet und empfängt. Das ist keine Öffnung der Firewall für das gesamte Internet, sondern eine Einschränkung, die die Nutzung von OSdatascanner sicher macht."
+
+msgctxt "handbook"
+msgid "Internally, the organisation's users must be able to open TLS connections on port <b>443</b> to the administration and report modules. Make sure that the organisation's firewall and VPN settings do not block this."
+msgstr "Intern müssen die Benutzer der Organisation TLS-Verbindungen auf Port <b>443</b> zum Administrations- und Berichtsmodul aufbauen können. Stellen Sie sicher, dass Firewall- und VPN-Einstellungen dies nicht blockieren."
+
+msgctxt "handbook"
+msgid "E-mail sending and notifications"
+msgstr "E-Mail-Versand und Benachrichtigungen"
+
+msgctxt "handbook"
+msgid "E-mail is sent through the mail server set for the installation (EMAIL_HOST). The System setup page and the installation setup guide show whether it is set."
+msgstr "E-Mails werden über den für die Installation eingestellten Mailserver (EMAIL_HOST) versendet. Die Seite „Systemeinrichtung“ und der Installationsassistent zeigen, ob er gesetzt ist."
+
+msgctxt "handbook"
+msgid "For GDPR compliance, if an external mail service is used, choose one that keeps the content and metadata of the e-mails inside the EU. The e-mails never contain sensitive personal data: they only give an overview of how many matches have been found, or how much data has been scanned."
+msgstr "Wird ein externer Mailversanddienst genutzt, sollte für die DSGVO-Konformität einer gewählt werden, der Inhalt und Metadaten der E-Mails innerhalb der EU hält. Die E-Mails enthalten nie sensible personenbezogene Daten, sondern nur eine Übersicht, wie viele Treffer gefunden oder wie viele Daten gescannt wurden."
+
+msgctxt "handbook"
+msgid "The server running the web applications sends the e-mails and must therefore be able to reach the mail server on its port (often 587 for encrypted e-mail)."
+msgstr "Der Server mit den Webanwendungen versendet die E-Mails und muss daher den Mailserver auf seinem Port erreichen können (oft 587 für verschlüsselte E-Mail)."
+
+msgctxt "handbook"
+msgid "Teams scans"
+msgstr "Teams-Scans"
+
+msgctxt "handbook"
+msgid "To scan Teams, these permissions must be set on the Azure app:"
+msgstr "Für Teams-Scans müssen in der Azure-App diese Berechtigungen gesetzt werden:"
+
+msgctxt "handbook"
+msgid "Directory.Read.All"
+msgstr "Directory.Read.All"
+
+msgctxt "handbook"
+msgid "Team.ReadBasic.All"
+msgstr "Team.ReadBasic.All"
+
+msgctxt "handbook"
+msgid "Architecture and security"
+msgstr "Architektur und Sicherheit"
+
+msgctxt "handbook"
+msgid "OSdatascanner is made to help organisations comply with the EU General Data Protection Regulation (GDPR). It is designed to find personally identifiable data and to store only references to what it finds. The system architecture is built on the same idea."
+msgstr "OSdatascanner soll Organisationen bei der Einhaltung der Datenschutz-Grundverordnung (DSGVO) der EU unterstützen. Er ist darauf ausgelegt, personenbeziehbare Daten zu finden und nur Verweise auf das Gefundene zu speichern. Die Systemarchitektur beruht auf demselben Gedanken."
+
+msgctxt "handbook"
+msgid "OSdatascanner must not contribute to personal data becoming available to anyone other than those who are allowed to see it."
+msgstr "OSdatascanner darf nicht dazu beitragen, dass personenbezogene Daten anderen als den dazu Berechtigten zugänglich werden."
+
+msgctxt "handbook"
+msgid "The system architecture"
+msgstr "Die Systemarchitektur"
+
+msgctxt "handbook"
+msgid "OSdatascanner is designed on several security principles, the most important of which is isolation. It is divided into modules, each with its own area of responsibility:"
+msgstr "OSdatascanner beruht auf mehreren Sicherheitsprinzipien, von denen Isolation das wichtigste ist. Er ist in Module mit jeweils eigenem Aufgabenbereich aufgeteilt:"
+
+msgctxt "handbook"
+msgid "OSdatascanner can be divided into three main modules."
+msgstr "OSdatascanner lässt sich in drei Hauptmodule gliedern."
+
+msgctxt "handbook"
+msgid "The administration module manages which data sources are scanned. It is a web application for system administrators and system owners, who plan and set up the rules and data sources to scan. Its users must be created by hand, unless they sign in through the organisation's single sign-on. All data about access to data sources is AES encrypted."
+msgstr "Das Administrationsmodul verwaltet, welche Datenquellen gescannt werden. Es ist eine Webanwendung für Systemadministratoren und Systemverantwortliche, die Regeln und Datenquellen planen und einrichten. Seine Benutzer müssen von Hand angelegt werden, sofern sie sich nicht über das Single Sign-on der Organisation anmelden. Alle Daten zum Zugriff auf Datenquellen werden mit AES verschlüsselt."
+
+msgctxt "handbook"
+msgid "The scanner engine is a set of processes, each with its own task in processing data from the sources to be scanned. The processes communicate only through message queues and therefore use no database and do not store the data they process. They have limited access to the engine server and can, for example, only create temporary files. Data to be processed may be placed on the server temporarily, but only for as long as it is being processed."
+msgstr "Die Scan-Engine besteht aus Prozessen mit jeweils eigener Aufgabe bei der Verarbeitung der Daten aus den zu scannenden Quellen. Die Prozesse kommunizieren ausschließlich über Nachrichtenwarteschlangen, nutzen also keine Datenbank und speichern die verarbeiteten Daten nicht. Sie haben nur eingeschränkten Zugriff auf den Engine-Server und können zum Beispiel nur temporäre Dateien anlegen. Zu verarbeitende Daten können vorübergehend auf dem Server liegen, aber nur so lange, wie sie verarbeitet werden."
+
+msgctxt "handbook"
+msgid "The report module shows the results found by the scanner engine to the relevant users. From the metadata of the scanned objects it can tell who is responsible for them and assign matches to the right person. Its users are typically created automatically through organisational import or single sign-on. All data in the report module has been filtered to remove passwords, API keys and the like, so the customer can safely give every user in the organisation access to it."
+msgstr "Das Berichtsmodul zeigt den zuständigen Benutzern die Ergebnisse der Scan-Engine. Anhand der Metadaten der gescannten Objekte erkennt es, wer für sie verantwortlich ist, und weist Treffer der richtigen Person zu. Seine Benutzer werden in der Regel automatisch durch den Organisationsimport oder Single Sign-on angelegt. Alle Daten im Berichtsmodul wurden gefiltert, um Passwörter, API-Schlüssel und Ähnliches zu entfernen, sodass der Kunde allen Benutzern der Organisation gefahrlos Zugriff geben kann."
+
+msgctxt "handbook"
+msgid "All three modules communicate through a message queue. They are therefore loosely coupled and can each run on their own server. All communication between the three modules is encrypted."
+msgstr "Alle drei Module kommunizieren über eine Nachrichtenwarteschlange. Sie sind daher lose gekoppelt und können jeweils auf eigenen Servern laufen. Die gesamte Kommunikation zwischen den drei Modulen ist verschlüsselt."
+
+msgctxt "handbook"
+msgid "Recommendation"
+msgstr "Empfehlung"
+
+msgctxt "handbook"
+msgid "It is strongly recommended to install OSdatascanner on the same network as the data sources it is meant to scan, so that data never leaves the organisation's network."
+msgstr "Es wird dringend empfohlen, OSdatascanner im selben Netzwerk wie die zu scannenden Datenquellen zu installieren, damit die Daten das Netzwerk der Organisation nie verlassen."
+
+msgctxt "handbook"
+msgid "For full technical documentation and a look at the code, visit our GitHub repository: <a href=\"https://github.com/magenta-aps/osdatascanner\">https://github.com/magenta-aps/osdatascanner</a>."
+msgstr "Die vollständige technische Dokumentation und den Quellcode finden Sie in unserem GitHub-Repository: <a href=\"https://github.com/magenta-aps/osdatascanner\">https://github.com/magenta-aps/osdatascanner</a>."
+
+msgctxt "handbook"
+msgid "Supported file formats"
+msgstr "Unterstützte Dateiformate"
+
+msgctxt "handbook"
+msgid "Supported data sources"
+msgstr "Unterstützte Datenquellen"
+
+msgctxt "handbook"
+msgid "Web sources (websites)"
+msgstr "Webquellen (Websites)"
+
+msgctxt "handbook"
+msgid "Local files"
+msgstr "Lokale Dateien"
+
+msgctxt "handbook"
+msgid "Local e-mail (MS Exchange)"
+msgstr "Lokale E-Mail (MS Exchange)"
+
+msgctxt "handbook"
+msgid "Office 365 cloud sources (Outlook, OneDrive, Calendar, Teams)"
+msgstr "Office-365-Cloudquellen (Outlook, OneDrive, Kalender, Teams)"
+
+msgctxt "handbook"
+msgid "The screenshots in this handbook show the Danish user interface."
+msgstr "Die Bildschirmfotos in diesem Handbuch zeigen die dänische Benutzeroberfläche."
+
+msgctxt "handbook"
+msgid "What each role may do is set on the \"Roles\" page of the administration module."
+msgstr "Was jede Rolle darf, wird auf der Seite „Rollen“ des Administrationsmoduls festgelegt."
+
+msgctxt "handbook"
+msgid "An import that would remove too many accounts is stopped before it changes anything. The limit is set in the LDAP configuration; it is on for new configurations."
+msgstr "Ein Import, der zu viele Konten entfernen würde, wird gestoppt, bevor er etwas ändert. Die Grenze wird in der LDAP-Konfiguration festgelegt; bei neuen Konfigurationen ist sie eingeschaltet."
+
+msgctxt "handbook"
+msgid "Calendars on an Exchange server"
+msgstr "Kalender auf einem Exchange-Server"
+
+msgctxt "handbook"
+msgid "Google Drive, Google shared drives and Gmail"
+msgstr "Google Drive, geteilte Ablagen von Google und Gmail"
+
+msgctxt "handbook"
+msgid "Dropbox"
+msgstr "Dropbox"
+
+msgctxt "handbook"
+msgid "Chosen SharePoint sites in Microsoft 365"
+msgstr "Ausgewählte SharePoint-Websites in Microsoft 365"
+
+msgctxt "handbook"
+msgid "The SBSYS case system"
+msgstr "Das Fallsystem SBSYS"

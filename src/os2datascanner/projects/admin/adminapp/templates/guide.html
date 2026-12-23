@@ -23,55 +23,55 @@
           </a>
         </ul>
         <a href="#intro">
-          <h3>1. Indledning</h3>
+          <h3>{% trans "1. Introduction" context "handbook" %}</h3>
         </a>
         <a href="#about">
-          <h3>2. Om OSdatascanner</h3>
+          <h3>{% trans "2. About OSdatascanner" context "handbook" %}</h3>
         </a>
         <ul>
           <a href="#modules">
-            <li>OSdatascanners Moduler</li>
+            <li>{% trans "The modules of OSdatascanner" context "handbook" %}</li>
           </a>
           <a href="#roles">
-            <li>Brugertyper i OSdatascanner</li>
+            <li>{% trans "User types in OSdatascanner" context "handbook" %}</li>
           </a>
           <a href="#configs">
-            <li>Konfigurerbare funktioner i OSdatascanner</li>
+            <li>{% trans "Configurable features in OSdatascanner" context "handbook" %}</li>
           </a>
         </ul>
         <a href="#import">
-          <h3>3. Import af Organisatorisk Struktur</h3>
+          <h3>{% trans "3. Importing the organisational structure" context "handbook" %}</h3>
         </a>
         <ul>
           <a href="#msgraph">
-            <li>Importering via MSGraph</li>
+            <li>{% trans "Importing with Microsoft Graph" context "handbook" %}</li>
           </a>
           <a href="#ldap">
-            <li>Importering via LDAP</li>
+            <li>{% trans "Importing with LDAP" context "handbook" %}</li>
           </a>
           <a href="#use-of-import">
-            <li>Benyttelse af Importeret Struktur</li>
+            <li>{% trans "Using the imported structure" context "handbook" %}</li>
           </a>
           <a href="#sync">
-            <li>Synkronisering af Struktur Mellem Moduler</li>
+            <li>{% trans "Synchronising the structure between the modules" context "handbook" %}</li>
           </a>
         </ul>
         <a href="#admin">
-          <h3>4. Administrationsmodulet</h3>
+          <h3>{% trans "4. The administration module" context "handbook" %}</h3>
         </a>
         <ul>
           <a href="#scannerjobs">
-            <li>Scannerjobs</li>
+            <li>{% trans "Scanner jobs" context "handbook" %}</li>
           </a>
           <a href="#rules">
-            <li>Regler</li>
+            <li>{% trans "Rules" context "handbook" %}</li>
           </a>
         </ul>
         <a href="#report">
-          <h3>5. Rapportmodulet</h3>
+          <h3>{% trans "5. The report module" context "handbook" %}</h3>
         </a>
         <a href="#appendix">
-          <h3>6. Bilag</h3>
+          <h3>{% trans "6. Appendix" context "handbook" %}</h3>
         </a>
       </aside>
       <div class="content">
@@ -114,6 +114,7 @@
           <h2 id="setup-scanner">{% trans "New scanner job" %}</h2>
           <p>{% trans "This guide opens when you create a scanner job." %}</p>
           <ol>
+            <li>{% trans "Source type" %}</li>
             <li>{% trans "Name and connection" %}</li>
             <li>{% trans "What to scan" %}</li>
             <li>{% trans "Rules" %}</li>
@@ -122,1410 +123,1097 @@
           </ol>
           <p>{% trans 'Choose "Save draft and exit" to continue later. Saved drafts are listed where you start a new scanner job.' %}</p>
 
-          <h1 id="intro">1. Indledning</h1>
+          <h1 id="intro">{% trans "1. Introduction" context "handbook" %}</h1>
           <p>
-            Implementeringshåndbogen er et dynamisk dokument, der kontinuerligt opdateres af
-            Magenta på baggrund af feedback fra brugere og kunder samt løbende indsigt.
+            {% trans "The implementation handbook is a living document that Magenta keeps updating, based on feedback from users and customers and on new experience." context "handbook" %}
           </p>
 
           <p>
-            Formålet med implementeringshåndbogen er at guide brugere af OSdatascanner
-            igennem opstartsprocessen af systemet. Det er kunden, der har det overordnede
-            ansvar for den organisatoriske implementering af OSdatascanner, mens Magenta
-            påtager sig det tekniske ansvar.
+            {% trans "The purpose of the implementation handbook is to guide users of OSdatascanner through getting the system started. The customer has the overall responsibility for the organisational implementation of OSdatascanner, while Magenta takes on the technical responsibility." context "handbook" %}
           </p>
 
           <p>
-            <b>Implementeringshåndbogen er opdelt i seks dele:</b>
+            <b>{% trans "The implementation handbook has six parts:" context "handbook" %}</b>
           </p>
           <ol>
-            <li>Første del er en kort indledning til Bruger og Administrator håndbogen.</li>
+            <li>{% trans "The first part is a short introduction to the user and administrator handbook." context "handbook" %}</li>
             <li>
-              Anden del afdækker OSdatascanner og dets funktioner. Denne sektion
-              præsenterer løsningen i bred kontekst og introducerer systemets
-              fundamentale logik gennem forklaringer og skærmbilleder.
+              {% trans "The second part covers OSdatascanner and what it does. It presents the solution in its wider context and introduces the basic logic of the system with explanations and screenshots." context "handbook" %}
             </li>
             <li>
-              Tredje del afdækker import af en organisatorisk struktur. I denne del
-              gennemgås import via MSGraph og LDAP, samt hvordan den organisatoriske
-              struktur udnyttes i systemet.
+              {% trans "The third part covers importing an organisational structure. It goes through importing with Microsoft Graph and LDAP, and how the system uses the organisational structure." context "handbook" %}
             </li>
             <li>
-              Fjerde del er en gennemgang af administrationsmodulet og dets dele.
-              Afsnittet omhandler scannerjobs og oprettelsen af dem samt regler og deres
-              anvendelse.
+              {% trans "The fourth part goes through the administration module and its parts: scanner jobs and how to create them, and rules and how to use them." context "handbook" %}
             </li>
             <li>
-              Femte del omhandler rapportmodulet. Afsnittet indeholder en gennemgang af
-              brugerfladen, hvordan en bruger logger ind, fremgangsmåder til håndtering af
-              matches, og en gennemgang af de forskellige overblik modulet inkluderer
-              mm.
+              {% trans "The fifth part is about the report module. It goes through the user interface, how a user signs in, ways of handling matches, and the overviews the module contains, among other things." context "handbook" %}
             </li>
             <li>
-              Sjette del indeholder bilag samt en guide til den tekniske implementering af
-              OSdatascanner.
+              {% trans "The sixth part contains appendices and a guide to the technical implementation of OSdatascanner." context "handbook" %}
             </li>
           </ol>
 
-          <h1 id="about">2. Om OSdatascanner</h1>
+          <p>{% trans "The screenshots in this handbook show the Danish user interface." context "handbook" %}</p>
+          
+          <h1 id="about">{% trans "2. About OSdatascanner" context "handbook" %}</h1>
           <p>
-            OSdatascanner er et scanningsværktøj designet til at sikre GDPR compliance på
-            tværs af IT-systemer.
+            {% trans "OSdatascanner is a scanning tool made to help with GDPR compliance across IT systems." context "handbook" %}
           </p>
  
           <p>
-            OSdatascanner understøtter scanning af forskellige datakilder, som kan ses via
-            linket <a href="#sources">her</a>.
+            {% trans "OSdatascanner can scan different data sources, which are listed <a href=\"#sources\">here</a>." context "handbook" %}
           </p>
 
           <p>
-            Konfigurationen af netværket definerer, hvad OSdatascanner skal scanne, og hvilke
-            forudsætninger der er nødvendige for, at systemet kan starte en scanning. Ønskes
-            der eksempelvis scanninger af netværksdrev, skal OSdatascanner installeres på en
-            server bag brugerens firewall. Omvendt kræver scanning af en hjemmeside ikke en
-            lokal installation.
+            {% trans "The configuration of the network decides what OSdatascanner can scan, and what is needed before the system can start a scan. To scan network drives, for example, OSdatascanner must be installed on a server behind the user's firewall. Scanning a website, on the other hand, needs no local installation." context "handbook" %}
           </p>
  
 
-          <h2 id="modules">OSdatascanners Moduler</h2>
+          <h2 id="modules">{% trans "The modules of OSdatascanner" context "handbook" %}</h2>
           <p>
-            OSdatascanner er inddelt i to brugervendte moduler - et administrationsmodul og et
-            rapportmodul.
+            {% trans "OSdatascanner has two modules that users work in: an administration module and a report module." context "handbook" %}
           </p>
 
           <p>
-            I <b>Administrationsmodulet</b> kan en bruger med administratorrettigheder
-            konfigurere systemet, herunder oprette og redigere scan. Dette modul er kun
-            tilgængeligt for administratorer.
+            {% trans "In the <b>administration module</b>, a user with administrator rights configures the system, including creating and editing scans. Only administrators have access to this module." context "handbook" %}
           </p>
  
           <p>
-            <b>Rapportmodulet</b> giver brugerne en oversigt over de matches, der er identificeret
-            under et scan, som er tildelt dem. Modulet er tilgængeligt for alle i organisationen,
-            men præsenterer kun resultater, der er specifikke for den individuelle bruger.
+            {% trans "The <b>report module</b> gives users an overview of the matches that a scan has found and assigned to them. Everyone in the organisation has access to the module, but it only shows the results that belong to the individual user." context "handbook" %}
           </p>
 
-          <h2 id="roles">Brugertyper i OSdatascanner</h2>
+          <h2 id="roles">{% trans "User types in OSdatascanner" context "handbook" %}</h2>
           <div class="table-wrapper">
             <table class="table">
               <tbody>
                 <tr>
                   <td>
                     <p>
-                      <b>Superbruger</b>
+                      <b>{% trans "Superuser" context "handbook" %}</b>
                     </p>
                   </td>
                   <td>
-                    <p>Har adgang til administrations- og rapportmodulet og kan godkende scannerjobs.</p>
+                    <p>{% trans "Has access to the administration and report modules and can approve scanner jobs." context "handbook" %}</p>
                   </td>
                 </tr>
                 <tr>
                   <td>
                     <p>
-                      <b>Administrator</b>
+                      <b>{% trans "Administrator" context "handbook" %}</b>
                     </p>
                   </td>
                   <td>
-                    <p>Har adgang til administrationsmodulet, men kan ikke godkende scannerjobs.</p>
+                    <p>{% trans "Has access to the administration module, but cannot approve scanner jobs." context "handbook" %}</p>
                   </td>
                 </tr>
                 <tr>
                   <td>
                     <p>
-                      <b>Leder</b>
+                      <b>{% trans "Manager" context "handbook" %}</b>
                     </p>
                   </td>
                   <td>
                     <p>
-                      Har adgang til ledelsesinformation, herunder data relateret til afdelinger
-                      <br>
-                      og medarbejdere, som de er leder for.
-                    </p>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <p>
-                      <b>DPO</b>
-                    </p>
-                  </td>
-                  <td>
-                    <p>
-                      Har adgang til statistikker, herunder information om mængden af håndterede
-                      <br>
-                      eller uhåndterede resultater i den specifikke afdeling, som de er ansvarlige for.
+                      {% trans "Has access to management information, including data about the departments <br> and employees that they manage." context "handbook" %}
                     </p>
                   </td>
                 </tr>
                 <tr>
                   <td>
                     <p>
-                      <b>Medarbejder</b>
+                      <b>{% trans "DPO" context "handbook" %}</b>
                     </p>
                   </td>
                   <td>
-                    <p>Har adgang til at se og håndtere matches tildelt til dem på rapportmodulet.</p>
-                    <p>Når slutbrugere omtales, refereres der til denne brugertype.</p>
+                    <p>
+                      {% trans "Has access to statistics, including how many results have been handled <br> or not handled in the department that they are responsible for." context "handbook" %}
+                    </p>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <p>
+                      <b>{% trans "Employee" context "handbook" %}</b>
+                    </p>
+                  </td>
+                  <td>
+                    <p>{% trans "Can see and handle the matches assigned to them in the report module." context "handbook" %}</p>
+                    <p>{% trans "\"End users\" means this type of user." context "handbook" %}</p>
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h2 id="configs">Konfigurerbare funktioner i OSdatascanner</h2>
+          <p>{% trans "What each role may do is set on the \"Roles\" page of the administration module." context "handbook" %}</p>
+          
+          <h2 id="configs">{% trans "Configurable features in OSdatascanner" context "handbook" %}</h2>
           <p>
-            OSdatascanner udvikler kontinuerligt nye funktionaliteter, som kan til- eller fravælges
-            efter kundens behov. Dette afsnit vil gennemgå de konfigurerbare funktioner, som
-            OSdatascanner tilbyder.
+            {% trans "New features are added to OSdatascanner all the time, and they can be switched on or off as the customer needs. This section goes through the features that can be configured." context "handbook" %}
           </p>
 
-          <h4>Sletning af Mails</h4>
+          <h4>{% trans "Deleting e-mails" context "handbook" %}</h4>
           <p>
-            Denne funktion muliggør sletning af mails fra rapportmodulet. Når der findes et match
-            i en mail, vil brugeren tilknyttet mailadressen blive tildelt matchet. Dette sikrer,
-            at kun brugere med eksplicit adgang til mailadressen kan håndtere de matches, der er
-            fundet i deres indbakker.
-            <br>
-            Hvis brugeren konkluderer, at et match er korrekt, og derfor skal slettes, kan de benytte
-            sletknappen, som befinder sig på resultatet. Mailen slettes, og resultatet bliver
-            automatisk håndteret i rapportmodulet.
+            {% trans "This feature makes it possible to delete e-mails from the report module. When a match is found in an e-mail, it is assigned to the user of that e-mail address. This ensures that only users with explicit access to the address can handle the matches found in its inbox. <br> If the user decides that a match is correct and the e-mail should be deleted, they can use the delete button on the result. The e-mail is deleted, and the result is automatically marked as handled in the report module." context "handbook" %}
           </p>
 
           <div id="figure-23" class="figure-container">
             <a href="{% static 'manualimages/figur23_da-dk' %}.png">
               <img src="{% static 'manualimages/figur23_da-dk' %}.png" />
             </a>
-            <p>Rapportmodul - Forside</p>
+            <p>{% trans "Report module - Front page" context "handbook" %}</p>
           </div>
 
           <p>
-            Når funktionen er konfigureret, kan superbrugere og administratorer aktivere eller
-            deaktivere den under organisationen via administrationsmodulet.
+            {% trans "Once the feature has been set up, superusers and administrators can switch it on or off for the organisation in the administration module." context "handbook" %}
           </p>
 
-          <p>Fordele ved at tilvælge sletning af mails i rapportmodulet:</p>
+          <p>{% trans "Advantages of allowing e-mails to be deleted from the report module:" context "handbook" %}</p>
 
           <ul>
             <li>
-              <b>Øget effektivitet:</b> Da brugeren har mulighed for at slette mails fra
-              rapportmodulet, fjernes behovet for at tilgå en email indbakke for at slette mails.
+              {% trans "<b>Efficiency:</b> As the user can delete e-mails from the report module, there is no need to open a mailbox to delete them." context "handbook" %}
             </li>
             <li>
-              <b>Simplificeret workflow:</b> Håndtering af matches i mails gøres mere overskueligt
-              ved at fastholde hele arbejdsgangen på rapportmodulet.
+              {% trans "<b>Simpler workflow:</b> Handling matches in e-mails is easier to follow when the whole process stays in the report module." context "handbook" %}
             </li>
             <li>
-              <b>Automatisk håndtering:</b> Når funktionen anvendes, behandler OSdatascanner
-              automatisk matchet som slettet.
+              {% trans "<b>Automatic handling:</b> When the feature is used, OSdatascanner automatically treats the match as deleted." context "handbook" %}
             </li>
           </ul>
 
-          <p>Vær opmærksom på:</p>
+          <p>{% trans "Be aware of:" context "handbook" %}</p>
 
           <ul>
             <li>
-              <b>Skriverettigheder:</b> For anvendelse af funktionen kræver OSdatascanner
-              skriverettigheder til organisationens Microsoft-applikationer.
+              {% trans "<b>Write access:</b> To use the feature, OSdatascanner needs write access to the organisation's Microsoft applications." context "handbook" %}
             </li>
             <li>
-              <b>Overvejelse:</b> Selvom funktionen er tilgængelig og let at bruge, bør der
-              stadig tages stilling til, om et match er korrekt, og hvordan det skal håndteres.
+              {% trans "<b>Judgement:</b> Although the feature is available and easy to use, you should still decide whether a match is correct and how to handle it." context "handbook" %}
             </li>
             <li>
-              <b>Sletning:</b> Slettede mails kan som udgangspunkt ikke gendannes.
-              Brugeren skal derfor være opmærksom på, hvad der slettes, inden funktionen anvendes.
+              {% trans "<b>Deletion:</b> As a rule, deleted e-mails cannot be restored. The user should therefore be sure of what is being deleted before using the feature." context "handbook" %}
             </li>
           </ul>
 
-          <h4>Sletning af filer</h4>
+          <h4>{% trans "Deleting files" context "handbook" %}</h4>
           <p>
-            Denne funktion muliggør sletning af filer, både fra Onedrive, Sharepoint
-            og on-premise fil servere, direkte fra rapportmodulet.
+            {% trans "This feature makes it possible to delete files from OneDrive, SharePoint and local file servers directly from the report module." context "handbook" %}
           </p>
 
           <p>
-            Når der findes et match i en fil, vil brugeren, der oprettede filen, blive tildelt matchet.
-            Dette sikrer, at kun brugeren, der oprettede filen, får tildelt matches fundet under et scan.
+            {% trans "When a match is found in a file, it is assigned to the user who created the file. This ensures that only the creator of the file is given the matches that a scan finds in it." context "handbook" %}
           </p>
 
           <p>
-            Hvis brugeren konkluderer, at et match er korrekt, og derfor skal slettes, kan de
-            benytte sletknappen, som befinder sig på resultatet. Filen slettes, og resultatet
-            bliver automatisk håndteret i rapportmodulet.
+            {% trans "If the user decides that a match is correct and the file should be deleted, they can use the delete button on the result. The file is deleted, and the result is automatically marked as handled in the report module." context "handbook" %}
           </p>
 
           <div id="file_delete" class="figure-container">
             <a href="{% static 'manualimages/file_delete_da-dk' %}.png">
               <img src="{% static 'manualimages/file_delete_da-dk' %}.png" />
             </a>
-            <p>Rapportmodul - Forside</p>
+            <p>{% trans "Report module - Front page" context "handbook" %}</p>
           </div>
 
           <p>
-            Når funktionen er konfigureret, kan superbrugere og administratorer aktivere eller
-            deaktivere den under organisationen via administrationsmodulet.
+            {% trans "Once the feature has been set up, superusers and administrators can switch it on or off for the organisation in the administration module." context "handbook" %}
           </p>
 
-          <p>Fordele ved at tilvælge sletning af filer:</p>
+          <p>{% trans "Advantages of allowing files to be deleted:" context "handbook" %}</p>
 
           <ul>
             <li>
-              <b>Øget effektivitet:</b> Da brugeren har mulighed for at slette OneDrive filer
-              fra rapportmodulet, fjernes behovet for at tilgå filen i OneDrive for at slette den.
+              {% trans "<b>Efficiency:</b> As the user can delete OneDrive files from the report module, there is no need to open the file in OneDrive to delete it." context "handbook" %}
             </li>
             <li>
-              <b>Simplificeret workflow:</b> Håndtering af matches gøres mere overskueligt
-              ved at fastholde hele arbejdsgangen på rapportmodulet.
+              {% trans "<b>Simpler workflow:</b> Handling matches is easier to follow when the whole process stays in the report module." context "handbook" %}
             </li>
             <li>
-              <b>Automatisk håndtering:</b> Når funktionen anvendes, behandler OSdatascanner
-              automatisk matchet som slettet.
+              {% trans "<b>Automatic handling:</b> When the feature is used, OSdatascanner automatically treats the match as deleted." context "handbook" %}
             </li>
           </ul>
 
-          <p>Vær opmærksom på:</p>
+          <p>{% trans "Be aware of:" context "handbook" %}</p>
 
           <ul>
             <li>
-              <b>Skriverettigheder:</b> For anvendelse af funktionen kræver OSdatascanner
-              skriverettigheder til organisationens Microsoft-applikationer eller filserver.
+              {% trans "<b>Write access:</b> To use the feature, OSdatascanner needs write access to the organisation's Microsoft applications or file server." context "handbook" %}
             </li>
             <li>
-              <b>Overvejelse:</b> Selvom funktionen er tilgængelig og let at bruge, bør der
-              stadig tages stilling til, om et match er korrekt, og hvordan det skal håndteres.
+              {% trans "<b>Judgement:</b> Although the feature is available and easy to use, you should still decide whether a match is correct and how to handle it." context "handbook" %}
             </li>
             <li>
-              <b>Sletning:</b> Når en fil slettes gennem rapportmodulet, bliver det gjort
-              ved at placere filen i papirkurven. Dette gør, at filen stadig kan gendannes
-              i tilfælde af forkert sletning. Først når filen slettes fra papirkurven, vil
-              gendannelse ikke længere være mulig.
+              {% trans "<b>Deletion:</b> A file deleted through the report module is moved to the recycle bin, so it can still be restored if it was deleted by mistake. It can no longer be restored once it has been deleted from the recycle bin." context "handbook" %}
               <ul>
                 <li>
-                  Vær opmærksom på, at filer i papirkurven ikke forbliver der på ubestemt tid.
-                  For en mere præcis tidshorisont kan brugeren tage fat i en projektleder eller IT-ansvarlig.
+                  {% trans "Be aware that files do not stay in the recycle bin forever. For the exact time limit, ask a project manager or the person responsible for IT." context "handbook" %}
                 </li>
               </ul>
             </li>
           </ul>
 
-          <h4>Email Kategorisering</h4>
+          <h4>{% trans "E-mail categorisation" context "handbook" %}</h4>
           <p>
-            OSdatascanners indbyggede email-kategoriseringsfunktion muliggør en effektiv klassificering
-            af emails, der indeholder matches. Disse emails bliver påsat en “OSdatascanner Match”
-            -kategori i brugerens indbakke. Under kørslen af et scannerjob foretages løbende
-            kategorisering af emails, der indeholder matches.
+            {% trans "The built-in e-mail categorisation of OSdatascanner makes it easy to sort e-mails that contain matches. These e-mails are given the category \"OSdatascanner Match\" in the user's inbox. E-mails containing matches are categorised while a scanner job runs." context "handbook" %}
           </p>
 
           <p>
-            Brugerne har også mulighed for at markere en email med en “OSdatascanner Falsk Positiv”
-            -kategori, hvilket resulterer i, at OSdatascanner ikke længere identificerer
-            indholdet i emailen som et match, og det vil derfor ikke blive inkluderet i rapportmodulet.
+            {% trans "Users can also give an e-mail the category \"OSdatascanner False Positive\". OSdatascanner then no longer regards the content of the e-mail as a match, and it is not included in the report module." context "handbook" %}
           </p>
 
           <p>
-            Organisationen skal selv træffe en beslutning om, hvorvidt denne funktion skal
-            aktiveres for alle medarbejdere, eller om det skal være op til den enkelte medarbejder
-            at aktivere den. Derudover er der også mulighed for at deaktivere funktionen
-            fuldstændigt, så ingen medarbejdere har adgang til den.
-            Denne indstilling kræver konfiguration af en superbruger eller administrator
-            under organisationen via administrationsmodulet.
+            {% trans "The organisation must decide whether the feature is switched on for all employees or whether each employee chooses. The feature can also be switched off completely, so that no employee has access to it. A superuser or administrator sets this on the organisation in the administration module." context "handbook" %}
           </p>
 
           <div id="mail_label_settings" class="figure-container">
             <a href="{% static 'manualimages/mail_label_settings_da-dk' %}.png">
               <img src="{% static 'manualimages/mail_label_settings_da-dk' %}.png" />
             </a>
-            <p>Administrationsmodul - Organisation - Microsoft Tenant Indstillinger - Outlook kategori Indstillinger</p>
+            <p>{% trans "Administration module - Organisation - Microsoft tenant settings - Outlook category settings" context "handbook" %}</p>
           </div>
 
           <p>
-            <b>Tillad brugere at kategorisere emails</b>
+            <b>{% trans "Allow users to categorise e-mails" context "handbook" %}</b>
           </p>
 
           <p>
-            Ved at aktivere indstillingen "Tillad brugere at kategorisere emails" giver det
-            brugerne mulighed for selv at vælge, om de ønsker at benytte denne funktion. Brugeren
-            kan benytte denne funktion ved at klikke på deres bruger ikon i rapportmodulet.
-            Herefter skal de navigere til "Vis konto", hvor indstillingerne for email-kategorisering
-            vil blive præsenteret. Brugeren aktiverer funktionen ved at vælge “Kategorisér emails”
-            under Outlook indstillinger.
+            {% trans "With the setting \"Allow users to categorise e-mails\" switched on, users can choose for themselves whether to use the feature. They click their user icon in the report module, go to \"Show account\", where the settings for e-mail categorisation are shown, and select \"Categorise e-mails\" under the Outlook settings." context "handbook" %}
           </p>
 
           <div id="mail_label_customization" class="figure-container">
             <a href="{% static 'manualimages/mail_label_customization_da-dk' %}.png">
               <img src="{% static 'manualimages/mail_label_customization_da-dk' %}.png" />
             </a>
-            <p>Rapportmodul - Vis konto</p>
+            <p>{% trans "Report module - Show account" context "handbook" %}</p>
           </div>
 
           <p>
-            <b>Slå automatisk kategorisering til for hele organisationen</b>
+            <b>{% trans "Switch on automatic categorisation for the whole organisation" context "handbook" %}</b>
           </p>
 
           <p>
-            Ved at aktivere indstillingen "Slå automatisk kategorisering til for hele organisationen"
-            aktiveres funktionen for alle medarbejdere i organisationen. Brugeren kan se indstillingerne
-            til denne funktion ved at klikke på deres bruger ikon i rapportmodulet. Herefter skal de
-            navigere til "Vis konto", hvor indstillingerne vil blive præsenteret.
+            {% trans "With the setting for automatic categorisation for the whole organisation switched on, the feature applies to all employees. Users see its settings by clicking their user icon in the report module and going to \"Show account\"." context "handbook" %}
           </p>
 
-          <p>Fordele ved at tilvælge email kategoriseringsfunktionen:</p>
+          <p>{% trans "Advantages of e-mail categorisation:" context "handbook" %}</p>
 
           <ul>
             <li>
-              <b>Struktur:</b> Email kategoriseringsfunktionen skaber en tydelig og overskuelig
-              struktur i brugernes indbakke ved at markere emails, hvor OSdatascanner har fundet et match.
+              {% trans "<b>Structure:</b> The feature gives the user's inbox a clear structure by marking the e-mails in which OSdatascanner has found a match." context "handbook" %}
             </li>
             <li>
-              <b>Falske positiver:</b> Brugeren har mulighed for at anvende 'Falsk positiv'-kategorien
-              til at markere emails. Dette informerer OSdatascanner om, at ethvert match i den markerede
-              mail betragtes som falsk positiv, og den skal derfor ikke behandles som et match.
+              {% trans "<b>False positives:</b> The user can mark e-mails with the \"False positive\" category. This tells OSdatascanner that any match in that e-mail is a false positive and should not be treated as a match." context "handbook" %}
             </li>
             <li>
-              <b>Effektivitet:</b> Da kategorierne gør det let at identificere emails indeholdende matches,
-              kan brugerne håndtere dem direkte fra Outlook. Denne integrerede tilgang reducerer antallet
-              af klik, der normalt kræves ved at skifte mellem applikationer.
+              {% trans "<b>Efficiency:</b> The categories make e-mails with matches easy to find, so users can handle them directly in Outlook. This saves the clicks needed to switch between applications." context "handbook" %}
             </li>
             <li>
-              <b>Brugerdefinerbar:</b> Brugerne har mulighed for at ændre på farverne, som de forskellige
-              kategorier har. Dette giver et personligt præg, når funktionen anvendes.
+              {% trans "<b>Customisable:</b> Users can change the colours of the categories to suit themselves." context "handbook" %}
             </li>
             <li>
-              <b>Individuelt:</b> Da ikke alle brugere ønsker ændringer i deres mail-struktur,
-              kan den enkelte bruger vælge funktionaliteten til eller fra efter behov.
+              {% trans "<b>Individual:</b> As not every user wants changes to how their e-mail is organised, each user can switch the feature on or off." context "handbook" %}
             </li>
             <li>
-              <b>Feedback:</b> Ved næste scanning vil OSdatascanner automatisk markere resultater
-              som håndteret, hvis de er blevet slettet i Outlook.
+              {% trans "<b>Feedback:</b> At the next scan, OSdatascanner automatically marks results as handled if they have been deleted in Outlook." context "handbook" %}
             </li>
           </ul>
 
-          <p>Vær opmærksom på:</p>
+          <p>{% trans "Be aware of:" context "handbook" %}</p>
 
           <ul>
             <li>
-              <b>Skriverettigheder:</b> For at kunne anvende email kategoriseringsfunktionen kræver
-              OSdatascanner skriverettigheder til organisationens Microsoft-applikationer.
+              {% trans "<b>Write access:</b> To use e-mail categorisation, OSdatascanner needs write access to the organisation's Microsoft applications." context "handbook" %}
             </li>
             <li>
-              <b>Håndtering:</b> Ikke alle håndteringsopgaver kan udføres fra brugerens indbakke.
-              Hvis en email hverken skal slettes eller betragtes som falsk positiv, kræves der stadig
-              håndtering i rapportmodulet. Eksempelvis arkivering.
+              {% trans "<b>Handling:</b> Not everything can be done from the user's inbox. If an e-mail is neither to be deleted nor treated as a false positive, it must still be handled in the report module, for example by archiving." context "handbook" %}
             </li>
             <li>
-              <b>Feedback:</b> Ved sletning af en email, der indeholder et match fra brugerens indbakke,
-              vil matchet forblive synligt i rapportmodulet, indtil næste scanning er gennemført.
-              Benyttes labels funktionen, anbefaler Magenta derfor, at brugeren udelukkende rydder op i Outlook.
+              {% trans "<b>Feedback:</b> If an e-mail containing a match is deleted from the inbox, the match stays visible in the report module until the next scan has finished. When categories are used, Magenta therefore recommends that the user cleans up in Outlook only." context "handbook" %}
             </li>
           </ul>
 
-          <h4>Udvidet Håndteringsmuligheder</h4>
+          <h4>{% trans "Extended handling options" context "handbook" %}</h4>
           <p>
-            Udvidede håndteringsmuligheder giver brugeren adgang til en liste af håndteringsmuligheder,
-            der anvendes til at specificere, hvordan et match er blevet håndteret.
+            {% trans "Extended handling options give the user a list of choices for stating how a match has been handled." context "handbook" %}
           </p>
 
           <div id="handle_dropdown" class="figure-container">
             <a href="{% static 'manualimages/handle_dropdown_da-dk' %}.png">
               <img src="{% static 'manualimages/handle_dropdown_da-dk' %}.png" />
             </a>
-            <p>Rapportmodul - Forside</p>
+            <p>{% trans "Report module - Front page" context "handbook" %}</p>
           </div>
 
-          <p>Fordele ved at tilvælge udvidet håndteringsmuligheder:</p>
+          <p>{% trans "Advantages of extended handling options:" context "handbook" %}</p>
 
           <ul>
             <li>
-              <b>Specificering:</b> Brugeren får mulighed for at præcisere, hvordan et match er
-              blevet håndteret, hvilket tilføjer en værdifuld dimension til den strukturerede
-              håndteringsproces. Muligheden for at vælge den specifikke håndtering, der er blevet
-              anvendt i forbindelse med hvert match, skaber klarhed og sporbarhed i håndteringsprocessen.
+              {% trans "<b>Precision:</b> The user can state exactly how a match has been handled. Choosing the action taken for each match makes the process clear and traceable." context "handbook" %}
             </li>
           </ul>
 
-          <p>Vær opmærksom på:</p>
+          <p>{% trans "Be aware of:" context "handbook" %}</p>
 
           <ul>
             <li>
-              <b>Ekstra klik:</b> Hvis funktionen anvendes, tilføjes et ekstra klik under håndteringsprocessen.
+              {% trans "<b>An extra click:</b> The feature adds one click to handling a match." context "handbook" %}
             </li>
           </ul>
 
-          <h4>Fejlbeskeder</h4>
+          <h4>{% trans "Error messages" context "handbook" %}</h4>
           <p>
-            På administrationsmodulet vil brugere have adgang til en specifik fane kaldet "Fejlbeskeder",
-            hvor eventuelle fejlmeddelelser, der opstår under en scanning, præsenteres. Denne fane er et
-            dedikeret område til at overvåge og identificere eventuelle fejl, der kan påvirke scanningens udførelse.
+            {% trans "The administration module has a tab for error messages, which shows any errors that occur during a scan. It is the place to watch for errors that may affect how a scan runs." context "handbook" %}
           </p>
 
-          <p>Fordele ved at tilvælge fejlbeskeder:</p>
+          <p>{% trans "Advantages of error messages:" context "handbook" %}</p>
 
           <ul>
             <li>
-              <b>Oversigt:</b> Brugeren får adgang til en oversigt over potentielle fejl, der kan opstå under et scan.
-              Dette giver administratorer mulighed for at holde styr på alle potentielle udfordringer eller
-              uregelmæssigheder i processen.
+              {% trans "<b>Overview:</b> The user gets a list of the errors that can occur during a scan, so administrators can keep track of problems and irregularities." context "handbook" %}
             </li>
             <li>
-              <b>Fejlfinding:</b> Hvis et scannerjob ikke finder de forventede matches på grund af en fejl,
-              kan årsagen muligvis identificeres på fejlbeskeder-siden. Dette kan gøres ved at f.eks. kigge
-              på mængden af fejl, der er opstået under scannet.
+              {% trans "<b>Troubleshooting:</b> If a scanner job does not find the expected matches because of an error, the cause may be found on the error page, for example by looking at how many errors occurred during the scan." context "handbook" %}
             </li>
           </ul>
 
-          <p>Vær opmærksom på:</p>
+          <p>{% trans "Be aware of:" context "handbook" %}</p>
 
           <ul>
             <li>
-              <b>Kritiske og ikke kritiske fejl:</b> Ikke alle fejlmeddelelser er kritiske og tillader stadig
-              en korrekt gennemførelse af scannerjobbet. Når der scannes mange objekter, vil nogle naturligvis
-              være utilgængelige. Dette kan skyldes, at de er åbne, eller af andre grunde ikke kan nås på det
-              givne tidspunkt. Der vil dog stadig genereres en fejlbesked af dette. Det er derfor vigtigt at
-              skelne mellem ikke-kritiske fejl, der ikke forhindrer korrekt scanning, og kritiske fejl, såsom
-              manglende adgang til objekter, der kan påvirke scanningens udførelse.
+              {% trans "<b>Critical and non-critical errors:</b> Not every error message is critical, and the scanner job can still complete correctly. When many objects are scanned, some will naturally be unavailable, for instance because they are open. An error message is still produced. It is therefore important to tell apart errors that do not prevent a correct scan from critical ones, such as missing access to objects." context "handbook" %}
             </li>
           </ul>
 
-          <h4>Arkiv</h4>
+          <h4>{% trans "Archive" context "handbook" %}</h4>
           <p>
-            På arkivsiden har brugerne adgang til tidligere håndterede matches. Her kan status for hvert resultat
-            også redigeres, eksempelvis i tilfælde af fejlagtigt håndterede matches. Når der foretages en fortrydelse
-            eller redigering af et resultat, påvirker det kun matchets position i rapportmodulet og ændrer ikke selve
-            filen eller dens indhold. Arkivsiden er tilgængelig som standard, men organisationen har mulighed for at
-            fravælge denne funktion, hvis den ikke ønskes.
+            {% trans "The archive page gives users access to the matches they have handled earlier. The status of each result can be edited there, for example if a match was handled by mistake. Undoing or editing a result only changes where the match appears in the report module, not the file or its content. The archive page is available by default, but an organisation can switch it off." context "handbook" %}
           </p>
 
-          <p>Fordele ved at tilvælge arkiv:</p>
+          <p>{% trans "Advantages of the archive:" context "handbook" %}</p>
 
           <ul>
             <li>
-              <b>Overblik:</b> Arkivsiden giver brugeren en klar oversigt over, hvilke matches der er blevet
-              håndteret. Dette skaber et overblik over tidligere udførte håndteringsaktiviteter.
+              {% trans "<b>Overview:</b> The archive page shows clearly which matches have been handled, giving an overview of earlier work." context "handbook" %}
             </li>
             <li>
-              <b>Filtrering:</b> Brugere kan benytte filtreringsmulighederne på arkivsiden til at søge og
-              sortere håndterede matches baseret på specifikke kriterier, såsom scannerjob, kildetype og
-              håndteringsstatus.
+              {% trans "<b>Filtering:</b> Users can filter the archive page to search and sort handled matches by criteria such as scanner job, type of source and handling status." context "handbook" %}
             </li>
             <li>
-              <b>Fortryd:</b> I tilfælde af fejlagtig håndtering af matches giver arkivsiden brugerne mulighed
-              for at fortryde handlingen. Dette flytter matchet fra arkivsiden til rapportmodulet.
+              {% trans "<b>Undo:</b> If a match was handled by mistake, the user can undo it on the archive page. This moves the match back from the archive to the report module." context "handbook" %}
               <ul>
                 <li>
-                  Vær opmærksom på, at dette kun har en virkning i rapportmodulet og ændrer ikke, hvordan
-                  matchet faktisk er blevet håndteret.
+                  {% trans "Be aware that this only affects the report module and does not change how the match has actually been dealt with." context "handbook" %}
                 </li>
               </ul>
             </li>
             <li>
-              <b>Rediger:</b> Ved at kombinere arkivsiden med udvidede håndteringsmuligheder får brugerne
-              mulighed for at redigere håndteringsstatussen for et match - f.eks. ved at ændre fra "redigeret"
-              til "slettet".
+              {% trans "<b>Edit:</b> Combined with the extended handling options, the archive page lets users change the handling status of a match, for example from \"edited\" to \"deleted\"." context "handbook" %}
               <ul>
                 <li>
-                  Vær opmærksom på, at dette kun har en virkning i rapportmodulet og ændrer ikke, hvordan
-                  matchet faktisk er blevet håndteret.
+                  {% trans "Be aware that this only affects the report module and does not change how the match has actually been dealt with." context "handbook" %}
                 </li>
               </ul>
             </li>
           </ul>
 
-          <h4>Support Knap</h4>
+          <h4>{% trans "Support button" context "handbook" %}</h4>
           <p>
-            Support-knappen giver slutbrugeren adgang til effektivt at adressere eventuelle spørgsmål vedrørende
-            rapportmodulet. Dette opnås ved at give brugeren direkte adgang til brugermanualen fra rapportmodulet,
-            hvor omfattende svar og information om essentielle funktioner og processer kan findes.
+            {% trans "The support button gives end users an easy way to ask questions about the report module. An organisation chooses whether to show it and how support is contacted: through a website or by e-mail. The user manual is on the Help page of the report module." context "handbook" %}
           </p>
 
-          <p>Fordele ved at tilvælge support-knappen:</p>
+          <p>{% trans "Advantages of the support button:" context "handbook" %}</p>
 
           <ul>
             <li>
-              <b>Svartid:</b> Brugerne kan hurtigt finde svar på spørgsmål uden at skulle vente på support eller
-              assistance, hvilket reducerer svartiden, og øger brugerens produktivitet.
+              {% trans "<b>Response time:</b> Users quickly find out where to get answers, which saves waiting and helps them get on with their work." context "handbook" %}
             </li>
           </ul>
 
-          <h4>Underret Slutbrugere</h4>
+          <h4>{% trans "Notifying end users" context "handbook" %}</h4>
           <p>
-            Det er muligt at konfigurere underretninger til slutbrugerne, såfremt de har matches i rapportmodulet,
-            som kræver håndtering. Dette interval kan opsættes i administrationsmodulet under organisationer.
-            Tryk på navnet på den pågældende organisation og gå til "Emailudsendelse interval". Emails vil automatisk
-            blive sendt til slutbrugerne med matches i rapportmodulet i det ønskede interval.
+            {% trans "End users can be notified when they have matches in the report module that need handling. The interval is set in the administration module: click the name of the organisation under \"Organisations\" and go to the e-mail notification interval. E-mails are then sent at that interval to the end users who have matches." context "handbook" %}
           </p>
 
           <p>
-            Som standard er emails indstillet til at blive sendt hver fredag. Bemærk, at hvis funktionen
-            "Underret kun superadmin" er aktiveret, vil der ikke blive sendt emails til slutbrugerne.
+            {% trans "By default, e-mails are sent every Friday. Note that no e-mails are sent to end users for matches that are withheld with \"Only notify superadmin\"." context "handbook" %}
           </p>
 
-          <h4>CSV Udtræk</h4>
+          <h4>{% trans "CSV export" context "handbook" %}</h4>
           <p>
-            OSdatascanner tilbyder to muligheder for CSV-udtræk: Et fra DPO-overblikket og et fra Leder-overblikket.
-            Disse udtræk kan aktiveres efter organisationens behov. Det er muligt at vælge begge udtræk samtidig,
-            dog hvis organisationen kun har behov for ét, kan de også aktiveres individuelt.
+            {% trans "OSdatascanner offers two CSV exports: one from the DPO overview and one from the manager overview. An organisation can switch on both, or only the one it needs." context "handbook" %}
           </p>
 
-          <p>Når CSV-udtræk aktiveres, bliver en knap med teksten "Eksportér CSV" synlig på den relevante side.</p>
+          <p>{% trans "When CSV export is switched on, a button labelled \"Export CSV\" appears on the page." context "handbook" %}</p>
 
           <p>
-            En bruger kan udføre et dataudtræk på afdelinger, som brugeren er leder eller DPO for. Fra DPO-overblikket
-            kan der derudover udføres et CSV-udtræk på organisationsniveau.
+            {% trans "A user can export data for the departments that they are the manager or DPO of. The DPO overview can also export data for the whole organisation." context "handbook" %}
           </p>
 
-          <p>Indholdet af CSV-udtrækkene afhænger af, hvorfra de udføres.</p>
+          <p>{% trans "What an export contains depends on where it is made." context "handbook" %}</p>
 
           <ul>
             <li>
-              <b>DPO-overblik:</b>
-              <br>
-              Et CSV-udtræk fra DPO-overblikket kan vise overordnede data fra hele organisationen, scannerjobs eller
-              afdelinger. Udtrækket indeholder blandt andet følgende oplysninger: Håndteringsstatus for resultater,
-              antal resultater fordelt på status (håndteret/uhåndteret), antal nye resultater fundet pr. måned og
-              lignende data om organisationens resultater. Nedenfor ses et eksempel på et sådant udtræk.
+              {% trans "<b>DPO overview:</b> <br> An export from the DPO overview can show overall data for the whole organisation, for scanner jobs or for departments. It contains, among other things, the handling status of results, the number of results by status (handled or not handled), the number of new results per month and similar data. An example is shown below." context "handbook" %}
               <div id="dpo-csv" class="figure-container">
                 <a href="{% static 'manualimages/dpo-csv_da-dk' %}.png">
                   <img src="{% static 'manualimages/dpo-csv_da-dk' %}.png" />
                 </a>
-                <p>CSV-udtræk - DPO-overblik</p>
+                <p>{% trans "CSV export - DPO overview" context "handbook" %}</p>
               </div>
             </li>
             <li>
-              <b>Leder-overblik:</b>
-              <br>
-              På leder-overblikket har brugere muligheden for at lave et CSV-udtræk af brugerstatistik for den eller
-              de afdelinger, de er leder af. Udtrækket indeholder data om brugerne i den valgte afdeling. Derudover
-              inkluderer udtrækket oplysninger om: antallet af matches en bruger er tildelt, hvilken afdeling udtrækket
-              omhandler samt en status for brugerens oprydningsarbejde.
+              {% trans "<b>Manager overview:</b> <br> On the manager overview, users can export user statistics for the departments that they manage. The export contains data about the users in the chosen department, including how many matches each user has been given, which department the export covers and the status of each user's clean-up work." context "handbook" %}
               <div id="leader-csv" class="figure-container">
                 <a href="{% static 'manualimages/leader-csv_da-dk' %}.png">
                   <img src="{% static 'manualimages/leader-csv_da-dk' %}.png" />
                 </a>
-                <p>CSV-udtræk - Lederoverblik</p>
+                <p>{% trans "CSV export - Manager overview" context "handbook" %}</p>
               </div>
             </li>
           </ul>
 
-          <h1 id="import">3. Import af Organisatorisk Struktur</h1>
+          <h1 id="import">{% trans "3. Importing the organisational structure" context "handbook" %}</h1>
           <p>
-            Det er muligt at importere organisatoriske strukturer til OSdatascanner via enten MSGraph eller LDAP.
-            Denne handling udføres på "Organisation"-fanen i administrationsmodulet, hvor de importerede strukturer
-            også vises. For at udføre en import skal den korrekte metode vælges. Denne opgave udføres af Magenta.
+            {% trans "Organisational structures can be imported with Microsoft Graph, LDAP, OS2mo or Google Workspace. The source is chosen on the customer, and the import is set up on the \"Organisations\" page of the administration module, where the imported structure is also shown. The customer setup guide leads through the steps." context "handbook" %}
           </p>
 
-          <h2 id="msgraph">Importering via MSGraph</h2>
+          <h2 id="msgraph">{% trans "Importing with Microsoft Graph" context "handbook" %}</h2>
           <p>
-            For at importere organisatorisk struktur via MSGraph skal OSdatascanner have de rette tilladelser til at tilgå
-            Azure applikationen. Dette gøres ved at sende “application (client) ID” og en tilknyttet “client secret” til
-            den tekniske projektleder ved Magenta, som så kan tilføje dette til OSdatascanner. Læs mere <a href="https://os2datascanner.readthedocs.io/azure/azure-setup-guide/">her.</a>
+            {% trans "OSdatascanner reads from Microsoft 365 through an app registration in Microsoft Entra, which is set once for the installation (MSGRAPH_APP_ID and MSGRAPH_CLIENT_SECRET). The System setup page shows whether it is set and how to set it. Read more <a href=\"https://os2datascanner.readthedocs.io/azure/azure-setup-guide/\">here.</a>" context "handbook" %}
           </p>
 
           <p>
-            Når dette er gjort, påbegyndes en synkronisering fra “Organisation”-fanen i OSdatascanner ved at trykke på
-            “Tilføj Microsoft Graph konfiguration”. Herefter bliver brugeren bedt om at logge ind på en Microsoft konto,
-            som har globale administratorrettigheder til organisationen. Når der er logget ind, kan der klikkes på “Synkronisér”,
-            og den organisatoriske struktur vil derefter indlæses i OSdatascanner. Bemærk, at organisatoriske strukturer
-            importeret via MSGraph er “flade”. De enkelte enheder ved altså ikke noget om deres under- eller over-enheder,
-            men kun hvilke brugere der er tilknyttet.
+            {% trans "Then click \"Set up import\" in the organisation's row. An administrator of the customer's Microsoft tenant approves read access once. Save the configuration and start the synchronisation, and the organisational structure is read into OSdatascanner. You can preview the import first. Note that structures imported with Microsoft Graph are \"flat\": the units know nothing about the units above or below them, only which users belong to them." context "handbook" %}
           </p>
 
-          <h2 id="ldap">Importering via LDAP</h2>
+          <h2 id="ldap">{% trans "Importing with LDAP" context "handbook" %}</h2>
           <p>
-            For at importere struktur igennem LDAP skal brugeren opbevare sin organisation på en LDAP-server (vi tester
-            løbende med både Microsofts Active Directory og OpenLDAP). Både ukrypterede og krypterede LDAP-forbindelser
-            understøttes. LDAP-importprocessen kræver mere opsætning end Microsoft Graph, men der er hjælpetekster til
-            alle de felter, der skal udfyldes.
+            {% trans "To import a structure with LDAP, the organisation must be kept on an LDAP server (we test with both Microsoft Active Directory and OpenLDAP). Both unencrypted and encrypted LDAP connections are supported. An LDAP import takes more setting up than Microsoft Graph, but every field has a help text." context "handbook" %}
           </p>
 
-          <p>Det anbefales at have følgende oplysninger klar:</p>
+          <p>{% trans "It is a good idea to have this information ready:" context "handbook" %}</p>
 
           <ul>
-            <li>URL til LDAP-serveren</li>
-            <li>Brugernavn og adgangskode for LDAP-servicekonto</li>
-            <li>LDAP DN for den del af LDAP-hierarkiet brugere skal importeres fra</li>
+            <li>{% trans "The URL of the LDAP server" context "handbook" %}</li>
+            <li>{% trans "The user name and password of an LDAP service account" context "handbook" %}</li>
+            <li>{% trans "The LDAP DN of the part of the LDAP hierarchy to import users from" context "handbook" %}</li>
             <li>
-              Object Security Identifier (SID) - Navnet på den LDAP attribute, som indeholder SID
+              {% trans "Object Security Identifier (SID) - the name of the LDAP attribute that contains the SID" context "handbook" %}
               <ul>
                 <li>
-                  Ejerskab af en on-premise fil, bestemmes ud fra SID'et på brugeren, der oprettede filen.
-                  OSdatascanner bruger derfor denne værdi til at identificere ejeren af en fil, så den rette
-                  bruger får tildelt matches fra filerne, de har oprettet.
+                  {% trans "The owner of a local file is decided from the SID of the user who created it. OSdatascanner uses this value to identify the owner, so that the right user is given the matches in the files they have created." context "handbook" %}
                 </li>
                 <li>
-                  Vær opmærksom på, hvis en bruger kopierer filer fra en mappe til en anden, vil de nu
-                  stå som ejer af alle filerne. Dette skyldes, at en fil, der er flyttet til en anden mappe,
-                  bliver oprettet på ny. Derfor vil ejeren blive identificeret som brugeren, der flyttede
-                  filen. Dette medfører, at brugeren, der flyttede filen, vil blive tildelt resultaterne for
-                  matches fundet i filerne.
+                  {% trans "Be aware that if a user copies files from one folder to another, they then appear as the owner of all of them, because a file moved to another folder is created anew. The user who moved the files is therefore given the matches found in them." context "handbook" %}
                 </li>
               </ul>
             </li>
           </ul>
 
-          <h2 id="use-of-import">Benyttelse af Importeret Struktur</h2>
+          <p>{% trans "An import that would remove too many accounts is stopped before it changes anything. The limit is set in the LDAP configuration; it is on for new configurations." context "handbook" %}</p>
+          
+          <h2 id="use-of-import">{% trans "Using the imported structure" context "handbook" %}</h2>
           <p>
-            Efter en organisatorisk struktur er importeret, kan et scannerjob sættes op til kun at scanne
-            objekter associeret med brugere i en eller flere bestemte organisatoriske enheder. For eksempel
-            kan en organisatorisk enhed sættes op til at indeholde alle medarbejdere i en bestemt afdeling,
-            så kun den valgte afdelings brugere scannes ved kørsel af det pågældende scan.
+            {% trans "Once an organisational structure has been imported, a scanner job can be set up to scan only objects belonging to the users of one or more organisational units. A unit can, for example, hold all employees of a department, so that only the users of that department are scanned." context "handbook" %}
           </p>
 
-          <h2 id="sync">Synkronisering af Struktur Mellem Moduler</h2>
+          <h2 id="sync">{% trans "Synchronising the structure between the modules" context "handbook" %}</h2>
           <p>
-            Efter en organisatorisk struktur er importeret, synkroniseres rapportmodulet automatisk med
-            administrationsmodulet, så denne struktur også eksisterer i rapportmodulet.
+            {% trans "Once an organisational structure has been imported, the report module is automatically synchronised with the administration module, so that the structure exists in the report module too." context "handbook" %}
           </p>
 
-          <h1 id="admin">4. Administrationsmodulet</h1>
+          <h1 id="admin">{% trans "4. The administration module" context "handbook" %}</h1>
           <p>
-            Administrationsmodulet henvender sig til organisationens administratorer og superbrugere, der
-            har ansvaret for OSdatascanner. Modulet er opdelt i følgende hovedsektioner:
+            {% trans "The administration module is for the organisation's administrators and superusers, who are responsible for OSdatascanner. These are its main sections:" context "handbook" %}
           </p>
           <ul>
             <li>
-              <b>Scannerstatus:</b> Denne sektion giver et overblik over igangværende og afsluttede scannerjobs.
+              {% trans "<b>Scanner status:</b> An overview of running and finished scanner jobs." context "handbook" %}
             </li>
             <li>
-              <b>Scannerjob:</b> Her kan brugeren administrere de scannerjobs, der er opsat i organisationen.
-              Det inkluderer også muligheden for at tilføje, slette og redigere scanninger.
+              {% trans "<b>Scanner jobs:</b> Manage the organisation's scanner jobs, including adding, deleting and editing them." context "handbook" %}
             </li>
             <li>
-              <b>Regler:</b> Denne sektion fokuserer på konfigurationen af regler i organisationen.
-              Reglerne definerer, hvad der bliver identificeret som et match under et scan.
+              {% trans "<b>Rules:</b> Configure the organisation's rules, which define what a scan identifies as a match." context "handbook" %}
             </li>
             <li>
-              <b>Organisationer:</b> Brugeren kan administrere organisationsspecifikke indstillinger og
-              konfigurationer i denne sektion.
+              {% trans "<b>Organisations:</b> Manage the settings and configuration of each organisation." context "handbook" %}
             </li>
             <li>
-              <b>Administration (kun superbrugere):</b> Superbrugere har adgang til en ekstra sektion, der
-              tillader mere avanceret indstillinger til administration af OSdatascanner.
+              {% trans "<b>Other pages:</b> Depending on your permissions, the menu also has Grants, Customers, Roles, Audit log, Packs and System setup." context "handbook" %}
             </li>
           </ul>
 
-          <h2 id="scannerjobs">Scannerjobs</h2>
+          <h2 id="scannerjobs">{% trans "Scanner jobs" context "handbook" %}</h2>
           <p>
-            Scannerjobs udgør kernen af OSdatascanner, og det er her, administratorer konfigurerer,
-            hvad systemet skal scanne og hvornår. For at oprette et scannerjob skal der først navigeres
-            til "Scannerjob" siden.
+            {% trans "Scanner jobs are the core of OSdatascanner: this is where administrators decide what the system scans, and when. To create a scanner job, first go to the \"Scannerjob\" page." context "handbook" %}
           </p>
 
-          <h4>Opret Scannerjob</h4>
+          <h4>{% trans "Creating a scanner job" context "handbook" %}</h4>
           <p>
-            Hvis brugeren vælger webscanneren, vil de se et overblik over organisationens eksisterende
-            scannerjobs. For at oprette et nyt scannerjob klikkes der på “Tilføj scannerjob” knappen,
-            hvorefter formularen for oprettelse af scannerjobs åbnes.
+            {% trans "Click \"Add scannerjob\" and choose the type of source. A guide then leads through the steps of the form, and you can save a draft and continue later." context "handbook" %}
           </p>
 
           <p>
-            <b>Generelt:</b>
+            <b>{% trans "General:" context "handbook" %}</b>
           </p>
 
           <div id="scannerjob-general" class="figure-container">
             <a href="{% static 'manualimages/scannerjob_general_da-dk' %}.png">
               <img src="{% static 'manualimages/scannerjob_general_da-dk' %}.png" />
             </a>
-            <p>Admin modulet - Opret scannerjob</p>
+            <p>{% trans "Administration module - Create scanner job" context "handbook" %}</p>
           </div>
 
           <p>
-            Alle administratorer kan oprette scannerjobs, men kun en superbruger kan godkende et scannerjob.
-            På den måde kan opgaven med at oprette scannerjobs uddelegeres til flere personer, mens
-            ansvaret for, hvad der faktisk kan køres, ligger hos en gatekeeper i organisationen.
+            {% trans "All administrators can create scanner jobs, but only a superuser can approve one. The work of creating scanner jobs can therefore be shared, while the responsibility for what may actually run rests with a gatekeeper in the organisation." context "handbook" %}
           </p>
 
           <p>
-            Når en superbruger opretter et scannerjob, kan det godkendes ved at sætte valideringsstatus til
-            "Gyldig". Dette medfører, at scannet kan køres efter, at formularen er udfyldt. Når en administrator
-            opretter en scanning, skal en superbruger efterfølgende validere scannerjobbet ved at redigere det
-            og sætte valideringsstatus til "Gyldig". Herefter kan scanningen køres.
+            {% trans "When a superuser creates a scanner job, it can be approved by setting its validation status to \"Valid\", and the scan can then run. When an administrator creates a scan, a superuser must afterwards edit the scanner job and set the status to \"Valid\". After that the scan can run." context "handbook" %}
           </p>
 
           <p>
-            <b>Scannerindstillinger”</b>
+            <b>{% trans "Scanner settings" context "handbook" %}</b>
           </p>
 
           <div id="scannerjob-settings" class="figure-container">
             <a href="{% static 'manualimages/scannerjob_settings_da-dk' %}.png">
               <img src="{% static 'manualimages/scannerjob_settings_da-dk' %}.png" />
             </a>
-            <p>Admin modulet - Opret scannerjob</p>
+            <p>{% trans "Administration module - Create scanner job" context "handbook" %}</p>
           </div>
 
           <ul>
             <li>
-              <b>Scan billeder:</b> bruger OCR (Optical Character Recognition) til at finde matches i billeder,
-              som scanneren skulle støde på under et scan.
+              {% trans "<b>Scan images:</b> uses OCR (Optical Character Recognition) to find matches in images that the scanner comes across." context "handbook" %}
             </li>
             <li>
-              <b>Tjek dato for sidste ændring:</b> gør det muligt at springe filer over, der ikke er ændret siden
-              sidste scanning. Dette øger hastigheden af scanningen og viser ikke tidligere håndterede matches igen.
+              {% trans "<b>Check date of last modification:</b> skips files that have not changed since the last scan. This makes the scan faster and does not show matches that have already been handled again." context "handbook" %}
             </li>
             <li>
-              <b>Underret kun superadmin:</b> tilbageholder matches fra brugerne og viser i stedet alle matches
-              til superbrugeren.
+              {% trans "<b>Only notify superadmin:</b> withholds matches from their owners. They go to users with permission to view the \"Withheld\" tab in the report module, who can then hand them out to the owners." context "handbook" %}
               <ul>
                 <li>
-                  Dette er tiltænkt testscan eller førstegangsscan, så superbrugeren kan undersøge, hvilke typer
-                  matches der forekommer, og eventuelt om der skal ændres i reglerne på scannet, inden et “rigtigt”
-                  scan sættes i gang.
+                  {% trans "This is meant for test scans and first scans, so that the kinds of matches can be checked, and the rules changed if necessary, before a real scan is started." context "handbook" %}
                 </li>
               </ul>
             </li>
             <li>
-              <b>Behold falske positive:</b> beholder matches håndteret som falsk positiv, hvis et scan blev kørt,
-              hvor disse ville opstå igen.
+              {% trans "<b>Keep false positives:</b> keeps matches handled as false positives, so that they do not come back when a scan is run again." context "handbook" %}
             </li>
           </ul>
 
           <p>
-            <b>Opryddere</b>
+            <b>{% trans "Remediators" context "handbook" %}</b>
           </p>
 
           <div id="scannerjob-remediator" class="figure-container">
             <a href="{% static 'manualimages/scannerjob_remediator_da-dk' %}.png">
               <img src="{% static 'manualimages/scannerjob_remediator_da-dk' %}.png" />
             </a>
-            <p>Admin modulet - Opret scannerjob</p>
+            <p>{% trans "Administration module - Create scanner job" context "handbook" %}</p>
           </div>
 
           <p>
-            I nogle tilfælde vil et match ikke blive tildelt en specifik bruger. Dette kan opstå, når ejeren af en
-            fil ikke længere opstår som en bruger i organisationen. Dette løses ved at tildele en oprydder på
-            scannerjobbet. Datascanneren vil automatisk tildele disse matches til den eller de valgte oprydder(e).
+            {% trans "Sometimes a match is not assigned to a particular user, for example when the owner of a file no longer exists as a user in the organisation. This is solved by appointing a remediator on the scanner job. OSdatascanner then assigns these matches to the chosen remediators." context "handbook" %}
           </p>
 
           <p>
-            Det er også muligt for en bruger at være universel oprydder, hvilket sætter dem som oprydder på alle
-            scannerjobs, der bliver oprettet.
+            {% trans "A user can also be a universal remediator, which makes them a remediator on all scanner jobs that are created." context "handbook" %}
           </p>
 
           <p>
-            For at tildele en bruger rollen som universel oprydder kræver det adgang til organisationen via
-            administrationsmodulet. Efterfølgende skal brugeren navigere til “Vis konti”, hvorfra vedkommende vælger
-            den ønskede bruger fra listen. Enhver bruger præsenteres med et afsnit kaldet “Universel oprydder”,
-            hvor det er muligt at til- eller fravælge dem som universel oprydder.
+            {% trans "To make a user a universal remediator, you need access to the organisation in the administration module. Open the list of accounts, choose the user, and switch universal remediator on or off." context "handbook" %}
           </p>
 
           <p>
-            <b>Tilføj Regel</b>
+            <b>{% trans "Add rule" context "handbook" %}</b>
           </p>
 
           <div id="scannerjob-rule" class="figure-container">
             <a href="{% static 'manualimages/scannerjob_rule_da-dk' %}.png">
               <img src="{% static 'manualimages/scannerjob_rule_da-dk' %}.png" />
             </a>
-            <p>Admin modulet - Opret scannerjob</p>
+            <p>{% trans "Administration module - Create scanner job" context "handbook" %}</p>
           </div>
 
           <p>
-            For at scannerjobbet kan afgøre, hvad det skal finde matches på, skal der tilføjes en regel.
-            Yderligere information om regler vil blive uddybet i afsnittet <a href="#rules">Regler</a>.
+            {% trans "A scanner job needs a rule to decide what counts as a match. Rules are explained in the section <a href=\"#rules\">Rules</a>." context "handbook" %}
           </p>
 
           <p>
-            <b>Planlæg Scan</b>
+            <b>{% trans "Schedule the scan" context "handbook" %}</b>
           </p>
 
           <div id="scannerjob-schedule" class="figure-container">
             <a href="{% static 'manualimages/scannerjob_schedule_da-dk' %}.png">
               <img src="{% static 'manualimages/scannerjob_schedule_da-dk' %}.png" />
             </a>
-            <p>Admin modulet - Opret scannerjob</p>
+            <p>{% trans "Administration module - Create scanner job" context "handbook" %}</p>
           </div>
 
           <p>
-            Efter at have udfyldt formularen kan brugeren planlægge, hvor ofte scanningen skal køre.
-            Her kan brugeren tilføje et interval, så scanningen enten udføres dagligt, ugentligt, månedligt
-            eller årligt. Alternativt kan brugeren planlægge scanningen til en bestemt dato. Ved at bruge
-            denne funktion vil scanningen automatisk starte på den givet dato eller interval.
+            {% trans "After filling in the form, you can schedule how often the scan runs: daily, weekly, monthly or yearly, or on a particular date. The scan then starts by itself on that date or at that interval." context "handbook" %}
           </p>
 
-          <p>Vær opmærksom på, at formularen varierer afhængigt af, hvilken type scanner der skal oprettes.</p>
+          <p>{% trans "Note that the form differs depending on the type of scanner." context "handbook" %}</p>
 
-          <h4>Scannerjob - Webscanning</h4>
+          <h4>{% trans "Scanner job - Web scanning" context "handbook" %}</h4>
 
-          <p>Med webscanneren kan brugeren scanne alle relevante typer af data på en hjemmeside, herunder:</p>
+          <p>{% trans "The web scanner can scan all relevant kinds of data on a website, including:" context "handbook" %}</p>
           <ul>
-            <li>HTML-indhold på hjemmesider og intranet</li>
-            <li>Officepakken - dokumenter, regneark og præsentationer</li>
-            <li>Scannede dokumenter og fotokopier</li>
-            <li>Billeder og PDF (OCR-scanning)</li>
+            <li>{% trans "HTML content on websites and intranets" context "handbook" %}</li>
+            <li>{% trans "Office documents, spreadsheets and presentations" context "handbook" %}</li>
+            <li>{% trans "Scanned documents and photocopies" context "handbook" %}</li>
+            <li>{% trans "Images and PDF files (OCR scanning)" context "handbook" %}</li>
           </ul>
 
           <p>
-            Webscanneren er også i stand til at følge et sitemap og scanne data, der ikke er linket til
-            fra andre sider. Derudover kan modulet finde døde links og informere relevante personer om,
-            at linket skal opdateres.
+            {% trans "The web scanner can also follow a sitemap and scan data that no other page links to. It can also find dead links and tell the relevant people that a link needs updating." context "handbook" %}
           </p>
 
           <p>
-            Resultatet af scanningen er en løbende dannet rapport. Resultaterne sendes til den relevante
-            oprydder og bliver tilgængelige i OSdatascanners rapportmodul. For at oprette et webscan vælges
-            menuen “Scannerjob”, herefter “Webscanner” og til sidst trykkes på “Tilføj scannerjob” til
-            højre for “Scannerjob”.
+            {% trans "The result of the scan is a report that builds up as the scan runs. The results go to the relevant remediator and appear in the report module. To create a web scan, click \"Add scannerjob\" and choose a website." context "handbook" %}
           </p>
 
           <p>
-            <b>Særligt ved denne formular:</b>
+            <b>{% trans "Particular to this form:" context "handbook" %}</b>
           </p>
           <ul>
-            <li>Ved oprettelse af et webscan skal brugeren oplyse en URL til hjemmesiden, der skal scannes.</li>
+            <li>{% trans "You must give the URL of the website to scan." context "handbook" %}</li>
             <li>
-              Det er muligt at konfigurere datascanneren til automatisk at hente sitemap fra serveren.
-              Dette fungerer dog kun, hvis der er et tilgængeligt sitemap. Alternativt er det også muligt
-              at uploade en sitemap index fil i <a href="https://www.sitemaps.org/protocol.html">Sitemap 0.9-format</a>
-              direkte til scanneren.
+              {% trans "The scanner can be set to fetch the sitemap from the server automatically. This only works if there is a sitemap. You can also upload a sitemap index file in <a href=\"https://www.sitemaps.org/protocol.html\">Sitemap 0.9 format</a> directly to the scanner." context "handbook" %}
             </li>
             <li>
-              Det er muligt for scanneren at kontrollere hjemmesiden for døde links ved at vælge
-              "Tjek døde links" under scannerindstillingerne.
+              {% trans "The scanner can check the website for dead links: choose \"Check dead links\" in the scanner settings." context "handbook" %}
             </li>
           </ul>
 
-          <h4>Scannerjob - Filscanning</h4>
+          <h4>{% trans "Scanner job - File scanning" context "handbook" %}</h4>
           <p>
-            Ejeren af en fil identificeres ud fra den bruger, der har oprettet den. Det er vigtigt at
-            bemærke, hvis en anden bruger flytter alle filerne fra én mappe til en anden, vil systemet nu
-            betragte denne bruger som ejer. Den pågældende bruger vil herefter blive tildelt eventuelle
-            matches fundet i filerne i stedet for den oprindelige ejer.
+            {% trans "The owner of a file is the user who created it. Note that if another user moves all the files from one folder to another, the system regards that user as the owner, and they are then given the matches found in the files instead of the original owner." context "handbook" %}
           </p>
 
           <p>
-            Når OSdatascanner skal scanne et eller flere lokale fildrev, skal løsningen placeres på en
-            intern server hos kunden.
+            {% trans "To scan one or more local file drives, OSdatascanner must be placed on an internal server at the customer." context "handbook" %}
           </p>
 
           <p>
-            Filscanneren scanner så vidt muligt filerne i OSdatascanners hukommelse, og derfor bliver
-            følsomme personoplysninger aldrig lagret i OSdatascanner. Når filerne hentes over på serveren,
-            scannes de i en løbende proces, hvor allerede scannede filer overskrives, efterhånden som de
-            bliver scannet. Dette muliggør scanning af store mængder data uden at overskride serverens kapacitet.
+            {% trans "The file scanner scans files in memory where possible, so sensitive personal data is never stored in OSdatascanner. Files fetched to the server are scanned continuously, and scanned files are overwritten as the scan goes on. This makes it possible to scan large amounts of data without running out of capacity on the server." context "handbook" %}
           </p>
 
           <p>
-            Scanneren kan, baseret på filernes metadata, verificere, om filerne tidligere er blevet scannet,
-            og derved undgå dobbelt scanning.
+            {% trans "Using the metadata of the files, the scanner can check whether they have been scanned before and so avoid scanning them twice." context "handbook" %}
           </p>
 
           <p>
-            For at oprette et filscan vælger brugeren menuen “Scannerjob”, herefter “Filscannere” og til
-            sidst trykkes på “Tilføj scannerjob” til højre for “Scannerjob”.
+            {% trans "To create a file scan, click \"Add scannerjob\" and choose a network drive." context "handbook" %}
           </p>
 
           <p>
-            <b>Særligt for denne formular:</b>
+            <b>{% trans "Particular to this form:" context "handbook" %}</b>
           </p>
           <ul>
-            <li>Oplys UNC sti</li>
-            <li>Oplys hvilket drev, der skal scannes</li>
-            <li>Indtast brugerdomæne, brugernavn og adgangskode.</li>
+            <li>{% trans "Give the UNC path" context "handbook" %}</li>
+            <li>{% trans "Give the drive to scan" context "handbook" %}</li>
+            <li>{% trans "Enter the user domain, user name and password." context "handbook" %}</li>
           </ul>
 
-          <h4>Office 365 Filscan - OneDrive/Sharepoint (MSGraph)</h4>
+          <h4>{% trans "Office 365 file scan - OneDrive/SharePoint (MSGraph)" context "handbook" %}</h4>
           <p>
-            For at oprette et scannerjob til scan af OneDrive eller Sharepoint via MSGraph navigerer brugeren
-            til menuen “Scannerjob”. Herefter vælges “Office 365 OneDrive filscanner”, hvor brugeren så
-            trykker på “Tilføj scannerjob” knappen.
+            {% trans "To scan OneDrive or SharePoint, click \"Add scannerjob\" and choose the Microsoft 365 files source." context "handbook" %}
           </p>
 
           <p>
-            Brugeren bliver nu bedt om at logge ind på en Microsoft-konto, som har adgang til det pågældende
-            OneDrive- eller SharePoint-drev. Når brugeren er logget ind, føres de automatisk videre til en
-            form for oprettelse af et scannerjob. Hvis brugeren tidligere har været logget ind, bliver
-            vedkommende ikke bedt om at logge ind igen.
+            {% trans "The first time, an administrator of the Microsoft tenant is asked to approve access. The approval is saved as a grant and reused, so it is only needed once." context "handbook" %}
           </p>
 
           <p>
-            <b>Særligt for denne formular:</b>
+            <b>{% trans "Particular to this form:" context "handbook" %}</b>
           </p>
           <ul>
-            <li>Brugeren skal angive, om de ønsker at scanne SharePoint-mapper, OneDrive-drev eller begge dele.</li>
+            <li>{% trans "You must state whether to scan SharePoint folders, OneDrive drives or both." context "handbook" %}</li>
             <li>
-              Under "Tilføj brugere" kan brugeren specificere, om vedkommende ønsker at scanne alle brugere
-              tilknyttet organisationen. Hvis ikke, kan vedkommende vælge at scanne brugere fra bestemte
-              organisatoriske enheder.
+              {% trans "Under \"Add users\", you choose whether to scan all users of the organisation or only users of particular organisational units." context "handbook" %}
             </li>
           </ul>
 
-          <h4>Office 365 Teams Filscan - Microsoft Teams (MSGraph)</h4>
+          <h4>{% trans "Office 365 Teams file scan - Microsoft Teams (MSGraph)" context "handbook" %}</h4>
           <p>
-            For at oprette et scannerjob til scan af filer delt i Microsoft Teams via MSGraph navigerer
-            brugeren til menuen “Scannerjob”. Herefter vælges “Office 365 Teams filscanner”, hvor brugeren
-            så trykker på “Tilføj scannerjob” knappen.
+            {% trans "To scan files shared in Microsoft Teams, click \"Add scannerjob\" and choose the Microsoft Teams source." context "handbook" %}
           </p>
 
           <p>
-            Brugeren bliver nu bedt om at logge ind på en Microsoft-konto, som har adgang til de pågældende
-            Teams. Når brugeren er logget ind, føres de automatisk videre til en form for oprettelse af et
-            scannerjob. Hvis brugeren tidligere har været logget ind, bliver vedkommende ikke bedt om at
-            logge ind igen.
+            {% trans "As for the other Microsoft 365 sources, access must have been approved by an administrator of the Microsoft tenant." context "handbook" %}
           </p>
 
           <p>
-            Vær opmærksom på, at et Teams-scan ikke scanner beskeder sendt mellem kolleger, men kun de filer,
-            der er blevet delt via Microsoft Teams.
+            {% trans "Note that a Teams scan does not scan messages between colleagues, only the files shared through Microsoft Teams." context "handbook" %}
           </p>
 
-          <h4>Scannerjob - Mailscanning</h4>
+          <h4>{% trans "Scanner job - E-mail scanning" context "handbook" %}</h4>
 
           <p>
-            Med en mailscanning hentes mails og mail-mapper over i scannings serverens hukommelse,
-            hvor de scannes. Ligesom filer lagres mails ikke på serveren.
-          </p>
-
-          <p>
-            Efter afsluttet mailscanning sendes en rapport til de dataansvarlige via rapportmodulet.
-            Rapporten vil indeholde information om, hvor de usikre mails med følsomme personoplysninger
-            er placeret.
-          </p>
-
-          <h4>Exchange (on-prem)</h4>
-          <p>
-            For at oprette et exchangescannerjob vælger brugeren menuen “Scannerjob”, herefter
-            “Exchangescannere” og til sidst trykkes der på “Tilføj scannerjob” knappen til højre
-            for “Scannerjob”.
+            {% trans "In an e-mail scan, e-mails and mail folders are fetched into the memory of the scanning server and scanned there. Like files, e-mails are not stored on the server." context "handbook" %}
           </p>
 
           <p>
-            <b>Særligt for denne formular:</b>
+            {% trans "When an e-mail scan has finished, a report is sent to the data controllers through the report module. It shows where the unsafe e-mails with sensitive personal data are." context "handbook" %}
+          </p>
+
+          <h4>{% trans "Exchange (on-premises)" context "handbook" %}</h4>
+          <p>
+            {% trans "To create an Exchange scanner job, click \"Add scannerjob\" and choose an Exchange server." context "handbook" %}
+          </p>
+
+          <p>
+            <b>{% trans "Particular to this form:" context "handbook" %}</b>
           </p>
           <ul>
-            <li>Oplys domænet, altså det der kommer efter @ i en email adresse.</li>
-            <li>Oplys Service Endpoint.</li>
-            <li>Indtast brugernavn og adgangskode.</li>
-            <li>Oplys manuelt hvilke mailadresser, der skal scannes eller vælg ud fra et udtræk fra AD.</li>
+            <li>{% trans "Give the domain, which is what comes after @ in an e-mail address." context "handbook" %}</li>
+            <li>{% trans "Give the service endpoint." context "handbook" %}</li>
+            <li>{% trans "Enter the user name and password." context "handbook" %}</li>
+            <li>{% trans "List the e-mail addresses to scan by hand, or choose them from an extract from AD." context "handbook" %}</li>
           </ul>
 
-          <h4>Office 365 Mailscan (MSGraph)</h4>
+          <h4>{% trans "Office 365 e-mail scan (MSGraph)" context "handbook" %}</h4>
           <p>
-            For at oprette et scannerjob til scan af mails via MSGraph navigerer brugeren til menuen
-            “Scannerjob”. Herefter vælges “Office 365 mailscanner”, hvor brugeren trykker på “Tilføj
-            scannerjob” knappen.
+            {% trans "To scan e-mail in Microsoft 365, click \"Add scannerjob\" and choose the Microsoft 365 e-mail source." context "handbook" %}
           </p>
 
           <p>
-            Brugeren bliver nu bedt om at logge ind med en Microsoft-konto, der har global administrator
-            adgang til organisationen. Når brugeren er logget ind, føres de automatisk videre til en form
-            for oprettelse af et scannerjob. Hvis brugeren tidligere har været logget ind, bliver
-            vedkommende ikke bedt om at logge ind igen.
+            {% trans "Access must have been approved by an administrator of the Microsoft tenant; the approval is saved as a grant and reused." context "handbook" %}
           </p>
 
           <p>
-            <b>Særligt for denne formular:</b>
+            <b>{% trans "Particular to this form:" context "handbook" %}</b>
           </p>
           <ul>
             <li>
-              Under “tilføj brugere” kan brugeren specificere, om vedkommende vil scanne alle brugere
-              tilknyttet organisationen, eller kun brugere fra bestemte organisatoriske enheder, der er blevet
-              importeret (se <a href="#msgraph">Importering via MSGraph</a>).
+              {% trans "Under \"Add users\", you choose whether to scan all users of the organisation or only users of particular imported organisational units (see <a href=\"#msgraph\">Importing with Microsoft Graph</a>)." context "handbook" %}
             </li>
-            <li>Oplys, om slettet post mappen skal scannes.</li>
-            <li>Oplys, om synkroniseringsproblemer mappen skal scannes.</li>
+            <li>{% trans "State whether to scan the deleted items folder." context "handbook" %}</li>
+            <li>{% trans "State whether to scan the sync issues folder." context "handbook" %}</li>
           </ul>
 
-          <h4>Scannerjob - Kalenderscanning</h4>
+          <h4>{% trans "Scanner job - Calendar scanning" context "handbook" %}</h4>
           <p>
-            Med kalenderscanneren scannes begivenheder i den valgte brugers kalender.
-            Efter afsluttet scanning sendes en rapport til brugeren, hvis kalender er blevet scannet, via
-            rapportmodulet. Rapporten vil indeholde information om, hvilke følsomme personoplysninger der
-            blev fundet, og hvor i kalenderen de er placeret.
+            {% trans "The calendar scanner scans the events in the calendars of the chosen users. When the scan has finished, the owner of the calendar gets a report in the report module, showing which sensitive personal data was found and where in the calendar it is." context "handbook" %}
           </p>
 
           <p>
-            For at oprette et scannerjob til scan af en kalender via MSGraph navigerer brugeren til menuen
-            “Scannerjob”. Herefter vælges “Office 365 kalenderscanner”, hvor brugeren trykker på “Tilføj
-            scannerjob” knappen.
+            {% trans "To scan calendars in Microsoft 365, click \"Add scannerjob\" and choose the Microsoft 365 calendar source." context "handbook" %}
           </p>
 
           <p>
-            Brugeren bliver nu bedt om at logge ind med en Microsoft-konto, der har global administrator
-            adgang til organisationen. Når brugeren er logget ind, føres de automatisk videre til en form
-            for oprettelse af et scannerjob. Hvis brugeren tidligere har været logget ind, bliver vedkommende
-            ikke bedt om at logge ind igen.
+            {% trans "Access must have been approved by an administrator of the Microsoft tenant; the approval is saved as a grant and reused." context "handbook" %}
           </p>
 
-          <h2 id="rules">Regler</h2>
-          <p>Regler konfigureres i menupunktet "Regler".</p>
+          <h2 id="rules">{% trans "Rules" context "handbook" %}</h2>
+          <p>{% trans "Rules are configured under \"Rules\" in the menu." context "handbook" %}</p>
 
-          <h4>Systemregler</h4>
+          <h4>{% trans "System rules" context "handbook" %}</h4>
           <p>
-            OSdatascanner kommer med nogle indbyggede systemregler. Disse regler er mere komplekse algoritmer
-            og kan derfor ikke redigeres. Et eksempel på en indbygget regel er CPR regel. Denne regel scanner
-            for CPR-numre og beregner sandsynligheden for, om et match er et ægte CPR-nummer (og ikke eksempelvis et P-nummer).
+            {% trans "OSdatascanner comes with some built-in system rules. They are more complex algorithms and therefore cannot be edited. One example is the CPR rule, which scans for Danish personal identification numbers and works out how likely it is that a match is a real one (and not, for example, a production unit number)." context "handbook" %}
           </p>
 
-          <h4>Brugerregler</h4>
+          <h4>{% trans "User rules" context "handbook" %}</h4>
           <p>
-            I OSdatascanner har administratorer mulighed for at tilføje egne regler, så systemet kan scanne
-            efter specifikke fraser. Brugerregler kan opbygges som regulære udtryk. Hvis brugeren har kendskab
-            til regulære udtryk, kan vedkommende frit oprette regler i systemet. For dem uden kendskab til
-            regulære udtryk, er der også mulighed for at oprette regler ved hjælp af regelbyggeren baseret på
-            allerede definerede regler. Hvis brugeren ønsker en dansk guide til regulære udtryk, har Computerworld
-            udarbejdet en introduktion, som brugeren kan starte med at læse
-            <a href="https://www.computerworld.dk/uploads/eksperten-guider/1156-Regulaere-udtryk%2C-1.-del.pdf">her</a>.
+            {% trans "Administrators can add their own rules, so that the system scans for particular phrases. User rules can be built as regular expressions. A user who knows regular expressions can create rules freely. Others can create rules with the rule builder, based on rules that are already defined. For a guide to regular expressions in Danish, Computerworld has written an introduction, which you can start by reading <a href=\"https://www.computerworld.dk/uploads/eksperten-guider/1156-Regulaere-udtryk%2C-1.-del.pdf\">here</a>." context "handbook" %}
           </p>
 
-          <h4>Opret Regel</h4>
-          <p>Ønsker brugeren at oprette en ny brugerregel, klikker vedkommende på “Tilføj regel” knappen til højre på siden.</p>
+          <h4>{% trans "Creating a rule" context "handbook" %}</h4>
+          <p>{% trans "To create a new user rule, click the \"Add rule\" button on the right of the page." context "handbook" %}</p>
 
           <p>
-            Herefter ledes brugeren til menuen for oprettelse af en ny regel, hvorefter reglen skal gives et
-            navn, der skal vælges den korrekte organisation og tilføjes alle udtryk, der skal optræde for, at
-            scanneren kan generere et match.
+            {% trans "This opens the menu for creating a rule. Give the rule a name, choose the correct organisation and add all the expressions that must occur for the scanner to report a match." context "handbook" %}
           </p>
 
           <div id="create-rule" class="figure-container">
             <a href="{% static 'manualimages/create_rule_da-dk' %}.png">
               <img src="{% static 'manualimages/create_rule_da-dk' %}.png" />
             </a>
-            <p>Admin modulet - Tilføj Regel</p>
+            <p>{% trans "Administration module - Add rule" context "handbook" %}</p>
           </div>
 
           <p>
-            <b>Valgmuligheder i regelbyggeren</b>
+            <b>{% trans "Options in the rule builder" context "handbook" %}</b>
           </p>
  
           <p>
-            En regel i datascanneren er opbygget af et eller flere regulære udtryk. Det er dog ikke nødvendigt
-            at kunne skrive et fuldt regulært udtryk fra bunden, da datascanneren giver brugeren mulighed for
-            at opbygge en regel med blokke af regulære udtryk.
+            {% trans "A rule consists of one or more regular expressions. You do not need to write a whole regular expression from scratch, as a rule can be built from blocks of regular expressions." context "handbook" %}
           </p>
 
           <ul>
             <li>
-              <b>Alle fra:</b> Alle fra skal bruge minimum to supplerende udtryk, såsom CPR-nr og adresse,
-              og vil først identificere et match, når begge udtrykkene opstår i det scannede objekt.
+              {% trans "<b>All of:</b> needs at least two expressions, such as CPR number and address, and only reports a match when both occur in the scanned object." context "handbook" %}
             </li>
             <li>
-              <b>Én fra:</b> Én fra skal også bruge minimum to supplerende udtryk, men i modsætning til alle
-              fra vil dette udtryk identificere et match, når bare en af udtrykkene opstår i det scannede objekt.
+              {% trans "<b>One of:</b> also needs at least two expressions, but unlike \"All of\" it reports a match when just one of them occurs in the scanned object." context "handbook" %}
             </li>
             <li>
-              <b>Ikke:</b> Ekskluderer det valgte udtryk, så datascanneren ikke vil identificere dette som et match.
+              {% trans "<b>Not:</b> excludes the chosen expression, so that it is not reported as a match." context "handbook" %}
             </li>
             <li>
-              <b>CPR-nr:</b> CPR-nr er en systemregel, der sørger for, at datascanneren matcher på valide CPR-numre.
+              {% trans "<b>CPR number:</b> a system rule that matches valid Danish personal identification numbers." context "handbook" %}
             </li>
             <li>
-              <b>Regulært udtryk:</b> Regulært udtryk gør det muligt for brugeren at bruge regulære udtryk til
-              selv at oprette en regel fra bunden.
+              {% trans "<b>Regular expression:</b> lets the user build a rule from scratch with regular expressions." context "handbook" %}
             </li>
             <li>
-              <b>Personnavne:</b> Personnavne er en regel, der sørger for, at datascanneren matcher på danske
-              for- og efternavne.
+              {% trans "<b>Personal names:</b> matches Danish first names and surnames." context "handbook" %}
             </li>
             <li>
-              <b>Adresse:</b> Adresse er en regel, der sørger for, at datascanneren matcher på danske adresser.
+              {% trans "<b>Address:</b> matches Danish addresses." context "handbook" %}
             </li>
             <li>
-              <b>Email header:</b> Email header får datascanneren til at kigge de øverste felter af en email
-              igennem. Når brugeren vælger email header, skal vedkommende angive hvilket felt, der skal søges
-              i. F.eks. ved at indsætte “subject” vil emnefeltet i emails blive scannet.
+              {% trans "<b>E-mail header:</b> looks through the header fields of an e-mail. You must state which field to search; entering \"subject\", for example, scans the subject field." context "handbook" %}
             </li>
           </ul>
 
-          <h4>Flere Regler på Ét Scan</h4>
+          <h4>{% trans "Several rules in one scan" context "handbook" %}</h4>
           <p>
-            Det er ikke muligt at tilføje flere regler til et scannerjob. For at få scanneren til at matche på
-            flere punkter skal der opbygges en regel, der gør dette muligt. Eksempelvis, hvis brugeren opbygger
-            en regel, der scanner efter både CPR-numre og adresser, vil scanneren oprette et match afhængig af
-            den givne betingelse. Med regelbyggerens “én fra” betingelse vil et match blive fundet, når enten
-            et CPR-nummer eller en adresse er fundet. Hvis regelbyggerens “alle fra” betingelse derimod anvendes,
-            vil et match først blive fundet, når både et CPR-nummer og en adresse er fundet.
+            {% trans "A scanner job has one rule of its own. To match on several things, build a rule that combines them. For example, a rule that looks for both CPR numbers and addresses reports a match depending on its condition: with \"One of\", a match is found when either a CPR number or an address is found; with \"All of\", only when both are found. Rules from scanning packs that are switched on for the organisation can be added to a scanner job as well." context "handbook" %}
           </p>
 
-          <h1 id="report">5. Rapportmodulet</h1>
+          <h1 id="report">{% trans "5. The report module" context "handbook" %}</h1>
           <p>
-            Mens Administrationsmodulet retter sig mod “Administratorer” og “Superbrugere”, er Rapportmodulet
-            tiltænkt til brugertypen “medarbejder”. Dette er stedet, hvor matches, der er fundet under et scan,
-            håndteres af den enkelte bruger. Systemet er konfigureret således, at matches uddelegeres til den
-            bruger, der er ansvarlig for datakilden, som matchet er fundet i.
+            {% trans "The administration module is aimed at administrators and superusers, while the report module is meant for employees. This is where each user handles the matches found by a scan. Matches are assigned to the user who is responsible for the data source in which they were found." context "handbook" %}
           </p>
 
           <p>
-            For information om håndteringsflowet, samt en gennemgang af rapportmodulet på bruger niveau,
-            henvises til brugerhåndbogen, der findes under support-knappen på rapportmodulet.
+            {% trans "How matches are handled, and how the report module works for its users, is described in the user manual on the Help page of the report module." context "handbook" %}
           </p>
 
-          <h1 id="appendix">6. Bilag</h1>
+          <h1 id="appendix">{% trans "6. Appendix" context "handbook" %}</h1>
  
-          <h2>Teknisk Implementering og Opsætning af OSdatascanner</h2>
-          <p>Følgende guide skal implementeres, før Magenta kan påbegynde installationen af OSdatascanner</p>
+          <h2>{% trans "Technical implementation and setup of OSdatascanner" context "handbook" %}</h2>
+          <p>{% trans "The following must be in place before Magenta can begin installing OSdatascanner." context "handbook" %}</p>
 
-          <h4>Server Specs</h4>
+          <h4>{% trans "Server specifications" context "handbook" %}</h4>
           <p>
-            OSdatascanner kræver to Ubuntu 24.04 LTS (GUI version ikke nødvendig) servere med ssh adgang
-            og en bruger med administratorrettigheder.
+            {% trans "OSdatascanner needs two Ubuntu 24.04 LTS servers (no GUI needed) with SSH access and a user with administrator rights." context "handbook" %}
           </p>
 
           <p>
-            Den ene server skal køre scannermotoren, samt de beskedkøer, OSdatascanner bruger til interne
-            kommunikationer. Her er diskpladsen ikke afgørende, men det er CPU-antallet og RAM derimod.
-            En passende opsætning her kunne være
+            {% trans "One server runs the scanner engine and the message queues that OSdatascanner uses for internal communication. Here disk space matters less than the number of CPUs and the amount of RAM. A suitable setup could be" context "handbook" %}
           </p>
           <ul>
-            <li>8+ CPU-kerner</li>
-            <li>32-64GB RAM</li>
-            <li>256GB diskplads</li>
+            <li>{% trans "8+ CPU cores" context "handbook" %}</li>
+            <li>{% trans "32-64 GB RAM" context "handbook" %}</li>
+            <li>{% trans "256 GB disk space" context "handbook" %}</li>
           </ul>
 
           <p>
-            Jo flere kerner man stiller til rådighed på scannermotorserveren, jo flere filer kan man scanne
-            samtidigt.
+            {% trans "The more cores the scanner engine server has, the more files can be scanned at the same time." context "handbook" %}
           </p>
 
           <p>
-            Den anden server skal køre web- og databaseservere, så der skal tildeles mere diskplads til
-            opbevaring af organisatoriske informationer, resultater m.fl. Her kunne en passende opsætning
-            lyde på
+            {% trans "The other server runs the web and database servers, so it needs more disk space for organisational information, results and so on. A suitable setup could be" context "handbook" %}
           </p>
           <ul>
-            <li>4 CPU-kerner</li>
-            <li>8-16GB RAM</li>
-            <li>500+GB diskplads</li>
+            <li>{% trans "4 CPU cores" context "handbook" %}</li>
+            <li>{% trans "8-16 GB RAM" context "handbook" %}</li>
+            <li>{% trans "500+ GB disk space" context "handbook" %}</li>
           </ul>
 
           <p>
-            <b>OBS:</b> OSdatascanner antager som udgangspunkt at den tildelte diskplads befinder sig på
-            “/” stien. Benyttes en anden disk opdeling er det vigtigt at Magenta informeres, således at
-            database m.m. konfigureres til at benytte ønskede sti. Det kan f.eks. være “/data” eller lign.
+            {% trans "<b>Note:</b> OSdatascanner assumes that the disk space is on the \"/\" path. If the disks are divided differently, tell Magenta, so that the database and so on can be set up to use the path you want, for example \"/data\"." context "handbook" %}
           </p>
  
           <p>
-            OSdatascanner kan skaleres ud på flere servere alt efter, hvor store datakilder der skal scannes,
-            og hvor hurtigt disse kilder skal scannes.
+            {% trans "OSdatascanner can be spread over more servers, depending on how large the data sources are and how quickly they need to be scanned." context "handbook" %}
           </p>
  
-          <h4>SSL-certifikater</h4>
+          <h4>{% trans "SSL certificates" context "handbook" %}</h4>
           <p>
-            Magenta sørger for, at OSdatascanners administrations- og rapportmodul bliver opsat på domæner
-            navngivet på følgende måde: <i>organisation</i>.os2datascanner.dk.
+            {% trans "Magenta sets up the administration and report modules of OSdatascanner on domains named like this: <i>organisation</i>.os2datascanner.dk." context "handbook" %}
           </p>
 
           <p>
-            Domænerne er fortsat kun tilgængelige internt hos kunden, men det tillader Magenta at stå for
-            opsætning af SSL certifikater samt DNS.
+            {% trans "The domains are still only available internally at the customer, but this lets Magenta set up SSL certificates and DNS." context "handbook" %}
           </p>
 
-          <h4>Servicekonti til OSdatascanner</h4>
+          <h4>{% trans "Service accounts for OSdatascanner" context "handbook" %}</h4>
           <p>
-            Alt efter hvilken datakilde der scannes, skal der opsættes korresponderende bruger(e) med de
-            rette privilegier.
+            {% trans "Depending on the data source scanned, the corresponding users must be set up with the right privileges." context "handbook" %}
           </p>
 
           <ul>
             <li>
-              <b>Filscan:</b> Én bruger der har adgang til netværksdrev for, at filscan kan udføres.
+              {% trans "<b>File scan:</b> one user with access to the network drives, so that file scans can run." context "handbook" %}
             </li>
             <li>
-              <b>Exchange services:</b> Én Exchange service-konto med Application Impersonation
-              management rollen
+              {% trans "<b>Exchange services:</b> one Exchange service account with the Application Impersonation management role" context "handbook" %}
             </li>
           </ul>
 
-          <p>Ønskes der sletterettigheder fra OSdatascanner, skal disse også have skriveadgang.</p>
+          <p>{% trans "If OSdatascanner is to be able to delete, these accounts also need write access." context "handbook" %}</p>
 
-          <h4>SSO</h4>
-          <p>For at kunne opsætte SSO på OS2datascanner skal Magenta have følgende information fra kunden:</p>
+          <h4>{% trans "SSO" context "handbook" %}</h4>
+          <p>{% trans "To set up single sign-on, the following is needed from the customer:" context "handbook" %}</p>
           <ul>
-            <li>Federation metadata URL eller fil</li>
-            <li>Eventuelt NameID Format</li>
+            <li>{% trans "A federation metadata URL or file" context "handbook" %}</li>
+            <li>{% trans "The NameID format, if relevant" context "handbook" %}</li>
           </ul>
 
           <p>
-            For en gennemførlig guide til opsætningen af SSO mellem OSdatascanner og brugerens IDP
-            henvises til den tekniske dokumentation for OSdatascanner
-            <a href="https://os2datascanner.readthedocs.io/single-sign-on/#">her</a>.
+            {% trans "For a full guide to setting up single sign-on between OSdatascanner and the customer's identity provider, see the technical documentation of OSdatascanner <a href=\"https://os2datascanner.readthedocs.io/single-sign-on/#\">here</a>." context "handbook" %}
           </p>
 
-          <h4>Åbning af Matches i Browser for Filscan</h4>
+          <h4>{% trans "Opening matches in the browser for file scans" context "handbook" %}</h4>
           <p>
-            Af sikkerhedsmæssige årsager tillader de fleste moderne browsere ikke, at man åbner
-            filer via file:// protokollen.
+            {% trans "For security reasons, most modern browsers do not allow files to be opened through the file:// protocol." context "handbook" %}
           </p>
 
-          <p>Ønsker man at benytte “Åbn fil/mappe”-funktionen til filer, er det derfor nødvendigt, at:</p>
+          <p>{% trans "To use \"Open file/folder\" for files, you therefore need to:" context "handbook" %}</p>
           <ul>
-            <li>Man benytter Microsoft Edge</li>
+            <li>{% trans "Use Microsoft Edge" context "handbook" %}</li>
             <li>
-              IntranetFileLinksEnabled policy’en er sat til i registry.
-              (<a href="https://docs.microsoft.com/en-us/deployedge/microsoft-edge-policies#intranetfilelinksenabled">Link til policy</a>)
+              {% trans "Set the IntranetFileLinksEnabled policy in the registry. (<a href=\"https://docs.microsoft.com/en-us/deployedge/microsoft-edge-policies#intranetfilelinksenabled\">Link to the policy</a>)" context "handbook" %}
             </li>
-            <li>De aftalte domæner for OSdatascanner tilføjes til “Local Intranet” for browseren</li>
+            <li>{% trans "Add the agreed domains of OSdatascanner to \"Local Intranet\" in the browser" context "handbook" %}</li>
           </ul>
 
-          <h4>Åbning af Matches i Browser for Mailscan</h4>
+          <h4>{% trans "Opening matches in the browser for e-mail scans" context "handbook" %}</h4>
           <p>
-            OSdatascanners rapportmodul gør brug af protokollen “Outlook://” til at åbne mails.
-            Dette har indtil Outlook 2007 fungeret uden yderligere opsætning. Men i nyere versioner
-            af Outlook er man nødt til manuelt at tilføje protokollen til Windows registry.
-            For Outlook 2010, 2013 og 2016 gøres det på samme måde, dog vil stien til Outlook.exe være
-            forskellig. For Outlook 2016 kan stien se således ud: “C:\Program Files (x86)\Microsoft Office\root\ Office16\outlook.exe”.
+            {% trans "The report module uses the \"Outlook://\" protocol to open e-mails. Up to Outlook 2007 this worked without further setup, but in newer versions of Outlook the protocol must be added to the Windows registry by hand. It is done the same way for Outlook 2010, 2013 and 2016, but the path to Outlook.exe differs. For Outlook 2016 it can look like this: \"C:\\Program Files (x86)\\Microsoft Office\\root\\ Office16\\outlook.exe\"." context "handbook" %}
           </p>
 
-          <p>Opsætningen foretages på følgende måde:</p>
+          <p>{% trans "Set it up as follows:" context "handbook" %}</p>
           <ol>
             <li>
-              Åben Windows registry editor og vælg nøglen <b>HKEY_CLASS_ROOT</b> i roden af træet.
+              {% trans "Open the Windows registry editor and select the key <b>HKEY_CLASS_ROOT</b> at the root of the tree." context "handbook" %}
             </li>
             <li>
-              Tilføj en ny nøgle, som kaldes <b>outlook</b>
+              {% trans "Add a new key called <b>outlook</b>" context "handbook" %}
               <ol type="a">
                 <li>
-                  Vælg nøglen og indsæt <b>URL:Outlook Folders</b> i dens “value data”-felt.
+                  {% trans "Select the key and enter <b>URL:Outlook Folders</b> in its \"value data\" field." context "handbook" %}
                   <ol type="i">
-                    <li>Vælg outlook nøglen, klik redigér > ny > streng værdi</li>
+                    <li>{% trans "Select the outlook key and click Edit > New > String value" context "handbook" %}</li>
                     <li>
-                      Navngiv denne: <b>URL Protocol</b> og opret.
+                      {% trans "Name it <b>URL Protocol</b> and create it." context "handbook" %}
                     </li>
                   </ol>
                 </li>
                 <li>
-                  Vælg outlook nøglen og klik redigér > ny > nøgle
+                  {% trans "Select the outlook key and click Edit > New > Key" context "handbook" %}
                   <ol type="i">
                     <li>
-                      Tilføj en undernøgle kaldet <b>DefaultIcon</b>
+                      {% trans "Add a subkey called <b>DefaultIcon</b>" context "handbook" %}
                     </li>
                   </ol>
                 </li>
               </ol>
             </li>
             <li>
-              Vælg DefaultIcon nøglen og indtast teksten: C:\Program Files\Microsoft Office\Office12\OUTLOOK.EXE
-              - Note: Denne sti vil sandsynligvis være forskellig. Undersøg hvor Outlook.exe-filen ligger på
-              kundens systemer, og hold øje med om kunden har installeret en 32-bit eller 64-bit udgave af Outlook.
+              {% trans "Select the DefaultIcon key and enter the text: C:\\Program Files\\Microsoft Office\\Office12\\OUTLOOK.EXE - Note: this path will probably be different. Find out where Outlook.exe is on the customer's systems, and check whether the customer has installed a 32-bit or 64-bit edition of Outlook." context "handbook" %}
             </li>
             <li>
-              Tilføj en undernøgle <b>\shell\open\command.</b>
+              {% trans "Add a subkey <b>\\shell\\open\\command.</b>" context "handbook" %}
             </li>
             <li>
-              Vælg nøglen command som ligger under shell\open og redigér (Default) streng værdien og tilføj værdien:
-              “C:\Program Files\Microsoft Office\Office12\ OUTLOOK.EXE" /select "%1”.
+              {% trans "Select the key command under shell\\open, edit the (Default) string value and add the value: \"C:\\Program Files\\Microsoft Office\\Office12\\ OUTLOOK.EXE\" /select \"%1\"." context "handbook" %}
             </li>
           </ol>
 
-          <h4>Firewall Adgang</h4>
+          <h4>{% trans "Firewall access" context "handbook" %}</h4>
           <p>
-            Magenta vil gerne kunne etablere TCP-forbindelser fra jeres to servere mod port 4505+4506 på
-            saltmaster.os2ds.magentahosted.dk. Det vil sige udgående trafik fra jeres netværk.
+            {% trans "Magenta needs to be able to make TCP connections from your two servers to ports 4505 and 4506 on saltmaster.os2ds.magentahosted.dk, that is, outgoing traffic from your network." context "handbook" %}
           </p>
 
           <p>
-            Serveren vil opsættes, så den kun modtager og sender trafik til en IP-adresse eller et domæne
-            samt de specificerede porte. Altså ikke en åbning i firewallen til hele internettet. Der er
-            altså tale om en indsnævring, der gør det sikkert at benytte OSdatascanner.
+            {% trans "The server is set up to receive and send traffic only to one IP address or domain and the stated ports. This is not an opening in the firewall to the whole internet, but a restriction that makes OSdatascanner safe to use." context "handbook" %}
           </p>
 
           <p>
-            Internt skal organisationens brugere kunne åbne TLS-forbindelser på port <b>443</b> til administrations-
-            og rapportmodulerne for at kunne bruge systemet. Dette sikrer derfor, at organisationens firewall-
-            og VPN-indstillinger ikke blokerer for denne adgang.
+            {% trans "Internally, the organisation's users must be able to open TLS connections on port <b>443</b> to the administration and report modules. Make sure that the organisation's firewall and VPN settings do not block this." context "handbook" %}
           </p>
 
-          <h4>Mailudsendelse/mailnotifikationer</h4>
+          <h4>{% trans "E-mail sending and notifications" context "handbook" %}</h4>
           <p>
-            OSdatascanner benytter altid en tredjepartstjeneste til udsendelse af mails, nemlig
-            <a href="https://www.mailgun.com/">Mailgun</a>. Læg mærke til, at denne tjeneste også
-            bruges for on premises installationer. Dette skyldes, at der ikke er mulighed for at
-            sende mails igennem en intern SMTP-server, da sådanne servere plejer at være mistænkelige
-            over, at OSdatascanners beskeder er spam.
+            {% trans "E-mail is sent through the mail server set for the installation (EMAIL_HOST). The System setup page and the installation setup guide show whether it is set." context "handbook" %}
           </p>
 
           <p>
-            Med hensyn til GDPR-compliance bør det nævnes, at Mailguns EU-infrastruktur benyttes, så der
-            ikke er risiko for, at mailindholdet og -metadata unødvendigt kommer udenfor EU. Derudover
-            indeholder disse mails aldrig personfølsomme informationer - de giver blot et overblik over,
-            hvor mange matches, der er blevet fundet (eller hvor meget data, der er blevet scannet).
+            {% trans "For GDPR compliance, if an external mail service is used, choose one that keeps the content and metadata of the e-mails inside the EU. The e-mails never contain sensitive personal data: they only give an overview of how many matches have been found, or how much data has been scanned." context "handbook" %}
           </p>
 
           <p>
-            OSdatascanners webserver har også ansvar for mailudsendelser og skal derfor kunne kommunikere
-            med serveren <b>smtp.eu.mailgun.org</b> på port <b>587</b> (standardporten for krypterede mails).
+            {% trans "The server running the web applications sends the e-mails and must therefore be able to reach the mail server on its port (often 587 for encrypted e-mail)." context "handbook" %}
           </p>
 
-          <h4>Teams-scan</h4>
-          <p>Følgende permissions skal opsættes i Azure app'en for at scanne teams:</p>
+          <h4>{% trans "Teams scans" context "handbook" %}</h4>
+          <p>{% trans "To scan Teams, these permissions must be set on the Azure app:" context "handbook" %}</p>
           <ul>
-            <li>Directory.Read.All</li>
-            <li>Team.ReadBasic.All</li>
+            <li>{% trans "Directory.Read.All" context "handbook" %}</li>
+            <li>{% trans "Team.ReadBasic.All" context "handbook" %}</li>
           </ul>
 
-          <h4>Datascanners Arkitektur og Sikkerhed</h4>
+          <h4>{% trans "Architecture and security" context "handbook" %}</h4>
           <p>
-            OSdatascanner er et system designet til at hjælpe organisationer med at overholde EU's
-            Persondataforordning (GDPR). OSdatascanner er designet med fokus på at finde personhenførbare data
-            og kun gemme referencer til det fundne materiale. Systemarkitekturen bag OSdatascanner er designet
-            ud fra samme grundtanke.
+            {% trans "OSdatascanner is made to help organisations comply with the EU General Data Protection Regulation (GDPR). It is designed to find personally identifiable data and to store only references to what it finds. The system architecture is built on the same idea." context "handbook" %}
           </p>
 
           <p>
-            OSdatascanner må ikke være medårsag til, at personhenførbare data bliver tilgængelige for andre end
-            dem, der har lov til at se dem.
+            {% trans "OSdatascanner must not contribute to personal data becoming available to anyone other than those who are allowed to see it." context "handbook" %}
           </p>
 
-          <h4>System Arkitekturen</h4>
+          <h4>{% trans "The system architecture" context "handbook" %}</h4>
           <p>
-            OSdatascanner er designet ud fra flere sikkerhedsprincipper, herunder er det vigtigste isolation.
-            OSdatascanner er opdelt i moduler, hvor hvert enkelt modul har sit eget ansvarsområde:
+            {% trans "OSdatascanner is designed on several security principles, the most important of which is isolation. It is divided into modules, each with its own area of responsibility:" context "handbook" %}
           </p>
 
-          <p>OSdatascanner kan inddeles i tre hovedmoduler.</p>
+          <p>{% trans "OSdatascanner can be divided into three main modules." context "handbook" %}</p>
 
           <ol>
             <li>
-              OSdatascanners administrationsmodul administrerer hvilke datakilder, der skal scannes. Systemet
-              er en webapplikation og er tiltænkt systemadministratorer og systemejere, der skal planlægge og
-              opsætte de regler og datakilder, der skal scannes i. Brugerne i administrationsmodulet skal
-              oprettes manuelt. Alle data vedrørende adgang til datakilder AES-krypteres.
+              {% trans "The administration module manages which data sources are scanned. It is a web application for system administrators and system owners, who plan and set up the rules and data sources to scan. Its users must be created by hand, unless they sign in through the organisation's single sign-on. All data about access to data sources is AES encrypted." context "handbook" %}
             </li>
             <li>
-              OSdatascanners scannermotor er en række processer, der hver har deres ansvarsområde i bearbejdelsen
-              af data fra de datakilder, som skal scannes. Alle processerne kommunikerer udelukkende via beskedkøer
-              og gør derfor ikke brug af nogen form for database eller persistering af bearbejdet data. Processerne
-              har begrænset adgang til scannermotor-serveren og kan f.eks. kun oprette midlertidige filer. Data,
-              som skal bearbejdes, kan lægges midlertidigt på serveren, men overlever kun så længe, dataen bliver
-              bearbejdet.
+              {% trans "The scanner engine is a set of processes, each with its own task in processing data from the sources to be scanned. The processes communicate only through message queues and therefore use no database and do not store the data they process. They have limited access to the engine server and can, for example, only create temporary files. Data to be processed may be placed on the server temporarily, but only for as long as it is being processed." context "handbook" %}
             </li>
             <li>
-              OSdatascanners rapportmodul viser de resultater, scannermotoren har fundet til de relevante brugere.
-              På basis af metadata fra scannede objekter kan Magenta aflæse, hvem der har ansvar for dem og automatisk
-              tildele matches til rette vedkommende. Brugerne i rapportmodulet oprettes typisk automatisk gennem
-              organisatorisk import eller SSO. Alle data i rapportmodulet er blevet filtreret for at fjerne adgangskoder,
-              API-nøgler mv. så kunden sikkert kan give alle organisatoriske brugere adgang til dette modul.
+              {% trans "The report module shows the results found by the scanner engine to the relevant users. From the metadata of the scanned objects it can tell who is responsible for them and assign matches to the right person. Its users are typically created automatically through organisational import or single sign-on. All data in the report module has been filtered to remove passwords, API keys and the like, so the customer can safely give every user in the organisation access to it." context "handbook" %}
             </li>
           </ol>
 
           <p>
-            Fælles for alle tre moduler er, at de kommunikerer via en beskedkø. De er derfor løst koblet og kan altså
-            leve på hver deres server. Al kommunikation mellem de tre moduler foregår krypteret.
+            {% trans "All three modules communicate through a message queue. They are therefore loosely coupled and can each run on their own server. All communication between the three modules is encrypted." context "handbook" %}
           </p>
 
-          <h4>Anbefaling</h4>
+          <h4>{% trans "Recommendation" context "handbook" %}</h4>
           <p>
-            Det anbefales kraftigt, at OSdatascanner installeres på det samme netværk, som de datakilder
-            OSdatascanner er tiltænkt at scanne, således at data aldrig forlader organisationens netværk.
+            {% trans "It is strongly recommended to install OSdatascanner on the same network as the data sources it is meant to scan, so that data never leaves the organisation's network." context "handbook" %}
           </p>
 
           <p>
-            For en fyldestgørende teknisk dokumentation og indblik i koden, kan kunden besøge vores github
-            repository her: <a href="https://github.com/magenta-aps/osdatascanner">https://github.com/magenta-aps/osdatascanner</a>.
+            {% trans "For full technical documentation and a look at the code, visit our GitHub repository: <a href=\"https://github.com/magenta-aps/osdatascanner\">https://github.com/magenta-aps/osdatascanner</a>." context "handbook" %}
           </p>
 
-          <h4>Understøttede Filformater</h4>
+          <h4>{% trans "Supported file formats" context "handbook" %}</h4>
           <div id="supported_file_formats" class="figure-container">
             <a href="{% static 'manualimages/supported_file_formats_da-dk' %}.png">
               <img src="{% static 'manualimages/supported_file_formats_da-dk' %}.png" />
             </a>
-            <p>Understøttede Filformater</p>
+            <p>{% trans "Supported file formats" context "handbook" %}</p>
           </div>
 
-          <h4 id="sources">Understøttede Datakilder</h4>
+          <h4 id="sources">{% trans "Supported data sources" context "handbook" %}</h4>
           <ul>
-            <li>Webkilder (hjemmesider)</li>
-            <li>On premises filer</li>
-            <li>On premises mails (MS Exchange)</li>
-            <li>Office 365 cloud kilder (Outlook, OneDrive, Calendar, Teams)</li>
+            <li>{% trans "Web sources (websites)" context "handbook" %}</li>
+            <li>{% trans "Local files" context "handbook" %}</li>
+            <li>{% trans "Local e-mail (MS Exchange)" context "handbook" %}</li>
+            <li>{% trans "Office 365 cloud sources (Outlook, OneDrive, Calendar, Teams)" context "handbook" %}</li>
+            <li>{% trans "Calendars on an Exchange server" context "handbook" %}</li>
+            <li>{% trans "Google Drive, Google shared drives and Gmail" context "handbook" %}</li>
+            <li>{% trans "Dropbox" context "handbook" %}</li>
+            <li>{% trans "Chosen SharePoint sites in Microsoft 365" context "handbook" %}</li>
+            <li>{% trans "The SBSYS case system" context "handbook" %}</li>
           </ul>
         </div>
       </div>
