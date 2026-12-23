@@ -4,19 +4,23 @@
 # obtain one at http://mozilla.org/MPL/2.0/.
 
 import structlog
-from django.db import models
+from django.db import models, transaction
+from django.utils.translation import gettext as _
 from requests import RequestException
 
 from os2datascanner.utils.ldap import RDN
 
 from os2datascanner.projects.admin.organizations.publish import get_pika_thread
 from ...core.models.background_job import BackgroundJob, JobState
+from ...audit import context as audit_context
+from ...audit.recorder import Actor, record
 from .realm import Realm
 from os2datascanner.projects.admin.import_services.models.errors import LDAPNothingImportedWarning
 from .ldap_configuration import (LDAPConfig, LDAPPreferredLanguageMapper,
                                  LDAPRecipientTypeMapper, LDAPThumbnailPhotoMapper)
 
 logger = structlog.get_logger("import_services")
+SYSTEM = Actor.system("ldap_import")
 
 
 class LDAPImportJob(BackgroundJob):
@@ -66,8 +70,12 @@ class LDAPImportJob(BackgroundJob):
                         self.handled, RDN.sequence_to_dn(path), self.to_handle)
                 self.save()
 
+        from ...organizations.msgraph_import_actions import ImportGuardStop
+
         try:
             KeycloakImporter(self.realm, progress_callback=_callback).perform_import()
+        except ImportGuardStop as stop:
+            self._report_stop(stop)
         except LDAPNothingImportedWarning as w:
             self.exec_state = JobState.FINISHED_WITH_WARNINGS
             self.status = w
@@ -81,6 +89,20 @@ class LDAPImportJob(BackgroundJob):
 
         from ..utils import post_import_cleanup
         post_import_cleanup()
+
+    def _report_stop(self, stop):
+        """Nothing was changed. A warning rather than a failure, so that the reason is shown."""
+        with transaction.atomic():
+            record("guard.stopped", actor=audit_context.current(default=SYSTEM).actor,
+                   organization=self.realm.organization,
+                   context={"removed": stop.removed, "total": stop.total})
+        self.exec_state = JobState.FINISHED_WITH_WARNINGS
+        self.status = _(
+            "The import was stopped and nothing was changed: it would have removed {removed}"
+            " of {total} imported accounts. Check the DN for users and the filters. To go"
+            " ahead anyway, allow it once in the LDAP configuration."
+        ).format(removed=stop.removed, total=stop.total)
+        self.save()
 
     def _apply_group_permissions(self):
         from ...organizations.group_permissions import (

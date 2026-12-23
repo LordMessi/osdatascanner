@@ -52,7 +52,9 @@ AUDITED_FIELDS = {
             "upn_attribute", "rdn_attribute", "uuid_attribute",
             "object_sid_attribute", "user_obj_classes", "custom_user_filter",
             "connection_protocol", "connection_url", "users_dn", "search_scope",
-            "bind_dn", "deleted_at"),
+            "bind_dn", "removal_guard", "removal_guard_percent",
+            "removal_guard_min_accounts", "removal_guard_max_accounts",
+            "allow_large_removal_once", "deleted_at"),
     "MSGraphConfiguration": (
             "hide_units_on_import", "grant_id", "exclude_guests", "scope_mode",
             "universal_dpo_group_id", "universal_dpo_group_name", "notification_emails",

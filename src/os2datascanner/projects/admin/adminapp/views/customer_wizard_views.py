@@ -231,10 +231,10 @@ class CustomerWizardView(LoginRequiredMixin, PermissionRequiredMixin, WizardView
                     optional=True,
                     actions=[self._configuration(_("Open the import configuration"))]),
                 self._item(
-                    "limit", False, _("Limit on removed accounts"),
-                    _("An Active Directory import has no limit on how many accounts it may"
-                      " remove. Check the user filter carefully."), optional=True,
-                    status=_("Not available")),
+                    "limit", bool(config and config.removal_guard), _("Limit on removed accounts"),
+                    _("Stops an import that would remove too many accounts. Set it in the import"
+                      " configuration."), optional=True,
+                    actions=[self._configuration(_("Open the import configuration"))]),
             ]
         return [self._item(
             "scope", MSGraphConfiguration.objects.filter(

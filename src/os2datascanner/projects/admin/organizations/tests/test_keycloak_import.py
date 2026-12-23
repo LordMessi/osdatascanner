@@ -646,6 +646,9 @@ class TestKeycloakImport:
             distinguished_name="CN=Ted Testsen,OU=TheUCorp,O=Test Corp.",
         )
 
+        # The only account is deleted here, which the removal guard would otherwise stop
+        LDAPConfig.objects.filter(organization=test_org).update(removal_guard=False)
+
         # Act
         self.perform_ou_import(TEST_CORP, test_org)
 

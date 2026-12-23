@@ -13,9 +13,11 @@ from os2datascanner.utils.ldap import RDN, LDAPNode
 from os2datascanner.utils.system_utilities import time_now
 from .utils import prepare_and_publish
 from ..import_services import keycloak_services
+from ..import_services.models import LDAPConfig
 from .models import Alias, Account, Position, OrganizationalUnit
 from .models.aliases import AliasType
 from os2datascanner.projects.admin.import_services.models.errors import LDAPNothingImportedWarning
+from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 from os2datascanner.core_organizational_structure.models.position import Role
 
@@ -246,6 +248,20 @@ class KeycloakImporter:
             do_manager_import=import_service.ldapconfig.import_managers,
         )
 
+    def _check_removal_guard(self, limits):
+        """Raises ImportGuardStop if this import would delete too many accounts."""
+        # Imported here: that module imports this one
+        from .msgraph_import_actions import ImportGuardStop
+
+        imported = list(Account.objects.filter(organization=self.org, imported=True)
+                        .values_list("pk", "imported_id"))
+        # Accounts matched by their DN or Keycloak ID get their imported ID now: they stay
+        kept = {account.pk for account in self.accounts.values()}
+        removed = sum(pk not in kept and imported_id not in self.iids
+                      for pk, imported_id in imported)
+        if limits.stops(removed, len(imported)):
+            raise ImportGuardStop(removed, len(imported))
+
     def perform_import_raw(self, user_iter, dn_selector, do_manager_import=False):  # noqa: CCR001
         self._known = None
         root_node = LDAPNode.from_iterator(user_iter, name_selector=dn_selector)
@@ -285,7 +301,18 @@ class KeycloakImporter:
                             )
                 self._sync_positions(acc, ous, Role.MANAGER)
 
+        # Before anything is changed: a wrong users DN or filter mustn't empty the organisation
+        config = LDAPConfig.objects.filter(pk=self.org.pk).first()
+        if config and config.removal_guard and not config.allow_large_removal_once:
+            self._check_removal_guard(config.guard_limits)
+
         prepare_and_publish(self.org, self.iids, self.to_add, self.to_delete, self.to_update)
+
+        if config and config.allow_large_removal_once:
+            # The confirmation was for this one import only
+            config.allow_large_removal_once = False
+            with transaction.atomic():
+                config.save(update_fields=["allow_large_removal_once"])
 
         return len(self.to_add), len(self.to_update), len(self.to_delete)
 

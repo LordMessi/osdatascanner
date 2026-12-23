@@ -8,6 +8,7 @@ import datetime
 import structlog
 
 from django.conf import settings
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.shortcuts import get_object_or_404
 from django.utils.translation import gettext_lazy as _
@@ -312,6 +313,31 @@ class LDAPConfig(Exported, ImportService):
 
     _ldap_password = models.JSONField(verbose_name=_('LDAP password (encrypted)'))
     ldap_password = wrap_encrypted_field("_ldap_password")
+
+    # The safety guard, as for Microsoft Graph imports: on for new configurations; off for
+    # those made before it existed, so that no import that ran yesterday stops today
+    removal_guard = models.BooleanField(
+        default=True, verbose_name=_("stop an import that would remove many accounts"))
+    removal_guard_percent = models.PositiveSmallIntegerField(
+        default=10, validators=[MinValueValidator(1), MaxValueValidator(100)],
+        verbose_name=_("stop if more than this share of the accounts would be removed (%)"))
+    removal_guard_min_accounts = models.PositiveIntegerField(
+        default=3, validators=[MinValueValidator(1)],
+        verbose_name=_("... and at least this many accounts"),
+        help_text=_("Lets small changes through in small organizations."))
+    removal_guard_max_accounts = models.PositiveIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(1)],
+        verbose_name=_("stop if more than this many accounts would be removed"),
+        help_text=_("Whatever their share. Leave empty for no limit."))
+    # Cleared by the import that uses it
+    allow_large_removal_once = models.BooleanField(
+        default=False, verbose_name=_("allow the next import to remove many accounts"))
+
+    @property
+    def guard_limits(self):
+        from ...organizations.msgraph_import_actions import GuardLimits
+        return GuardLimits(self.removal_guard_percent, self.removal_guard_min_accounts,
+                           self.removal_guard_max_accounts)
 
     # When Keycloak last read every user from LDAP for this configuration;
     # None until the first full synchronisation and after every change to the

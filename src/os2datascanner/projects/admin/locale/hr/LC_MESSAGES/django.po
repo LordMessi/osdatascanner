@@ -9173,9 +9173,6 @@ msgstr "Potrebno za uloge iz sigurnosnih grupa i za prijavu administratora."
 msgid "Limit on removed accounts"
 msgstr "Ograničenje uklonjenih računa"
 
-msgid "An Active Directory import has no limit on how many accounts it may remove. Check the user filter carefully."
-msgstr "Uvoz iz Active Directoryja nema ograničenja koliko računa može ukloniti. Pažljivo provjerite filtar korisnika."
-
 msgid "Who to import, and limits"
 msgstr "Tko se uvozi i ograničenja"
 
@@ -9294,3 +9291,19 @@ msgstr "Novi kupac"
 
 msgid "New organisation"
 msgstr "Nova organizacija"
+
+msgid "stop an import that would remove many accounts"
+msgstr "zaustavi uvoz koji bi uklonio mnogo računa"
+
+msgid "An import that would remove too many accounts is stopped before it changes anything. Removing every account is then always stopped."
+msgstr "Uvoz koji bi uklonio previše računa zaustavlja se prije nego što išta promijeni. Uklanjanje svih računa tada se uvijek zaustavlja."
+
+msgid "Only for the next import, after you have checked what changed. That import switches it off again."
+msgstr "Samo za sljedeći uvoz, nakon što provjerite što se promijenilo. Taj ga uvoz ponovno isključuje."
+
+#, python-brace-format
+msgid "The import was stopped and nothing was changed: it would have removed {removed} of {total} imported accounts. Check the DN for users and the filters. To go ahead anyway, allow it once in the LDAP configuration."
+msgstr "Uvoz je zaustavljen i ništa nije promijenjeno: uklonio bi {removed} od {total} uvezenih računa. Provjerite DN za korisnike i filtre. Da biste ipak nastavili, dopustite to jednom u konfiguraciji LDAP-a."
+
+msgid "Stops an import that would remove too many accounts. Set it in the import configuration."
+msgstr "Zaustavlja uvoz koji bi uklonio previše računa. Postavite to u konfiguraciji uvoza."

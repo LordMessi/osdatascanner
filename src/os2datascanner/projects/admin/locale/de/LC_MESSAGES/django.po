@@ -9206,9 +9206,6 @@ msgstr "Erforderlich für Rollen aus Sicherheitsgruppen und für die Administrat
 msgid "Limit on removed accounts"
 msgstr "Grenze für entfernte Konten"
 
-msgid "An Active Directory import has no limit on how many accounts it may remove. Check the user filter carefully."
-msgstr "Ein Import aus Active Directory hat keine Grenze dafür, wie viele Konten er entfernen kann. Prüfen Sie den Benutzerfilter sorgfältig."
-
 msgid "Who to import, and limits"
 msgstr "Wer importiert wird, und Grenzen"
 
@@ -9327,3 +9324,19 @@ msgstr "Neuer Kunde"
 
 msgid "New organisation"
 msgstr "Neue Organisation"
+
+msgid "stop an import that would remove many accounts"
+msgstr "einen Import stoppen, der viele Konten entfernen würde"
+
+msgid "An import that would remove too many accounts is stopped before it changes anything. Removing every account is then always stopped."
+msgstr "Ein Import, der zu viele Konten entfernen würde, wird gestoppt, bevor er etwas ändert. Das Entfernen aller Konten wird dann immer gestoppt."
+
+msgid "Only for the next import, after you have checked what changed. That import switches it off again."
+msgstr "Nur für den nächsten Import, nachdem Sie geprüft haben, was sich geändert hat. Dieser Import schaltet es wieder aus."
+
+#, python-brace-format
+msgid "The import was stopped and nothing was changed: it would have removed {removed} of {total} imported accounts. Check the DN for users and the filters. To go ahead anyway, allow it once in the LDAP configuration."
+msgstr "Der Import wurde gestoppt und nichts wurde geändert: Er hätte {removed} von {total} importierten Konten entfernt. Prüfen Sie den DN für Benutzer und die Filter. Um trotzdem fortzufahren, erlauben Sie es einmal in der LDAP-Konfiguration."
+
+msgid "Stops an import that would remove too many accounts. Set it in the import configuration."
+msgstr "Stoppt einen Import, der zu viele Konten entfernen würde. Stellen Sie das in der Importkonfiguration ein."

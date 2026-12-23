@@ -9164,9 +9164,6 @@ msgstr "Behövs för roller från säkerhetsgrupper och för administratörsinlo
 msgid "Limit on removed accounts"
 msgstr "Gräns för borttagna konton"
 
-msgid "An Active Directory import has no limit on how many accounts it may remove. Check the user filter carefully."
-msgstr "En import från Active Directory har ingen gräns för hur många konton den kan ta bort. Kontrollera användarfiltret noga."
-
 msgid "Who to import, and limits"
 msgstr "Vilka som importeras, och gränser"
 
@@ -9285,3 +9282,19 @@ msgstr "Ny kund"
 
 msgid "New organisation"
 msgstr "Ny organisation"
+
+msgid "stop an import that would remove many accounts"
+msgstr "stoppa en import som skulle ta bort många konton"
+
+msgid "An import that would remove too many accounts is stopped before it changes anything. Removing every account is then always stopped."
+msgstr "En import som skulle ta bort för många konton stoppas innan den ändrar något. Att ta bort alla konton stoppas då alltid."
+
+msgid "Only for the next import, after you have checked what changed. That import switches it off again."
+msgstr "Endast för nästa import, efter att du har kontrollerat vad som ändrats. Den importen stänger av det igen."
+
+#, python-brace-format
+msgid "The import was stopped and nothing was changed: it would have removed {removed} of {total} imported accounts. Check the DN for users and the filters. To go ahead anyway, allow it once in the LDAP configuration."
+msgstr "Importen stoppades och inget ändrades: den skulle ha tagit bort {removed} av {total} importerade konton. Kontrollera DN för användare och filtren. För att fortsätta ändå, tillåt det en gång i LDAP-konfigurationen."
+
+msgid "Stops an import that would remove too many accounts. Set it in the import configuration."
+msgstr "Stoppar en import som skulle ta bort för många konton. Ställ in det i importkonfigurationen."

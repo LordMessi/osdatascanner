@@ -162,6 +162,23 @@
       {% endfor %}
     </section>
 
+    <section class="data-form">
+      <fieldset class="form__fieldset">
+        <h3>{% trans "safety guard"|capfirst %}</h3>
+        <p class="description">
+          {% trans "An import that would remove too many accounts is stopped before it changes anything. Removing every account is then always stopped." %}
+        </p>
+        {% include "components/form_fields/checkbox.html" with field=form.removal_guard %}
+        {% include "components/form_fields/input.html" with field=form.removal_guard_percent type="number" %}
+        {% include "components/form_fields/input.html" with field=form.removal_guard_min_accounts type="number" %}
+        {% include "components/form_fields/input.html" with field=form.removal_guard_max_accounts type="number" %}
+        {% if not is_new %}
+          {% trans "Only for the next import, after you have checked what changed. That import switches it off again." as once_help %}
+          {% include "components/form_fields/checkbox.html" with field=form.allow_large_removal_once help=once_help %}
+        {% endif %}
+      </fieldset>
+    </section>
+
     <div class="content-footer">
       <div class="form__group">
         <button type="submit"

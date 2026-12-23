@@ -9207,9 +9207,6 @@ msgstr "Απαιτείται για ρόλους από ομάδες ασφαλ�
 msgid "Limit on removed accounts"
 msgstr "Όριο αφαιρούμενων λογαριασμών"
 
-msgid "An Active Directory import has no limit on how many accounts it may remove. Check the user filter carefully."
-msgstr "Η εισαγωγή από το Active Directory δεν έχει όριο στο πόσους λογαριασμούς μπορεί να αφαιρέσει. Ελέγξτε προσεκτικά το φίλτρο χρηστών."
-
 msgid "Who to import, and limits"
 msgstr "Ποιοι εισάγονται, και όρια"
 
@@ -9328,3 +9325,19 @@ msgstr "Νέος πελάτης"
 
 msgid "New organisation"
 msgstr "Νέος οργανισμός"
+
+msgid "stop an import that would remove many accounts"
+msgstr "διακοπή εισαγωγής που θα αφαιρούσε πολλούς λογαριασμούς"
+
+msgid "An import that would remove too many accounts is stopped before it changes anything. Removing every account is then always stopped."
+msgstr "Μια εισαγωγή που θα αφαιρούσε υπερβολικά πολλούς λογαριασμούς διακόπτεται πριν αλλάξει οτιδήποτε. Η αφαίρεση όλων των λογαριασμών τότε διακόπτεται πάντα."
+
+msgid "Only for the next import, after you have checked what changed. That import switches it off again."
+msgstr "Μόνο για την επόμενη εισαγωγή, αφού ελέγξετε τι άλλαξε. Εκείνη η εισαγωγή το απενεργοποιεί ξανά."
+
+#, python-brace-format
+msgid "The import was stopped and nothing was changed: it would have removed {removed} of {total} imported accounts. Check the DN for users and the filters. To go ahead anyway, allow it once in the LDAP configuration."
+msgstr "Η εισαγωγή διακόπηκε και δεν άλλαξε τίποτα: θα είχε αφαιρέσει {removed} από τους {total} εισαγμένους λογαριασμούς. Ελέγξτε το DN των χρηστών και τα φίλτρα. Για να συνεχίσετε παρ' όλα αυτά, επιτρέψτε το μία φορά στη διαμόρφωση LDAP."
+
+msgid "Stops an import that would remove too many accounts. Set it in the import configuration."
+msgstr "Διακόπτει μια εισαγωγή που θα αφαιρούσε υπερβολικά πολλούς λογαριασμούς. Ρυθμίστε το στη διαμόρφωση εισαγωγής."

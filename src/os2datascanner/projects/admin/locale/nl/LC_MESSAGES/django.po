@@ -9189,9 +9189,6 @@ msgstr "Nodig voor rollen uit beveiligingsgroepen en voor het aanmelden van behe
 msgid "Limit on removed accounts"
 msgstr "Grens voor verwijderde accounts"
 
-msgid "An Active Directory import has no limit on how many accounts it may remove. Check the user filter carefully."
-msgstr "Een import uit Active Directory heeft geen grens voor het aantal accounts dat kan worden verwijderd. Controleer het gebruikersfilter zorgvuldig."
-
 msgid "Who to import, and limits"
 msgstr "Wie wordt geïmporteerd, en grenzen"
 
@@ -9310,3 +9307,19 @@ msgstr "Nieuwe klant"
 
 msgid "New organisation"
 msgstr "Nieuwe organisatie"
+
+msgid "stop an import that would remove many accounts"
+msgstr "een import stoppen die veel accounts zou verwijderen"
+
+msgid "An import that would remove too many accounts is stopped before it changes anything. Removing every account is then always stopped."
+msgstr "Een import die te veel accounts zou verwijderen, wordt gestopt voordat er iets verandert. Het verwijderen van alle accounts wordt dan altijd gestopt."
+
+msgid "Only for the next import, after you have checked what changed. That import switches it off again."
+msgstr "Alleen voor de volgende import, nadat u hebt gecontroleerd wat er is veranderd. Die import schakelt het weer uit."
+
+#, python-brace-format
+msgid "The import was stopped and nothing was changed: it would have removed {removed} of {total} imported accounts. Check the DN for users and the filters. To go ahead anyway, allow it once in the LDAP configuration."
+msgstr "De import is gestopt en er is niets gewijzigd: deze zou {removed} van {total} geïmporteerde accounts hebben verwijderd. Controleer de DN voor gebruikers en de filters. Wilt u toch doorgaan, sta het dan eenmalig toe in de LDAP-configuratie."
+
+msgid "Stops an import that would remove too many accounts. Set it in the import configuration."
+msgstr "Stopt een import die te veel accounts zou verwijderen. Stel dit in bij de importconfiguratie."

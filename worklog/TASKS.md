@@ -264,3 +264,4 @@ Priority order agreed so far: T4, T7, T3 → T1, T2 → T6 → T5.
 - 2026-12-16 — T45–T49 committed and pushed (721ad578, b626baa7); demo package rebuilt with images 2026-12-16 and tested.
 
 - 2026-12-16 — T50 (restart notice) and T51 (built-in languages as packs) done at the user's request.
+| T70 | LDAP imports had no limit on removing accounts | Done (2026-12-23), not pushed | 2026-12-23 | Approved by the user: off for existing configurations, on for new ones. Not tried against a real AD. |

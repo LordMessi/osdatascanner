@@ -4,6 +4,9 @@
 
 ### New in this release
 
+- **Safety limit on LDAP imports**: an import that would remove more than 10 % of the accounts
+  (at least 3), or every account, is stopped before anything changes. On for new LDAP
+  configurations; **existing ones keep it off** until you tick it in the configuration.
 - **The setup guide's steps are shown from the start**, beside the forms that add a customer and
   an organisation.
 - **The first customer can be added**: with no customers yet, the Customers page refused even

@@ -9161,9 +9161,6 @@ msgstr "Güvenlik gruplarından gelen roller ve yönetici oturum açması için 
 msgid "Limit on removed accounts"
 msgstr "Kaldırılan hesap sınırı"
 
-msgid "An Active Directory import has no limit on how many accounts it may remove. Check the user filter carefully."
-msgstr "Active Directory içe aktarmasında kaldırılabilecek hesap sayısı için bir sınır yoktur. Kullanıcı filtresini dikkatle denetleyin."
-
 msgid "Who to import, and limits"
 msgstr "Kimler içe aktarılacak ve sınırlar"
 
@@ -9282,3 +9279,19 @@ msgstr "Yeni müşteri"
 
 msgid "New organisation"
 msgstr "Yeni kuruluş"
+
+msgid "stop an import that would remove many accounts"
+msgstr "çok sayıda hesabı kaldıracak bir içe aktarmayı durdur"
+
+msgid "An import that would remove too many accounts is stopped before it changes anything. Removing every account is then always stopped."
+msgstr "Çok fazla hesabı kaldıracak bir içe aktarma, herhangi bir şeyi değiştirmeden önce durdurulur. Tüm hesapların kaldırılması bu durumda her zaman durdurulur."
+
+msgid "Only for the next import, after you have checked what changed. That import switches it off again."
+msgstr "Yalnızca sonraki içe aktarma için, neyin değiştiğini kontrol ettikten sonra. O içe aktarma bunu yeniden kapatır."
+
+#, python-brace-format
+msgid "The import was stopped and nothing was changed: it would have removed {removed} of {total} imported accounts. Check the DN for users and the filters. To go ahead anyway, allow it once in the LDAP configuration."
+msgstr "İçe aktarma durduruldu ve hiçbir şey değiştirilmedi: içe aktarılan {total} hesabın {removed} tanesini kaldıracaktı. Kullanıcı DN'sini ve filtreleri kontrol edin. Yine de devam etmek için LDAP yapılandırmasında bir kez izin verin."
+
+msgid "Stops an import that would remove too many accounts. Set it in the import configuration."
+msgstr "Çok fazla hesabı kaldıracak bir içe aktarmayı durdurur. İçe aktarma yapılandırmasında ayarlayın."

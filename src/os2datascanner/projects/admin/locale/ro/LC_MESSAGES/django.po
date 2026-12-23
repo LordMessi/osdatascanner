@@ -9204,9 +9204,6 @@ msgstr "Necesar pentru rolurile din grupuri de securitate și pentru autentifica
 msgid "Limit on removed accounts"
 msgstr "Limita conturilor eliminate"
 
-msgid "An Active Directory import has no limit on how many accounts it may remove. Check the user filter carefully."
-msgstr "Un import din Active Directory nu are nicio limită a numărului de conturi pe care le poate elimina. Verificați atent filtrul de utilizatori."
-
 msgid "Who to import, and limits"
 msgstr "Cine se importă și limite"
 
@@ -9325,3 +9322,19 @@ msgstr "Client nou"
 
 msgid "New organisation"
 msgstr "Organizație nouă"
+
+msgid "stop an import that would remove many accounts"
+msgstr "opriți un import care ar elimina multe conturi"
+
+msgid "An import that would remove too many accounts is stopped before it changes anything. Removing every account is then always stopped."
+msgstr "Un import care ar elimina prea multe conturi este oprit înainte de a modifica ceva. Eliminarea tuturor conturilor este atunci întotdeauna oprită."
+
+msgid "Only for the next import, after you have checked what changed. That import switches it off again."
+msgstr "Doar pentru următorul import, după ce ați verificat ce s-a schimbat. Acel import îl dezactivează din nou."
+
+#, python-brace-format
+msgid "The import was stopped and nothing was changed: it would have removed {removed} of {total} imported accounts. Check the DN for users and the filters. To go ahead anyway, allow it once in the LDAP configuration."
+msgstr "Importul a fost oprit și nimic nu a fost modificat: ar fi eliminat {removed} din {total} conturi importate. Verificați DN-ul pentru utilizatori și filtrele. Pentru a continua totuși, permiteți-l o singură dată în configurația LDAP."
+
+msgid "Stops an import that would remove too many accounts. Set it in the import configuration."
+msgstr "Oprește un import care ar elimina prea multe conturi. Setați acest lucru în configurația importului."

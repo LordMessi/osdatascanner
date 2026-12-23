@@ -5,6 +5,12 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-23 — T70: safety limit on LDAP imports
+- Like the Microsoft Graph guard: stop before anything changes, job ends with a warning that
+  says why, audited as `guard.stopped`; "allow once" in the configuration.
+- `import_services 0049`: existing configurations get it off, new ones on. No e-mail is sent
+  (LDAP configurations have no notification addresses).
+
 ## 2026-12-22 — Guide steps on the add forms (T65)
 - "Add customer" and "Add organisation" show the guide's steps; the guide counts on from there.
 

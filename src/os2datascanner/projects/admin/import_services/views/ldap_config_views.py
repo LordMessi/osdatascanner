@@ -60,6 +60,11 @@ class LDAPEditForm(forms.ModelForm):
             'search_scope',
             'custom_user_filter',
             'user_obj_classes',
+            'removal_guard',
+            'removal_guard_percent',
+            'removal_guard_min_accounts',
+            'removal_guard_max_accounts',
+            'allow_large_removal_once',
         ]
         widgets = {
             'bind_dn': forms.TextInput(),
