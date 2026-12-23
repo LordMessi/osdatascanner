@@ -9341,3 +9341,33 @@ msgstr "Η εισαγωγή διακόπηκε και δεν άλλαξε τίπ
 
 msgid "Stops an import that would remove too many accounts. Set it in the import configuration."
 msgstr "Διακόπτει μια εισαγωγή που θα αφαιρούσε υπερβολικά πολλούς λογαριασμούς. Ρυθμίστε το στη διαμόρφωση εισαγωγής."
+
+msgid "Setup guides"
+msgstr "Οδηγοί ρύθμισης"
+
+msgid "Customer setup"
+msgstr "Ρύθμιση πελάτη"
+
+msgid "Three guides lead from a new installation to the first scanner job. They show their steps in order and mark what is done."
+msgstr "Τρεις οδηγοί οδηγούν από μια νέα εγκατάσταση στην πρώτη εργασία σάρωσης. Εμφανίζουν τα βήματά τους με τη σειρά και σημειώνουν τι έχει γίνει."
+
+msgid "Choose \"Save and exit\" to stop. The installation and customer guides open where you left them."
+msgstr "Επιλέξτε «Αποθήκευση και έξοδος» για να σταματήσετε. Οι οδηγοί εγκατάστασης και πελάτη ανοίγουν εκεί που τους αφήσατε."
+
+msgid "For superusers, when the server is installed. Open it with the button on the System setup page. It changes no settings: it shows what is set and explains how to set the rest."
+msgstr "Για υπερχρήστες, αφού εγκατασταθεί ο διακομιστής. Ανοίξτε τον με το κουμπί στη σελίδα Ρύθμιση συστήματος. Δεν αλλάζει ρυθμίσεις: δείχνει τι έχει οριστεί και εξηγεί πώς ορίζονται τα υπόλοιπα."
+
+msgid "There is one for each organisation. It opens when a new organisation is created, and later from \"More\" and \"Setup guide\" in the organisation's row. After \"Where users come from\", only the steps of the chosen source are shown."
+msgstr "Υπάρχει ένας για κάθε οργανισμό. Ανοίγει όταν δημιουργείται νέος οργανισμός και αργότερα από το «Περισσότερα» και το «Οδηγός ρύθμισης» στη γραμμή του οργανισμού. Μετά το «Από πού προέρχονται οι χρήστες» εμφανίζονται μόνο τα βήματα της πηγής που επιλέχθηκε."
+
+msgid "Before the first import, check the limit on removed accounts: an import that would remove too many accounts is then stopped before it changes anything."
+msgstr "Πριν από την πρώτη εισαγωγή, ελέγξτε το όριο των λογαριασμών που αφαιρούνται: μια εισαγωγή που θα αφαιρούσε υπερβολικά πολλούς λογαριασμούς διακόπτεται τότε πριν αλλάξει οτιδήποτε."
+
+msgid "A button is only shown to those who may use it. Otherwise the step says that someone with more permissions has to do it."
+msgstr "Ένα κουμπί εμφανίζεται μόνο σε όσους επιτρέπεται να το χρησιμοποιήσουν. Διαφορετικά, το βήμα αναφέρει ότι πρέπει να το κάνει κάποιος με περισσότερα δικαιώματα."
+
+msgid "This guide opens when you create a scanner job."
+msgstr "Αυτός ο οδηγός ανοίγει όταν δημιουργείτε μια εργασία σάρωσης."
+
+msgid "Choose \"Save draft and exit\" to continue later. Saved drafts are listed where you start a new scanner job."
+msgstr "Επιλέξτε «Αποθήκευση προχείρου και έξοδος» για να συνεχίσετε αργότερα. Τα αποθηκευμένα πρόχειρα εμφανίζονται εκεί όπου ξεκινάτε μια νέα εργασία σάρωσης."

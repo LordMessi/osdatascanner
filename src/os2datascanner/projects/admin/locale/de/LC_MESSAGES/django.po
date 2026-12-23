@@ -9340,3 +9340,33 @@ msgstr "Der Import wurde gestoppt und nichts wurde geändert: Er hätte {removed
 
 msgid "Stops an import that would remove too many accounts. Set it in the import configuration."
 msgstr "Stoppt einen Import, der zu viele Konten entfernen würde. Stellen Sie das in der Importkonfiguration ein."
+
+msgid "Setup guides"
+msgstr "Einrichtungsassistenten"
+
+msgid "Customer setup"
+msgstr "Kundeneinrichtung"
+
+msgid "Three guides lead from a new installation to the first scanner job. They show their steps in order and mark what is done."
+msgstr "Drei Assistenten führen von einer neuen Installation zum ersten Scanauftrag. Sie zeigen ihre Schritte der Reihe nach und markieren, was erledigt ist."
+
+msgid "Choose \"Save and exit\" to stop. The installation and customer guides open where you left them."
+msgstr "Wählen Sie \"Speichern und beenden\", um zu unterbrechen. Der Installations- und der Kundenassistent öffnen sich dort, wo Sie aufgehört haben."
+
+msgid "For superusers, when the server is installed. Open it with the button on the System setup page. It changes no settings: it shows what is set and explains how to set the rest."
+msgstr "Für Superuser, sobald der Server installiert ist. Öffnen Sie ihn mit der Schaltfläche auf der Seite Systemeinrichtung. Er ändert keine Einstellungen: Er zeigt, was gesetzt ist, und erklärt, wie der Rest gesetzt wird."
+
+msgid "There is one for each organisation. It opens when a new organisation is created, and later from \"More\" and \"Setup guide\" in the organisation's row. After \"Where users come from\", only the steps of the chosen source are shown."
+msgstr "Es gibt einen für jede Organisation. Er öffnet sich, wenn eine neue Organisation angelegt wird, und später über \"Mehr\" und \"Einrichtungsanleitung\" in der Zeile der Organisation. Nach \"Woher die Benutzer kommen\" werden nur die Schritte der gewählten Quelle angezeigt."
+
+msgid "Before the first import, check the limit on removed accounts: an import that would remove too many accounts is then stopped before it changes anything."
+msgstr "Prüfen Sie vor dem ersten Import die Grenze für entfernte Konten: Ein Import, der zu viele Konten entfernen würde, wird dann gestoppt, bevor er etwas ändert."
+
+msgid "A button is only shown to those who may use it. Otherwise the step says that someone with more permissions has to do it."
+msgstr "Eine Schaltfläche wird nur denen angezeigt, die sie nutzen dürfen. Andernfalls steht beim Schritt, dass jemand mit mehr Berechtigungen dies tun muss."
+
+msgid "This guide opens when you create a scanner job."
+msgstr "Dieser Assistent öffnet sich, wenn Sie einen Scanauftrag anlegen."
+
+msgid "Choose \"Save draft and exit\" to continue later. Saved drafts are listed where you start a new scanner job."
+msgstr "Wählen Sie \"Entwurf speichern und schließen\", um später fortzufahren. Gespeicherte Entwürfe werden dort angezeigt, wo Sie einen neuen Scanauftrag beginnen."

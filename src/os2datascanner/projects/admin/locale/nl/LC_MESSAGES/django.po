@@ -9323,3 +9323,33 @@ msgstr "De import is gestopt en er is niets gewijzigd: deze zou {removed} van {t
 
 msgid "Stops an import that would remove too many accounts. Set it in the import configuration."
 msgstr "Stopt een import die te veel accounts zou verwijderen. Stel dit in bij de importconfiguratie."
+
+msgid "Setup guides"
+msgstr "Installatiehulpen"
+
+msgid "Customer setup"
+msgstr "Klantconfiguratie"
+
+msgid "Three guides lead from a new installation to the first scanner job. They show their steps in order and mark what is done."
+msgstr "Drie hulpen leiden van een nieuwe installatie naar de eerste scantaak. Ze tonen hun stappen op volgorde en geven aan wat klaar is."
+
+msgid "Choose \"Save and exit\" to stop. The installation and customer guides open where you left them."
+msgstr "Kies \"Opslaan en sluiten\" om te stoppen. De installatie- en klanthulp openen waar u was gebleven."
+
+msgid "For superusers, when the server is installed. Open it with the button on the System setup page. It changes no settings: it shows what is set and explains how to set the rest."
+msgstr "Voor supergebruikers, als de server is geïnstalleerd. Open deze met de knop op de pagina Systeeminrichting. Er worden geen instellingen gewijzigd: u ziet wat is ingesteld en hoe u de rest instelt."
+
+msgid "There is one for each organisation. It opens when a new organisation is created, and later from \"More\" and \"Setup guide\" in the organisation's row. After \"Where users come from\", only the steps of the chosen source are shown."
+msgstr "Er is er een per organisatie. Deze opent wanneer een nieuwe organisatie wordt gemaakt, en later via \"Meer\" en \"Installatiegids\" in de rij van de organisatie. Na \"Waar gebruikers vandaan komen\" worden alleen de stappen van de gekozen bron getoond."
+
+msgid "Before the first import, check the limit on removed accounts: an import that would remove too many accounts is then stopped before it changes anything."
+msgstr "Controleer vóór de eerste import de limiet voor verwijderde accounts: een import die te veel accounts zou verwijderen, wordt dan gestopt voordat er iets verandert."
+
+msgid "A button is only shown to those who may use it. Otherwise the step says that someone with more permissions has to do it."
+msgstr "Een knop wordt alleen getoond aan wie hem mag gebruiken. Anders meldt de stap dat iemand met meer rechten dit moet doen."
+
+msgid "This guide opens when you create a scanner job."
+msgstr "Deze hulp opent wanneer u een scantaak maakt."
+
+msgid "Choose \"Save draft and exit\" to continue later. Saved drafts are listed where you start a new scanner job."
+msgstr "Kies \"Concept opslaan en sluiten\" om later verder te gaan. Opgeslagen concepten staan waar u een nieuwe scantaak begint."

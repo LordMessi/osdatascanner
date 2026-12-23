@@ -9307,3 +9307,33 @@ msgstr "Uvoz je zaustavljen i ništa nije promijenjeno: uklonio bi {removed} od 
 
 msgid "Stops an import that would remove too many accounts. Set it in the import configuration."
 msgstr "Zaustavlja uvoz koji bi uklonio previše računa. Postavite to u konfiguraciji uvoza."
+
+msgid "Setup guides"
+msgstr "Vodiči za postavljanje"
+
+msgid "Customer setup"
+msgstr "Postavljanje korisnika usluge"
+
+msgid "Three guides lead from a new installation to the first scanner job. They show their steps in order and mark what is done."
+msgstr "Tri vodiča vode od nove instalacije do prvog posla skeniranja. Prikazuju svoje korake redom i označavaju što je učinjeno."
+
+msgid "Choose \"Save and exit\" to stop. The installation and customer guides open where you left them."
+msgstr "Odaberite \"Spremi i izađi\" za prekid. Vodiči za instalaciju i korisnika usluge otvaraju se ondje gdje ste stali."
+
+msgid "For superusers, when the server is installed. Open it with the button on the System setup page. It changes no settings: it shows what is set and explains how to set the rest."
+msgstr "Za superkorisnike, kada je poslužitelj instaliran. Otvorite ga gumbom na stranici Postavljanje sustava. Ne mijenja postavke: pokazuje što je postavljeno i objašnjava kako postaviti ostalo."
+
+msgid "There is one for each organisation. It opens when a new organisation is created, and later from \"More\" and \"Setup guide\" in the organisation's row. After \"Where users come from\", only the steps of the chosen source are shown."
+msgstr "Postoji po jedan za svaku organizaciju. Otvara se kada se stvori nova organizacija, a kasnije preko \"Više\" i \"Vodič za postavljanje\" u retku organizacije. Nakon \"Odakle dolaze korisnici\" prikazuju se samo koraci odabranog izvora."
+
+msgid "Before the first import, check the limit on removed accounts: an import that would remove too many accounts is then stopped before it changes anything."
+msgstr "Prije prvog uvoza provjerite ograničenje uklonjenih računa: uvoz koji bi uklonio previše računa tada se zaustavlja prije nego što išta promijeni."
+
+msgid "A button is only shown to those who may use it. Otherwise the step says that someone with more permissions has to do it."
+msgstr "Gumb se prikazuje samo onima koji ga smiju koristiti. Inače korak navodi da to mora učiniti netko s više ovlasti."
+
+msgid "This guide opens when you create a scanner job."
+msgstr "Ovaj se vodič otvara kada stvarate posao skeniranja."
+
+msgid "Choose \"Save draft and exit\" to continue later. Saved drafts are listed where you start a new scanner job."
+msgstr "Odaberite \"Spremi skicu i izađi\" za nastavak kasnije. Spremljene skice prikazane su ondje gdje započinjete novi posao skeniranja."

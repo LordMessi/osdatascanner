@@ -1,5 +1,6 @@
 {% extends 'components/common/base.html' %}
 {% load static %}
+{% load i18n %}
 
 {% block body %}
   {% include "components/common/header.html" %}
@@ -7,6 +8,20 @@
     {% include "components/common/main.html" with active_tab="guide" %}
     <div class="manual">
       <aside class="table-of-content">
+        <a href="#setup-guides">
+          <h3>{% trans "Setup guides" %}</h3>
+        </a>
+        <ul>
+          <a href="#setup-installation">
+            <li>{% trans "Installation setup" %}</li>
+          </a>
+          <a href="#setup-customer">
+            <li>{% trans "Customer setup" %}</li>
+          </a>
+          <a href="#setup-scanner">
+            <li>{% trans "New scanner job" %}</li>
+          </a>
+        </ul>
         <a href="#intro">
           <h3>1. Indledning</h3>
         </a>
@@ -62,6 +77,51 @@
       <div class="content">
         <div class="content-body">
  
+          <h1 id="setup-guides">{% trans "Setup guides" %}</h1>
+          <p>{% trans "Three guides lead from a new installation to the first scanner job. They show their steps in order and mark what is done." %}</p>
+          <p>{% trans 'Choose "Save and exit" to stop. The installation and customer guides open where you left them.' %}</p>
+
+          <h2 id="setup-installation">{% trans "Installation setup" %}</h2>
+          <p>{% trans "For superusers, when the server is installed. Open it with the button on the System setup page. It changes no settings: it shows what is set and explains how to set the rest." %}</p>
+          <ol>
+            <li>{% trans "Services are running" %}</li>
+            <li>{% trans "Addresses and HTTPS" %}</li>
+            <li>{% trans "Security keys" %}</li>
+            <li>{% trans "Sign-in (Keycloak)" %}</li>
+            <li>{% trans "Microsoft Entra app" %}</li>
+            <li>{% trans "E-mail" %}</li>
+            <li>{% trans "Packs (optional)" %}</li>
+            <li>{% trans "First customer" %}</li>
+          </ol>
+
+          <h2 id="setup-customer">{% trans "Customer setup" %}</h2>
+          <p>{% blocktrans trimmed %}There is one for each organisation. It opens when a new organisation is created, and later from "More" and "Setup guide" in the organisation's row. After "Where users come from", only the steps of the chosen source are shown.{% endblocktrans %}</p>
+          <ol>
+            <li>{% trans "Customer and language" %}</li>
+            <li>{% trans "Appearance" %}</li>
+            <li>{% trans "Where users come from" %}</li>
+            <li>{% trans "Connection" %}</li>
+            <li>{% trans "Who to import" %}</li>
+            <li>{% trans "First import" %}</li>
+            <li>{% trans "Groups and roles" %}</li>
+            <li>{% trans "Permissions" %}</li>
+            <li>{% trans "Sign-in" %}</li>
+            <li>{% trans "First scanner job" %}</li>
+          </ol>
+          <p>{% trans "Before the first import, check the limit on removed accounts: an import that would remove too many accounts is then stopped before it changes anything." %}</p>
+          <p>{% trans "A button is only shown to those who may use it. Otherwise the step says that someone with more permissions has to do it." %}</p>
+
+          <h2 id="setup-scanner">{% trans "New scanner job" %}</h2>
+          <p>{% trans "This guide opens when you create a scanner job." %}</p>
+          <ol>
+            <li>{% trans "Name and connection" %}</li>
+            <li>{% trans "What to scan" %}</li>
+            <li>{% trans "Rules" %}</li>
+            <li>{% trans "Schedule and options" %}</li>
+            <li>{% trans "Review and save" %}</li>
+          </ol>
+          <p>{% trans 'Choose "Save draft and exit" to continue later. Saved drafts are listed where you start a new scanner job.' %}</p>
+
           <h1 id="intro">1. Indledning</h1>
           <p>
             Implementeringshåndbogen er et dynamisk dokument, der kontinuerligt opdateres af

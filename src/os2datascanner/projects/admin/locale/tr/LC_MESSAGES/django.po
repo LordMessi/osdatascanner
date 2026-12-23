@@ -9295,3 +9295,33 @@ msgstr "İçe aktarma durduruldu ve hiçbir şey değiştirilmedi: içe aktarıl
 
 msgid "Stops an import that would remove too many accounts. Set it in the import configuration."
 msgstr "Çok fazla hesabı kaldıracak bir içe aktarmayı durdurur. İçe aktarma yapılandırmasında ayarlayın."
+
+msgid "Setup guides"
+msgstr "Kurulum rehberleri"
+
+msgid "Customer setup"
+msgstr "Müşteri kurulumu"
+
+msgid "Three guides lead from a new installation to the first scanner job. They show their steps in order and mark what is done."
+msgstr "Üç rehber, yeni bir kurulumdan ilk tarama işine götürür. Adımlarını sırayla gösterir ve yapılanları işaretler."
+
+msgid "Choose \"Save and exit\" to stop. The installation and customer guides open where you left them."
+msgstr "Durmak için \"Kaydet ve çık\" seçeneğini kullanın. Kurulum ve müşteri rehberleri kaldığınız yerden açılır."
+
+msgid "For superusers, when the server is installed. Open it with the button on the System setup page. It changes no settings: it shows what is set and explains how to set the rest."
+msgstr "Sunucu kurulduktan sonra süper kullanıcılar içindir. Sistem kurulumu sayfasındaki düğmeyle açın. Hiçbir ayarı değiştirmez: neyin ayarlandığını gösterir ve geri kalanının nasıl ayarlanacağını açıklar."
+
+msgid "There is one for each organisation. It opens when a new organisation is created, and later from \"More\" and \"Setup guide\" in the organisation's row. After \"Where users come from\", only the steps of the chosen source are shown."
+msgstr "Her kuruluş için bir tane vardır. Yeni bir kuruluş oluşturulduğunda, daha sonra da kuruluşun satırındaki \"Daha fazla\" ve \"Kurulum kılavuzu\" üzerinden açılır. \"Kullanıcıların kaynağı\" adımından sonra yalnızca seçilen kaynağın adımları gösterilir."
+
+msgid "Before the first import, check the limit on removed accounts: an import that would remove too many accounts is then stopped before it changes anything."
+msgstr "İlk içe aktarmadan önce kaldırılan hesap sınırını kontrol edin: çok fazla hesabı kaldıracak bir içe aktarma, bu durumda hiçbir şeyi değiştirmeden durdurulur."
+
+msgid "A button is only shown to those who may use it. Otherwise the step says that someone with more permissions has to do it."
+msgstr "Bir düğme yalnızca onu kullanabilenlere gösterilir. Aksi halde adımda, bunu daha fazla yetkisi olan birinin yapması gerektiği belirtilir."
+
+msgid "This guide opens when you create a scanner job."
+msgstr "Bu rehber bir tarama işi oluşturduğunuzda açılır."
+
+msgid "Choose \"Save draft and exit\" to continue later. Saved drafts are listed where you start a new scanner job."
+msgstr "Daha sonra devam etmek için \"Taslağı kaydet ve çık\" seçeneğini kullanın. Kaydedilen taslaklar, yeni bir tarama işi başlattığınız yerde listelenir."

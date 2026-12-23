@@ -4,6 +4,8 @@
 
 ### New in this release
 
+- The in-app guide (Guide in the menu, shown when `MANUAL_PAGE` is on) starts with a section on
+  the three setup guides, in your own language.
 - **Safety limit on LDAP imports**: an import that would remove more than 10 % of the accounts
   (at least 3), or every account, is stopped before anything changes. On for new LDAP
   configurations; **existing ones keep it off** until you tick it in the configuration.

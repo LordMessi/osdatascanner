@@ -9338,3 +9338,33 @@ msgstr "Importul a fost oprit și nimic nu a fost modificat: ar fi eliminat {rem
 
 msgid "Stops an import that would remove too many accounts. Set it in the import configuration."
 msgstr "Oprește un import care ar elimina prea multe conturi. Setați acest lucru în configurația importului."
+
+msgid "Setup guides"
+msgstr "Asistenți de configurare"
+
+msgid "Customer setup"
+msgstr "Configurarea clientului"
+
+msgid "Three guides lead from a new installation to the first scanner job. They show their steps in order and mark what is done."
+msgstr "Trei asistenți conduc de la o instalare nouă la prima sarcină de scanare. Ei își afișează pașii în ordine și marchează ce este făcut."
+
+msgid "Choose \"Save and exit\" to stop. The installation and customer guides open where you left them."
+msgstr "Alegeți „Salvați și ieșiți” pentru a vă opri. Asistenții de instalare și de client se deschid de unde ați rămas."
+
+msgid "For superusers, when the server is installed. Open it with the button on the System setup page. It changes no settings: it shows what is set and explains how to set the rest."
+msgstr "Pentru superutilizatori, după instalarea serverului. Deschideți-l cu butonul de pe pagina Configurarea sistemului. Nu modifică nicio setare: arată ce este setat și explică cum se setează restul."
+
+msgid "There is one for each organisation. It opens when a new organisation is created, and later from \"More\" and \"Setup guide\" in the organisation's row. After \"Where users come from\", only the steps of the chosen source are shown."
+msgstr "Există câte unul pentru fiecare organizație. Se deschide la crearea unei organizații noi, iar ulterior prin „Mai multe” și „Ghid de configurare” din rândul organizației. După „De unde vin utilizatorii”, sunt afișați doar pașii sursei alese."
+
+msgid "Before the first import, check the limit on removed accounts: an import that would remove too many accounts is then stopped before it changes anything."
+msgstr "Înainte de primul import, verificați limita conturilor eliminate: un import care ar elimina prea multe conturi este atunci oprit înainte de a modifica ceva."
+
+msgid "A button is only shown to those who may use it. Otherwise the step says that someone with more permissions has to do it."
+msgstr "Un buton este afișat doar celor care îl pot folosi. Altfel, pasul arată că trebuie să o facă cineva cu mai multe permisiuni."
+
+msgid "This guide opens when you create a scanner job."
+msgstr "Acest asistent se deschide când creați o sarcină de scanare."
+
+msgid "Choose \"Save draft and exit\" to continue later. Saved drafts are listed where you start a new scanner job."
+msgstr "Alegeți „Salvați ciorna și ieșiți” pentru a continua mai târziu. Ciornele salvate apar acolo unde începeți o sarcină de scanare nouă."

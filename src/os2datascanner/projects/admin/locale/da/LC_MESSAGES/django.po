@@ -9420,3 +9420,33 @@ msgstr "Importen blev stoppet, og intet blev ændret: den ville have fjernet {re
 
 msgid "Stops an import that would remove too many accounts. Set it in the import configuration."
 msgstr "Stopper en import, der ville fjerne for mange konti. Indstil det i importkonfigurationen."
+
+msgid "Setup guides"
+msgstr "Opsætningsguider"
+
+msgid "Customer setup"
+msgstr "Kundeopsætning"
+
+msgid "Three guides lead from a new installation to the first scanner job. They show their steps in order and mark what is done."
+msgstr "Tre guider fører fra en ny installation til det første scannerjob. De viser deres trin i rækkefølge og markerer, hvad der er gjort."
+
+msgid "Choose \"Save and exit\" to stop. The installation and customer guides open where you left them."
+msgstr "Vælg \"Gem og luk\" for at stoppe. Installations- og kundeguiden åbner, hvor du slap."
+
+msgid "For superusers, when the server is installed. Open it with the button on the System setup page. It changes no settings: it shows what is set and explains how to set the rest."
+msgstr "Til superbrugere, når serveren er installeret. Åbn den med knappen på siden Systemopsætning. Den ændrer ingen indstillinger: den viser, hvad der er sat, og forklarer, hvordan resten sættes."
+
+msgid "There is one for each organisation. It opens when a new organisation is created, and later from \"More\" and \"Setup guide\" in the organisation's row. After \"Where users come from\", only the steps of the chosen source are shown."
+msgstr "Der er én for hver organisation. Den åbner, når en ny organisation oprettes, og senere via \"Flere\" og \"Opsætningsguide\" i organisationens række. Efter \"Hvor brugerne kommer fra\" vises kun trinnene for den valgte kilde."
+
+msgid "Before the first import, check the limit on removed accounts: an import that would remove too many accounts is then stopped before it changes anything."
+msgstr "Tjek grænsen for fjernede konti før den første import: en import, der ville fjerne for mange konti, stoppes så, før den ændrer noget."
+
+msgid "A button is only shown to those who may use it. Otherwise the step says that someone with more permissions has to do it."
+msgstr "En knap vises kun for dem, der må bruge den. Ellers står der på trinnet, at en med flere rettigheder skal gøre det."
+
+msgid "This guide opens when you create a scanner job."
+msgstr "Denne guide åbner, når du opretter et scannerjob."
+
+msgid "Choose \"Save draft and exit\" to continue later. Saved drafts are listed where you start a new scanner job."
+msgstr "Vælg \"Gem kladde og luk\" for at fortsætte senere. Gemte kladder vises der, hvor du starter et nyt scannerjob."

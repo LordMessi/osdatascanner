@@ -9298,3 +9298,33 @@ msgstr "Importen stoppades och inget ändrades: den skulle ha tagit bort {remove
 
 msgid "Stops an import that would remove too many accounts. Set it in the import configuration."
 msgstr "Stoppar en import som skulle ta bort för många konton. Ställ in det i importkonfigurationen."
+
+msgid "Setup guides"
+msgstr "Konfigurationsguider"
+
+msgid "Customer setup"
+msgstr "Kundkonfiguration"
+
+msgid "Three guides lead from a new installation to the first scanner job. They show their steps in order and mark what is done."
+msgstr "Tre guider leder från en ny installation till det första skanningsjobbet. De visar sina steg i ordning och markerar vad som är gjort."
+
+msgid "Choose \"Save and exit\" to stop. The installation and customer guides open where you left them."
+msgstr "Välj \"Spara och avsluta\" för att avbryta. Installations- och kundguiden öppnas där du slutade."
+
+msgid "For superusers, when the server is installed. Open it with the button on the System setup page. It changes no settings: it shows what is set and explains how to set the rest."
+msgstr "För superanvändare, när servern är installerad. Öppna den med knappen på sidan Systeminställning. Den ändrar inga inställningar: den visar vad som är inställt och förklarar hur resten ställs in."
+
+msgid "There is one for each organisation. It opens when a new organisation is created, and later from \"More\" and \"Setup guide\" in the organisation's row. After \"Where users come from\", only the steps of the chosen source are shown."
+msgstr "Det finns en för varje organisation. Den öppnas när en ny organisation skapas, och senare via \"Mer\" och \"Konfigurationsguide\" på organisationens rad. Efter \"Varifrån användarna kommer\" visas bara stegen för den valda källan."
+
+msgid "Before the first import, check the limit on removed accounts: an import that would remove too many accounts is then stopped before it changes anything."
+msgstr "Kontrollera gränsen för borttagna konton före den första importen: en import som skulle ta bort för många konton stoppas då innan den ändrar något."
+
+msgid "A button is only shown to those who may use it. Otherwise the step says that someone with more permissions has to do it."
+msgstr "En knapp visas bara för dem som får använda den. Annars står det på steget att någon med fler behörigheter måste göra det."
+
+msgid "This guide opens when you create a scanner job."
+msgstr "Den här guiden öppnas när du skapar ett skanningsjobb."
+
+msgid "Choose \"Save draft and exit\" to continue later. Saved drafts are listed where you start a new scanner job."
+msgstr "Välj \"Spara utkast och stäng\" för att fortsätta senare. Sparade utkast visas där du startar ett nytt skanningsjobb."

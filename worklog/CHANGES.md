@@ -5,6 +5,10 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-23 — T65: setup guides in the in-app guide
+- New section first on the admin module's *Guide* page. The rest of that page is upstream's
+  Danish handbook and is unchanged.
+
 ## 2026-12-23 — T70: safety limit on LDAP imports
 - Like the Microsoft Graph guard: stop before anything changes, job ends with a warning that
   says why, audited as `guard.stopped`; "allow once" in the configuration.
