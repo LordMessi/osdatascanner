@@ -19,6 +19,16 @@
     [aria-current="step"] {
       font-weight: 600;
     }
+
+    // A step that can't be opened has no link: it is greyed, done or not
+    a:not([href]):not([aria-current]) {
+      color: var(--color-text-secondary);
+      cursor: default;
+
+      .setup-wizard__state {
+        color: inherit;
+      }
+    }
   }
 
   &__state {

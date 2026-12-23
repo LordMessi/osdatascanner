@@ -178,6 +178,18 @@
     color: #fff;
   }
 
+  .setup-wizard__steps a[href]:not([aria-current]):hover {
+    background: var(--clear-hover-bg);
+  }
+
+  .setup-wizard__steps a:not([href]):not([aria-current]) {
+    color: var(--clear-muted);
+  }
+
+  .setup-wizard__steps a:not([href]):not([aria-current])::before {
+    border-style: dashed;
+  }
+
   .setup-wizard__state {
     grid-column: 2;
     font-size: 0.8125rem;

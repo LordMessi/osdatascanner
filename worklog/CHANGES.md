@@ -5,6 +5,11 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-23 — T77: setup guide steps without a link look different
+
+Greyed text and default pointer (`components/_setup-wizard.scss`), dashed number circle and a
+hover highlight on the clickable ones in "Klar" (`_setup-klar.scss`). Page check clean.
+
 ## 2026-12-23 — T76: "See organizations" as a role permission
 
 `organizations.view_organization` can now be put into a role. The customer setup guide asks for

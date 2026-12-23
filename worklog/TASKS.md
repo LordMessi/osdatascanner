@@ -271,3 +271,4 @@ Priority order agreed so far: T4, T7, T3 → T1, T2 → T6 → T5.
 | T74 | Guide/Help table of contents: follow scrolling, compact, fix clipping | Done | 2026-12-23 | User request |
 | T75 | Style scrollbars in light and dark mode | Done | 2026-12-23 | User request |
 | T76 | Customer setup guide reachable only by superusers: "See organizations" role permission | Done | 2026-12-23 | User request |
+| T77 | Setup guide: show which steps can be clicked | Done | 2026-12-23 | User request |
