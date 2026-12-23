@@ -2486,3 +2486,7 @@ automatic baseline.
 - Fixed: the Help page was a loose fragment (no doctype, scripts loaded before the page body), so it had no left menu in the "Klar" look and `snackBars.js` failed with "Cannot read properties of null" in the console. It now extends the report module's `base.html` like every other page: the menu shows, scripts load after the content, and the console is clean.
 - Fixed: the Help page's anchor highlighting threw on links that aren't headings on the page (the menu's links); it now only reacts to `#` links inside the Help page.
 - Tests: `test_manual.py` checks the page is a whole page with scripts after the content and the menu in the "Klar" look; Help, page-frame and sign-in tests passed (11). Contrast and overlap check clean in both looks and themes.
+
+## 2026-12-23 — Italian "Log out" on Django admin pages
+- Added an Italian override `Log out` = "Esci" to the admin and report catalogs. Django's own translation ("Annulla l'accesso") showed on the built-in /admin/ pages; our menus already used "Esci" for `Logout`.
+- Note: the msgid is not in our source, so `makemessages` will mark it obsolete; re-add it if that happens.

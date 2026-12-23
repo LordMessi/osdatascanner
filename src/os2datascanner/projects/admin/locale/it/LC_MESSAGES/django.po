@@ -1931,6 +1931,10 @@ msgstr "Guida"
 msgid "Logout"
 msgstr "Esci"
 
+# Overrides Django's own admin translation ("Annulla l'accesso").
+msgid "Log out"
+msgstr "Esci"
+
 #: adminapp/templates/components/navigation/scanner_tabs.html
 msgid "Removed scanners"
 msgstr "Scanner rimossi"

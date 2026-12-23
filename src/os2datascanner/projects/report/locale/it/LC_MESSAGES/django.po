@@ -644,6 +644,10 @@ msgstr "Profilo utente"
 msgid "Logout"
 msgstr "Esci"
 
+# Overrides Django's own admin translation ("Annulla l'accesso").
+msgid "Log out"
+msgstr "Esci"
+
 #: reportapp/templates/components/pagination/load_results.html
 msgid "per page"
 msgstr "per pagina"
