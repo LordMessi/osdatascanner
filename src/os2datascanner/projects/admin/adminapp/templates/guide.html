@@ -8,21 +8,27 @@
     {% include "components/common/main.html" with active_tab="guide" %}
     <div class="manual">
       <aside class="table-of-content">
+        {% if show_customer_setup or show_scanner_setup %}
         <a href="#setup-guides">
           <h3>{% trans "Setup guides" %}</h3>
         </a>
+        {% endif %}
         <ul>
           {% if full_guide %}
           <a href="#setup-installation">
             <li>{% trans "Installation setup" %}</li>
           </a>
           {% endif %}
+          {% if show_customer_setup %}
           <a href="#setup-customer">
             <li>{% trans "Customer setup" %}</li>
           </a>
+          {% endif %}
+          {% if show_scanner_setup %}
           <a href="#setup-scanner">
             <li>{% trans "New scanner job" %}</li>
           </a>
+          {% endif %}
         </ul>
         <a href="#intro">
           <h3>{% trans "1. Introduction" context "handbook" %}</h3>
@@ -79,13 +85,19 @@
       <div class="content">
         <div class="content-body">
  
+          {% if show_customer_setup or show_scanner_setup %}
           <h1 id="setup-guides">{% trans "Setup guides" %}</h1>
+          {% endif %}
           {% if full_guide %}
           <p>{% trans "Three guides lead from a new installation to the first scanner job. They show their steps in order and mark what is done." %}</p>
           <p>{% trans 'Choose "Save and exit" to stop. The installation and customer guides open where you left them.' %}</p>
           {% else %}
+          {% if show_customer_setup and show_scanner_setup %}
           <p>{% trans "Two guides lead to the first scanner job. They show their steps in order and mark what is done." %}</p>
+          {% endif %}
+          {% if show_customer_setup %}
           <p>{% trans 'Choose "Save and exit" to stop. The customer guide opens where you left it.' %}</p>
+          {% endif %}
           {% endif %}
 
           {% if full_guide %}
@@ -103,6 +115,7 @@
           </ol>
           {% endif %}
 
+          {% if show_customer_setup %}
           <h2 id="setup-customer">{% trans "Customer setup" %}</h2>
           <p>{% blocktrans trimmed %}There is one for each organisation. It opens when a new organisation is created, and later from "More" and "Setup guide" in the organisation's row. After "Where users come from", only the steps of the chosen source are shown.{% endblocktrans %}</p>
           <ol>
@@ -119,7 +132,9 @@
           </ol>
           <p>{% trans "Before the first import, check the limit on removed accounts: an import that would remove too many accounts is then stopped before it changes anything." %}</p>
           <p>{% trans "A button is only shown to those who may use it. Otherwise the step says that someone with more permissions has to do it." %}</p>
+          {% endif %}
 
+          {% if show_scanner_setup %}
           <h2 id="setup-scanner">{% trans "New scanner job" %}</h2>
           <p>{% trans "This guide opens when you create a scanner job." %}</p>
           <ol>
@@ -131,6 +146,7 @@
             <li>{% trans "Review and save" %}</li>
           </ol>
           <p>{% trans 'Choose "Save draft and exit" to continue later. Saved drafts are listed where you start a new scanner job.' %}</p>
+          {% endif %}
 
           <h1 id="intro">{% trans "1. Introduction" context "handbook" %}</h1>
           <p>

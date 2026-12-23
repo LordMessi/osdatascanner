@@ -78,6 +78,10 @@ def test_the_guide_needs_one_of_the_permissions(client, user_admin, settings):
 def test_what_each_permission_shows(client, user_admin, settings, codename, full):
     settings.MANUAL_PAGE = True
     client.force_login(with_permission(user_admin, codename))
+    for app_label, name in (("organizations", "view_organization"),
+                            ("os2datascanner", "add_scanner")):
+        user_admin.user_permissions.add(Permission.objects.get(
+            content_type__app_label=app_label, codename=name))
 
     page = client.get(reverse("guide")).content.decode()
     menu = client.get(reverse("organization-list")).content.decode()
@@ -90,3 +94,30 @@ def test_what_each_permission_shows(client, user_admin, settings, codename, full
     assert ("MSGRAPH_CLIENT_SECRET" in page) is full
     # The technical appendix, checked by its Windows file path
     assert ("Microsoft Office\\root" in page) is full
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("may_view_organizations,may_add_scanners", [
+    (False, False), (True, False), (False, True), (True, True),
+])
+def test_the_customer_guide_only_has_usable_setup_guides(
+        client, user_admin, settings, may_view_organizations, may_add_scanners):
+    settings.MANUAL_PAGE = True
+    with_permission(user_admin, "view_customer_guide")
+    # Start from nothing but the guide itself, whatever the fixture's groups give
+    user_admin.groups.clear()
+    for wanted, app_label, codename in (
+            (may_view_organizations, "organizations", "view_organization"),
+            (may_add_scanners, "os2datascanner", "add_scanner")):
+        if wanted:
+            user_admin.user_permissions.add(Permission.objects.get(
+                content_type__app_label=app_label, codename=codename))
+    client.force_login(user_admin)
+
+    page = client.get(reverse("guide")).content.decode()
+
+    for anchor, shown in (("setup-customer", may_view_organizations),
+                          ("setup-scanner", may_add_scanners),
+                          ("setup-guides", may_view_organizations or may_add_scanners)):
+        assert (f'id="{anchor}"' in page) is shown
+        assert (f'href="#{anchor}"' in page) is shown

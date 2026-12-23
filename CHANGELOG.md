@@ -12,6 +12,8 @@
 - **The Guide page now needs a sign-in and one of two role permissions:** *See the whole
   guide*, or *See the customer guide*, which leaves out the installation setup guide, the
   technical installation appendix and the settings names. Superusers see everything.
+  The customer version describes the customer setup and new scanner job guides only to those
+  who can open them.
   Upgrade: run `migrate` (`core 0016`). Until now the page opened without a sign-in; no
   existing role is given either permission, so add one to the roles that should read it.
 - **Long menu labels are no longer cut off** in the administration module's Classic side menu

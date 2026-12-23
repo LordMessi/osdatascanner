@@ -72,7 +72,12 @@ class GuideView(LoginRequiredMixin, TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["full_guide"] = self.request.user.has_perm("core.view_full_guide")
+        user = self.request.user
+        full = user.has_perm("core.view_full_guide")
+        context["full_guide"] = full
+        # The customer guide only describes the setup guides the reader can open
+        context["show_customer_setup"] = full or user.has_perm("organizations.view_organization")
+        context["show_scanner_setup"] = full or user.has_perm("os2datascanner.add_scanner")
         return context
 
 
