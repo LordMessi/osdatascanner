@@ -10639,3 +10639,35 @@ msgstr "Επιλεγμένοι ιστότοποι SharePoint στο Microsoft 36
 msgctxt "handbook"
 msgid "The SBSYS case system"
 msgstr "Το σύστημα υποθέσεων SBSYS"
+
+msgid "Two guides lead to the first scanner job. They show their steps in order and mark what is done."
+msgstr "Δύο οδηγοί οδηγούν στην πρώτη εργασία σάρωσης. Εμφανίζουν τα βήματά τους με τη σειρά και σημειώνουν τι έχει γίνει."
+
+msgid "Choose \"Save and exit\" to stop. The customer guide opens where you left it."
+msgstr "Επιλέξτε \"Αποθήκευση και έξοδος\" για να σταματήσετε. Ο οδηγός πελάτη ανοίγει από εκεί που σταματήσατε."
+
+msgid "Can see the whole guide"
+msgstr "Μπορεί να δει ολόκληρο το εγχειρίδιο"
+
+msgid "Can see the customer guide"
+msgstr "Μπορεί να δει το εγχειρίδιο πελάτη"
+
+msgid "See the customer guide"
+msgstr "Προβολή του εγχειριδίου πελάτη"
+
+msgid "See the whole guide"
+msgstr "Προβολή ολόκληρου του εγχειριδίου"
+
+msgid "Read the guide in the admin module, without the parts about installing and running the system."
+msgstr "Ανάγνωση του εγχειριδίου στη μονάδα διαχείρισης, χωρίς τα μέρη για την εγκατάσταση και τη λειτουργία του συστήματος."
+
+msgid "Read the whole guide in the admin module, including the installation of the system, its servers and firewall access."
+msgstr "Ανάγνωση ολόκληρου του εγχειριδίου στη μονάδα διαχείρισης, μαζί με την εγκατάσταση του συστήματος, τους διακομιστές του και την πρόσβαση στο τείχος προστασίας."
+
+msgctxt "handbook"
+msgid "OSdatascanner reads from Microsoft 365 through an app registration in Microsoft Entra, which is set once for the installation."
+msgstr "Το OSdatascanner διαβάζει από το Microsoft 365 μέσω μιας καταχώρισης εφαρμογής στο Microsoft Entra, η οποία ορίζεται μία φορά για την εγκατάσταση."
+
+msgctxt "handbook"
+msgid "The sixth part lists the supported file formats and data sources."
+msgstr "Το έκτο μέρος παραθέτει τις υποστηριζόμενες μορφές αρχείων και πηγές δεδομένων."

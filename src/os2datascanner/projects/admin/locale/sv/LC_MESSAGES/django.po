@@ -10596,3 +10596,35 @@ msgstr "Utvalda SharePoint-webbplatser i Microsoft 365"
 msgctxt "handbook"
 msgid "The SBSYS case system"
 msgstr "Ärendesystemet SBSYS"
+
+msgid "Two guides lead to the first scanner job. They show their steps in order and mark what is done."
+msgstr "Två guider leder till det första skanningsjobbet. De visar sina steg i ordning och markerar vad som är gjort."
+
+msgid "Choose \"Save and exit\" to stop. The customer guide opens where you left it."
+msgstr "Välj \"Spara och avsluta\" för att avbryta. Kundguiden öppnas där du slutade."
+
+msgid "Can see the whole guide"
+msgstr "Kan se hela handboken"
+
+msgid "Can see the customer guide"
+msgstr "Kan se kundhandboken"
+
+msgid "See the customer guide"
+msgstr "Se kundhandboken"
+
+msgid "See the whole guide"
+msgstr "Se hela handboken"
+
+msgid "Read the guide in the admin module, without the parts about installing and running the system."
+msgstr "Läs handboken i administrationsmodulen utan avsnitten om installation och drift av systemet."
+
+msgid "Read the whole guide in the admin module, including the installation of the system, its servers and firewall access."
+msgstr "Läs hela handboken i administrationsmodulen, inklusive installationen av systemet, dess servrar och brandväggsåtkomst."
+
+msgctxt "handbook"
+msgid "OSdatascanner reads from Microsoft 365 through an app registration in Microsoft Entra, which is set once for the installation."
+msgstr "OSdatascanner läser från Microsoft 365 genom en appregistrering i Microsoft Entra, som ställs in en gång för installationen."
+
+msgctxt "handbook"
+msgid "The sixth part lists the supported file formats and data sources."
+msgstr "Den sjätte delen listar de filformat och datakällor som stöds."

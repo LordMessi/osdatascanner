@@ -5,6 +5,15 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-23 — T73: who may read the guide
+
+`/help/guide/` opened without a sign-in (upstream behaviour) when `MANUAL_PAGE` was on. Now it
+needs `core.view_full_guide` or `core.view_customer_guide`, both offered on the role page
+(migration `core 0016`, nothing granted automatically). The customer version hides the
+installation setup guide, the technical appendix (formats and data sources stay) and the
+settings names. The screenshot files under `static/manualimages` remain public static files.
+MANUAL_PAGE is now on in the demo. adminapp + core tests pass; page check clean.
+
 ## 2026-12-23 — T72: long labels in the Classic side menu
 
 The fixed menu box had no width, so it grew past the blue column and long labels were cut off

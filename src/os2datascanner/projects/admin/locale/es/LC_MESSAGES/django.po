@@ -10779,3 +10779,35 @@ msgstr "Sitios de SharePoint elegidos en Microsoft 365"
 msgctxt "handbook"
 msgid "The SBSYS case system"
 msgstr "El sistema de expedientes SBSYS"
+
+msgid "Two guides lead to the first scanner job. They show their steps in order and mark what is done."
+msgstr "Dos asistentes llevan al primer trabajo de escaneo. Muestran sus pasos en orden y marcan lo que está hecho."
+
+msgid "Choose \"Save and exit\" to stop. The customer guide opens where you left it."
+msgstr "Elija \"Guardar y salir\" para detenerse. El asistente del cliente se abre donde lo dejó."
+
+msgid "Can see the whole guide"
+msgstr "Puede ver toda la guía"
+
+msgid "Can see the customer guide"
+msgstr "Puede ver la guía del cliente"
+
+msgid "See the customer guide"
+msgstr "Ver la guía del cliente"
+
+msgid "See the whole guide"
+msgstr "Ver toda la guía"
+
+msgid "Read the guide in the admin module, without the parts about installing and running the system."
+msgstr "Leer la guía del módulo de administración, sin las partes sobre la instalación y el funcionamiento del sistema."
+
+msgid "Read the whole guide in the admin module, including the installation of the system, its servers and firewall access."
+msgstr "Leer toda la guía del módulo de administración, incluida la instalación del sistema, sus servidores y el acceso a través del cortafuegos."
+
+msgctxt "handbook"
+msgid "OSdatascanner reads from Microsoft 365 through an app registration in Microsoft Entra, which is set once for the installation."
+msgstr "OSdatascanner lee de Microsoft 365 mediante un registro de aplicación en Microsoft Entra, que se configura una sola vez para la instalación."
+
+msgctxt "handbook"
+msgid "The sixth part lists the supported file formats and data sources."
+msgstr "La sexta parte enumera los formatos de archivo y los orígenes de datos admitidos."

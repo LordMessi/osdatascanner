@@ -12,9 +12,11 @@
           <h3>{% trans "Setup guides" %}</h3>
         </a>
         <ul>
+          {% if full_guide %}
           <a href="#setup-installation">
             <li>{% trans "Installation setup" %}</li>
           </a>
+          {% endif %}
           <a href="#setup-customer">
             <li>{% trans "Customer setup" %}</li>
           </a>
@@ -78,9 +80,15 @@
         <div class="content-body">
  
           <h1 id="setup-guides">{% trans "Setup guides" %}</h1>
+          {% if full_guide %}
           <p>{% trans "Three guides lead from a new installation to the first scanner job. They show their steps in order and mark what is done." %}</p>
           <p>{% trans 'Choose "Save and exit" to stop. The installation and customer guides open where you left them.' %}</p>
+          {% else %}
+          <p>{% trans "Two guides lead to the first scanner job. They show their steps in order and mark what is done." %}</p>
+          <p>{% trans 'Choose "Save and exit" to stop. The customer guide opens where you left it.' %}</p>
+          {% endif %}
 
+          {% if full_guide %}
           <h2 id="setup-installation">{% trans "Installation setup" %}</h2>
           <p>{% trans "For superusers, when the server is installed. Open it with the button on the System setup page. It changes no settings: it shows what is set and explains how to set the rest." %}</p>
           <ol>
@@ -93,6 +101,7 @@
             <li>{% trans "Packs (optional)" %}</li>
             <li>{% trans "First customer" %}</li>
           </ol>
+          {% endif %}
 
           <h2 id="setup-customer">{% trans "Customer setup" %}</h2>
           <p>{% blocktrans trimmed %}There is one for each organisation. It opens when a new organisation is created, and later from "More" and "Setup guide" in the organisation's row. After "Where users come from", only the steps of the chosen source are shown.{% endblocktrans %}</p>
@@ -150,7 +159,11 @@
               {% trans "The fifth part is about the report module. It goes through the user interface, how a user signs in, ways of handling matches, and the overviews the module contains, among other things." context "handbook" %}
             </li>
             <li>
+              {% if full_guide %}
               {% trans "The sixth part contains appendices and a guide to the technical implementation of OSdatascanner." context "handbook" %}
+              {% else %}
+              {% trans "The sixth part lists the supported file formats and data sources." context "handbook" %}
+              {% endif %}
             </li>
           </ol>
 
@@ -581,7 +594,11 @@
 
           <h2 id="msgraph">{% trans "Importing with Microsoft Graph" context "handbook" %}</h2>
           <p>
+            {% if full_guide %}
             {% trans "OSdatascanner reads from Microsoft 365 through an app registration in Microsoft Entra, which is set once for the installation (MSGRAPH_APP_ID and MSGRAPH_CLIENT_SECRET). The System setup page shows whether it is set and how to set it. Read more <a href=\"https://os2datascanner.readthedocs.io/azure/azure-setup-guide/\">here.</a>" context "handbook" %}
+            {% else %}
+            {% trans "OSdatascanner reads from Microsoft 365 through an app registration in Microsoft Entra, which is set once for the installation." context "handbook" %}
+            {% endif %}
           </p>
 
           <p>
@@ -990,6 +1007,7 @@
 
           <h1 id="appendix">{% trans "6. Appendix" context "handbook" %}</h1>
  
+          {% if full_guide %}
           <h2>{% trans "Technical implementation and setup of OSdatascanner" context "handbook" %}</h2>
           <p>{% trans "The following must be in place before Magenta can begin installing OSdatascanner." context "handbook" %}</p>
 
@@ -1195,6 +1213,7 @@
             {% trans "For full technical documentation and a look at the code, visit our GitHub repository: <a href=\"https://github.com/magenta-aps/osdatascanner\">https://github.com/magenta-aps/osdatascanner</a>." context "handbook" %}
           </p>
 
+          {% endif %}
           <h4>{% trans "Supported file formats" context "handbook" %}</h4>
           <div id="supported_file_formats" class="figure-container">
             <a href="{% static 'manualimages/supported_file_formats_da-dk' %}.png">

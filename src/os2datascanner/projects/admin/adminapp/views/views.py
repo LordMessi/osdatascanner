@@ -4,6 +4,7 @@
 # obtain one at http://mozilla.org/MPL/2.0/.
 
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.exceptions import PermissionDenied
 from django.forms.models import modelform_factory
 from django.http import Http404
 from django.shortcuts import get_object_or_404
@@ -55,14 +56,24 @@ class RestrictedListView(LoginRequiredMixin, ListView):
                     "organization")))
 
 
-class GuideView(TemplateView):
+class GuideView(LoginRequiredMixin, TemplateView):
+    """The in-app guide: whole, or without the installation parts, depending on the user's
+    permissions (superusers hold both)."""
     template_name = "guide.html"
 
     def dispatch(self, request, *args, **kwargs):
-        if settings.MANUAL_PAGE:
-            return super().dispatch(request, *args, **kwargs)
-        else:
+        if not settings.MANUAL_PAGE:
             raise Http404()
+        user = request.user
+        if user.is_authenticated and not (user.has_perm("core.view_full_guide")
+                                          or user.has_perm("core.view_customer_guide")):
+            raise PermissionDenied
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["full_guide"] = self.request.user.has_perm("core.view_full_guide")
+        return context
 
 
 # Create/Update/Delete Views.

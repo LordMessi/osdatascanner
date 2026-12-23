@@ -10593,3 +10593,35 @@ msgstr "Microsoft 365'te seçilen SharePoint siteleri"
 msgctxt "handbook"
 msgid "The SBSYS case system"
 msgstr "SBSYS dosya sistemi"
+
+msgid "Two guides lead to the first scanner job. They show their steps in order and mark what is done."
+msgstr "İki sihirbaz ilk tarama işine götürür. Adımlarını sırayla gösterir ve yapılanları işaretler."
+
+msgid "Choose \"Save and exit\" to stop. The customer guide opens where you left it."
+msgstr "Durmak için \"Kaydet ve çık\" seçeneğini seçin. Müşteri sihirbazı bıraktığınız yerden açılır."
+
+msgid "Can see the whole guide"
+msgstr "Kılavuzun tamamını görebilir"
+
+msgid "Can see the customer guide"
+msgstr "Müşteri kılavuzunu görebilir"
+
+msgid "See the customer guide"
+msgstr "Müşteri kılavuzunu görme"
+
+msgid "See the whole guide"
+msgstr "Kılavuzun tamamını görme"
+
+msgid "Read the guide in the admin module, without the parts about installing and running the system."
+msgstr "Yönetim modülündeki kılavuzu, sistemin kurulumu ve işletilmesiyle ilgili bölümler olmadan okuma."
+
+msgid "Read the whole guide in the admin module, including the installation of the system, its servers and firewall access."
+msgstr "Yönetim modülündeki kılavuzun tamamını, sistemin kurulumu, sunucuları ve güvenlik duvarı erişimi dahil okuma."
+
+msgctxt "handbook"
+msgid "OSdatascanner reads from Microsoft 365 through an app registration in Microsoft Entra, which is set once for the installation."
+msgstr "OSdatascanner, Microsoft 365'ten Microsoft Entra'daki bir uygulama kaydı aracılığıyla okur; bu kayıt kurulum için bir kez ayarlanır."
+
+msgctxt "handbook"
+msgid "The sixth part lists the supported file formats and data sources."
+msgstr "Altıncı bölüm desteklenen dosya biçimlerini ve veri kaynaklarını listeler."

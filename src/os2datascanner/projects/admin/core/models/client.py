@@ -146,6 +146,10 @@ class Client(models.Model):
             ("change_client_contact", _("Can change a customer's contact details")),
             ("change_client_scan_types",
              _("Can change which scan types are available to a customer")),
+            # For the in-app guide (T73); not about clients, but this is the app's model for
+            # permissions of the admin module as a whole
+            ("view_full_guide", _("Can see the whole guide")),
+            ("view_customer_guide", _("Can see the customer guide")),
         ]
 
     def __str__(self):

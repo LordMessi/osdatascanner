@@ -10636,3 +10636,35 @@ msgstr "Site-uri SharePoint alese din Microsoft 365"
 msgctxt "handbook"
 msgid "The SBSYS case system"
 msgstr "Sistemul de gestionare a dosarelor SBSYS"
+
+msgid "Two guides lead to the first scanner job. They show their steps in order and mark what is done."
+msgstr "Două ghiduri conduc la primul job de scanare. Ele își arată pașii în ordine și marchează ce este făcut."
+
+msgid "Choose \"Save and exit\" to stop. The customer guide opens where you left it."
+msgstr "Alegeți \"Salvează și ieși\" pentru a vă opri. Ghidul pentru client se deschide de unde ați rămas."
+
+msgid "Can see the whole guide"
+msgstr "Poate vedea întregul manual"
+
+msgid "Can see the customer guide"
+msgstr "Poate vedea manualul pentru client"
+
+msgid "See the customer guide"
+msgstr "Vizualizare manual pentru client"
+
+msgid "See the whole guide"
+msgstr "Vizualizare manual complet"
+
+msgid "Read the guide in the admin module, without the parts about installing and running the system."
+msgstr "Citiți manualul din modulul de administrare, fără părțile despre instalarea și operarea sistemului."
+
+msgid "Read the whole guide in the admin module, including the installation of the system, its servers and firewall access."
+msgstr "Citiți întregul manual din modulul de administrare, inclusiv instalarea sistemului, serverele sale și accesul prin firewall."
+
+msgctxt "handbook"
+msgid "OSdatascanner reads from Microsoft 365 through an app registration in Microsoft Entra, which is set once for the installation."
+msgstr "OSdatascanner citește din Microsoft 365 printr-o înregistrare de aplicație în Microsoft Entra, configurată o singură dată pentru instalare."
+
+msgctxt "handbook"
+msgid "The sixth part lists the supported file formats and data sources."
+msgstr "Partea a șasea enumeră formatele de fișiere și sursele de date acceptate."

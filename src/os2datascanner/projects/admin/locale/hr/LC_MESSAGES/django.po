@@ -10605,3 +10605,35 @@ msgstr "Odabrana SharePoint mjesta u Microsoft 365"
 msgctxt "handbook"
 msgid "The SBSYS case system"
 msgstr "Sustav za predmete SBSYS"
+
+msgid "Two guides lead to the first scanner job. They show their steps in order and mark what is done."
+msgstr "Dva vodiča vode do prvog zadatka skeniranja. Prikazuju korake redom i označavaju što je učinjeno."
+
+msgid "Choose \"Save and exit\" to stop. The customer guide opens where you left it."
+msgstr "Odaberite \"Spremi i izađi\" za prekid. Vodič za klijenta otvara se ondje gdje ste stali."
+
+msgid "Can see the whole guide"
+msgstr "Može vidjeti cijeli priručnik"
+
+msgid "Can see the customer guide"
+msgstr "Može vidjeti priručnik za klijente"
+
+msgid "See the customer guide"
+msgstr "Vidi priručnik za klijente"
+
+msgid "See the whole guide"
+msgstr "Vidi cijeli priručnik"
+
+msgid "Read the guide in the admin module, without the parts about installing and running the system."
+msgstr "Čitanje priručnika u administracijskom modulu, bez dijelova o instalaciji i radu sustava."
+
+msgid "Read the whole guide in the admin module, including the installation of the system, its servers and firewall access."
+msgstr "Čitanje cijelog priručnika u administracijskom modulu, uključujući instalaciju sustava, njegove poslužitelje i pristup kroz vatrozid."
+
+msgctxt "handbook"
+msgid "OSdatascanner reads from Microsoft 365 through an app registration in Microsoft Entra, which is set once for the installation."
+msgstr "OSdatascanner čita iz sustava Microsoft 365 putem registracije aplikacije u Microsoft Entra, koja se postavlja jednom za instalaciju."
+
+msgctxt "handbook"
+msgid "The sixth part lists the supported file formats and data sources."
+msgstr "Šesti dio navodi podržane formate datoteka i izvore podataka."

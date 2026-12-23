@@ -22,6 +22,8 @@ MANAGE_ROLES = "core.manage_roles"
 CHANGE_CLIENT_NAME = "core.change_client_name"
 CHANGE_CLIENT_CONTACT = "core.change_client_contact"
 CHANGE_CLIENT_SCAN_TYPES = "core.change_client_scan_types"
+VIEW_FULL_GUIDE = "core.view_full_guide"
+VIEW_CUSTOMER_GUIDE = "core.view_customer_guide"
 # Report module permissions (T35) are given to accounts, not to administrators: whoever may give
 # them to people may also put them into roles
 GIVE_REPORT_PERMISSIONS = "organizations.change_permissions_account"
@@ -107,6 +109,8 @@ ROLE_PERMISSIONS = (
         (CHANGE_CLIENT_NAME, _("Change the customer's name")),
         (CHANGE_CLIENT_CONTACT, _("Change the customer's contact details")),
         (CHANGE_CLIENT_SCAN_TYPES, _("Change scan types available")),
+        (VIEW_CUSTOMER_GUIDE, _("See the customer guide")),
+        (VIEW_FULL_GUIDE, _("See the whole guide")),
     )),
     (_("Report module"), REPORT_PERMISSIONS),
 )
@@ -216,6 +220,12 @@ DESCRIPTIONS = {
     MANAGE_ROLES: _(
         "Create, change and delete roles, and choose which password users have them. Only "
         "permissions you have yourself can be put into a role."),
+    VIEW_CUSTOMER_GUIDE: _(
+        "Read the guide in the admin module, without the parts about installing and running "
+        "the system."),
+    VIEW_FULL_GUIDE: _(
+        "Read the whole guide in the admin module, including the installation of the system, "
+        "its servers and firewall access."),
     # Report module
     "organizations.view_sbsys_tab": _(
         "See the SBSYS tab in the report module, with results from SBSYS."),

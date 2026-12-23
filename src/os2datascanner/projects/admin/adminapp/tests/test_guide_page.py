@@ -1,6 +1,7 @@
 """The in-app guide describes the setup guides (T65)."""
 
 import pytest
+from django.contrib.auth.models import Permission
 from django.urls import reverse
 
 
@@ -42,3 +43,50 @@ def test_the_handbook_follows_the_language(client, superuser, settings, language
     # The file paths and links of the handbook survive the translation
     assert "C:\\Program Files (x86)\\Microsoft Office\\root\\" in page
     assert 'href="#msgraph"' in page
+
+
+def with_permission(user, codename):
+    user.user_permissions.add(Permission.objects.get(content_type__app_label="core",
+                                                     codename=codename))
+    return user
+
+
+@pytest.mark.django_db
+def test_the_guide_needs_a_sign_in(client, settings):
+    settings.MANUAL_PAGE = True
+
+    response = client.get(reverse("guide"))
+
+    assert response.status_code == 302 and "login" in response.url
+
+
+@pytest.mark.django_db
+def test_the_guide_needs_one_of_the_permissions(client, user_admin, settings):
+    settings.MANUAL_PAGE = True
+    client.force_login(user_admin)
+
+    assert client.get(reverse("guide")).status_code == 403
+    menu = client.get(reverse("organization-list")).content.decode()
+    assert f'href="{reverse("guide")}"' not in menu
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("codename,full", [
+    ("view_full_guide", True),
+    ("view_customer_guide", False),
+])
+def test_what_each_permission_shows(client, user_admin, settings, codename, full):
+    settings.MANUAL_PAGE = True
+    client.force_login(with_permission(user_admin, codename))
+
+    page = client.get(reverse("guide")).content.decode()
+    menu = client.get(reverse("organization-list")).content.decode()
+
+    assert f'href="{reverse("guide")}"' in menu
+    for anchor in ("setup-customer", "setup-scanner", "sources"):
+        assert f'id="{anchor}"' in page
+    assert ('id="setup-installation"' in page) is full
+    assert ('href="#setup-installation"' in page) is full
+    assert ("MSGRAPH_CLIENT_SECRET" in page) is full
+    # The technical appendix, checked by its Windows file path
+    assert ("Microsoft Office\\root" in page) is full

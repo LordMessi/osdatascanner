@@ -10621,3 +10621,35 @@ msgstr "Gekozen SharePoint-sites in Microsoft 365"
 msgctxt "handbook"
 msgid "The SBSYS case system"
 msgstr "Het zaaksysteem SBSYS"
+
+msgid "Two guides lead to the first scanner job. They show their steps in order and mark what is done."
+msgstr "Twee wizards leiden naar de eerste scantaak. Ze tonen hun stappen op volgorde en markeren wat gedaan is."
+
+msgid "Choose \"Save and exit\" to stop. The customer guide opens where you left it."
+msgstr "Kies \"Opslaan en afsluiten\" om te stoppen. De klantwizard opent waar u gebleven was."
+
+msgid "Can see the whole guide"
+msgstr "Kan de hele handleiding zien"
+
+msgid "Can see the customer guide"
+msgstr "Kan de klanthandleiding zien"
+
+msgid "See the customer guide"
+msgstr "De klanthandleiding zien"
+
+msgid "See the whole guide"
+msgstr "De hele handleiding zien"
+
+msgid "Read the guide in the admin module, without the parts about installing and running the system."
+msgstr "De handleiding in de beheermodule lezen, zonder de delen over installatie en beheer van het systeem."
+
+msgid "Read the whole guide in the admin module, including the installation of the system, its servers and firewall access."
+msgstr "De hele handleiding in de beheermodule lezen, inclusief de installatie van het systeem, de servers en de firewalltoegang."
+
+msgctxt "handbook"
+msgid "OSdatascanner reads from Microsoft 365 through an app registration in Microsoft Entra, which is set once for the installation."
+msgstr "OSdatascanner leest uit Microsoft 365 via een app-registratie in Microsoft Entra, die eenmaal voor de installatie wordt ingesteld."
+
+msgctxt "handbook"
+msgid "The sixth part lists the supported file formats and data sources."
+msgstr "Het zesde deel noemt de ondersteunde bestandsindelingen en gegevensbronnen."
