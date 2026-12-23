@@ -138,3 +138,9 @@ Status: done, nothing committed or pushed.
   `todo.py <lang> <first> <last>` lists what a language still lacks.
 - es Spanish (Spain, "usted"): 3,095 of 3,095 texts, all 8 catalogs. Version recorded in
   `locale_versions.json`; listed in `docs/frontend/translations.md`.
+- 2026-12-23: index numbers for texts added after the first snapshot were computed from the
+  current Danish catalogs, so new Danish texts could shift them. `source.json` is now
+  append-only (frozen at the Danish catalogs of commit 521048ba; `build.py` saves new entries).
+  Checked: all 3,396 entries of the committed Spanish catalogs match their translation lines.
+  Spanish is no longer written from here (`NEW` = pl, fi, it, pt): other sessions keep it in the
+  repo, and it is complete against the current Danish texts.

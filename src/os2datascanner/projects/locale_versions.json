@@ -31,6 +31,10 @@
     "version": "2026.12.23.4",
     "sha256": "5044d567aa3bc71b34b6fa92843205876590550d77177f4894e054f98ac63a98"
   },
+  "pl": {
+    "version": "2026.12.23",
+    "sha256": "caada15de663caceab446d382cfc90c7ff62ce378e162acfdc4b51e99fb9c699"
+  },
   "ro": {
     "version": "2026.12.23.4",
     "sha256": "5f99e18deb2260c772ef4bae9f8b64ec12443d8dda9993a2d56fc8d147d60c6b"
