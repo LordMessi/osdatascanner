@@ -266,3 +266,4 @@ Priority order agreed so far: T4, T7, T3 → T1, T2 → T6 → T5.
 - 2026-12-16 — T50 (restart notice) and T51 (built-in languages as packs) done at the user's request.
 | T70 | LDAP imports had no limit on removing accounts | Done (2026-12-23) | 2026-12-23 | Approved by the user: off for existing configurations, on for new ones. Not tried against a real AD. |
 | T71 | Translate the whole in-app handbook (Guide page): English source, outdated parts corrected, all languages | Done; wants native review and a check of the Magenta installation appendix | 2026-12-23 | User request |
+| T72 | Side menu labels cut off (Classic look, long languages) | Done | 2026-12-23 | User request |

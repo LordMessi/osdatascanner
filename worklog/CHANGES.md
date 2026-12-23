@@ -5,6 +5,12 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-23 — T72: long labels in the Classic side menu
+
+The fixed menu box had no width, so it grew past the blue column and long labels were cut off
+(de, nl, fr, sv, da). It now has the column's width, less padding, and labels wrap
+(`components/_navigation.scss`). Measured in 12 languages, both looks: nothing cut off.
+
 ## 2026-12-23 — T71: the handbook on the Guide page is translatable
 - `adminapp/templates/guide.html`: every passage is a `trans` string with context `handbook`,
   English as the source; 318 entries per language in the admin `django.po` files. The Danish

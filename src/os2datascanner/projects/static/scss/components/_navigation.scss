@@ -76,6 +76,30 @@
   }
 }
 
+// The Classic side menu keeps to its column: a long label (German, Greek ...) goes onto a
+// second line instead of being cut off
+@media (min-width: $break-lg) {
+  :root:not([data-ui-theme="clear"]) .sidemenu .navi {
+    width: calc(var(--width-sidemenu) - 1rem); // the menu's left margin
+
+    a,
+    button {
+      width: 13rem;
+      padding-left: 0.75rem;
+      padding-right: 0;
+      text-align: left;
+    }
+
+    .width {
+      min-width: 0;
+      margin-left: 0.75rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+    }
+  }
+}
+
 .banner_menu {
   display: none;
   left: 0;

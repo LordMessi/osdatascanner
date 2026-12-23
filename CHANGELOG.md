@@ -4,6 +4,8 @@
 
 ### New in this release
 
+- **Long menu labels are no longer cut off** in the administration module's Classic side menu
+  (German, Dutch, French and others). A label that does not fit goes onto a second line.
 - **The whole handbook on the Guide page follows your language** (English and the eleven
   translations; it was Danish only). Outdated parts on user imports, scanner jobs, rules and
   e-mail are corrected. The screenshots are still Danish.
