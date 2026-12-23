@@ -1,0 +1,518 @@
+# Finnish translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Finnish\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps.py
+msgid "core_organizational_structure"
+msgstr "core_organizational_structure"
+
+#: models/account.py models/organization.py models/organizational_unit.py
+msgid "UUID"
+msgstr "UUID"
+
+#: models/account.py
+msgid "username"
+msgstr "käyttäjänimi"
+
+#: models/account.py
+msgid "first name"
+msgstr "etunimi"
+
+#: models/account.py
+msgid "last name"
+msgstr "sukunimi"
+
+#: models/account.py
+msgid "contact email"
+msgstr "yhteyssähköposti"
+
+#: models/account.py models/organization.py
+msgid "organization"
+msgstr "organisaatio"
+
+#: models/account.py
+msgid "universal dpo status"
+msgstr "yleisen tietosuojavastaavan tila"
+
+#: models/account.py
+msgid "represents a shared mailbox"
+msgstr "edustaa jaettua postilaatikkoa"
+
+#: models/account.py
+msgid "superuser_status"
+msgstr "pääkäyttäjän tila"
+
+#: models/account.py
+msgid "account permissions"
+msgstr "tilin oikeudet"
+
+#: models/account.py models/aliases.py models/position.py
+msgid "account"
+msgstr "tili"
+
+#: models/account.py
+msgid "accounts"
+msgstr "tilit"
+
+#: models/aliases.py
+msgid "SID"
+msgstr "SID"
+
+#: models/aliases.py models/organization.py
+msgid "email"
+msgstr "sähköposti"
+
+#: models/aliases.py
+msgid "remediator"
+msgstr "korjaaja"
+
+# (yes, Microsoft really calls this "brugerens hovednavn" in their Danish
+# documentation)
+#: models/aliases.py
+msgid "user principal name"
+msgstr "käyttäjän täydellinen nimi (UPN)"
+
+#: models/aliases.py
+msgid "generic"
+msgstr "yleinen"
+
+#: models/aliases.py
+msgid "Windows logon name"
+msgstr "Windows-kirjautumisnimi"
+
+#: models/aliases.py
+msgid "alias ID"
+msgstr "aliaksen tunnus"
+
+#: models/aliases.py
+msgid "alias type"
+msgstr "aliaksen tyyppi"
+
+#: models/aliases.py
+msgid "value"
+msgstr "arvo"
+
+#: models/aliases.py
+msgid "shared"
+msgstr "jaettu"
+
+#: models/aliases.py
+msgid ""
+"The results related to the user through this alias is shared with other "
+"users. Matches associated through this alias will not be taken into account "
+"in user statistics, except for in email notifications."
+msgstr ""
+"Tämän aliaksen kautta käyttäjään liittyvät tulokset jaetaan muiden käyttäjien kanssa. Tämän aliaksen kautta liitettyjä osumia ei oteta huomioon käyttäjätilastoissa, paitsi sähköposti-ilmoituksissa."
+
+#: models/aliases.py
+msgid "alias"
+msgstr "alias"
+
+#: models/aliases.py
+msgid "aliases"
+msgstr "aliakset"
+
+#: models/aliases.py
+#, python-brace-format
+msgid "Alias ({type}) for {account_user}: {value}"
+msgstr "Alias ({type}) käyttäjälle {account_user}: {value}"
+
+#: models/organization.py
+msgid "Hidden for all"
+msgstr "Piilotettu kaikilta"
+
+#: models/organization.py
+msgid "Visible with permission"
+msgstr "Näkyvissä oikeuksin"
+
+#: models/organization.py
+msgid "Visible for all"
+msgstr "Näkyvissä kaikille"
+
+#: models/organization.py
+msgid "None"
+msgstr "Ei mitään"
+
+#: models/organization.py
+msgid "Website"
+msgstr "Verkkosivusto"
+
+#: models/organization.py
+msgid "Email"
+msgstr "Sähköposti"
+
+#: models/organization.py
+msgid "Single DPO"
+msgstr "Yksi tietosuojavastaava"
+
+#: models/organization.py
+msgid "Unit DPO"
+msgstr "Yksikön tietosuojavastaava"
+
+#: models/organization.py
+msgid "Automatic categorization for everyone"
+msgstr "Automaattinen luokittelu kaikille"
+
+#: models/organization.py
+msgid "Individual users manage categorization"
+msgstr "Käyttäjät hallitsevat luokittelua itse"
+
+#: models/organization.py
+msgid "Categorization disabled"
+msgstr "Luokittelu poistettu käytöstä"
+
+#: models/organization.py
+msgid "Only allow managers to see units they manage in the leader overview"
+msgstr "Salli esihenkilöiden nähdä esihenkilönäkymässä vain johtamansa yksiköt"
+
+#: models/organization.py
+msgid "Only allow managers to see accounts they manage in the leader overview"
+msgstr "Salli esihenkilöiden nähdä esihenkilönäkymässä vain johtamansa tilit"
+
+#: models/organization.py
+msgid ""
+"Allow managers to see both units and accounts they manage in the leader "
+"overview"
+msgstr ""
+"Salli esihenkilöiden nähdä esihenkilönäkymässä sekä johtamansa yksiköt että tilit"
+
+#: models/organization.py models/organizational_unit.py
+msgid "name"
+msgstr "nimi"
+
+#: models/organization.py
+msgid "slug"
+msgstr "slug-tunniste"
+
+#: models/organization.py
+msgid "enter a hostname without scheme, port or path"
+msgstr "anna isäntänimi ilman skeemaa, porttia tai polkua"
+
+#: models/organization.py
+msgid "hostname"
+msgstr "isäntänimi"
+
+#: models/organization.py
+msgid ""
+"hostname of the report module for this organization, without scheme or port. "
+"Used to select the organization's Keycloak realm at login"
+msgstr ""
+"tämän organisaation raporttimoduulin isäntänimi ilman skeemaa tai porttia. Käytetään organisaation Keycloak-alueen valintaan kirjautumisessa"
+
+#: models/organization.py
+msgid "phone number"
+msgstr "puhelinnumero"
+
+#: models/organization.py
+msgid "Email notification interval"
+msgstr "Sähköposti-ilmoitusten aikaväli"
+
+#: models/organization.py
+msgid "schedule start time"
+msgstr "aikataulun alkamisaika"
+
+#: models/organization.py
+msgid "Email header banner"
+msgstr "Sähköpostin otsikkobanneri"
+
+#: models/organization.py
+msgid "retention policy"
+msgstr "säilytyskäytäntö"
+
+#: models/organization.py
+msgid "retention days"
+msgstr "säilytyspäivät"
+
+#: models/organization.py
+msgid "allow deletion of emails in Outlook directly"
+msgstr "salli sähköpostien poistaminen suoraan Outlookissa"
+
+#: models/organization.py
+msgid "allow deletion of calendar events in Outlook directly"
+msgstr "salli kalenteritapahtumien poistaminen suoraan Outlookissa"
+
+#: models/organization.py
+msgid "Outlook category settings"
+msgstr "Outlook-luokkien asetukset"
+
+#: models/organization.py
+msgid ""
+"Choose whether matched emails are automatically categorized for the entire "
+"organization, categorized individually by users, or not categorized at all."
+msgstr ""
+"Valitse, luokitellaanko osumia sisältävät sähköpostit automaattisesti koko organisaatiolle, luokittelevatko käyttäjät ne itse vai jätetäänkö ne luokittelematta."
+
+#: models/organization.py
+msgid "allow deletion of online drive files directly"
+msgstr "salli verkkotallennustilan tiedostojen poistaminen suoraan"
+
+#: models/organization.py
+msgid "allow deletion of on-premise drive files directly"
+msgstr "salli paikallisten asemien tiedostojen poistaminen suoraan"
+
+#: models/organization.py
+msgid "allow deletion of emails on Exchange server directly"
+msgstr "salli sähköpostien poistaminen suoraan Exchange-palvelimelta"
+
+#: models/organization.py
+msgid "allow deletion of calendar events on Exchange server directly"
+msgstr "salli kalenteritapahtumien poistaminen suoraan Exchange-palvelimelta"
+
+#: models/organization.py
+msgid "allow deletion of emails in gmail directly"
+msgstr "salli sähköpostien poistaminen suoraan Gmailista"
+
+#: models/organization.py
+msgid "allow deletion of files in Google Drive directly"
+msgstr "salli tiedostojen poistaminen suoraan Google Drivesta"
+
+#: models/organization.py
+msgid "Leadertab access"
+msgstr "Esihenkilövälilehden käyttöoikeus"
+
+#: models/organization.py
+msgid "Dpotab access"
+msgstr "Tietosuojavastaavan välilehden käyttöoikeus"
+
+#: models/organization.py
+msgid "SBSYS tab access"
+msgstr "SBSYS-välilehden käyttöoikeus"
+
+#: models/organization.py
+msgid "Leader tab configuration"
+msgstr "Esihenkilövälilehden määritys"
+
+#: models/organization.py
+msgid "Leader statistics snapshot interval"
+msgstr "Esihenkilötilastojen tilannekuvan aikaväli"
+
+#: models/organization.py
+msgid ""
+"How many hours may pass before the leader statistics snapshot is "
+"regenerated. The leader overview is served from the most recent snapshot "
+"rather than computed live on every page load. Set to 0 to disable "
+"snapshotting and always compute the overview live."
+msgstr ""
+"Kuinka monta tuntia voi kulua ennen kuin esihenkilötilastojen tilannekuva luodaan uudelleen. Esihenkilönäkymä näytetään viimeisimmästä tilannekuvasta sen sijaan, että se laskettaisiin jokaisella sivunlatauksella. Aseta arvoksi 0, jos haluat poistaa tilannekuvat käytöstä ja laskea näkymän aina reaaliaikaisesti."
+
+#: models/organization.py
+msgid "Prioritize MSGraph grant"
+msgstr "Priorisoi MSGraph-valtuutus"
+
+#: models/organization.py
+msgid ""
+"prioritize a Microsoft Graph Grant over an EWS Service Account for example "
+"when using Exchange online rather than Exchange on-premises"
+msgstr ""
+"priorisoi Microsoft Graph -valtuutus EWS-palvelutilin sijaan esimerkiksi silloin, kun käytössä on Exchange Online paikallisen Exchangen sijaan"
+
+#: models/organization.py
+msgid "show support button"
+msgstr "näytä tukipainike"
+
+#: models/organization.py
+msgid "support contact method"
+msgstr "tuen yhteydenottotapa"
+
+#: models/organization.py
+msgid "support name"
+msgstr "tuen nimi"
+
+#: models/organization.py
+msgid "support value"
+msgstr "tuen arvo"
+
+#: models/organization.py
+msgid "DPO contact method"
+msgstr "tietosuojavastaavan yhteydenottotapa"
+
+#: models/organization.py
+msgid "DPO name"
+msgstr "tietosuojavastaavan nimi"
+
+#: models/organization.py
+msgid "DPO value"
+msgstr "tietosuojavastaavan arvo"
+
+#: models/organization.py
+msgid "Provide a name of the support contact."
+msgstr "Anna tuen yhteyshenkilön nimi."
+
+#: models/organization.py
+msgid "Provide a name of the DPO."
+msgstr "Anna tietosuojavastaavan nimi."
+
+#: models/organization.py
+msgid "organizations"
+msgstr "organisaatiot"
+
+#: models/organizational_unit.py
+msgid "parent unit"
+msgstr "yläyksikkö"
+
+#: models/organizational_unit.py
+msgid "hidden"
+msgstr "piilotettu"
+
+#: models/organizational_unit.py models/position.py
+msgid "organizational unit"
+msgstr "organisaatioyksikkö"
+
+#: models/organizational_unit.py
+msgid "organizational units"
+msgstr "organisaatioyksiköt"
+
+#: models/position.py
+msgid "employee"
+msgstr "työntekijä"
+
+#: models/position.py
+msgid "manager"
+msgstr "esihenkilö"
+
+#: models/position.py
+msgid "data protection officer"
+msgstr "tietosuojavastaava"
+
+#: models/position.py
+msgid "position"
+msgstr "asema"
+
+#: models/position.py
+msgid "positions"
+msgstr "asemat"
+
+#: models/position.py
+#, python-brace-format
+msgid "{cls}: {account} ({role}) at {unit}"
+msgstr "{cls}: {account} ({role}) yksikössä {unit}"
+
+#: models/syncedpermission.py
+msgid "Can view the SBSYS tab in the report module"
+msgstr "Voi nähdä SBSYS-välilehden raporttimoduulissa"
+
+#: models/syncedpermission.py
+msgid "Can filter by scannerjob in the leader overview"
+msgstr "Voi suodattaa skannaustyön mukaan esihenkilönäkymässä"
+
+#: models/syncedpermission.py
+msgid "Can view the scannerjob list in the report module"
+msgstr "Voi nähdä skannaustöiden luettelon raporttimoduulissa"
+
+#: models/syncedpermission.py
+msgid "Can permanently delete reports in the report module"
+msgstr "Voi poistaa raportteja pysyvästi raporttimoduulissa"
+
+#: models/syncedpermission.py
+msgid "Can view the withheld results tab in the report module"
+msgstr "Voi nähdä pidätettyjen tulosten välilehden raporttimoduulissa"
+
+#: models/syncedpermission.py
+msgid "Can handle withheld results in the report module"
+msgstr "Voi käsitellä pidätettyjä tuloksia raporttimoduulissa"
+
+#: models/syncedpermission.py
+msgid "Can distribute withheld results to users in the report module"
+msgstr "Voi jakaa pidätettyjä tuloksia käyttäjille raporttimoduulissa"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo"
+msgstr "logo"
+
+#: core_organizational_structure/models/organization.py
+msgid "logo for dark mode"
+msgstr "tumman tilan logo"
+
+#: core_organizational_structure/models/organization.py
+msgid "keep the top bar in view while scrolling"
+msgstr "pidä yläpalkki näkyvissä vierittäessä"
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 1 MB."
+msgstr "Logo saa olla enintään 1 Mt."
+
+#: core_organizational_structure/logo.py
+msgid "The logo must be a PNG, JPEG or WebP image."
+msgstr "Logon on oltava PNG-, JPEG- tai WebP-kuva."
+
+#: core_organizational_structure/logo.py
+msgid "The logo may be at most 4096 × 4096 pixels."
+msgstr "Logo saa olla enintään 4096 × 4096 kuvapistettä."
+
+#: core_organizational_structure/logo.py
+msgid "The logo could not be read. Save it again as PNG and try again."
+msgstr ""
+"Logoa ei voitu lukea. Tallenna se uudelleen PNG-muodossa ja yritä uudelleen."
+
+#: T20
+msgid "The user chooses; until then, the browser's language"
+msgstr "Käyttäjä valitsee; siihen asti selaimen kieli"
+
+#: T20
+msgid "Start with the language below; the user can change it"
+msgstr "Aloita alla olevalla kielellä; käyttäjä voi vaihtaa sen"
+
+#: T20
+msgid "Always the language below"
+msgstr "Aina alla oleva kieli"
+
+#: T20
+msgid "From the user's organizational units or groups"
+msgstr "Käyttäjän organisaatioyksiköistä tai ryhmistä"
+
+#: T20
+msgid "From the user's language in Entra ID or LDAP"
+msgstr "Käyttäjän kielestä Entra ID:ssä tai LDAP:ssa"
+
+#: T20
+msgid "how the language is found"
+msgstr "miten kieli määritetään"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Classic"
+msgstr "Perinteinen"
+
+#: T34
+msgctxt "look of the pages"
+msgid "Clear"
+msgstr "Selkeä"
+
+#: T34
+msgid "look of the admin module"
+msgstr "hallintamoduulin ulkoasu"
+
+#: T34
+msgid "look of the report module"
+msgstr "raporttimoduulin ulkoasu"
+
+#: T20
+msgid "language"
+msgstr "kieli"
+
+#: T20
+msgid "language by organizational unit"
+msgstr "kieli organisaatioyksikön mukaan"
+
+#: T20
+msgid "language in Entra ID or LDAP"
+msgstr "kieli Entra ID:ssä tai LDAP:ssa"
+
+msgid "profile picture"
+msgstr "profiilikuva"
+
+msgid "show profile pictures"
+msgstr "näytä profiilikuvat"

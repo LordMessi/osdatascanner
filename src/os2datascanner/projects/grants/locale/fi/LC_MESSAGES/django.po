@@ -1,0 +1,132 @@
+# Finnish translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Finnish\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: admin.py
+msgid "(unchanged)"
+msgstr "(muuttamaton)"
+
+#: admin.py
+msgid "Invalid file format"
+msgstr "Virheellinen tiedostomuoto"
+
+#: admin.py
+msgid "This field is required."
+msgstr "Tämä kenttä on pakollinen."
+
+#: admin.py
+msgid "Username"
+msgstr "Käyttäjänimi"
+
+#: admin.py
+msgid "Password"
+msgstr "Salasana"
+
+#: admin.py models/smbgrant.py
+msgid "Domain"
+msgstr "Toimialue"
+
+#: apps.py
+msgid "grants"
+msgstr "valtuutukset"
+
+#: models/googleapigrant.py
+msgid "Service account json"
+msgstr "Palvelutilin JSON"
+
+#: models/googleapigrant.py
+msgid "Google Api Grant"
+msgstr "Google API -valtuutus"
+
+#: models/googleapigrant.py
+msgid "(no service account)"
+msgstr "(ei palvelutiliä)"
+
+#: models/googleapigrant.py
+msgid "A grant using this service account already exists."
+msgstr "Tätä palvelutiliä käyttävä valtuutus on jo olemassa."
+
+#: models/googleapigrant.py
+msgid "Service account is required"
+msgstr "Palvelutili vaaditaan"
+
+#: models/googleapigrant.py
+msgid "Invalid service account"
+msgstr "Virheellinen palvelutili"
+
+#: models/googleapigrant.py
+msgid "Service account must be in JSON format"
+msgstr "Palvelutilin on oltava JSON-muodossa"
+
+#: models/grant.py
+msgid "UUID"
+msgstr "UUID"
+
+#: models/grant.py
+msgid "Organization"
+msgstr "Organisaatio"
+
+#: models/grant.py
+msgid "last updated"
+msgstr "viimeksi päivitetty"
+
+#: models/grant.py
+msgid "Not known"
+msgstr "Ei tiedossa"
+
+#: models/grant.py
+msgid "username"
+msgstr "käyttäjänimi"
+
+#: models/grant.py
+msgid "password (encrypted)"
+msgstr "salasana (salattu)"
+
+#: models/grant.py
+msgid "A grant using this username already exists."
+msgstr "Tätä käyttäjänimeä käyttävä valtuutus on jo olemassa."
+
+#: models/graphgrant.py
+msgid "app ID"
+msgstr "sovellustunnus"
+
+#: models/graphgrant.py
+msgid "tenant ID"
+msgstr "vuokraajan tunnus"
+
+#: models/graphgrant.py
+msgid "expiry date"
+msgstr "vanhenemispäivä"
+
+#: models/graphgrant.py
+msgid "client secret"
+msgstr "asiakassalaisuus"
+
+#: models/graphgrant.py
+msgid "contacts"
+msgstr "yhteyshenkilöt"
+
+#: models/graphgrant.py
+msgid "last email date"
+msgstr "viimeisimmän sähköpostin päivämäärä"
+
+#: models/graphgrant.py
+msgid "A grant for this tenant already exists."
+msgstr "Tälle vuokraajalle on jo valtuutus."
+
+#: models/smbgrant.py
+msgid "A grant using this username and domain already exists."
+msgstr "Tätä käyttäjänimeä ja toimialuetta käyttävä valtuutus on jo olemassa."

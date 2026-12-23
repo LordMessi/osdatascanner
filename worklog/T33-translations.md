@@ -144,3 +144,14 @@ Status: done, nothing committed or pushed.
   Checked: all 3,396 entries of the committed Spanish catalogs match their translation lines.
   Spanish is no longer written from here (`NEW` = pl, fi, it, pt): other sessions keep it in the
   repo, and it is complete against the current Danish texts.
+- 2026-12-23: pl Polish (informal "ty", Microsoft style; RODO, inspektor ochrony danych = IOD,
+  dostęp = grant, dzierżawa = tenant, osoba korygująca = remediator): 3,428 of 3,428 texts, all 8
+  catalogs, nplurals=3. Commit b99d3eab. Version recorded in `locale_versions.json`; listed in
+  `docs/frontend/translations.md`. (This entry was lost from that commit: it was written to the
+  repo copy, which sync-worklog overwrites.)
+- 2026-12-23: fi Finnish (Microsoft style, imperative; tietosuoja-asetus, tietosuojavastaava = DPO,
+  valtuutus = grant, vuokraaja = tenant, korjaaja = remediator, esihenkilönäkymä = leader
+  overview): 3,438 of 3,438 texts, all 8 catalogs, nplurals=2. Includes the 10 guide texts another
+  session is adding now. Version recorded in `locale_versions.json` (only the fi entry committed;
+  the other session's uncommitted version changes left alone); listed in
+  `docs/frontend/translations.md`. Polish is no longer written from here (`NEW` = fi, it, pt).

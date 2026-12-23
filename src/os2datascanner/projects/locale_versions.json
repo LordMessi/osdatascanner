@@ -15,6 +15,10 @@
     "version": "2026.12.23.4",
     "sha256": "a37ee7b1d2b27184c29ee29e3afdf31c1e92e94776f95bb6a730eae7c965faca"
   },
+  "fi": {
+    "version": "2026.12.23",
+    "sha256": "f76a0a830e52d477183a65f00102eab04e5f1e231057533f77014a5006affb4a"
+  },
   "fr": {
     "version": "2026.12.23.4",
     "sha256": "57c87bf6427cc42c38367944ca5f356edb7780b49dba051c8815030480606fd1"

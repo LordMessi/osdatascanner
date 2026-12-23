@@ -1,0 +1,2985 @@
+# Finnish translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Finnish\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: organizations/models/account.py
+msgid "Completed"
+msgstr "Valmis"
+
+#: organizations/models/account.py
+msgid "Accepted"
+msgstr "Hyväksytty"
+
+#: organizations/models/account.py
+msgid "Not accepted"
+msgstr "Ei hyväksytty"
+
+#: organizations/models/account.py
+msgid "User"
+msgstr "Käyttäjä"
+
+#: organizations/models/account.py
+msgid "Last handle"
+msgstr "Viimeisin käsittely"
+
+#: organizations/models/account.py
+msgid "image"
+msgstr "kuva"
+
+#: organizations/models/account.py
+msgid "Contact person"
+msgstr "Yhteyshenkilö"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Created {created_category_count} categories!"
+msgstr "Luotiin {created_category_count} luokkaa!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Successfully categorized {categorized_count} emails!"
+msgstr "Luokiteltiin {categorized_count} sähköpostia!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Updated {updated_category_count} categories!"
+msgstr "Päivitettiin {updated_category_count} luokkaa!"
+
+#: organizations/models/account_outlook_setting.py
+#, python-brace-format
+msgid "Deleted {deleted_category_count} categories!"
+msgstr "Poistettiin {deleted_category_count} luokkaa!"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize emails"
+msgstr "Luokittele sähköpostit"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Red"
+msgstr "Punainen"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Orange"
+msgstr "Oranssi"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Brown"
+msgstr "Ruskea"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Yellow"
+msgstr "Keltainen"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Green"
+msgstr "Vihreä"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Teal"
+msgstr "Sinivihreä"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Olive"
+msgstr "Oliivi"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Blue"
+msgstr "Sininen"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Purple"
+msgstr "Violetti"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Cranberry"
+msgstr "Karpalo"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Steel"
+msgstr "Teräs"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Steel"
+msgstr "Tumma teräs"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Gray"
+msgstr "Harmaa"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Gray"
+msgstr "Tummanharmaa"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Black"
+msgstr "Musta"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Red"
+msgstr "Tummanpunainen"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Orange"
+msgstr "Tummanoranssi"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Brown"
+msgstr "Tummanruskea"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Yellow"
+msgstr "Tummankeltainen"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Green"
+msgstr "Tummanvihreä"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Teal"
+msgstr "Tumma sinivihreä"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Olive"
+msgstr "Tumma oliivi"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Blue"
+msgstr "Tummansininen"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Purple"
+msgstr "Tummanvioletti"
+
+#: organizations/models/account_outlook_setting.py
+msgid "Dark Cranberry"
+msgstr "Tumma karpalo"
+
+#: organizations/models/account_outlook_setting.py
+msgid "account Outlook setting"
+msgstr "tilin Outlook-asetus"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category UUID"
+msgstr "luokan UUID"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category name"
+msgstr "luokan nimi"
+
+#: organizations/models/account_outlook_setting.py
+msgid "category colour"
+msgstr "luokan väri"
+
+#: organizations/models/account_outlook_setting.py
+msgid "match"
+msgstr "osuma"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "false positive"
+msgstr "väärä hälytys"
+
+#: organizations/models/account_outlook_setting.py
+#: reportapp/templates/results/report_table/table.html
+msgid "name"
+msgstr "nimi"
+
+#: organizations/models/aliases.py
+msgid "user"
+msgstr "käyttäjä"
+
+#: organizations/models/aliases.py
+msgid "account"
+msgstr "tili"
+
+#: organizations/models/organization.py
+msgid "Keycloak realm id"
+msgstr "Keycloak-alueen tunnus"
+
+#: organizations/models/organization.py
+msgid "single sign-on enabled"
+msgstr "kertakirjautuminen käytössä"
+
+#: reportapp/admin.py
+#, python-brace-format
+msgid "{count} JSON messages imported."
+msgstr "Tuotiin {count} JSON-viestiä."
+
+#: reportapp/admin.py reportapp/templates/results/report_table/sbsys/table.html
+msgid "case number"
+msgstr "asianumero"
+
+#: reportapp/admin.py reportapp/templates/results/report_table/sbsys/table.html
+msgid "case title"
+msgstr "asian otsikko"
+
+#: reportapp/admin.py
+msgid "documents"
+msgstr "asiakirjat"
+
+#: reportapp/admin.py
+msgid "Personal info"
+msgstr "Henkilötiedot"
+
+#: reportapp/admin.py
+msgid "Important dates"
+msgstr "Tärkeät päivämäärät"
+
+#: reportapp/models/documentreport.py
+msgid "Alias relation"
+msgstr "Aliassuhde"
+
+#: reportapp/models/documentreport.py
+msgid "scan time"
+msgstr "skannausaika"
+
+#: reportapp/models/documentreport.py
+msgid "created timestamp"
+msgstr "luontiaikaleima"
+
+#: reportapp/models/documentreport.py
+msgid "time last opened"
+msgstr "viimeksi avattu"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/results/report_table/table.html
+msgid "path"
+msgstr "polku"
+
+#: reportapp/models/documentreport.py
+msgid "sort key"
+msgstr "lajitteluavain"
+
+#: reportapp/models/documentreport.py
+msgid "source type"
+msgstr "lähteen tyyppi"
+
+#: reportapp/models/documentreport.py
+msgid "probability"
+msgstr "todennäköisyys"
+
+#: reportapp/models/documentreport.py
+msgid "No access (reported by owner)"
+msgstr "Ei pääsyä (omistajan ilmoittama)"
+
+#: reportapp/models/documentreport.py
+msgid "No access (detected automatically)"
+msgstr "Ei pääsyä (havaittu automaattisesti)"
+
+#: reportapp/models/documentreport.py
+msgid "Returned to owner"
+msgstr "Palautettu omistajalle"
+
+#: reportapp/models/documentreport.py
+msgid "owner status"
+msgstr "omistajan tila"
+
+#: reportapp/models/documentreport.py
+msgid "owner status time"
+msgstr "omistajan tilan aika"
+
+#: reportapp/models/documentreport.py
+msgid "Other"
+msgstr "Muu"
+
+#: reportapp/models/documentreport.py
+msgid "Edited"
+msgstr "Muokattu"
+
+#: reportapp/models/documentreport.py
+msgid "Journalized and deleted"
+msgstr "Arkistoitu ja poistettu"
+
+#: reportapp/models/documentreport.py
+msgid "Deleted"
+msgstr "Poistettu"
+
+#: reportapp/models/documentreport.py
+msgid "False positive"
+msgstr "Väärä hälytys"
+
+#: reportapp/models/documentreport.py
+msgid "No longer relevant"
+msgstr "Ei enää ajankohtainen"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/manual.html
+msgid "Handled"
+msgstr "Käsitelty"
+
+#: reportapp/models/documentreport.py
+msgid "number of matches"
+msgstr "osumien määrä"
+
+#: reportapp/models/documentreport.py
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "resolution status"
+msgstr "ratkaisun tila"
+
+#: reportapp/models/documentreport.py
+msgid "resolution time"
+msgstr "ratkaisuaika"
+
+#: reportapp/models/documentreport.py
+msgid "justification"
+msgstr "perustelu"
+
+#: reportapp/models/documentreport.py
+msgid "document reports"
+msgstr "asiakirjaraportit"
+
+#: reportapp/models/leader_statistic_snapshot.py
+msgid "organization"
+msgstr "organisaatio"
+
+#: reportapp/models/leader_statistic_snapshot.py
+msgid "created at"
+msgstr "luotu"
+
+#: reportapp/templates/400.html
+msgid "Bad Request"
+msgstr "Virheellinen pyyntö"
+
+#: reportapp/templates/400.html
+msgid "Something went wrong!"
+msgstr "Jokin meni vikaan!"
+
+#: reportapp/templates/400.html
+msgid ""
+"Something went wrong while trying to access this page. Please click the "
+"button to refresh the page correctly."
+msgstr ""
+"Jokin meni vikaan tätä sivua avattaessa. Päivitä sivu oikein napsauttamalla painiketta."
+
+#: reportapp/templates/400.html
+msgid "Refresh"
+msgstr "Päivitä"
+
+#: reportapp/templates/403.html reportapp/templates/404.html
+msgid "Page not found"
+msgstr "Sivua ei löytynyt"
+
+#: reportapp/templates/403.html
+msgid "You need permission to perform this action"
+msgstr "Tarvitset oikeuden tämän toiminnon suorittamiseen"
+
+#: reportapp/templates/403.html
+msgid ""
+"You lack the required permission to perform this action. Please contact us "
+"if you think this is an error."
+msgstr ""
+"Sinulla ei ole tämän toiminnon suorittamiseen tarvittavaa oikeutta. Ota meihin yhteyttä, jos uskot tämän olevan virhe."
+
+#: reportapp/templates/404.html
+msgid "The page could not be found"
+msgstr "Sivua ei löydy"
+
+#: reportapp/templates/404.html
+msgid "Unfortunately, we could not find the page"
+msgstr "Valitettavasti sivua ei löytynyt"
+
+#: reportapp/templates/404.html
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "Go to the front page"
+msgstr "Siirry etusivulle"
+
+#: reportapp/templates/500.html
+#: reportapp/templates/django_saml2_auth/error.html
+msgid "Server error"
+msgstr "Palvelinvirhe"
+
+#: reportapp/templates/500.html
+msgid "It looks like something went wrong"
+msgstr "Näyttää siltä, että jokin meni vikaan"
+
+#: reportapp/templates/500.html
+msgid ""
+"Unfortunately, we can't process your request at the moment. If the problem "
+"persists, you're more than welcome to contact us."
+msgstr ""
+"Valitettavasti emme pysty käsittelemään pyyntöäsi juuri nyt. Jos ongelma jatkuu, ota meihin yhteyttä."
+
+#: reportapp/templates/500.html
+msgid "In the meantime, you may attempt to refresh the page or"
+msgstr "Sillä välin voit yrittää päivittää sivun tai"
+
+#: reportapp/templates/500.html
+msgid "go to the front page"
+msgstr "siirtyä etusivulle"
+
+#: reportapp/templates/admin/documentreport_import.html
+msgid "One or more JSON objects (or lists of JSON objects)"
+msgstr "Yksi tai useampi JSON-objekti (tai JSON-objektien luettelo)"
+
+#: reportapp/templates/admin/documentreport_import.html
+#: reportapp/templates/user.html
+msgid "Organization"
+msgstr "Organisaatio"
+
+#: reportapp/templates/admin/documentreport_import.html
+msgid "Import"
+msgstr "Tuo"
+
+#: reportapp/templates/components/common/base.html
+msgid ""
+"<strong>We're sorry but <em>OSDatascanner</em> doesn't work properly without "
+"JavaScript enabled. Please enable it to continue.</strong>"
+msgstr ""
+"<strong>Valitettavasti <em>OSDatascanner</em> ei toimi oikein ilman JavaScriptiä. Ota se käyttöön jatkaaksesi.</strong>"
+
+#: reportapp/templates/components/common/base.html
+msgid "OSdatascanner version"
+msgstr "OSdatascanner-versio"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Are you experiencing issues with OSdatascanner, and have no luck resolving "
+"it by consulting the manual or FAQ? You can contact Magenta ApS by clicking "
+"this button."
+msgstr ""
+"Onko sinulla ongelmia OSdatascannerin kanssa, eikä käyttöohje tai usein kysytyt kysymykset auttaneet? Voit ottaa yhteyttä Magenta ApS:ään napsauttamalla tätä painiketta."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact Magenta"
+msgstr "Ota yhteyttä Magentaan"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Do you have a question about some of your matches or which actions you "
+"should take to handle them? You can contact one of your DPOs by clicking "
+"this button."
+msgstr ""
+"Onko sinulla kysyttävää osumistasi tai siitä, miten ne pitäisi käsitellä? Voit ottaa yhteyttä tietosuojavastaavaan napsauttamalla tätä painiketta."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact DPO"
+msgstr "Ota yhteyttä tietosuojavastaavaan"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Question about OSdatascanner"
+msgstr "Kysymys OSdatascannerista"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Contact"
+msgstr "Ota yhteyttä"
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Issue with OSdatascanner"
+msgstr "Ongelma OSdatascannerin kanssa"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Are you experiencing issues with OSdatascanner, and have no luck resolving "
+"it by consulting the manual or FAQ? You can contact your IT department by "
+"clicking this button."
+msgstr ""
+"Onko sinulla ongelmia OSdatascannerin kanssa, eikä käyttöohje tai usein kysytyt kysymykset auttaneet? Voit ottaa yhteyttä IT-osastoosi napsauttamalla tätä painiketta."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "Consult the manual to find instructions for using OSdatascanner."
+msgstr "Katso käyttöohjeesta OSdatascannerin käyttöohjeet."
+
+#: reportapp/templates/components/common/support_button.html
+#: reportapp/templates/manual.html
+msgid "Manual"
+msgstr "Käyttöohje"
+
+#: reportapp/templates/components/common/support_button.html
+msgid ""
+"Consult the FAQ to read answers to the most frequently asked questions asked "
+"by other users."
+msgstr ""
+"Lue usein kysytyistä kysymyksistä vastauksia muiden käyttäjien yleisimpiin kysymyksiin."
+
+#: reportapp/templates/components/common/support_button.html
+msgid "FAQ"
+msgstr "Usein kysytyt kysymykset"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why doesn't 'handle' delete my file or email?"
+msgstr "Miksi 'käsittele' ei poista tiedostoani tai sähköpostiani?"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why can't I open file scan matches?"
+msgstr "Miksi en voi avata tiedostoskannauksen osumia?"
+
+#: reportapp/templates/components/manual/faq_toc.html
+#: reportapp/templates/manual.html
+msgid "Why are my emails not categorized in Outlook?"
+msgstr "Miksi sähköpostejani ei luokitella Outlookissa?"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "release results to users"
+msgstr "julkaise tulokset käyttäjille"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid ""
+"Choose the scanner jobs from the list below to include in the release. The "
+"targeted results will be made available immediately for the users when you "
+"click on &quot;release&quot;. This action cannot be reversed."
+msgstr ""
+"Valitse alla olevasta luettelosta julkaisuun sisällytettävät skannaustyöt. Kyseiset tulokset tulevat käyttäjien saataville heti, kun napsautat &quot;julkaise&quot;. Toimintoa ei voi kumota."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "search"
+msgstr "hae"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "search for scannerjob"
+msgstr "hae skannaustyötä"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "Clear all selected scannerjobs."
+msgstr "Tyhjennä kaikki valitut skannaustyöt."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "clear selected"
+msgstr "tyhjennä valitut"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "scannerjobs to release"
+msgstr "julkaistavat skannaustyöt"
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "Release results from the selected scannerjobs."
+msgstr "Julkaise valittujen skannaustöiden tulokset."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid ""
+"Are you sure you want to release the selected results to the users? This "
+"action cannot be reversed."
+msgstr ""
+"Haluatko varmasti julkaista valitut tulokset käyttäjille? Toimintoa ei voi kumota."
+
+#: reportapp/templates/components/modals/modal__distribute-results.html
+msgid "release"
+msgstr "julkaise"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Personal"
+msgstr "Henkilökohtaiset"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Personal - SBSYS"
+msgstr "Henkilökohtaiset - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+#: reportapp/views/user_views.py
+msgid "Remediator"
+msgstr "Korjaaja"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Remediator - SBSYS"
+msgstr "Korjaaja - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Undistributed"
+msgstr "Jakamattomat"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Undistributed - SBSYS"
+msgstr "Jakamattomat - SBSYS"
+
+#: reportapp/templates/components/navigation/index_navigation.html
+msgid "Scannerjob"
+msgstr "Skannaustyö"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+#: reportapp/views/statistics/leader.py
+msgid "Organizational units"
+msgstr "Organisaatioyksiköt"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+msgid "Employees"
+msgstr "Työntekijät"
+
+#: reportapp/templates/components/navigation/leader-statistics-tabs.html
+msgid "Statistics"
+msgstr "Tilastot"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/results/base.html
+msgid "Results"
+msgstr "Tulokset"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "Leader overview"
+msgstr "Esihenkilönäkymä"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "DPO Overview"
+msgstr "Tietosuojavastaavan näkymä"
+
+#: reportapp/templates/components/navigation/navigation.html
+#: reportapp/templates/manual.html
+msgid "My Overview"
+msgstr "Oma näkymä"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "User profile"
+msgstr "Käyttäjäprofiili"
+
+#: reportapp/templates/components/navigation/navigation.html
+msgid "Logout"
+msgstr "Kirjaudu ulos"
+
+#: reportapp/templates/components/pagination/load_results.html
+msgid "per page"
+msgstr "sivua kohden"
+
+#: reportapp/templates/components/pagination/pagination.html
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "of"
+msgstr "/"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Previous"
+msgstr "Edellinen"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Next"
+msgstr "Seuraava"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Go to page"
+msgstr "Siirry sivulle"
+
+#: reportapp/templates/components/pagination/pagination.html
+msgid "Go"
+msgstr "Siirry"
+
+#: reportapp/templates/components/password/password_change.html
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid "Change password"
+msgstr "Vaihda salasana"
+
+#: reportapp/templates/components/password/password_change_done.html
+msgid "Your password was changed."
+msgstr "Salasanasi on vaihdettu."
+
+#: reportapp/templates/components/password/password_change_done.html
+#: reportapp/templates/components/password/password_reset_complete.html
+#: reportapp/templates/components/user/login.html
+#: reportapp/templates/components/user/logout.html
+msgid "Log in"
+msgstr "Kirjaudu sisään"
+
+#: reportapp/templates/components/password/password_reset_complete.html
+msgid "Your password has been set. You may go ahead and log in now."
+msgstr "Salasanasi on asetettu. Voit nyt kirjautua sisään."
+
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid ""
+"Please enter your new password twice so we can verify you typed it in "
+"correctly."
+msgstr ""
+"Anna uusi salasanasi kahdesti, jotta voimme varmistaa, että kirjoitit sen oikein."
+
+#: reportapp/templates/components/password/password_reset_confirm.html
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used. Please request a new password reset."
+msgstr ""
+"Salasanan palautuslinkki oli virheellinen, mahdollisesti koska sitä on jo käytetty. Pyydä uusi salasanan palautus."
+
+#: reportapp/templates/components/password/password_reset_done.html
+msgid ""
+"We've emailed you instructions for setting your password, if an account "
+"exists with the email you entered. You should receive them shortly."
+msgstr ""
+"Jos antamallasi sähköpostiosoitteella on tili, olemme lähettäneet sinulle ohjeet salasanan asettamiseen. Saat ne pian."
+
+#: reportapp/templates/components/password/password_reset_done.html
+msgid ""
+"If you don't receive an email, please make sure you've entered the address "
+"you registered with, and check your spam folder."
+msgstr ""
+"Jos et saa sähköpostia, varmista, että annoit rekisteröinnissä käyttämäsi osoitteen, ja tarkista roskapostikansio."
+
+#: reportapp/templates/components/password/password_reset_form.html
+msgid ""
+"Forgotten your password? Enter your email address below, and we'll email "
+"instructions for setting a new one."
+msgstr ""
+"Unohditko salasanasi? Anna sähköpostiosoitteesi alle, niin lähetämme ohjeet uuden salasanan asettamiseen."
+
+#: reportapp/templates/components/password/password_reset_form.html
+msgid "Reset my password"
+msgstr "Palauta salasanani"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "The user's false positive rate is unusually high:"
+msgstr "Käyttäjän väärien hälytysten osuus on epätavallisen suuri:"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Send notification to"
+msgstr "Lähetä ilmoitus käyttäjälle"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Send notification"
+msgstr "Lähetä ilmoitus"
+
+#: reportapp/templates/components/statistics/employee_template.html
+msgid "Show/hide overview"
+msgstr "Näytä/piilota yleiskatsaus"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/bar_new.html
+#: reportapp/templates/components/statistics/results_statistics/charts/line_unhandled.html
+#: reportapp/templates/user_statistics_template.html
+msgid "Development overview"
+msgstr "Kehityksen yleiskatsaus"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/bar_new.html
+msgid "New results by month"
+msgstr "Uudet tulokset kuukausittain"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "result handling"
+msgstr "tulosten käsittely"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "the percentage of handled results for the selected filtering"
+msgstr "käsiteltyjen tulosten prosenttiosuus valitulla suodatuksella"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/doughnut_handled.html
+msgid "handled results"
+msgstr "käsitellyt tulokset"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/line_unhandled.html
+msgid "Accumulated unhandled results by month"
+msgstr "Kertyneet käsittelemättömät tulokset kuukausittain"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "distribution of results"
+msgstr "tulosten jakauma"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "the distribution of results based on data sources"
+msgstr "tulosten jakauma tietolähteiden mukaan"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "data source"
+msgstr "tietolähde"
+
+#: reportapp/templates/components/statistics/results_statistics/charts/pie_distribution.html
+msgid "the distribution of results based on resolution status"
+msgstr "tulosten jakauma ratkaisun tilan mukaan"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "organizational unit"
+msgstr "organisaatioyksikkö"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "all"
+msgstr "kaikki"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "scanner job"
+msgstr "skannaustyö"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "all scanner jobs"
+msgstr "kaikki skannaustyöt"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Reset selected filters in the overview"
+msgstr "Nollaa yleiskatsauksen valitut suodattimet"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Remove selected filters and refresh the overview"
+msgstr "Poista valitut suodattimet ja päivitä yleiskatsaus"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "reset"
+msgstr "nollaa"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Export CSV of the shown data"
+msgstr "Vie näytetyt tiedot CSV-muodossa"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+msgid "Export the shown data as a CSV file"
+msgstr "Vie näytetyt tiedot CSV-tiedostona"
+
+#: reportapp/templates/components/statistics/results_statistics/header.html
+#: reportapp/templates/leader_statistics_template.html
+msgid "Export CSV"
+msgstr "Vie CSV"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Unhandled results from"
+msgstr "Käsittelemättömät tulokset ajalta"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Current total number of unhandled matches from"
+msgstr "Käsittelemättömien osumien nykyinen kokonaismäärä ajalta"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid "Total number of unhandled matches from"
+msgstr "Käsittelemättömien osumien kokonaismäärä ajalta"
+
+#: reportapp/templates/components/statistics/results_statistics/total_source_count.html
+msgid " the last 30 days"
+msgstr " viimeiset 30 päivää"
+
+#: reportapp/templates/components/user/login.html
+msgid "report module"
+msgstr "raporttimoduuli"
+
+#: reportapp/templates/components/user/login.html reportapp/templates/user.html
+#: reportapp/views/statistics/leader.py
+msgid "Username"
+msgstr "Käyttäjänimi"
+
+#: reportapp/templates/components/user/login.html reportapp/templates/user.html
+msgid "Password"
+msgstr "Salasana"
+
+#: reportapp/templates/components/user/login.html
+msgid "Did you forget your password?"
+msgstr "Unohditko salasanasi?"
+
+#: reportapp/templates/components/user/login.html
+msgid "Click here"
+msgstr "Napsauta tästä"
+
+#: reportapp/templates/components/user/login.html
+msgid "Remember me"
+msgstr "Muista minut"
+
+#: reportapp/templates/components/user/login.html
+msgid "Login"
+msgstr "Kirjautuminen"
+
+#: reportapp/templates/components/user/login.html
+msgid "or"
+msgstr "tai"
+
+#: reportapp/templates/components/user/login.html
+msgid "Log in through your organization's identity provider"
+msgstr "Kirjaudu organisaatiosi tunnistuspalvelun kautta"
+
+#: reportapp/templates/components/user/login.html
+msgid "Use Single Sign-On (SSO)"
+msgstr "Käytä kertakirjautumista (SSO)"
+
+#: reportapp/templates/components/user/logout.html
+msgid "Thank you for using OSdatascanner."
+msgstr "Kiitos, että käytät OSdatascanneria."
+
+#: reportapp/templates/components/user/logout.html
+msgid "again"
+msgstr "uudelleen"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Outlook Settings"
+msgstr "Outlook-asetukset"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Match category colour"
+msgstr "Osumaluokan väri"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "False positive category colour"
+msgstr "Väärän hälytyksen luokan väri"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize all existing"
+msgstr "Luokittele kaikki olemassa olevat"
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid ""
+"Categorizes your emails based on your existing results. Be aware that "
+"scannerjob runs will also do this for you, if you've enabled categorizing."
+msgstr ""
+"Luokittelee sähköpostisi olemassa olevien tulostesi perusteella. Huomaa, että skannaustöiden suoritukset tekevät tämän myös puolestasi, jos olet ottanut luokittelun käyttöön."
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid ""
+"This action will categorize your emails based on your existing results. Be "
+"aware that scannerjob runs will also do this for you, if you've enabled "
+"categorizing."
+msgstr ""
+"Tämä toiminto luokittelee sähköpostisi olemassa olevien tulostesi perusteella. Huomaa, että skannaustöiden suoritukset tekevät tämän myös puolestasi, jos olet ottanut luokittelun käyttöön."
+
+#: reportapp/templates/components/user/outlook_category_settings.html
+msgid "Categorize"
+msgstr "Luokittele"
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid "Permission denied"
+msgstr "Käyttöoikeus evätty"
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid "Sorry, you are not allowed to access this app."
+msgstr "Valitettavasti sinulla ei ole pääsyä tähän sovellukseen."
+
+#: reportapp/templates/django_saml2_auth/denied.html
+msgid ""
+"If you believe you should have access to this app, please contact your "
+"system administrator."
+msgstr ""
+"Jos uskot, että sinulla pitäisi olla pääsy tähän sovellukseen, ota yhteyttä järjestelmänvalvojaan."
+
+#: reportapp/templates/django_saml2_auth/error.html
+msgid "SSO login failed"
+msgstr "SSO-kirjautuminen epäonnistui"
+
+#: reportapp/templates/django_saml2_auth/error.html
+msgid ""
+"An unexpected error occurred while handling the login information received "
+"from the remote server."
+msgstr ""
+"Etäpalvelimelta saatujen kirjautumistietojen käsittelyssä tapahtui odottamaton virhe."
+
+#: reportapp/templates/django_saml2_auth/error.html
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Contact your system administrator for more information."
+msgstr "Saat lisätietoja järjestelmänvalvojalta."
+
+#: reportapp/templates/django_saml2_auth/signout.html
+msgid "Signed out"
+msgstr "Kirjauduttu ulos"
+
+#: reportapp/templates/django_saml2_auth/signout.html
+msgid "You have signed out successfully."
+msgstr "Olet kirjautunut ulos onnistuneesti."
+
+#: reportapp/templates/dpo_statistics_template.html
+msgid "DPO statistics"
+msgstr "Tietosuojavastaavan tilastot"
+
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "No organizational units associated with account"
+msgstr "Tiliin ei ole liitetty organisaatioyksiköitä"
+
+#: reportapp/templates/error_pages/no-units-error.html
+msgid "There are no organizational units associated with"
+msgstr "Organisaatioyksiköitä ei ole liitetty kohteeseen"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "OIDC login failed!"
+msgstr "OIDC-kirjautuminen epäonnistui!"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Your organisation's identity provider returned the following error:"
+msgstr "Organisaatiosi tunnistuspalvelu palautti seuraavan virheen:"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Copy"
+msgstr "Kopio"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Something went wrong when logging you in."
+msgstr "Kirjautumisessasi tapahtui virhe."
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Click here to restart the login process."
+msgstr "Aloita kirjautuminen alusta napsauttamalla tätä."
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Technical information"
+msgstr "Tekniset tiedot"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Request parameters"
+msgstr "Pyynnön parametrit"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Session information"
+msgstr "Istunnon tiedot"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "Session identifier:"
+msgstr "Istunnon tunniste:"
+
+#: reportapp/templates/error_pages/oidc-login-error.html
+msgid "OIDC claims"
+msgstr "OIDC-väitteet"
+
+# used by Styrelsen for It og Læring
+#: reportapp/templates/error_pages/remediator-error-page.html
+msgid "You are not assigned as remediator!"
+msgstr "Sinua ei ole määritetty korjaajaksi!"
+
+#: reportapp/templates/error_pages/remediator-error-page.html
+msgid ""
+"\n"
+"              You have access to this page due to being superadmin.\n"
+"              If you wish to gain remediator privileges you must configure "
+"this in the admin module.\n"
+"        "
+msgstr ""
+"\n"
+"              Sinulla on pääsy tälle sivulle, koska olet pääkäyttäjä.\n"
+"              Jos haluat korjaajan oikeudet, ne on määritettävä hallintamoduulissa.\n"
+"        "
+
+#: reportapp/templates/leader_results_statistics_template.html
+msgid "Leader statistics"
+msgstr "Esihenkilön tilastot"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Leader overview for:"
+msgstr "Esihenkilönäkymä:"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "employees"
+msgstr "työntekijät"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid "Data from %(age)s ago"
+msgstr "Tiedot %(age)s sitten"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "All"
+msgstr "Kaikki"
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/results/report_table/filters.html
+#: reportapp/views/statistics/utils.py
+msgid "Source Type"
+msgstr "Lähteen tyyppi"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Reset the leader overview"
+msgstr "Nollaa esihenkilönäkymä"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Click here to reset the leader overview"
+msgstr "Nollaa esihenkilönäkymä napsauttamalla tätä"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Reset"
+msgstr "Nollaa"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Export leader data as a csv-file"
+msgstr "Vie esihenkilötiedot CSV-tiedostona"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Click here to export leader data as a csv-file"
+msgstr "Vie esihenkilötiedot CSV-tiedostona napsauttamalla tätä"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Show only employees with results"
+msgstr "Näytä vain työntekijät, joilla on tuloksia"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Search for employee"
+msgstr "Hae työntekijää"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Employee"
+msgstr "Työntekijä"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid "Over %(retention_days)s days"
+msgstr "Yli %(retention_days)s päivää"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid ""
+"The number of results stemming from a source, which is older than "
+"%(retention_days)s days. Your organization has defined, that results may be "
+"stored for a maximum of %(retention_days)s days. Results older than this "
+"should be handled as soon as possible."
+msgstr ""
+"Niiden tulosten määrä, joiden lähde on yli %(retention_days)s päivää vanha. Organisaatiosi on määrittänyt, että tuloksia saa säilyttää enintään %(retention_days)s päivää. Tätä vanhemmat tulokset tulisi käsitellä mahdollisimman pian."
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "Withheld"
+msgstr "Pidätetyt"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid ""
+"Withheld results are results that aren't yet visible to the user, but can be "
+"delegated by a superuser. These results won't count in the development "
+"overview."
+msgstr ""
+"Pidätetyt tulokset ovat tuloksia, jotka eivät vielä näy käyttäjälle, mutta pääkäyttäjä voi osoittaa ne. Näitä tuloksia ei lasketa kehityksen yleiskatsaukseen."
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/manual.html reportapp/views/statistics/leader.py
+msgid "Status"
+msgstr "Tila"
+
+#: reportapp/templates/leader_statistics_template.html
+#, python-format
+msgid ""
+"The status of each user is determined by how many matches that user has, and "
+"how often they have handled their matches recently. A user with a "
+"“Completed” status has no matches. A user with a “Accepted” status has "
+"handled at least 75%% of their recent matches."
+msgstr ""
+"Kunkin käyttäjän tila määräytyy sen mukaan, kuinka monta osumaa käyttäjällä on ja kuinka usein hän on viime aikoina käsitellyt osumiaan. Käyttäjällä, jonka tila on ”Valmis”, ei ole osumia. Käyttäjä, jonka tila on ”Hyväksytty”, on käsitellyt vähintään 75%% viimeaikaisista osumistaan."
+
+#: reportapp/templates/leader_statistics_template.html
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Actions"
+msgstr "Toiminnot"
+
+#: reportapp/templates/leader_statistics_template.html
+msgid "No employees found."
+msgstr "Työntekijöitä ei löytynyt."
+
+#: reportapp/templates/manual.html
+msgid "User Interface Walkthrough"
+msgstr "Käyttöliittymän esittely"
+
+#: reportapp/templates/manual.html
+msgid "How to Sign in"
+msgstr "Näin kirjaudut sisään"
+
+#: reportapp/templates/manual.html
+msgid "Handling Matches"
+msgstr "Osumien käsittely"
+
+#: reportapp/templates/manual.html
+msgid "Leader Overview"
+msgstr "Esihenkilönäkymä"
+
+#: reportapp/templates/manual.html
+msgid "Categorization in Outlook"
+msgstr "Luokittelu Outlookissa"
+
+#: reportapp/templates/manual.html
+msgid "Deletion of OneDrive files"
+msgstr "OneDrive-tiedostojen poistaminen"
+
+#: reportapp/templates/manual.html
+msgid "Frequently Asked Questions"
+msgstr "Usein kysytyt kysymykset"
+
+#: reportapp/templates/manual.html
+msgid "Figure 20: Functional overview 1 - Report module"
+msgstr "Kuva 20: Toimintojen yleiskatsaus 1 - Raporttimoduuli"
+
+#: reportapp/templates/manual.html
+msgid "Figure 21: Functional overview 2 - Report module"
+msgstr "Kuva 21: Toimintojen yleiskatsaus 2 - Raporttimoduuli"
+
+#: reportapp/templates/manual.html
+msgid "Open your browser (for instance Chrome, Edge, or Firefox) and go to:"
+msgstr ""
+"Avaa selain (esimerkiksi Chrome, Edge tai Firefox) ja siirry osoitteeseen:"
+
+#: reportapp/templates/manual.html
+msgid "organizationname"
+msgstr "organisaationnimi"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Note that, instead of \"organizationname\" the part of the link to the "
+"organization's website that comes before \".dk\" should be input."
+msgstr ""
+"Huomaa, että ”organisaationnimi”-kohdan tilalle kirjoitetaan se organisaation verkkosivuston osoitteen osa, joka tulee ennen päätettä ”.dk”."
+
+#: reportapp/templates/manual.html
+msgid ""
+"From here, sign in using the username and password usually used for these "
+"systems."
+msgstr ""
+"Kirjaudu tässä sisään käyttäjänimellä ja salasanalla, joita yleensä käytät näissä järjestelmissä."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If a different username and password has been provided, sign in using those "
+"instead."
+msgstr "Jos sinulle on annettu eri käyttäjänimi ja salasana, kirjaudu niillä."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If questions arise refer to your nearest manager, co-worker, or superuser."
+msgstr ""
+"Jos sinulla on kysyttävää, käänny lähimmän esihenkilösi, työtoverisi tai pääkäyttäjän puoleen."
+
+#: reportapp/templates/manual.html
+msgid ""
+"If different login information is provided for every program used in the "
+"organization, this screen will be displayed. If, like most other "
+"orgnizations, you're provided with one username and password for all "
+"programs, a different page will be displayed."
+msgstr ""
+"Jos organisaatiossa käytetään jokaisessa ohjelmassa eri kirjautumistietoja, tämä näkymä tulee näkyviin. Jos sinulla on useimpien muiden organisaatioiden tapaan yksi käyttäjänimi ja salasana kaikkiin ohjelmiin, näkyviin tulee eri sivu."
+
+#: reportapp/templates/manual.html
+msgid "Figure 22: Sign in - Report module"
+msgstr "Kuva 22: Kirjautuminen - Raporttimoduuli"
+
+#: reportapp/templates/manual.html
+msgid ""
+"When signing in, all matches assigned to you will be displayed. From the "
+"report module, all relevant files can be opened and checked for matches. "
+"Note that, for this function to work on files from a network drive, some "
+"configurations have to be set."
+msgstr ""
+"Kun kirjaudut sisään, kaikki sinulle osoitetut osumat näytetään. Raporttimoduulista voit avata kaikki asiaankuuluvat tiedostot ja tarkistaa osumat. Huomaa, että tämän toiminnon käyttö verkkoaseman tiedostoille edellyttää tiettyjä määrityksiä."
+
+#: reportapp/templates/manual.html
+msgid "Figure 23: Office365 mailscan - Report module"
+msgstr "Kuva 23: Office365-sähköpostiskannaus - Raporttimoduuli"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Matches generated from scanners like Web- or Office365-scans on cloud "
+"services, can be opened from the report module."
+msgstr ""
+"Pilvipalveluihin kohdistuvien verkko- tai Office365-skannausten tuottamat osumat voi avata raporttimoduulista."
+
+#: reportapp/templates/manual.html
+msgid "Figure 27: Filescan - Report module"
+msgstr "Kuva 27: Tiedostoskannaus - Raporttimoduuli"
+
+#: reportapp/templates/manual.html
+msgid ""
+"For matches generated from File- or Exchange-scans on an on-premise services "
+"to be opened, some configurations have to be set. If this isn't an option, "
+"the path to the file or folder where the match is found, can be copied from "
+"the report module."
+msgstr ""
+"Paikallisiin palveluihin kohdistuvien tiedosto- tai Exchange-skannausten tuottamien osumien avaaminen edellyttää tiettyjä määrityksiä. Jos tämä ei ole mahdollista, sen tiedoston tai kansion polun, josta osuma löytyi, voi kopioida raporttimoduulista."
+
+#: reportapp/templates/manual.html
+msgid "Matches found be the scanners have to be manually removed."
+msgstr "Skannerien löytämät osumat on poistettava käsin."
+
+#: reportapp/templates/manual.html
+msgid ""
+"This can be done by, opening the file, mail, or website and delete or edit "
+"the part marked as a match by the scanner."
+msgstr ""
+"Tämä tehdään avaamalla tiedosto, sähköposti tai verkkosivusto ja poistamalla tai muokkaamalla skannerin osumaksi merkitsemää kohtaa."
+
+#: reportapp/templates/manual.html
+msgid ""
+"When this has been done, mark the match as handled in the report module."
+msgstr "Kun tämä on tehty, merkitse osuma käsitellyksi raporttimoduulissa."
+
+#: reportapp/templates/manual.html
+msgid "Mass handling matches"
+msgstr "Osumien joukkokäsittely"
+
+#: reportapp/templates/manual.html
+msgid "If you want to handle more than one match at a time, you have to: "
+msgstr "Jos haluat käsitellä useamman osuman kerralla, toimi näin: "
+
+#: reportapp/templates/manual.html
+msgid ""
+"Check the checkbox on each individual match you have handled, or check the "
+"top checkbox to select all matches on that page."
+msgstr ""
+"Valitse kunkin käsittelemäsi osuman valintaruutu tai valitse ylin valintaruutu, jolloin kaikki sivun osumat valitaan."
+
+#: reportapp/templates/manual.html
+msgid "Click mark as handled at the top of the list."
+msgstr "Napsauta luettelon yläreunassa merkitse käsitellyksi."
+
+#: reportapp/templates/manual.html
+msgid "Figure 26: Homepage - Report module"
+msgstr "Kuva 26: Etusivu - Raporttimoduuli"
+
+#: reportapp/templates/manual.html
+msgid ""
+"If a file or mail has been deleted but not marked as handled in the report "
+"module, it will be done automatically next time the same scannerjob is run."
+msgstr ""
+"Jos tiedosto tai sähköposti on poistettu, mutta sitä ei ole merkitty käsitellyksi raporttimoduulissa, se tehdään automaattisesti, kun sama skannaustyö suoritetaan seuraavan kerran."
+
+#: reportapp/templates/manual.html
+msgid ""
+"On the handled tab all already handled matches are displayed. It's possible "
+"to revert a match marked as handled, in case of a mistake."
+msgstr ""
+"Käsitellyt-välilehdellä näytetään kaikki jo käsitellyt osumat. Käsitellyksi merkityn osuman voi palauttaa, jos se merkittiin vahingossa."
+
+#: reportapp/templates/manual.html
+msgid "Figure 24: Handled - Report module"
+msgstr "Kuva 24: Käsitellyt - Raporttimoduuli"
+
+#: reportapp/templates/manual.html
+msgid "On my overview, the amount of unhandled matches per week is displayed."
+msgstr ""
+"Oma näkymä -sivulla näytetään käsittelemättömien osumien määrä viikoittain."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The large number under each week indicates unhandled matches in total. The "
+"red number indicates the amount of matches found in that week, and the green "
+"indicates how many have been handled."
+msgstr ""
+"Kunkin viikon alla oleva suuri luku ilmaisee käsittelemättömien osumien kokonaismäärän. Punainen luku ilmaisee kyseisellä viikolla löydettyjen osumien määrän ja vihreä käsiteltyjen määrän."
+
+#: reportapp/templates/manual.html
+msgid "The graph showcases the development of matches during the past year."
+msgstr "Kaavio näyttää osumien kehityksen viimeisen vuoden ajalta."
+
+#: reportapp/templates/manual.html
+msgid "Figure 25: My overview - Report module"
+msgstr "Kuva 25: Oma näkymä - Raporttimoduuli"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Note that, matches will be assigned to you over the course of a scan so keep "
+"an eye out for new matches to be handled."
+msgstr ""
+"Huomaa, että osumia osoitetaan sinulle skannauksen kuluessa, joten pidä silmällä uusia käsiteltäviä osumia."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The leader overview serves as a way for managers in OSdatascanner to gain an "
+"overview of the organizational units they manage. Here you can see a list of "
+"the users from each organizational unit and how many unhandled results are "
+"related to each user, as well as the calculated \"status\" of the user. Each "
+"table row, corresponding to a user, can be expanded to show that user's \"my "
+"overview\" page."
+msgstr ""
+"Esihenkilönäkymän avulla OSdatascannerin esihenkilöt saavat yleiskuvan johtamistaan organisaatioyksiköistä. Näet luettelon kunkin organisaatioyksikön käyttäjistä ja siitä, kuinka monta käsittelemätöntä tulosta kuhunkin käyttäjään liittyy, sekä käyttäjän lasketun ”tilan”. Kunkin käyttäjää vastaavan taulukon rivin voi laajentaa näyttämään kyseisen käyttäjän ”oma näkymä” -sivun."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The \"status\" of a user is calculated from the way they have been handling "
+"results in the past 3 weeks. The intention is to indicate if a user is "
+"taking a fair amount of action or no action at all."
+msgstr ""
+"Käyttäjän ”tila” lasketaan sen perusteella, miten hän on käsitellyt tuloksia viimeisten 3 viikon aikana. Tarkoituksena on osoittaa, ryhtyykö käyttäjä riittävästi toimiin vai ei lainkaan."
+
+#: reportapp/templates/manual.html
+msgid ""
+"A user can have one of three different statuses: \"Finished\", \"Accepted\", "
+"or \"Not accepted\"."
+msgstr ""
+"Käyttäjällä voi olla yksi kolmesta tilasta: ”Valmis”, ”Hyväksytty” tai ”Ei hyväksytty”."
+
+#: reportapp/templates/manual.html
+msgid ""
+"The \"Finished\" status indicates that the user has no unhandled results."
+msgstr ""
+"Tila ”Valmis” tarkoittaa, että käyttäjällä ei ole käsittelemättömiä tuloksia."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"The \"Accepted\" status indicates that the user has handled at least 75%% of "
+"the results they have received in OSdatascanner during the last 3 weeks. The "
+"total amount of unhandled results is not considered, as long as the user "
+"have any unhandled results."
+msgstr ""
+"Tila ”Hyväksytty” tarkoittaa, että käyttäjä on käsitellyt vähintään 75%% tuloksista, jotka hän on saanut OSdatascannerissa viimeisten 3 viikon aikana. Käsittelemättömien tulosten kokonaismäärää ei huomioida, kunhan käyttäjällä on käsittelemättömiä tuloksia."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"The \"Not accepted\" status indicates that the user has handled less than "
+"75%% of the results they received during the last 3 weeks."
+msgstr ""
+"Tila ”Ei hyväksytty” tarkoittaa, että käyttäjä on käsitellyt alle 75%% tuloksista, jotka hän on saanut viimeisten 3 viikon aikana."
+
+#: reportapp/templates/manual.html
+msgid "Sending Notifications"
+msgstr "Ilmoitusten lähettäminen"
+
+#: reportapp/templates/manual.html
+msgid ""
+"It is possible to easily send notifications to users in your organizational "
+"units through the UI. Simply press the \"Send notification\"-button on the "
+"user's table row, and your preferred email client will open with the "
+"recipient's address pre-populated."
+msgstr ""
+"Voit helposti lähettää ilmoituksia organisaatioyksiköidesi käyttäjille käyttöliittymän kautta. Paina käyttäjän taulukon rivillä olevaa ”Lähetä ilmoitus” -painiketta, niin valitsemasi sähköpostiohjelma avautuu vastaanottajan osoite valmiiksi täytettynä."
+
+#: reportapp/templates/manual.html
+msgid ""
+"It is generally recommended to send personalized notifications in this way, "
+"as users already receive automated notifications about their results in "
+"OSdatascanner."
+msgstr ""
+"Henkilökohtaisten ilmoitusten lähettämistä tällä tavalla suositellaan yleensä, koska käyttäjät saavat jo automaattisia ilmoituksia OSdatascannerin tuloksistaan."
+
+#: reportapp/templates/manual.html
+msgid "Retention policy"
+msgstr "Säilytyskäytäntö"
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"Your organization has a retention policy of %(retention_days)s days. This "
+"means that users are allowed to keep potential results for up to "
+"%(retention_days)s days, before they must be handled in an appropriate way."
+msgstr ""
+"Organisaatiosi säilytyskäytäntö on %(retention_days)s päivää. Tämä tarkoittaa, että käyttäjät saavat säilyttää mahdollisia tuloksia enintään %(retention_days)s päivää, ennen kuin ne on käsiteltävä asianmukaisesti."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For this reason, you can see the number of unhandled \"old\" results related "
+"to each user in the leader overview. The number of old results indicate how "
+"many unhandled results related to each user are no longer covered by the "
+"retention policy."
+msgstr ""
+"Tästä syystä näet esihenkilönäkymässä kuhunkin käyttäjään liittyvien käsittelemättömien ”vanhojen” tulosten määrän. Vanhojen tulosten määrä ilmaisee, kuinka moni kuhunkin käyttäjään liittyvä käsittelemätön tulos ei enää kuulu säilytyskäytännön piiriin."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"With OSdatascanner, it is possible to mark mails containing matches with a "
+"match-category in Outlook. To enable this feature, access your <a "
+"href=\"%(my-account)s\">profile page</a> and check the box called Categorize "
+"emails. Now when a scan is run, mails containing matchs will automatically "
+"be marked with a match category"
+msgstr ""
+"OSdatascannerin avulla voit merkitä osumia sisältävät sähköpostit Outlookissa osumaluokalla. Ota tämä toiminto käyttöön avaamalla <a href=\"%(my-account)s\">profiilisivusi</a> ja valitsemalla Luokittele sähköpostit -valintaruutu. Kun skannaus nyt suoritetaan, osumia sisältävät sähköpostit merkitään automaattisesti osumaluokalla"
+
+#: reportapp/templates/manual.html
+msgid ""
+"When the feature has been enabled, mark mails with already found matches by "
+"clicking the button called Categorize."
+msgstr ""
+"Kun toiminto on otettu käyttöön, merkitse jo löydettyjä osumia sisältävät sähköpostit napsauttamalla Luokittele-painiketta."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Enabling this feature also adds a False positive category to Outlook. Mails "
+"marked with this category will no longer be seen as a match by OSdatascanner."
+msgstr ""
+"Toiminnon käyttöönotto lisää Outlookiin myös Väärä hälytys -luokan. Tällä luokalla merkittyjä sähköposteja OSdatascanner ei enää pidä osumina."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Pressing the \"delete\" button on a OneDrive result will move the given file "
+"to your recycling bin and mark the result as \"Deleted\" in OSdatascanner. "
+"Mass deletion is possible by first filtering by source type."
+msgstr ""
+"OneDrive-tuloksen ”poista”-painikkeen painaminen siirtää kyseisen tiedoston roskakoriin ja merkitsee tuloksen OSdatascannerissa tilaan ”Poistettu”. Joukkopoisto on mahdollista suodattamalla ensin lähdetyypin mukaan."
+
+#: reportapp/templates/manual.html
+msgid "Disclaimer:"
+msgstr "Vastuuvapauslauseke:"
+
+#: reportapp/templates/manual.html
+msgid ""
+"Be aware that OSdatascanner does not back up your files or hold any "
+"responsibility in regard to potential loss of data. OSdatascanner cannot "
+"reverse your deletion."
+msgstr ""
+"Huomaa, että OSdatascanner ei varmuuskopioi tiedostojasi eikä ole vastuussa mahdollisesta tietojen menetyksestä. OSdatascanner ei voi kumota poistoasi."
+
+#: reportapp/templates/manual.html
+msgid ""
+"Here you can find answers to questions frequently asked by other users of "
+"OSdatascanner."
+msgstr ""
+"Täältä löydät vastauksia OSdatascannerin muiden käyttäjien usein kysymiin kysymyksiin."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For security reasons, OSdatascanner cannot interact with your files or "
+"emails in any way. For this reason, you must manually delete or handle the "
+"matched file. Pressing the 'handle'-button in OSdatascanner only removes the "
+"match from the overview."
+msgstr ""
+"Tietoturvasyistä OSdatascanner ei voi käsitellä tiedostojasi tai sähköpostejasi millään tavalla. Siksi sinun on poistettava tai käsiteltävä osuman sisältävä tiedosto käsin. OSdatascannerin ”käsittele”-painikkeen painaminen poistaa osuman vain yleiskatsauksesta."
+
+#: reportapp/templates/manual.html
+msgid ""
+"You can manually access the file or email by pressing the 'copy'- or 'open'-"
+"buttons below the name of the match."
+msgstr ""
+"Voit avata tiedoston tai sähköpostin käsin painamalla osuman nimen alla olevia ”kopioi”- tai ”avaa”-painikkeita."
+
+#: reportapp/templates/manual.html
+msgid ""
+"OSdatascanner is not located on your computer, but on an external server. "
+"You are accessing that server through your browser."
+msgstr ""
+"OSdatascanner ei sijaitse tietokoneellasi, vaan ulkoisella palvelimella. Käytät palvelinta selaimesi kautta."
+
+#: reportapp/templates/manual.html
+msgid ""
+"For security reasons, modern browsers are not allowed to open a file on your "
+"computer. This also prevents OSdatascanner from doing the same."
+msgstr ""
+"Tietoturvasyistä nykyaikaiset selaimet eivät saa avata tiedostoja tietokoneellasi. Tämä estää myös OSdatascanneria tekemästä samaa."
+
+#: reportapp/templates/manual.html
+msgid ""
+"To find the file, which a match has been found in, click the 'Copy Folder' "
+"button on the match, then open your pathfinder on your computer, and paste "
+"in the content of your clipboard."
+msgstr ""
+"Löydät tiedoston, josta osuma on löytynyt, napsauttamalla osuman ”Kopioi kansio” -painiketta, avaamalla tietokoneesi resurssienhallinnan ja liittämällä leikepöydän sisällön."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"To categorize emails in your Outlook client, you must toggle the setting "
+"\"Categorize emails\" on your <a href=\"%(my-account)s\">profile page</a>. "
+"See more information in <a href=\"#categorize\">the manual</a>."
+msgstr ""
+"Jotta voit luokitella sähköposteja Outlook-ohjelmassasi, sinun on otettava käyttöön asetus ”Luokittele sähköpostit” <a href=\"%(my-account)s\">profiilisivullasi</a>. Lisätietoja on <a href=\"#categorize\">käyttöohjeessa</a>."
+
+#: reportapp/templates/manual.html
+#, python-format
+msgid ""
+"If the setting is already on, future matches will categorize the "
+"corresponding email in your Outlook client. To categorize the previously "
+"matched emails, you must use the \"Categorize\" function on your <a "
+"href=\"%(my-account)s\">profile page</a>."
+msgstr ""
+"Jos asetus on jo käytössä, tulevat osumat luokittelevat vastaavan sähköpostin Outlook-ohjelmassasi. Jotta voit luokitella aiemmin osuneet sähköpostit, sinun on käytettävä ”Luokittele”-toimintoa <a href=\"%(my-account)s\">profiilisivullasi</a>."
+
+#: reportapp/templates/results/base.html
+#: reportapp/templates/results/report_table/sbsys/table.html
+#: reportapp/templates/results/report_table/table.html
+msgid "results"
+msgstr "tulokset"
+
+#: reportapp/templates/results/report_table/actions_handled.html
+#: reportapp/templates/results/report_table/actions_unhandled.html
+#: reportapp/templates/results/report_table/toolbar.html
+msgid ""
+"OSdatascanner will not delete results from the system that was scanned. "
+"Marking a result as handled will only remove the result from OSdatascanner."
+msgstr ""
+"OSdatascanner ei poista tuloksia skannatusta järjestelmästä. Tuloksen merkitseminen käsitellyksi poistaa sen vain OSdatascannerista."
+
+#: reportapp/templates/results/report_table/actions_handled.html
+msgid "edit"
+msgstr "muokkaa"
+
+#: reportapp/templates/results/report_table/actions_handled.html
+msgid ""
+"Revert the selected handling status for this result. This will remove the "
+"result from the handled tab and return it to the result overview."
+msgstr ""
+"Peru tämän tuloksen valittu käsittelytila. Tulos poistetaan Käsitellyt-välilehdeltä ja palautetaan tulosten yleiskatsaukseen."
+
+#: reportapp/templates/results/report_table/actions_handled.html
+msgid "revert"
+msgstr "peru"
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "handle"
+msgstr "käsittele"
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+#: reportapp/templates/results/report_table/handle_dropdown.html
+msgid ""
+"You are about to handle this result. This action does not change the file, "
+"that the result is about. Please do not handle a result before action has "
+"been manually taken to the file."
+msgstr ""
+"Olet käsittelemässä tätä tulosta. Tämä toiminto ei muuta tiedostoa, jota tulos koskee. Älä käsittele tulosta ennen kuin tiedostolle on tehty tarvittavat toimet käsin."
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "Handle"
+msgstr "Käsittele"
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "More actions"
+msgstr "Lisää toimintoja"
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "Handle this result by marking it as a false positive."
+msgstr "Käsittele tämä tulos merkitsemällä se vääräksi hälytykseksi."
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid ""
+"Pass this result on to a remediator, if you can no longer open or edit the "
+"file."
+msgstr ""
+"Välitä tämä tulos korjaajalle, jos et voi enää avata tai muokata tiedostoa."
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid ""
+"You are about to pass this result on to a remediator, because you do not "
+"have access to the file. It will no longer be shown to you. Are you sure?"
+msgstr ""
+"Olet välittämässä tämän tuloksen korjaajalle, koska sinulla ei ole pääsyä tiedostoon. Sitä ei enää näytetä sinulle. Oletko varma?"
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "No access"
+msgstr "Ei pääsyä"
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "Return this result to its owner."
+msgstr "Palauta tämä tulos sen omistajalle."
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "You are about to return this result to its owner. Are you sure?"
+msgstr "Olet palauttamassa tämän tuloksen sen omistajalle. Oletko varma?"
+
+#: reportapp/templates/results/report_table/actions_unhandled.html
+msgid "Return to owner"
+msgstr "Palauta omistajalle"
+
+#: reportapp/templates/results/report_table/filters.html
+msgid "Clear"
+msgstr "Tyhjennä"
+
+#: reportapp/templates/results/report_table/filters.html
+msgid "All source types"
+msgstr "Kaikki lähdetyypit"
+
+#: reportapp/templates/results/report_table/filters.html
+#: reportapp/views/statistics/utils.py
+msgid "Resolution Status"
+msgstr "Ratkaisun tila"
+
+#: reportapp/templates/results/report_table/filters.html
+msgid "All resolution statuses"
+msgstr "Kaikki ratkaisun tilat"
+
+#: reportapp/templates/results/report_table/filters.html
+msgid "Scan"
+msgstr "Skannaus"
+
+#: reportapp/templates/results/report_table/filters.html
+msgid "All scannerjobs"
+msgstr "Kaikki skannaustyöt"
+
+#: reportapp/templates/results/report_table/filters.html
+#, python-format
+msgid " Include results, that are less than %(retention_days)s days old "
+msgstr ""
+" Sisällytä tulokset, jotka ovat alle %(retention_days)s päivää vanhoja "
+
+#: reportapp/templates/results/report_table/filters.html
+msgid "Include results from shared mailboxes"
+msgstr "Sisällytä tulokset jaetuista postilaatikoista"
+
+#: reportapp/templates/results/report_table/handle_dropdown.html
+msgid "Change status to"
+msgstr "Muuta tilaksi"
+
+#: reportapp/templates/results/report_table/handle_dropdown.html
+msgid "Set status to"
+msgstr "Aseta tilaksi"
+
+#: reportapp/templates/results/report_table/handle_dropdown.html
+msgid "revert handling"
+msgstr "peru käsittely"
+
+#: reportapp/templates/results/report_table/mass_delete.html
+#, python-format
+msgid "Deletes the selected %(source_type)s from %(source)s"
+msgstr "Poistaa valitut kohteet (%(source_type)s) lähteestä %(source)s"
+
+#: reportapp/templates/results/report_table/mass_delete.html
+#, python-format
+msgid ""
+"You are about to delete the selected %(source_type)s from %(source)s. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Olet poistamassa valitut kohteet (%(source_type)s) lähteestä %(source)s. OSdatascanner ei voi kumota tätä toimintoa. Oletko varma?"
+
+#: reportapp/templates/results/report_table/mass_delete.html
+msgid "delete selected"
+msgstr "poista valitut"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Select result"
+msgstr "Valitse tulos"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Open"
+msgstr "Avaa"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Open folder"
+msgstr "Avaa kansio"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes email from your mailbox"
+msgstr "Poistaa sähköpostin postilaatikostasi"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete selected email from your mailbox. OSdatascanner "
+"cannot reverse this action. Are you sure?"
+msgstr ""
+"Olet poistamassa valitun sähköpostin postilaatikostasi. OSdatascanner ei voi kumota tätä toimintoa. Oletko varma?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Delete"
+msgstr "Poista"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes file from your online drive"
+msgstr "Poistaa tiedoston verkkoasemaltasi"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete selected file from your online drive. OSdatascanner "
+"cannot reverse this action. Are you sure?"
+msgstr ""
+"Olet poistamassa valitun tiedoston verkkoasemaltasi. OSdatascanner ei voi kumota tätä toimintoa. Oletko varma?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes file from the shared drive"
+msgstr "Poistaa tiedoston jaetulta asemalta"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete the selected file from your shared drive. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Olet poistamassa valitun tiedoston jaetulta asemalta. OSdatascanner ei voi kumota tätä toimintoa. Oletko varma?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes mail from Exchange server"
+msgstr "Poistaa sähköpostin Exchange-palvelimelta"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete the selected mail from your Exchange server. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Olet poistamassa valitun sähköpostin Exchange-palvelimeltasi. OSdatascanner ei voi kumota tätä toimintoa. Oletko varma?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes calendar event from Exchange server"
+msgstr "Poistaa kalenteritapahtuman Exchange-palvelimelta"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete the selected calendar event from your Exchange "
+"server. OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Olet poistamassa valitun kalenteritapahtuman Exchange-palvelimeltasi. OSdatascanner ei voi kumota tätä toimintoa. Oletko varma?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes calendar event from Outlook"
+msgstr "Poistaa kalenteritapahtuman Outlookista"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete the selected calendar event from Outlook. "
+"OSdatascanner cannot reverse this action. Are you sure?"
+msgstr ""
+"Olet poistamassa valitun kalenteritapahtuman Outlookista. OSdatascanner ei voi kumota tätä toimintoa. Oletko varma?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes mail from Gmail"
+msgstr "Poistaa sähköpostin Gmailista"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete the selected mail. OSdatascanner cannot reverse this "
+"action. Are you sure?"
+msgstr ""
+"Olet poistamassa valitun sähköpostin. OSdatascanner ei voi kumota tätä toimintoa. Oletko varma?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Deletes file from Google drive"
+msgstr "Poistaa tiedoston Google Drivesta"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid ""
+"You are about to delete the selected file. OSdatascanner cannot reverse this "
+"action. Are you sure?"
+msgstr ""
+"Olet poistamassa valitun tiedoston. OSdatascanner ei voi kumota tätä toimintoa. Oletko varma?"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Opened for"
+msgstr "Avattu kohteelle"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "show more"
+msgstr "näytä enemmän"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "show less"
+msgstr "näytä vähemmän"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Copy folder path"
+msgstr "Kopioi kansion polku"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Copy path"
+msgstr "Kopioi polku"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Copy link"
+msgstr "Kopioi linkki"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Show/hide matches"
+msgstr "Näytä/piilota osumat"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Anonymized match"
+msgstr "Anonymisoitu osuma"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Context"
+msgstr "Konteksti"
+
+#: reportapp/templates/results/report_table/row_base.html
+msgid "Probability"
+msgstr "Todennäköisyys"
+
+#: reportapp/templates/results/report_table/row_matches_list.html
+msgid "Show more matches"
+msgstr "Näytä lisää osumia"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "select case"
+msgstr "valitse asia"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "untitled case"
+msgstr "nimetön asia"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+#, python-format
+msgid ""
+"\n"
+"              %(counter)s finding on this case\n"
+"            "
+msgid_plural ""
+"\n"
+"              %(counter)s findings on this case\n"
+"          "
+msgstr[0] ""
+"\n"
+"              %(counter)s havainto tässä asiassa\n"
+"            "
+msgstr[1] ""
+"\n"
+"              %(counter)s havaintoa tässä asiassa\n"
+"            "
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "Click here to open this case in SBSYS"
+msgstr "Avaa tämä asia SBSYS:ssä napsauttamalla tätä"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "open case"
+msgstr "avaa asia"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "Click to copy the case number to the clipboard"
+msgstr "Kopioi asianumero leikepöydälle napsauttamalla"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "Click to copy to clipboard."
+msgstr "Kopioi leikepöydälle napsauttamalla."
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "unknown"
+msgstr "tuntematon"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "Reverts this case to unhandled."
+msgstr "Palauttaa tämän asian käsittelemättömäksi."
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "undo handling"
+msgstr "peru käsittely"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "Marks this case as handled."
+msgstr "Merkitsee tämän asian käsitellyksi."
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "handle case"
+msgstr "käsittele asia"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "Show/hide the individual results on this case"
+msgstr "Näytä/piilota tämän asian yksittäiset tulokset"
+
+#: reportapp/templates/results/report_table/sbsys/row.html
+msgid "findings"
+msgstr "havainnot"
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+#: reportapp/templates/results/report_table/table.html
+msgid "Select all results."
+msgstr "Valitse kaikki tulokset."
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+msgid "deviations"
+msgstr "poikkeamat"
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+msgid "Sort the results by case number."
+msgstr "Lajittele tulokset asianumeron mukaan."
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+msgid "Time when the source object was created."
+msgstr "Lähdeobjektin luontiaika."
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+msgid "creation date"
+msgstr "luontipäivä"
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+msgid "Sort the results by when the source object was created."
+msgstr "Lajittele tulokset lähdeobjektin luontiajan mukaan."
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+#: reportapp/templates/results/report_table/table.html
+msgid "Time when the source object was last modified."
+msgstr "Lähdeobjektin viimeisimmän muokkauksen aika."
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+#: reportapp/templates/results/report_table/table.html
+msgid "last modified"
+msgstr "viimeksi muokattu"
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+#: reportapp/templates/results/report_table/table.html
+msgid "Sort the results by when the source object was last modified."
+msgstr "Lajittele tulokset lähdeobjektin viimeisimmän muokkauksen mukaan."
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+#: reportapp/templates/results/report_table/table.html
+msgid "actions"
+msgstr "toiminnot"
+
+#: reportapp/templates/results/report_table/sbsys/table.html
+#: reportapp/templates/results/report_table/table.html
+msgid "No results were found"
+msgstr "Tuloksia ei löytynyt"
+
+#: reportapp/templates/results/report_table/table.html
+msgid "Show match probability"
+msgstr "Näytä osuman todennäköisyys"
+
+#: reportapp/templates/results/report_table/table.html
+msgid "Show/hide all matches"
+msgstr "Näytä/piilota kaikki osumat"
+
+#: reportapp/templates/results/report_table/table.html
+msgid "matches"
+msgstr "osumat"
+
+#: reportapp/templates/results/report_table/table.html
+msgid "Sort the results by number of matches."
+msgstr "Lajittele tulokset osumien määrän mukaan."
+
+#: reportapp/templates/results/report_table/table.html
+msgid "source"
+msgstr "lähde"
+
+#: reportapp/templates/results/report_table/table.html
+msgid "Sort the results by path name."
+msgstr "Lajittele tulokset polun mukaan."
+
+#: reportapp/templates/results/report_table/table.html
+msgid "status"
+msgstr "tila"
+
+#: reportapp/templates/results/report_table/table.html
+msgid "Sort the results by resolution status."
+msgstr "Lajittele tulokset ratkaisun tilan mukaan."
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "edit handle status for selected results"
+msgstr "muokkaa valittujen tulosten käsittelytilaa"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "edit selected"
+msgstr "muokkaa valittuja"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "handle selected results"
+msgstr "käsittele valitut tulokset"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "handle selected"
+msgstr "käsittele valitut"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid ""
+"You are about to handle the marked results. This action does not change the "
+"files, that the results are about. Please do not handle a result before "
+"action has been manually taken to the file."
+msgstr ""
+"Olet käsittelemässä merkityt tulokset. Tämä toiminto ei muuta tiedostoja, joita tulokset koskevat. Älä käsittele tulosta ennen kuin tiedostolle on tehty tarvittavat toimet käsin."
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "revert handling of selected"
+msgstr "peru valittujen käsittely"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "emails"
+msgstr "sähköpostit"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "the mailbox"
+msgstr "postilaatikko"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "files"
+msgstr "tiedostot"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "the online drive"
+msgstr "verkkoasema"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "the shared drive"
+msgstr "jaettu asema"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "the Exchange server"
+msgstr "Exchange-palvelin"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "calendar events"
+msgstr "kalenteritapahtumat"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "Outlook"
+msgstr "Outlook"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "gmail"
+msgstr "Gmail"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "the Google drive"
+msgstr "Google Drive"
+
+#: reportapp/templates/results/report_table/toolbar.html
+msgid "selected"
+msgstr "valittu"
+
+#: reportapp/templates/results/undistributed.html
+msgid "distribute results"
+msgstr "jaa tulokset"
+
+#: reportapp/templates/results/undistributed.html
+msgid "Close the window without releasing results."
+msgstr "Sulje ikkuna julkaisematta tuloksia."
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Scannerjobs"
+msgstr "Skannaustyöt"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+#: reportapp/templates/user.html
+msgid "Name"
+msgstr "Nimi"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Source"
+msgstr "Lähde"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "All results"
+msgstr "Kaikki tulokset"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Handled results"
+msgstr "Käsitellyt tulokset"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+#: reportapp/templates/user_statistics_template.html
+msgid "Unhandled results"
+msgstr "Käsittelemättömät tulokset"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Do you really want to delete all reports from this scanner?"
+msgstr "Haluatko varmasti poistaa kaikki tämän skannerin raportit?"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "The action cannot be reversed"
+msgstr "Toimintoa ei voi kumota"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "Delete reports from scanner job"
+msgstr "Poista skannaustyön raportit"
+
+#: reportapp/templates/scannerjobs/scannerjob_list.html
+msgid "No scanner jobs found."
+msgstr "Skannaustöitä ei löytynyt."
+
+#: reportapp/templates/user.html
+msgid "Account"
+msgstr "Tili"
+
+#: reportapp/templates/user.html
+msgid "Account information"
+msgstr "Tilin tiedot"
+
+#: reportapp/templates/user.html
+msgid "E-mail"
+msgstr "Sähköposti"
+
+#: reportapp/templates/user.html
+msgid "Manager"
+msgstr "Esihenkilö"
+
+#: reportapp/templates/user.html
+msgid "Manager for employees"
+msgstr "Työntekijöiden esihenkilö"
+
+#: reportapp/templates/user.html
+msgid "Manager for units"
+msgstr "Yksiköiden esihenkilö"
+
+#: reportapp/templates/user.html
+msgid "DPO for"
+msgstr "Tietosuojavastaava:"
+
+#: reportapp/templates/user.html
+msgid "Contact Person"
+msgstr "Yhteyshenkilö"
+
+#: reportapp/templates/user.html
+msgid ""
+"By checking this box, users will be presented with your email address for "
+"DPO-related questions."
+msgstr ""
+"Valitsemalla tämän ruudun käyttäjille näytetään sähköpostiosoitteesi tietosuojavastaavaa koskevia kysymyksiä varten."
+
+#: reportapp/templates/user.html
+msgid "User Rights"
+msgstr "Käyttäjäoikeudet"
+
+#: reportapp/templates/user.html
+msgid "Active"
+msgstr "Aktiivinen"
+
+#: reportapp/templates/user.html
+msgid "Yes"
+msgstr "Kyllä"
+
+#: reportapp/templates/user.html
+msgid "Staff"
+msgstr "Henkilökunta"
+
+#: reportapp/templates/user.html
+msgid "Superuser"
+msgstr "Pääkäyttäjä"
+
+#: reportapp/templates/user.html
+msgid "Aliases"
+msgstr "Aliakset"
+
+#: reportapp/templates/user.html
+msgid "Permissions"
+msgstr "Käyttöoikeudet"
+
+#: reportapp/templates/user.html
+msgid "Login Information"
+msgstr "Kirjautumistiedot"
+
+#: reportapp/templates/user.html
+msgid "Change"
+msgstr "Muuta"
+
+#: reportapp/templates/user.html
+msgid "User since"
+msgstr "Käyttäjä alkaen"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Statistics for"
+msgstr "Tilastot:"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Number of matches per week"
+msgstr "Osumien määrä viikoittain"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Week"
+msgstr "Viikko"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Unhandled matches at the end of week"
+msgstr "Käsittelemättömät osumat viikon lopussa"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "New matches during week"
+msgstr "Uudet osumat viikon aikana"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Matches handled during week"
+msgstr "Viikon aikana käsitellyt osumat"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Number of unhandled results per scanner job"
+msgstr "Käsittelemättömien tulosten määrä skannaustöittäin"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Delete results from"
+msgstr "Poista tulokset kohteesta"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "You are about to delete all results from the scannerjob"
+msgstr "Olet poistamassa kaikki tulokset skannaustyöstä"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "associated with the user"
+msgstr "jotka liittyvät käyttäjään"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Are you sure? This action cannot be reversed."
+msgstr "Oletko varma? Toimintoa ei voi kumota."
+
+#: reportapp/templates/user_statistics_template.html
+msgid "There are no unhandled results to show"
+msgstr "Näytettäviä käsittelemättömiä tuloksia ei ole"
+
+#: reportapp/templates/user_statistics_template.html
+msgid "Accumulated matches over the past 52 weeks"
+msgstr "Kertyneet osumat viimeisten 52 viikon ajalta"
+
+#: reportapp/templates/user_statistics_template.html
+msgid ""
+"Chart of the change in the amount of the user's unhandled matches over the "
+"past year on a weekly basis."
+msgstr ""
+"Kaavio käyttäjän käsittelemättömien osumien määrän muutoksesta viimeisen vuoden ajalta viikoittain."
+
+#: reportapp/templates/user_statistics_template.html
+msgid "False positive percentage:"
+msgstr "Väärien hälytysten osuus:"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "No rule"
+msgstr "Ei sääntöä"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "File"
+msgstr "Tiedosto"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 File"
+msgstr "Microsoft 365 -tiedosto"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "MS Teams file"
+msgstr "MS Teams -tiedosto"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Exchange Mail"
+msgstr "Exchange-sähköposti"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Exchange Calendar"
+msgstr "Exchange-kalenteri"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Gmail"
+msgstr "Gmail"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 Mail"
+msgstr "Microsoft 365 -sähköposti"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Web"
+msgstr "Verkko"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Microsoft 365 Calendar"
+msgstr "Microsoft 365 -kalenteri"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "MS SharePoint List"
+msgstr "MS SharePoint -luettelo"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "SBSYS"
+msgstr "SBSYS"
+
+#: reportapp/templatetags/handle_extras.py
+msgid "Unrecognized scan type"
+msgstr "Tunnistamaton skannaustyyppi"
+
+#: reportapp/utils.py
+msgid "%0D%0A%0D%0A--- Do not alter text below this line! ---%0D%0A"
+msgstr ""
+"%0D%0A%0D%0A--- Älä muuta tämän rivin alapuolella olevaa tekstiä! ---%0D%0A"
+
+#: reportapp/utils.py
+msgid ""
+"It appears that the one-time authentication token issued by your "
+"organisation's identity provider has already been used. Please start the log-"
+"in process again."
+msgstr ""
+"Näyttää siltä, että organisaatiosi tunnistuspalvelun myöntämä kertakäyttöinen todennustunnus on jo käytetty. Aloita kirjautuminen uudelleen."
+
+#: reportapp/utils.py
+msgid ""
+"Your organisation's identity provider did not send a username for your "
+"account to OSdatascanner."
+msgstr ""
+"Organisaatiosi tunnistuspalvelu ei lähettänyt OSdatascannerille tilisi käyttäjänimeä."
+
+#: reportapp/utils.py
+msgid ""
+"Several accounts match the username sent by your organisation's identity "
+"provider."
+msgstr ""
+"Organisaatiosi tunnistuspalvelun lähettämää käyttäjänimeä vastaa useita tilejä."
+
+#: reportapp/utils.py
+msgid ""
+"No account could be found that matched the username sent by your "
+"organisation's identity provider."
+msgstr ""
+"Organisaatiosi tunnistuspalvelun lähettämää käyttäjänimeä vastaavaa tiliä ei löytynyt."
+
+#: reportapp/views/delete_views.py
+#, python-brace-format
+msgid "Failed to delete {pn}: {e}"
+msgstr "Kohteen {pn} poistaminen epäonnistui: {e}"
+
+#: reportapp/views/report_views.py
+msgid "The page does not exist"
+msgstr "Sivua ei ole olemassa"
+
+#: reportapp/views/report_views.py
+msgid "No action required:"
+msgstr "Toimia ei tarvita:"
+
+#: reportapp/views/report_views.py
+msgid ""
+"A temporary error occurred during the latest check of this result. "
+"OSdatascanner will automatically check this result again as part of the next "
+"scan."
+msgstr ""
+"Tämän tuloksen viimeisimmässä tarkistuksessa tapahtui tilapäinen virhe. OSdatascanner tarkistaa tuloksen automaattisesti uudelleen seuraavan skannauksen yhteydessä."
+
+#: reportapp/views/report_views.py
+msgid "You do not have permission to release results."
+msgstr "Sinulla ei ole oikeutta julkaista tuloksia."
+
+#: reportapp/views/report_views.py
+#, python-format
+msgid "%(count)d result has been released."
+msgid_plural "%(count)d results have been released."
+msgstr[0] "%(count)d tulos on julkaistu."
+msgstr[1] "%(count)d tulosta on julkaistu."
+
+#: reportapp/views/report_views.py
+msgid ""
+"0 results have been released. They may already have been released or deleted."
+msgstr "0 tulosta on julkaistu. Ne on ehkä jo julkaistu tai poistettu."
+
+#: reportapp/views/report_views.py
+msgid ""
+"The result could not be passed on, as its scanner job has no remediator."
+msgstr ""
+"Tulosta ei voitu välittää eteenpäin, koska sen skannaustyöllä ei ole korjaajaa."
+
+#: reportapp/views/report_views.py
+msgid "The result has been passed on to a remediator."
+msgstr "Tulos on välitetty korjaajalle."
+
+#: reportapp/views/report_views.py
+msgid "The result could not be returned, as its owner was not found."
+msgstr "Tulosta ei voitu palauttaa, koska sen omistajaa ei löytynyt."
+
+#: reportapp/views/report_views.py
+msgid "The result has been returned to its owner."
+msgstr "Tulos on palautettu omistajalleen."
+
+#: reportapp/views/sbsys_report_views.py
+msgid ""
+"The SBSYS tab is enabled for your organization, but you do not have the "
+"required permission to view it."
+msgstr ""
+"SBSYS-välilehti on käytössä organisaatiossasi, mutta sinulla ei ole tarvittavaa oikeutta sen tarkasteluun."
+
+#: reportapp/views/sbsys_report_views.py
+msgid "The SBSYS tab is not enabled for your organization."
+msgstr "SBSYS-välilehti ei ole käytössä organisaatiossasi."
+
+#: reportapp/views/sbsys_report_views.py
+msgid ""
+"Unexpected error: The system is unable to verify your SBSYS tab access at "
+"this time."
+msgstr ""
+"Odottamaton virhe: Järjestelmä ei pysty tällä hetkellä tarkistamaan SBSYS-välilehden käyttöoikeuttasi."
+
+#: reportapp/views/statistics/leader.py
+msgid "First name"
+msgstr "Etunimi"
+
+#: reportapp/views/statistics/leader.py
+msgid "Last name"
+msgstr "Sukunimi"
+
+#: reportapp/views/statistics/leader.py
+msgid "Matches"
+msgstr "Osumat"
+
+#: reportapp/views/statistics/leader.py
+msgid "Withheld matches"
+msgstr "Pidätetyt osumat"
+
+#: reportapp/views/statistics/leader.py
+#, python-format
+msgid "Results older than %(days)s days"
+msgstr "Yli %(days)s päivää vanhat tulokset"
+
+#: reportapp/views/statistics/user.py
+#, python-format
+msgid ""
+"You have deleted all results from %(scannerjob)s associated with %(account)s."
+msgstr ""
+"Olet poistanut kaikki skannaustyön %(scannerjob)s tulokset, jotka liittyvät tiliin %(account)s."
+
+#: reportapp/views/statistics/utils.py
+msgid "Jan"
+msgstr "tammi"
+
+#: reportapp/views/statistics/utils.py
+msgid "Feb"
+msgstr "helmi"
+
+#: reportapp/views/statistics/utils.py
+msgid "Mar"
+msgstr "maalis"
+
+#: reportapp/views/statistics/utils.py
+msgid "Apr"
+msgstr "huhti"
+
+#: reportapp/views/statistics/utils.py
+msgid "May"
+msgstr "toukokuu"
+
+#: reportapp/views/statistics/utils.py
+msgid "Jun"
+msgstr "kesä"
+
+#: reportapp/views/statistics/utils.py
+msgid "Jul"
+msgstr "heinä"
+
+#: reportapp/views/statistics/utils.py
+msgid "Aug"
+msgstr "elo"
+
+#: reportapp/views/statistics/utils.py
+msgid "Sep"
+msgstr "syys"
+
+#: reportapp/views/statistics/utils.py
+msgid "Oct"
+msgstr "loka"
+
+#: reportapp/views/statistics/utils.py
+msgid "Nov"
+msgstr "marras"
+
+#: reportapp/views/statistics/utils.py
+msgid "Dec"
+msgstr "joulu"
+
+#: reportapp/views/statistics/utils.py
+msgid "handled"
+msgstr "käsitelty"
+
+#: reportapp/views/statistics/utils.py
+msgid "unhandled"
+msgstr "käsittelemätön"
+
+#: reportapp/views/statistics/utils.py
+msgid "other source"
+msgstr "muu lähde"
+
+#: reportapp/views/statistics/utils.py
+msgid "web scan"
+msgstr "verkkoskannaus"
+
+#: reportapp/views/statistics/utils.py
+msgid "file scan"
+msgstr "tiedostoskannaus"
+
+#: reportapp/views/statistics/utils.py
+msgid "mail scan"
+msgstr "sähköpostiskannaus"
+
+#: reportapp/views/statistics/utils.py
+msgid "Teams scan"
+msgstr "Teams-skannaus"
+
+#: reportapp/views/statistics/utils.py
+msgid "SBSYS scan"
+msgstr "SBSYS-skannaus"
+
+#: reportapp/views/statistics/utils.py
+msgid "calendar scan"
+msgstr "kalenteriskannaus"
+
+#: reportapp/views/statistics/utils.py
+msgid "The user does not have an account."
+msgstr "Käyttäjällä ei ole tiliä."
+
+#: reportapp/views/statistics/utils.py
+#, python-brace-format
+msgid "An organizational unit with the UUID '{0}' was not found."
+msgstr "Organisaatioyksikköä, jonka UUID on '{0}', ei löytynyt."
+
+#: reportapp/views/statistics/utils.py
+msgid "Handled/Unhandled"
+msgstr "Käsitelty/käsittelemätön"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Handled/Unhandled"
+msgstr "Osumat käsittelyn mukaan"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Source Type"
+msgstr "Osumat lähdetyypin mukaan"
+
+#: reportapp/views/statistics/utils.py
+msgid "Matches by Resolution Status"
+msgstr "Osumat ratkaisun tilan mukaan"
+
+#: reportapp/views/statistics/utils.py
+msgid "Month"
+msgstr "Kuukausi"
+
+#: reportapp/views/statistics/utils.py
+msgid "Unhandled Matches by Month"
+msgstr "Käsittelemättömät osumat kuukausittain"
+
+#: reportapp/views/statistics/utils.py
+msgid "New Matches by Month"
+msgstr "Uudet osumat kuukausittain"
+
+#: reportapp/views/user_views.py
+msgid "match category colour"
+msgstr "osumaluokan väri"
+
+#: reportapp/views/user_views.py
+msgid "false positive category colour"
+msgstr "väärän hälytyksen luokan väri"
+
+#: reportapp/views/user_views.py
+msgid ""
+"Your organization has configured this setting for you, disallowing change."
+msgstr ""
+"Organisaatiosi on määrittänyt tämän asetuksen puolestasi, eikä sitä voi muuttaa."
+
+#: reportapp/views/user_views.py
+msgid "Failed to update your Outlook category settings."
+msgstr "Outlook-luokka-asetusten päivittäminen epäonnistui."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "%(count)d result could not be deleted: %(reason)s"
+msgid_plural "%(count)d results could not be deleted: %(reason)s"
+msgstr[0] "%(count)d tulosta ei voitu poistaa: %(reason)s"
+msgstr[1] "%(count)d tulosta ei voitu poistaa: %(reason)s"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "%(count)d result could not be deleted"
+msgid_plural "%(count)d results could not be deleted"
+msgstr[0] "%(count)d tulosta ei voitu poistaa"
+msgstr[1] "%(count)d tulosta ei voitu poistaa"
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid ""
+"Status was changed to \"unhandled\" and the result has been moved to the "
+"\"Results\" tab."
+msgid_plural ""
+"%(count)d results had their status changed to \"unhandled\" and have been "
+"moved to the \"Results\" tab."
+msgstr[0] ""
+"Tilaksi muutettiin \"käsittelemätön\", ja tulos on siirretty Tulokset-välilehdelle."
+msgstr[1] ""
+"%(count)d tuloksen tilaksi muutettiin \"käsittelemätön\", ja ne on siirretty Tulokset-välilehdelle."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "Status was changed to \"unhandled\""
+msgid_plural "%(count)d results had their status changed to \"unhandled\""
+msgstr[0] "Tilaksi muutettiin \"käsittelemätön\""
+msgstr[1] "%(count)d tuloksen tilaksi muutettiin \"käsittelemätön\""
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "Status was changed to \"%(label)s\""
+msgid_plural "%(count)d results had their status changed to \"%(label)s\""
+msgstr[0] "Tilaksi muutettiin \"%(label)s\""
+msgstr[1] "%(count)d tuloksen tilaksi muutettiin \"%(label)s\""
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid ""
+"The result was marked as \"%(label)s\" and has been moved to the \"Handled\" "
+"tab."
+msgid_plural ""
+"%(count)d results were marked as \"%(label)s\" and have been moved to the "
+"\"Handled\" tab."
+msgstr[0] ""
+"Tulos merkittiin tilaan \"%(label)s\" ja siirrettiin Käsitellyt-välilehdelle."
+msgstr[1] ""
+"%(count)d tulosta merkittiin tilaan \"%(label)s\" ja siirrettiin Käsitellyt-välilehdelle."
+
+#: reportapp/views/utilities/document_report_utilities.py
+#, python-format
+msgid "The result was marked as \"%(label)s\""
+msgid_plural "%(count)d results were marked as \"%(label)s\""
+msgstr[0] "Tulos merkittiin tilaan \"%(label)s\""
+msgstr[1] "%(count)d tulosta merkittiin tilaan \"%(label)s\""
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Too many credentials available"
+msgstr "Liian monta tunnistetietoa saatavilla"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "No credentials available"
+msgstr "Tunnistetietoja ei ole saatavilla"
+
+#: reportapp/views/utilities/ews_utilities.py
+#: reportapp/views/utilities/google_utilities.py
+#: reportapp/views/utilities/msgraph_utilities.py
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Function not enabled"
+msgstr "Toiminto ei ole käytössä"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Your organization is missing a valid MSGraph grant."
+msgstr "Organisaatioltasi puuttuu kelvollinen MSGraph-valtuutus."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid ""
+"Unexpected error: More than one MSGraph grant was found for your "
+"organization."
+msgstr ""
+"Odottamaton virhe: Organisaatiollesi löytyi useampi kuin yksi MSGraph-valtuutus."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Your organization does not allow this operation."
+msgstr "Organisaatiosi ei salli tätä toimintoa."
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete email! Code: {status_code}"
+msgstr "Sähköpostia ei voitu poistaa! Koodi: {status_code}"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "Couldn't find a calendar event to delete!"
+msgstr "Poistettavaa kalenteritapahtumaa ei löytynyt!"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete calendar event! Code: {status_code}"
+msgstr "Kalenteritapahtumaa ei voitu poistaa! Koodi: {status_code}"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+msgid "You currently have no Outlook reports. Can't create categories!"
+msgstr ""
+"Sinulla ei tällä hetkellä ole Outlook-raportteja. Luokkia ei voi luoda!"
+
+#: reportapp/views/utilities/msgraph_utilities.py
+#, python-brace-format
+msgid "Couldn't delete file! Code: {status_code}"
+msgstr "Tiedostoa ei voitu poistaa! Koodi: {status_code}"
+
+#: reportapp/views/utilities/smb_utilities.py
+msgid "Target file is not on a Windows network drive"
+msgstr "Kohdetiedosto ei ole Windows-verkkoasemalla"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Theme"
+msgstr "Teema"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Automatic"
+msgstr "Automaattinen"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Light"
+msgstr "Vaalea"
+
+#: report/templates/components/navigation/navigation.html
+msgid "Dark"
+msgstr "Tumma"
+
+#: T34
+msgctxt "menu group"
+msgid "Results"
+msgstr "Tulokset"
+
+#: T34
+msgctxt "menu group"
+msgid "Overview"
+msgstr "Yleiskatsaus"
+
+#: T34
+msgctxt "menu group"
+msgid "Help"
+msgstr "Ohje"
+
+#: T34
+msgid "Guide"
+msgstr "Opas"
+
+#: T34
+msgid "New in the last 7 days"
+msgstr "Uudet viimeisten 7 päivän ajalta"
+
+#: T34
+msgid "Oldest result"
+msgstr "Vanhin tulos"
+
+#: T34
+#, python-format
+msgid "found %(date)s"
+msgstr "löydetty %(date)s"
+
+#: T34
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s päivä"
+msgstr[1] "%(days)s päivää"
+
+msgid "Start page"
+msgstr "Aloitussivu"
+
+msgid "Your user isn't connected to an organization, so there are no results to show."
+msgstr ""
+"Käyttäjääsi ei ole yhdistetty organisaatioon, joten näytettäviä tuloksia ei ole."
+
+msgid "Things that need attention: %(count)s. Each card links to the page with the details."
+msgstr ""
+"Huomiota vaativia asioita: %(count)s. Jokainen kortti linkittää sivulle, jolla on lisätiedot."
+
+msgid "Nothing needs attention right now. Each card links to the page with the details."
+msgstr ""
+"Mikään ei vaadi huomiota juuri nyt. Jokainen kortti linkittää sivulle, jolla on lisätiedot."
+
+msgid "New in the last 7 days: %(count)d"
+msgstr "Uusia viimeisten 7 päivän aikana: %(count)d"
+
+msgid "Oldest: %(days)d days old"
+msgstr "Vanhin: %(days)d päivää vanha"
+
+msgid "Most from: %(sources)s"
+msgstr "Eniten lähteistä: %(sources)s"
+
+msgid "My results to handle"
+msgstr "Käsiteltävät tulokseni"
+
+msgid "Handled by me in the last 30 days"
+msgstr "Käsittelemäni viimeisten 30 päivän aikana"
+
+msgid "Results I remediate"
+msgstr "Tulokset, joiden korjaaja olen"
+
+msgid "Withheld results to hand out"
+msgstr "Jaettavat pidätetyt tulokset"
+
+msgid "Employees: %(count)d"
+msgstr "Työntekijöitä: %(count)d"
+
+msgid "Employees with results: %(count)d"
+msgstr "Työntekijöitä, joilla on tuloksia: %(count)d"
+
+msgid "Unhandled results of my employees"
+msgstr "Työntekijöideni käsittelemättömät tulokset"
+
+msgid "Unhandled results in the organization"
+msgstr "Organisaation käsittelemättömät tulokset"
+
+msgid "Search"
+msgstr "Hae"
+
+msgid "File name, path, mailbox or scanner job"
+msgstr "Tiedostonimi, polku, postilaatikko tai skannaustyö"
+
+msgid "Clear all filters"
+msgstr "Tyhjennä kaikki suodattimet"
+
+msgid "Found"
+msgstr "Löydetty"
+
+msgid "Any time"
+msgstr "Milloin tahansa"
+
+msgid "In the last 7 days"
+msgstr "Viimeisten 7 päivän aikana"
+
+msgid "In the last 30 days"
+msgstr "Viimeisten 30 päivän aikana"
+
+msgid "More than 30 days ago"
+msgstr "Yli 30 päivää sitten"
+
+msgid "More than 90 days ago"
+msgstr "Yli 90 päivää sitten"
+
+msgid "Searches names, paths, mailboxes and scanner jobs, not what the files contain."
+msgstr ""
+"Hakee nimiä, polkuja, postilaatikoita ja skannaustöitä, ei tiedostojen sisältöä."
+
+msgid "Sort by"
+msgstr "Lajitteluperuste"
+
+msgid "As sorted in the table"
+msgstr "Kuten taulukossa lajiteltu"
+
+msgid "Newest found first"
+msgstr "Uusimmat löydetyt ensin"
+
+msgid "Oldest found first"
+msgstr "Vanhimmat löydetyt ensin"
+
+msgid "Most matches first"
+msgstr "Eniten osumia ensin"
+
+msgid "Path, A to Z"
+msgstr "Polku, A–Ö"
+
+msgid "Type of data"
+msgstr "Tietojen tyyppi"
+
+msgid "All types of data"
+msgstr "Kaikki tietojen tyypit"
+
+msgid "Active filters"
+msgstr "Aktiiviset suodattimet"
+
+msgid "Remove filter: %(label)s %(value)s"
+msgstr "Poista suodatin: %(label)s %(value)s"
+
+#: reportapp/templates/components/report_table/filters.html
+msgid "All users"
+msgstr "Kaikki käyttäjät"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the %(count)s result shown"
+msgid_plural "Release the %(count)s results shown"
+msgstr[0] "Julkaise näytetty %(count)s tulos"
+msgstr[1] "Julkaise näytetyt %(count)s tulosta"
+
+#: reportapp/templates/report_content--undistributed.html
+msgid "Release the results shown to the users they belong to? Results shared with other users are released to them too. This action cannot be reversed."
+msgstr ""
+"Julkaistaanko näytetyt tulokset käyttäjille, joille ne kuuluvat? Muiden käyttäjien kanssa jaetut tulokset julkaistaan myös heille. Toimintoa ei voi kumota."
+
+msgid "Collapse menu"
+msgstr "Kutista valikko"
+
+msgid "Expand menu"
+msgstr "Laajenna valikko"
+
+msgid "After you sign in, the start page shows what needs your attention: your results to handle, what you have handled lately and, depending on your roles, results waiting to be distributed and the results of the people you lead or of the whole organization. Each card links to the page with the details."
+msgstr ""
+"Kirjauduttuasi aloitussivu näyttää, mikä vaatii huomiotasi: käsiteltävät tuloksesi, mitä olet viime aikoina käsitellyt ja roolejesi mukaan jakoa odottavat tulokset sekä johtamiesi henkilöiden tai koko organisaation tulokset. Jokainen kortti linkittää sivulle, jolla on lisätiedot."
+
+msgid "The start page"
+msgstr "Aloitussivu"
+
+msgid "Finding your results"
+msgstr "Tulosten löytäminen"
+
+msgid "\"Results\" lists the files, emails and web pages where the scanners found something that may be personal data. The newest results come first."
+msgstr ""
+"”Tulokset” luettelee tiedostot, sähköpostit ja verkkosivut, joista skannerit löysivät jotain, mikä voi olla henkilötietoja. Uusimmat tulokset näytetään ensin."
+
+msgid "Search finds results by file name, path, mailbox or scanner job. It doesn't search the contents of the files."
+msgstr ""
+"Haku löytää tuloksia tiedostonimen, polun, postilaatikon tai skannaustyön perusteella. Se ei hae tiedostojen sisällöstä."
+
+msgid "The filters narrow the list down by source type, scanner job, type of data and when the result was found. Each choice shows how many results it gives."
+msgstr ""
+"Suodattimet rajaavat luetteloa lähdetyypin, skannaustyön, tietojen tyypin ja löytöajankohdan mukaan. Jokainen valinta näyttää, kuinka monta tulosta se antaa."
+
+msgid "“Sort by” puts the newest or oldest first, the results with most matches first, or sorts by path."
+msgstr ""
+"”Lajitteluperuste” näyttää uusimmat tai vanhimmat ensin, eniten osumia sisältävät tulokset ensin tai lajittelee polun mukaan."
+
+msgid "The filters you choose are shown as tags above the list. Remove one with its ×, or all of them with “Clear all filters”. The address of the page keeps your filters, so you can bookmark a view."
+msgstr ""
+"Valitsemasi suodattimet näytetään tunnisteina luettelon yläpuolella. Poista yksi sen ×-merkillä tai kaikki ”Tyhjennä kaikki suodattimet” -toiminnolla. Sivun osoite säilyttää suodattimesi, joten voit lisätä näkymän kirjanmerkkeihin."
+
+msgid "The results list with search and filters"
+msgstr "Tulosluettelo hakuineen ja suodattimineen"
+
+msgid "Each row shows the name, the type of data found, where it was found and how likely it is to be personal data, as a percentage. Use the buttons on the row to open the file or its folder, or to copy its link or path. Open the row with the arrow on the right to see the matches in their context."
+msgstr ""
+"Jokainen rivi näyttää nimen, löydettyjen tietojen tyypin, löytöpaikan ja prosentteina sen, kuinka todennäköisesti kyse on henkilötiedoista. Rivin painikkeilla voit avata tiedoston tai sen kansion tai kopioida sen linkin tai polun. Avaa rivi oikealla olevalla nuolella nähdäksesi osumat asiayhteydessään."
+
+msgid "A result opened to show its matches"
+msgstr "Avattu tulos, jossa näkyvät sen osumat"
+
+msgid "Point at \"Handle\" on the row and choose what you did with the result: deleted it, journalized and deleted it, edited it, or something else. Your choice is saved with the result."
+msgstr ""
+"Osoita rivin ”Käsittele”-kohtaa ja valitse, mitä teit tulokselle: poistit sen, arkistoit ja poistit sen, muokkasit sitä tai jotain muuta. Valintasi tallennetaan tuloksen yhteyteen."
+
+msgid "OSdatascanner never deletes anything in the system that was scanned. Marking a result as handled only removes it from your list."
+msgstr ""
+"OSdatascanner ei koskaan poista mitään skannatusta järjestelmästä. Tuloksen merkitseminen käsitellyksi poistaa sen vain luettelostasi."
+
+msgid "Handling a result"
+msgstr "Tuloksen käsittely"
+
+msgid "Click “Handle selected” at the top of the list."
+msgstr "Napsauta luettelon yläreunassa ”Käsittele valitut”."
+
+msgid "Withheld results"
+msgstr "Pidätetyt tulokset"
+
+msgid "Some scanner jobs withhold their results until someone has looked at them. You can see them because you are allowed to see withheld results. Use the \"User\" filter to see one person's withheld results, and \"Distribute results\" to release them, for one user or for a whole scanner job. Released results go to the people they belong to."
+msgstr ""
+"Jotkin skannaustyöt pidättävät tuloksensa, kunnes joku on tarkastellut niitä. Näet ne, koska sinulla on oikeus nähdä pidätetyt tulokset. Näet yhden henkilön pidätetyt tulokset ”Käyttäjä”-suodattimella, ja ”Jaa tulokset” julkaisee ne yhdelle käyttäjälle tai koko skannaustyölle. Julkaistut tulokset menevät henkilöille, joille ne kuuluvat."
+
+msgid "Withheld results with the User filter"
+msgstr "Pidätetyt tulokset Käyttäjä-suodattimella"
+
+msgid "My overview"
+msgstr "Oma näkymä"
+
+msgid "The leader overview"
+msgstr "Esihenkilönäkymä"
+
+msgid "The DPO overview shows the results of the whole organization: how many there are, how old they are, where they were found and how they develop over time. It doesn't show what the results contain. The numbers can be downloaded as a CSV file."
+msgstr ""
+"Tietosuojavastaavan näkymä näyttää koko organisaation tulokset: kuinka monta niitä on, kuinka vanhoja ne ovat, mistä ne löytyivät ja miten ne kehittyvät ajan mittaan. Se ei näytä tulosten sisältöä. Luvut voi ladata CSV-tiedostona."
+
+msgid "The DPO overview"
+msgstr "Tietosuojavastaavan näkymä"
+
+msgid "Theme and menu"
+msgstr "Teema ja valikko"
+
+msgid "The button with the half-filled circle at the top switches between a light and a dark theme, or follows your computer's setting. The screenshots in this guide follow the theme you choose. In the menu, \"Collapse menu\" shows only the icons; point at an icon to see its name. Your choices are remembered."
+msgstr ""
+"Yläreunan puoliksi täytetyllä ympyrällä merkitty painike vaihtaa vaalean ja tumman teeman välillä tai noudattaa tietokoneesi asetusta. Tämän oppaan kuvakaappaukset noudattavat valitsemaasi teemaa. Valikossa ”Kutista valikko” näyttää vain kuvakkeet; osoita kuvaketta nähdäksesi sen nimen. Valintasi muistetaan."

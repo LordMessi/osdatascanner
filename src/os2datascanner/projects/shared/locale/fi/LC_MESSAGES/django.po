@@ -1,0 +1,160 @@
+# Finnish translation of OSdatascanner.
+# Copyright (C) 2026 - Magenta ApS
+# This file is distributed under the same license as OSdatascanner.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OSdatascanner\n"
+"PO-Revision-Date: 2026-12-10 12:00+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Magenta ApS\n"
+"Language-Team: Finnish\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid ""
+"Hold and drag your mouse to zoom in on part of the graph. Hold shift while "
+"using the mouse wheel to manually zoom. Use the reset button to return the "
+"graph to normal."
+msgstr ""
+"Pidä hiiren painiketta painettuna ja vedä zoomataksesi kaavion osaan. Zoomaa käsin pitämällä vaihtonäppäintä painettuna ja käyttämällä hiiren rullaa. Palauta kaavio normaaliksi nollauspainikkeella."
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid "Click here to reset the zoom level on the graph."
+msgstr "Nollaa kaavion zoomaustaso napsauttamalla tätä."
+
+#: templates/components/containers/cards/card__zoom-controls.html
+msgid "reset"
+msgstr "nollaa"
+
+#: templates/components/containers/permission_list.html
+msgid "Click to remove"
+msgstr "Poista napsauttamalla"
+
+#: templates/components/containers/permission_list.html
+msgid "Are you sure you want to remove"
+msgstr "Haluatko varmasti poistaa"
+
+#: templates/components/containers/permission_list.html
+msgid "Click here to add a new permission"
+msgstr "Lisää uusi käyttöoikeus napsauttamalla tätä"
+
+#: templates/components/containers/permission_list.html
+msgid "add permission"
+msgstr "lisää käyttöoikeus"
+
+#: templates/components/containers/permission_list.html
+msgid "Choose permission"
+msgstr "Valitse käyttöoikeus"
+
+#: templates/components/credits/credits.html
+msgid "Developer credits"
+msgstr "Kehittäjät"
+
+#: templates/components/datatables/pagination.html
+msgid "of"
+msgstr "/"
+
+#: templates/components/datatables/pagination.html
+msgid "Previous"
+msgstr "Edellinen"
+
+#: templates/components/datatables/pagination.html
+msgid "Next"
+msgstr "Seuraava"
+
+#: templates/components/decoration/info-icon.html
+#, python-format
+msgid "%(tooltip)s"
+msgstr "%(tooltip)s"
+
+#: templates/components/feedback/modals/modal-dialog.html
+msgctxt "modal dialog"
+msgid "cancel"
+msgstr "peruuta"
+
+#: templates/components/feedback/password_reset_email.html
+msgid "Password reset"
+msgstr "Salasanan palautus"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+#, python-format
+msgid ""
+"You're receiving this email because you requested a password reset for your "
+"user account at %(site_name)s."
+msgstr ""
+"Saat tämän sähköpostin, koska pyysit salasanan palautusta käyttäjätilillesi sivustolla %(site_name)s."
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Please go to the following page and choose a new password:"
+msgstr "Siirry seuraavalle sivulle ja valitse uusi salasana:"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Your username, in case you've forgotten:"
+msgstr "Käyttäjänimesi siltä varalta, että olet unohtanut sen:"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Thank you for using our site!"
+msgstr "Kiitos, että käytät sivustoamme!"
+
+#: templates/components/feedback/password_reset_email.html
+#: templates/components/feedback/password_reset_email.txt
+msgid "Regards, the OSdatascanner team."
+msgstr "Terveisin OSdatascanner-tiimi."
+
+#: templates/components/navigation/user_menu.html
+msgid "show profile"
+msgstr "näytä profiili"
+
+#: templates/components/navigation/user_menu.html
+msgid "change password"
+msgstr "vaihda salasana"
+
+#: templates/components/navigation/user_menu.html
+msgid "log out"
+msgstr "kirjaudu ulos"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "browse"
+msgstr "selaa"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "remove file"
+msgstr "poista tiedosto"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "Click here to remove the previously saved file."
+msgstr "Poista aiemmin tallennettu tiedosto napsauttamalla tätä."
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "no file chosen"
+msgstr "tiedostoa ei ole valittu"
+
+#: templates/django/forms/widgets/clearable_file_input.html
+msgid "remove selected file"
+msgstr "poista valittu tiedosto"
+
+#: shared/views/signin_views.py
+#, python-format
+msgid ""
+"Too many failed sign-ins from your network address. Try again in "
+"%(minutes)d minute."
+msgid_plural ""
+"Too many failed sign-ins from your network address. Try again in "
+"%(minutes)d minutes."
+msgstr[0] ""
+"Liian monta epäonnistunutta kirjautumista verkko-osoitteestasi. Yritä uudelleen %(minutes)d minuutin kuluttua."
+msgstr[1] ""
+"Liian monta epäonnistunutta kirjautumista verkko-osoitteestasi. Yritä uudelleen %(minutes)d minuutin kuluttua."
+
+#: T13
+msgid "language"
+msgstr "kieli"
