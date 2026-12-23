@@ -8,6 +8,36 @@
   position: relative;
 }
 
+// Every scrollbar follows the theme, light or dark, in both looks. The thumb is mixed from the
+// secondary text colour, which each theme defines.
+:root {
+  --color-scrollbar: color-mix(in srgb, var(--color-text-secondary) 55%, transparent);
+}
+
+*,
+*::before,
+*::after {
+  scrollbar-color: var(--color-scrollbar) transparent;
+  scrollbar-width: thin;
+}
+
+// Browsers without scrollbar-color (older Safari)
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 0.625rem;
+    height: 0.625rem;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-scrollbar);
+    border-radius: 0.5rem;
+  }
+}
+
 header,
 section,
 main,

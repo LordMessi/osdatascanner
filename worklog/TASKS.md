@@ -269,3 +269,4 @@ Priority order agreed so far: T4, T7, T3 → T1, T2 → T6 → T5.
 | T72 | Side menu labels cut off (Classic look, long languages) | Done | 2026-12-23 | User request |
 | T73 | Guide page open without sign-in; two role permissions (whole guide, customer guide) | Done | 2026-12-23 | User request |
 | T74 | Guide/Help table of contents: follow scrolling, compact, fix clipping | Done | 2026-12-23 | User request |
+| T75 | Style scrollbars in light and dark mode | Done | 2026-12-23 | User request |

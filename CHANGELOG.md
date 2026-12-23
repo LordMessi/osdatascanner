@@ -4,6 +4,8 @@
 
 ### New in this release
 
+- **Scrollbars follow the theme** in both modules: thin, and in colours that fit the light and
+  the dark theme, instead of the browser's default.
 - **The table of contents on the Guide and Help pages follows the reading:** the section on
   screen is marked and the list scrolls with it. The list is also more compact, and it no
   longer falls partly off the screen beside wide tables.

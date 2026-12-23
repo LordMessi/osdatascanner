@@ -5,6 +5,12 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-23 — T75: themed scrollbars
+
+One rule for every scrollbar (`static/scss/_base.scss`), mixed from the theme's secondary text
+colour, with a fallback for older Safari. The hidden tab scrollbars stay hidden. User rule: new
+scrolling areas must be styled in light and dark.
+
 ## 2026-12-23 — T74: table of contents on the Guide and Help pages
 
 Marks the section being read and keeps it in view (`js/manual/manualHighlighting.js`), tighter
