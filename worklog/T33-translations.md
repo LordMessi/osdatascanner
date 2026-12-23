@@ -155,3 +155,8 @@ Status: done, nothing committed or pushed.
   session is adding now. Version recorded in `locale_versions.json` (only the fi entry committed;
   the other session's uncommitted version changes left alone); listed in
   `docs/frontend/translations.md`. Polish is no longer written from here (`NEW` = fi, it, pt).
+- 2026-12-23: it Italian (formal "Lei" in sentences, short labels for buttons; GDPR, RPD /
+  responsabile della protezione dei dati = DPO, autorizzazione = grant, addetto alla bonifica =
+  remediator, processo di scansione = scanner job, panoramica dirigenti = leader overview,
+  registro di controllo = audit log): 3,438 of 3,438 texts, all 8 catalogs, nplurals=2. Version
+  recorded in `locale_versions.json`; listed in `docs/frontend/translations.md`.

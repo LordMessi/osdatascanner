@@ -15,6 +15,7 @@ the admin module, the report module, the shared apps and the engine:
 | `es` | Spanish (Spain, formal *usted*) |
 | `fi` | Finnish (Microsoft style, imperative) |
 | `hr` | Croatian |
+| `it` | Italian (formal *Lei*) |
 | `nl` | Dutch |
 | `pl` | Polish (informal *ty*, Microsoft style) |
 | `tr` | Turkish |
