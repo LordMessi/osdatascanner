@@ -68,6 +68,7 @@ ROLE_PERMISSIONS = (
         ("os2datascanner.export_usererrorlog", _("Export the error log")),
     )),
     (_("Organizations"), (
+        ("organizations.view_organization", _("See organizations")),
         ("organizations.add_organization", _("Create organizations")),
         ("organizations.change_organization", _("Change organizations")),
         ("organizations.delete_organization", _("Delete organizations")),
@@ -155,6 +156,8 @@ DESCRIPTIONS = {
     "os2datascanner.export_usererrorlog": _(
         "Download the error log."),
     # Organisations
+    "organizations.view_organization": _(
+        "See how far the setup of the customer's organizations has come, in the setup guide."),
     "organizations.add_organization": _(
         "Create new organisations."),
     "organizations.change_organization": _(

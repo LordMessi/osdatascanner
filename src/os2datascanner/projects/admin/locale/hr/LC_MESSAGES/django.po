@@ -10637,3 +10637,9 @@ msgstr "OSdatascanner čita iz sustava Microsoft 365 putem registracije aplikaci
 msgctxt "handbook"
 msgid "The sixth part lists the supported file formats and data sources."
 msgstr "Šesti dio navodi podržane formate datoteka i izvore podataka."
+
+msgid "See organizations"
+msgstr "Pregled organizacija"
+
+msgid "See how far the setup of the customer's organizations has come, in the setup guide."
+msgstr "U vodiču za postavljanje vidjeti dokle je stiglo postavljanje organizacija klijenta."

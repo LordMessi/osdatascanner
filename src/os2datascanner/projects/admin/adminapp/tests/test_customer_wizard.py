@@ -134,3 +134,24 @@ class TestCustomerWizard:
         assert response.status_code == 403
         test_org.refresh_from_db()
         assert test_org.admin_theme == "classic"
+
+
+@pytest.mark.django_db
+def test_see_organizations_in_a_role_opens_only_the_own_customers_guide(
+        client, user_admin, test_org, other_org):
+    """The role permission (T76) lets a customer's administrator read the guide, nothing more."""
+    user_admin.groups.clear()
+    client.force_login(user_admin)
+    assert client.get(url(test_org, "look")).status_code == 403
+
+    user_admin.user_permissions.add(Permission.objects.get(
+        content_type__app_label="organizations", codename="view_organization"))
+    user_admin = type(user_admin).objects.get(pk=user_admin.pk)
+    client.force_login(user_admin)
+
+    assert client.get(url(test_org, "look")).status_code == 200
+    assert client.get(url(other_org, "look")).status_code == 404
+    theme = test_org.admin_theme
+    response = client.post(url(test_org, "look"), {"admin_theme": "clear", "action": "next"})
+    test_org.refresh_from_db()
+    assert response.status_code == 403 and test_org.admin_theme == theme

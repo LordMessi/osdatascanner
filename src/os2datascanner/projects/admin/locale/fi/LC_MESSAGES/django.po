@@ -10955,3 +10955,9 @@ msgstr ""
 msgctxt "handbook"
 msgid "The sixth part lists the supported file formats and data sources."
 msgstr "Kuudes osa luettelee tuetut tiedostomuodot ja tietolähteet."
+
+msgid "See organizations"
+msgstr "Näytä organisaatiot"
+
+msgid "See how far the setup of the customer's organizations has come, in the setup guide."
+msgstr "Näytä käyttöönotto-oppaassa, kuinka pitkällä asiakkaan organisaatioiden käyttöönotto on."

@@ -11011,3 +11011,9 @@ msgctxt "handbook"
 msgid "The sixth part lists the supported file formats and data sources."
 msgstr ""
 "A sexta parte lista os formatos de ficheiro e as origens de dados suportados."
+
+msgid "See organizations"
+msgstr "Ver organizações"
+
+msgid "See how far the setup of the customer's organizations has come, in the setup guide."
+msgstr "Ver no guia de configuração até onde chegou a configuração das organizações do cliente."

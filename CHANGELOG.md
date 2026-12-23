@@ -4,6 +4,9 @@
 
 ### New in this release
 
+- **New role permission *See organizations*:** with it a customer's administrator can open the
+  setup guide of their own organisations; until now only superusers could. No existing role
+  is given it.
 - **Scrollbars follow the theme** in both modules: thin, and in colours that fit the light and
   the dark theme, instead of the browser's default.
 - **The table of contents on the Guide and Help pages follows the reading:** the section on

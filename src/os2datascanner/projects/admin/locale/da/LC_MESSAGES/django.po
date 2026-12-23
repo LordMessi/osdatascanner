@@ -10750,3 +10750,9 @@ msgstr "OSdatascanner læser fra Microsoft 365 gennem en appregistrering i Micro
 msgctxt "handbook"
 msgid "The sixth part lists the supported file formats and data sources."
 msgstr "Sjette del viser de understøttede filformater og datakilder."
+
+msgid "See organizations"
+msgstr "Se organisationer"
+
+msgid "See how far the setup of the customer's organizations has come, in the setup guide."
+msgstr "Se i opsætningsguiden, hvor langt opsætningen af kundens organisationer er kommet."

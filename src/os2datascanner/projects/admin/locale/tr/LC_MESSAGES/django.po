@@ -10625,3 +10625,9 @@ msgstr "OSdatascanner, Microsoft 365'ten Microsoft Entra'daki bir uygulama kayd�
 msgctxt "handbook"
 msgid "The sixth part lists the supported file formats and data sources."
 msgstr "Altıncı bölüm desteklenen dosya biçimlerini ve veri kaynaklarını listeler."
+
+msgid "See organizations"
+msgstr "Kuruluşları görme"
+
+msgid "See how far the setup of the customer's organizations has come, in the setup guide."
+msgstr "Müşterinin kuruluşlarının kurulumunun ne aşamada olduğunu kurulum sihirbazında görme."

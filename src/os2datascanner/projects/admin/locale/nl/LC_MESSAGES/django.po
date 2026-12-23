@@ -10653,3 +10653,9 @@ msgstr "OSdatascanner leest uit Microsoft 365 via een app-registratie in Microso
 msgctxt "handbook"
 msgid "The sixth part lists the supported file formats and data sources."
 msgstr "Het zesde deel noemt de ondersteunde bestandsindelingen en gegevensbronnen."
+
+msgid "See organizations"
+msgstr "Organisaties bekijken"
+
+msgid "See how far the setup of the customer's organizations has come, in the setup guide."
+msgstr "In de installatiewizard zien hoe ver de inrichting van de organisaties van de klant is."

@@ -10811,3 +10811,9 @@ msgstr "OSdatascanner lee de Microsoft 365 mediante un registro de aplicación e
 msgctxt "handbook"
 msgid "The sixth part lists the supported file formats and data sources."
 msgstr "La sexta parte enumera los formatos de archivo y los orígenes de datos admitidos."
+
+msgid "See organizations"
+msgstr "Ver organizaciones"
+
+msgid "See how far the setup of the customer's organizations has come, in the setup guide."
+msgstr "Ver en la guía de configuración hasta dónde ha llegado la configuración de las organizaciones del cliente."

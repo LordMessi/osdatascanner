@@ -10671,3 +10671,9 @@ msgstr "Το OSdatascanner διαβάζει από το Microsoft 365 μέσω �
 msgctxt "handbook"
 msgid "The sixth part lists the supported file formats and data sources."
 msgstr "Το έκτο μέρος παραθέτει τις υποστηριζόμενες μορφές αρχείων και πηγές δεδομένων."
+
+msgid "See organizations"
+msgstr "Προβολή οργανισμών"
+
+msgid "See how far the setup of the customer's organizations has come, in the setup guide."
+msgstr "Προβολή, στον οδηγό ρύθμισης, του πόσο έχει προχωρήσει η ρύθμιση των οργανισμών του πελάτη."

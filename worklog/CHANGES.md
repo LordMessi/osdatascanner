@@ -5,6 +5,13 @@ Every change made in the code or the working setup, newest first. Each entry lis
 Upstream user-facing changes also go in the repository's own `CHANGELOG.md`.
 
 
+## 2026-12-23 — T76: "See organizations" as a role permission
+
+`organizations.view_organization` can now be put into a role. The customer setup guide asks for
+it, and no role or built-in group had it, so only superusers could open the guide. It stays
+limited to the user's own customer, and changing the look there still needs "Change
+organizations". adminapp, core and organizations tests pass.
+
 ## 2026-12-23 — T73 follow-up: setup guides by the reader's permissions
 
 In the customer guide, "Customer setup" needs `organizations.view_organization` and "New scanner
